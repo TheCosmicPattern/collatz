@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+title: "When Remainders Are Retained: Structure and Descent in the 3x+1 Process"
+message: "If you use this work, please cite it as below."
+type: article
+authors:
+  - name: "TheCosmicPattern"
+abstract: >-
+  A trajectory is one integer read continually across two coprime scales, 2^L and 3^k.
+  Retaining the parity remainder of each 3x+1 step, and pairing every integer x with its
+  complement not-x = -1 - x via the parity-flip involution V, turns every step into pure
+  halving of whichever member is even and exposes a 2x2 upper-triangular affine structure
+  (E, O, V, Theta) governing all trajectories at once. A run's offset C is the gap of a
+  numerical semigroup <3^k, mu>, unifying cycles, descent, and the conjecture into one exact
+  structural determination (S): mu*x_0 > C (equivalently Delta >= 1, C not in <3^k, mu>,
+  g >= 1, and max Fix(T_r) < u). Eleven Propositions, nine Lemmas, and three Appendix-C
+  propositions prove uniformly at every length the dual-face lever, strict extended Hamming
+  coset positivity and closed-form Walsh-Fourier offset residual (-1)^p |H_L|/2 mod 2^L,
+  convergent cycle pinning, sweep-free unconditional odd-run exclusion for all B <= 13
+  (extending to B >= 91 under 2^71), and four certified falsification barriers separating
+  3x+1 on positive integers from 3x+q and negative integers, audited in exact integers by
+  collatz_companion.py alongside an exact sweep of |x| <= 2^40.
+keywords:
+  - "3x+1 problem"
+  - "Collatz conjecture"
+  - "parity vector"
+  - "coefficient stopping time"
+  - "numerical semigroup"
+  - "continued fraction of log_2 3"
+date-released: 2026-11-20
+# NOTE (S5): license intentionally omitted -- set `license:` (e.g. CC-BY-4.0) after operator sign-off.

@@ -1,0 +1,19 @@
+# generated / intermediate renders
+*.pdf
+!manuscript/*.pdf
+!arxiv_submission/figures/*.pdf
+__pycache__/
+*.pyc
+.DS_Store
+paper/_*.pdf
+# LaTeX build intermediates (the compiled arXiv PDF is rebuilt by tectonic; sources are committed)
+*.log
+*.aux
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Generated review bundles (regenerable from the tree; never part of the product)
+review_packages/*.zip

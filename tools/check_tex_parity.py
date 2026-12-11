@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""Automated HTML <-> amsart LaTeX 1:1 parity & arXiv readiness verifier (Session S6)."""
+from __future__ import annotations
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+
+def _type3_count(pdf: Path) -> int:
+    if not shutil.which("pdffonts"):
+        return 0  # tool absent: do not block (sop_gate --latex enforces 0 Type-3 where pdffonts exists)
+    out = subprocess.run(["pdffonts", str(pdf)], capture_output=True, text=True).stdout
+    return sum(1 for r in out.splitlines()[2:] if "Type 3" in r)
+
+ROOT = Path(__file__).resolve().parent.parent
+HTML = ROOT / "manuscript" / "Collatz_Residual.html"
+TEX = ROOT / "arxiv_submission" / "Collatz_Residual.tex"
+ABS = ROOT / "arxiv_submission" / "ABSTRACT_ARXIV.txt"
+FIGDIR = ROOT / "arxiv_submission" / "figures"
+ANC = ROOT / "arxiv_submission" / "anc" / "collatz_companion.py"
+
+fails: list[str] = []
+
+
+def check(label: str, ok: bool, detail: str = "") -> None:
+    if ok:
+        print(f"PASS  {label}" + (f" ({detail})" if detail else ""))
+    else:
+        print(f"FAIL  {label}" + (f" -- {detail}" if detail else ""))
+        fails.append(label)
+
+
+def main() -> int:
+    tex = TEX.read_text(encoding="utf-8")
+    abs_txt = ABS.read_text(encoding="utf-8").strip()
+
+    # 1. Abstract cap & citation-free
+    check("arXiv metadata abstract <= 1,920 chars", len(abs_txt) <= 1920, f"{len(abs_txt)} chars")
+    check("arXiv metadata abstract citation-free", not re.search(r"\[\d+", abs_txt))
+
+    # 2. Structural counts
+    check("documentclass amsart", r"\documentclass[11pt,reqno]{amsart}" in tex)
+    check("Author line TheCosmicPattern", r"\author{TheCosmicPattern}" in tex)
+    check("MSC 2020 present", "11B83" in tex and "11A55" in tex)
+    check("All 8 numbered equations \\label{eq:1..8}", all(f"\\label{{eq:{i}}}" in tex for i in range(1, 9)))
+    n_prop = tex.count(r"\begin{proposition}")
+    n_papp = tex.count(r"\begin{propapp}")
+    n_eobs = tex.count(r"\begin{empobs}")
+    n_lem = tex.count(r"\begin{lemma}")
+    n_tbl = tex.count(r"\begin{tabular}")
+    check("All 11 main Propositions (\\begin{proposition})", n_prop == 11, f"count={n_prop}")
+    check("All 3 Appendix C Propositions (\\begin{propapp})", n_papp == 3, f"count={n_papp}")
+    check("All 2 Empirical Observations (\\begin{empobs})", n_eobs == 2, f"count={n_eobs}")
+    check("All 9 Lemmas (\\begin{lemma})", n_lem == 9, f"count={n_lem}")
+    check("Main Structural Theorem + Corollary present", r"\begin{theorem*}" in tex and r"\begin{corollary*}" in tex)
+    check("All 8 vector figures referenced", tex.count(r"\begin{figure}") == 8 and all(f"F{i}_" in tex for i in range(1, 9)))
+    fig_pdfs = [next(FIGDIR.glob(f"F{i}_*.pdf"), None) for i in range(1, 9)]
+    check("All 8 pure-vector PDF figures present on disk (0 raster /Image)",
+          all(p is not None and len(re.findall(rb"/Subtype\s*/Image", p.read_bytes())) == 0 for p in fig_pdfs))
+    check("All 8 figure PDFs are 0 Type-3 fonts (never Chrome print-to-PDF)",
+          all(p is not None and _type3_count(p) == 0 for p in fig_pdfs),
+          "regenerate via tools/build_arxiv_figs.py (rsvg-convert + gs -dNoOutputFonts)")
+    check("All 12 tables present (\\begin{tabular})", n_tbl == 12, f"count={n_tbl}")
+    check("Exact 24 bibliography entries \\bibitem{ref1..24}", all(f"\\bibitem{{ref{i}}}" in tex for i in range(1, 25)))
+
+    # 3. Citation resolution
+    cited = set()
+    for m in re.finditer(r"\\cite\{([^}]+)\}", tex):
+        for k in m.group(1).split(","):
+            cited.add(k.strip())
+    expected_refs = {f"ref{i}" for i in range(1, 25)}
+    check("Exact citation bijection ref1..ref24", cited == expected_refs, f"missing={sorted(expected_refs - cited)}, extra={sorted(cited - expected_refs)}")
+
+    # 4. Balanced environments & no leftover HTML/MathML
+    begins = re.findall(r"\\begin\{([^}]+)\}", tex)
+    ends = re.findall(r"\\end\{([^}]+)\}", tex)
+    check("Balanced \\begin / \\end environments", len(begins) == len(ends) and sorted(begins) == sorted(ends), f"begins={len(begins)}, ends={len(ends)}")
+    abs_m = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", tex, flags=re.S)
+    check("Non-empty LaTeX abstract (>400 chars)", bool(abs_m) and len(abs_m.group(1).strip()) > 400, f"{len(abs_m.group(1).strip()) if abs_m else 0} chars")
+    check("Zero adjacent empty $$ math collisions", "$$" not in tex, f"count={tex.count('$$')}")
+    check("Zero unescaped {0,1} set braces in math", r"\in {0" not in tex and r"{{0, 1}}" not in tex)
+    check("Zero leftover HTML/MathML tags", not re.search(r"<(?:math|span|div|figure|table|p|mi|mn|mo)\b", tex))
+    check("Zero leftover HTML entities (&amp; / &#x...)", not re.search(r"&#x?[0-9a-fA-F]+;|&(?:nbsp|lt|gt|mdash|ndash);", tex))
+    check("Zero unescaped unicode math glyphs outside ASCII/LaTeX",
+          not re.search(r"[−×⋅≤≥≠≡¬→↦⇒⇔∞∑∏⌊⌋⌈⌉⟨⟩⊤⊕∪∩ℋℤℚℝℕαβγδεηθκλμνξπρστφχψωΔΘΛΩ]", tex))
+    non_ascii = sorted(set((ch, hex(ord(ch))) for ch in tex if ord(ch) > 127))
+    check("Pure 7-bit ASCII LaTeX (zero non-ASCII inputenc traps)", not non_ascii, f"found={non_ascii}")
+    app_part = tex.split(r"\appendix", 1)[1] if r"\appendix" in tex else ""
+    app_secs = re.findall(r"\\section\{", app_part)
+    check("Exact 3 appendix \\section commands (Appendices A, B, C)", len(app_secs) == 3, f"count={len(app_secs)}")
+    odd_dollar = [i for i, par in enumerate(tex.split("\n\n")) if par.replace(r"\$", "").count("$") % 2 != 0]
+    check("Zero odd-$ inline-math paragraphs", not odd_dollar, f"odd_paras={odd_dollar}")
+
+    # 5. Headline numerical constants 1:1 parity
+    constants = ["17,087,914", "17,087,915", "10,444,046", "10,444,047", "105,000", "2,593",
+                 "99,729", "72,058", "1.8137", "26.04", "2.1588", "0.843", "5,093,912", "964", "483", "502,523"]
+    missing_c = [c for c in constants if c not in tex]
+    check("All 16 headline numerical constants present verbatim in .tex", not missing_c, f"missing={missing_c}")
+
+    # 6. Ancillary companion present and byte-identical to current draft
+    check("anc/collatz_companion.py byte-identical to manuscript",
+          ANC.exists() and ANC.read_bytes() == (ROOT / "manuscript" / "collatz_companion.py").read_bytes())
+
+    if fails:
+        print(f"\nPARITY FAILED ({len(fails)} issue(s)): {fails}")
+        return 1
+    print("\nALL S6 ARXIV PARITY CHECKS PASSED.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,220 @@
+<svg viewBox="0 0 232 520" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block; background:#ffffff;">
+<defs><marker id="f8-acc" viewBox="0 0 8 8" refX="6.2" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0.5,1 L7,4 L0.5,7 z" fill="#9e2a1c"/></marker><marker id="f8-blu" viewBox="0 0 8 8" refX="6.2" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0.5,1 L7,4 L0.5,7 z" fill="#1b4965"/></marker><marker id="f8-ink" viewBox="0 0 8 8" refX="6.2" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0.5,1 L7,4 L0.5,7 z" fill="#14161a"/></marker><marker id="f8-ink-rev" viewBox="0 0 8 8" refX="1.8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M7.5,1 L1,4 L7.5,7 z" fill="#14161a"/></marker></defs>
+<text x="116.0" y="14" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="9.0" font-weight="700" fill="#14161a">Proposition 11 carry tower: +27 vs. &#x2212;5</text>
+<text x="116.0" y="25" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.8" font-style="italic" fill="#474c56">bit columns j = 0..11; 27 &#x2261; &#x2212;5 (mod 2&#x2075;), split at j = 5</text>
+<line x1="10" y1="30" x2="222" y2="30" stroke="#d4d1c9" stroke-width="0.6"/>
+<rect x="10" y="33" width="96" height="21" rx="2.5" fill="#e7f0f6" stroke="#1b4965" stroke-width="0.7"/>
+<text x="58" y="42.5" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.6" font-weight="700" fill="#1b4965">x&#x2080; = +27</text>
+<text x="58" y="51" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="5.8" fill="#474c56">&#x2026;000011011&#x2082; (b&#x2C7C;=0 past j=4)</text>
+<rect x="126" y="33" width="96" height="21" rx="2.5" fill="#faeae7" stroke="#9e2a1c" stroke-width="0.7"/>
+<text x="174" y="42.5" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.6" font-weight="700" fill="#9e2a1c">x&#x2080; = &#x2212;5</text>
+<text x="174" y="51" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="5.8" fill="#474c56">&#x2026;111111011&#x2082; (b&#x2C7C;=1 past j=4)</text>
+<text x="20" y="63.0" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="5.8" fill="#767c88">b&#x2C7C;</text>
+<text x="48" y="63.0" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="5.8" fill="#767c88">T+N</text>
+<text x="76" y="63.0" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="5.8" fill="#767c88">r&#x2C7C;</text>
+<text x="97" y="63.0" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="5.8" fill="#767c88">N&#x2032;</text>
+<text x="135" y="63.0" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="5.8" fill="#767c88">N&#x2032;</text>
+<text x="156" y="63.0" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="5.8" fill="#767c88">r&#x2C7C;</text>
+<text x="184" y="63.0" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="5.8" fill="#767c88">T+N</text>
+<text x="212" y="63.0" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="5.8" fill="#767c88">b&#x2C7C;</text>
+<text x="116.0" y="63.0" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="5.8" font-weight="700" fill="#474c56">j</text>
+<rect x="10" y="68.0" width="212" height="167.0" rx="3" fill="#faf9f5" stroke="#d4d1c9" stroke-width="0.6"/>
+<rect x="8" y="236.0" width="216" height="35.0" rx="3" fill="#fdf5df" stroke="#9c6b10" stroke-width="1.35"/>
+<rect x="10" y="273.0" width="96" height="200.0" rx="3" fill="#e7f0f6" opacity="0.45"/>
+<rect x="126" y="273.0" width="96" height="200.0" rx="3" fill="#faeae7" opacity="0.45"/>
+<line x1="116.0" y1="237.0" x2="116.0" y2="475.0" stroke="#d4d1c9" stroke-width="0.7" stroke-dasharray="2,2"/>
+<circle cx="116.0" cy="84.0" r="7.2" fill="#e5e4df" stroke="#d4d1c9" stroke-width="0.8"/>
+<text x="116.0" y="84.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.2" font-weight="700" fill="#14161a">0</text>
+<text x="20" y="84.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.6" font-weight="400" fill="#14161a">1</text>
+<text x="48" y="84.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.6" fill="#14161a">0</text>
+<rect x="69.0" y="77.5" width="14" height="13.0" rx="2.2" fill="#faeae7" stroke="#9e2a1c" stroke-width="0.75"/>
+<text x="76" y="84.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.8" font-weight="700" fill="#9e2a1c">1</text>
+<text x="97" y="84.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.8" font-weight="700" fill="#474c56">0</text>
+<text x="135" y="84.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.8" font-weight="700" fill="#474c56">0</text>
+<rect x="149.0" y="77.5" width="14" height="13.0" rx="2.2" fill="#faeae7" stroke="#9e2a1c" stroke-width="0.75"/>
+<text x="156" y="84.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.8" font-weight="700" fill="#9e2a1c">1</text>
+<text x="184" y="84.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.6" fill="#14161a">0</text>
+<text x="212" y="84.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.6" font-weight="400" fill="#14161a">1</text>
+<line x1="97" y1="90.3" x2="97" y2="108.2" stroke="#767c88" stroke-width="0.9" marker-end="url(#f8-ink)" opacity="0.75"/>
+<line x1="135" y1="90.3" x2="135" y2="108.2" stroke="#767c88" stroke-width="0.9" marker-end="url(#f8-ink)" opacity="0.75"/>
+<line x1="12" y1="101.0" x2="104" y2="101.0" stroke="#d4d1c9" stroke-width="0.4"/>
+<line x1="128" y1="101.0" x2="220" y2="101.0" stroke="#d4d1c9" stroke-width="0.4"/>
+<circle cx="116.0" cy="118.0" r="7.2" fill="#e5e4df" stroke="#d4d1c9" stroke-width="0.8"/>
+<text x="116.0" y="118.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.2" font-weight="700" fill="#14161a">1</text>
+<text x="20" y="118.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.6" font-weight="400" fill="#14161a">1</text>
+<text x="48" y="118.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.6" fill="#14161a">0</text>
+<rect x="69.0" y="111.5" width="14" height="13.0" rx="2.2" fill="#faeae7" stroke="#9e2a1c" stroke-width="0.75"/>
+<text x="76" y="118.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.8" font-weight="700" fill="#9e2a1c">1</text>
+<text x="97" y="118.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.8" font-weight="700" fill="#474c56">0</text>
+<text x="135" y="118.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.8" font-weight="700" fill="#474c56">0</text>
+<rect x="149.0" y="111.5" width="14" height="13.0" rx="2.2" fill="#faeae7" stroke="#9e2a1c" stroke-width="0.75"/>
+<text x="156" y="118.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.8" font-weight="700" fill="#9e2a1c">1</text>
+<text x="184" y="118.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.6" fill="#14161a">0</text>
+<text x="212" y="118.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.6" font-weight="400" fill="#14161a">1</text>
+<line x1="97" y1="124.3" x2="97" y2="142.2" stroke="#767c88" stroke-width="0.9" marker-end="url(#f8-ink)" opacity="0.75"/>
+<line x1="135" y1="124.3" x2="135" y2="142.2" stroke="#767c88" stroke-width="0.9" marker-end="url(#f8-ink)" opacity="0.75"/>
+<line x1="12" y1="135.0" x2="104" y2="135.0" stroke="#d4d1c9" stroke-width="0.4"/>
+<line x1="128" y1="135.0" x2="220" y2="135.0" stroke="#d4d1c9" stroke-width="0.4"/>
+<circle cx="116.0" cy="152.0" r="7.2" fill="#e5e4df" stroke="#d4d1c9" stroke-width="0.8"/>
+<text x="116.0" y="152.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.2" font-weight="700" fill="#14161a">2</text>
+<text x="20" y="152.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.6" font-weight="400" fill="#14161a">0</text>
+<text x="48" y="152.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.6" fill="#14161a">2</text>
+<rect x="69.0" y="145.5" width="14" height="13.0" rx="2.2" fill="#e7f0f6" stroke="#1b4965" stroke-width="0.75"/>
+<text x="76" y="152.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.8" font-weight="700" fill="#1b4965">0</text>
+<text x="97" y="152.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.8" font-weight="700" fill="#474c56">1</text>
+<text x="135" y="152.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.8" font-weight="700" fill="#474c56">1</text>
+<rect x="149.0" y="145.5" width="14" height="13.0" rx="2.2" fill="#e7f0f6" stroke="#1b4965" stroke-width="0.75"/>
+<text x="156" y="152.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.8" font-weight="700" fill="#1b4965">0</text>
+<text x="184" y="152.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.6" fill="#14161a">2</text>
+<text x="212" y="152.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.6" font-weight="400" fill="#14161a">0</text>
+<line x1="97" y1="158.3" x2="97" y2="176.2" stroke="#767c88" stroke-width="0.9" marker-end="url(#f8-ink)" opacity="0.75"/>
+<line x1="135" y1="158.3" x2="135" y2="176.2" stroke="#767c88" stroke-width="0.9" marker-end="url(#f8-ink)" opacity="0.75"/>
+<line x1="12" y1="169.0" x2="104" y2="169.0" stroke="#d4d1c9" stroke-width="0.4"/>
+<line x1="128" y1="169.0" x2="220" y2="169.0" stroke="#d4d1c9" stroke-width="0.4"/>
+<circle cx="116.0" cy="186.0" r="7.2" fill="#e5e4df" stroke="#d4d1c9" stroke-width="0.8"/>
+<text x="116.0" y="186.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.2" font-weight="700" fill="#14161a">3</text>
+<text x="20" y="186.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.6" font-weight="400" fill="#14161a">1</text>
+<text x="48" y="186.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.6" fill="#14161a">2</text>
+<rect x="69.0" y="179.5" width="14" height="13.0" rx="2.2" fill="#faeae7" stroke="#9e2a1c" stroke-width="0.75"/>
+<text x="76" y="186.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.8" font-weight="700" fill="#9e2a1c">1</text>
+<text x="97" y="186.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.8" font-weight="700" fill="#474c56">1</text>
+<text x="135" y="186.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.8" font-weight="700" fill="#474c56">1</text>
+<rect x="149.0" y="179.5" width="14" height="13.0" rx="2.2" fill="#faeae7" stroke="#9e2a1c" stroke-width="0.75"/>
+<text x="156" y="186.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.8" font-weight="700" fill="#9e2a1c">1</text>
+<text x="184" y="186.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.6" fill="#14161a">2</text>
+<text x="212" y="186.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.6" font-weight="400" fill="#14161a">1</text>
+<line x1="97" y1="192.3" x2="97" y2="210.2" stroke="#767c88" stroke-width="0.9" marker-end="url(#f8-ink)" opacity="0.75"/>
+<line x1="135" y1="192.3" x2="135" y2="210.2" stroke="#767c88" stroke-width="0.9" marker-end="url(#f8-ink)" opacity="0.75"/>
+<line x1="12" y1="203.0" x2="104" y2="203.0" stroke="#d4d1c9" stroke-width="0.4"/>
+<line x1="128" y1="203.0" x2="220" y2="203.0" stroke="#d4d1c9" stroke-width="0.4"/>
+<circle cx="116.0" cy="220.0" r="7.2" fill="#e5e4df" stroke="#d4d1c9" stroke-width="0.8"/>
+<text x="116.0" y="220.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.2" font-weight="700" fill="#14161a">4</text>
+<text x="20" y="220.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.6" font-weight="400" fill="#14161a">1</text>
+<text x="48" y="220.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.6" fill="#14161a">2</text>
+<rect x="69.0" y="213.5" width="14" height="13.0" rx="2.2" fill="#faeae7" stroke="#9e2a1c" stroke-width="0.75"/>
+<text x="76" y="220.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.8" font-weight="700" fill="#9e2a1c">1</text>
+<text x="97" y="220.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.8" font-weight="700" fill="#474c56">1</text>
+<text x="135" y="220.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.8" font-weight="700" fill="#474c56">1</text>
+<rect x="149.0" y="213.5" width="14" height="13.0" rx="2.2" fill="#faeae7" stroke="#9e2a1c" stroke-width="0.75"/>
+<text x="156" y="220.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.8" font-weight="700" fill="#9e2a1c">1</text>
+<text x="184" y="220.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.6" fill="#14161a">2</text>
+<text x="212" y="220.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.6" font-weight="400" fill="#14161a">1</text>
+<line x1="97" y1="226.3" x2="97" y2="244.2" stroke="#767c88" stroke-width="0.9" marker-end="url(#f8-ink)" opacity="0.75"/>
+<line x1="135" y1="226.3" x2="135" y2="244.2" stroke="#767c88" stroke-width="0.9" marker-end="url(#f8-ink)" opacity="0.75"/>
+<circle cx="116.0" cy="254.0" r="7.2" fill="#9c6b10" stroke="#9c6b10" stroke-width="0.8"/>
+<text x="116.0" y="254.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.2" font-weight="700" fill="#ffffff">5</text>
+<text x="20" y="254.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.6" font-weight="700" fill="#1b4965">0</text>
+<text x="48" y="254.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.6" fill="#14161a">3</text>
+<rect x="69.0" y="247.5" width="14" height="13.0" rx="2.2" fill="#faeae7" stroke="#9e2a1c" stroke-width="0.75"/>
+<text x="76" y="254.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.8" font-weight="700" fill="#9e2a1c">1</text>
+<text x="97" y="254.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.8" font-weight="700" fill="#1b4965">2</text>
+<text x="135" y="254.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.8" font-weight="700" fill="#9e2a1c">1</text>
+<rect x="149.0" y="247.5" width="14" height="13.0" rx="2.2" fill="#e7f0f6" stroke="#1b4965" stroke-width="0.75"/>
+<text x="156" y="254.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.8" font-weight="700" fill="#1b4965">0</text>
+<text x="184" y="254.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.6" fill="#14161a">3</text>
+<text x="212" y="254.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.6" font-weight="700" fill="#9e2a1c">1</text>
+<line x1="97" y1="260.3" x2="97" y2="278.2" stroke="#1b4965" stroke-width="0.9" marker-end="url(#f8-blu)" opacity="0.75"/>
+<line x1="135" y1="260.3" x2="135" y2="278.2" stroke="#9e2a1c" stroke-width="0.9" marker-end="url(#f8-acc)" opacity="0.75"/>
+<text x="58" y="268.0" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="5.8" font-weight="700" fill="#1b4965">b&#x2085;=0 &#x21D2; &#x2308;3/2&#x2309; = 2 &#x2191;</text>
+<text x="174" y="268.0" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="5.8" font-weight="700" fill="#9e2a1c">b&#x2085;=1 &#x21D2; &#x230A;3/2&#x230B; = 1 &#x2193;</text>
+<circle cx="116.0" cy="288.0" r="7.2" fill="#ffffff" stroke="#d4d1c9" stroke-width="0.8"/>
+<text x="116.0" y="288.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.2" font-weight="700" fill="#14161a">6</text>
+<text x="20" y="288.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.6" font-weight="400" fill="#1b4965">0</text>
+<text x="48" y="288.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.6" fill="#14161a">5</text>
+<rect x="69.0" y="281.5" width="14" height="13.0" rx="2.2" fill="#faeae7" stroke="#9e2a1c" stroke-width="0.75"/>
+<text x="76" y="288.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.8" font-weight="700" fill="#9e2a1c">1</text>
+<text x="97" y="288.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.8" font-weight="700" fill="#1b4965">3</text>
+<text x="135" y="288.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.8" font-weight="700" fill="#9e2a1c">2</text>
+<rect x="149.0" y="281.5" width="14" height="13.0" rx="2.2" fill="#faeae7" stroke="#9e2a1c" stroke-width="0.75"/>
+<text x="156" y="288.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.8" font-weight="700" fill="#9e2a1c">1</text>
+<text x="184" y="288.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.6" fill="#14161a">4</text>
+<text x="212" y="288.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.6" font-weight="400" fill="#9e2a1c">1</text>
+<line x1="97" y1="294.3" x2="97" y2="312.2" stroke="#1b4965" stroke-width="0.9" marker-end="url(#f8-blu)" opacity="0.75"/>
+<line x1="135" y1="294.3" x2="135" y2="312.2" stroke="#9e2a1c" stroke-width="0.9" marker-end="url(#f8-acc)" opacity="0.75"/>
+<line x1="12" y1="305.0" x2="104" y2="305.0" stroke="#d4d1c9" stroke-width="0.4"/>
+<line x1="128" y1="305.0" x2="220" y2="305.0" stroke="#d4d1c9" stroke-width="0.4"/>
+<circle cx="116.0" cy="322.0" r="7.2" fill="#ffffff" stroke="#d4d1c9" stroke-width="0.8"/>
+<text x="116.0" y="322.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.2" font-weight="700" fill="#14161a">7</text>
+<text x="20" y="322.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.6" font-weight="400" fill="#1b4965">0</text>
+<text x="48" y="322.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.6" fill="#14161a">7</text>
+<rect x="69.0" y="315.5" width="14" height="13.0" rx="2.2" fill="#faeae7" stroke="#9e2a1c" stroke-width="0.75"/>
+<text x="76" y="322.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.8" font-weight="700" fill="#9e2a1c">1</text>
+<text x="97" y="322.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.8" font-weight="700" fill="#1b4965">4</text>
+<text x="135" y="322.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.8" font-weight="700" fill="#9e2a1c">2</text>
+<rect x="149.0" y="315.5" width="14" height="13.0" rx="2.2" fill="#faeae7" stroke="#9e2a1c" stroke-width="0.75"/>
+<text x="156" y="322.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.8" font-weight="700" fill="#9e2a1c">1</text>
+<text x="184" y="322.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.6" fill="#14161a">4</text>
+<text x="212" y="322.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.6" font-weight="400" fill="#9e2a1c">1</text>
+<line x1="97" y1="328.3" x2="97" y2="346.2" stroke="#1b4965" stroke-width="0.9" marker-end="url(#f8-blu)" opacity="0.75"/>
+<line x1="135" y1="328.3" x2="135" y2="346.2" stroke="#9e2a1c" stroke-width="0.9" marker-end="url(#f8-acc)" opacity="0.75"/>
+<line x1="12" y1="339.0" x2="104" y2="339.0" stroke="#d4d1c9" stroke-width="0.4"/>
+<line x1="128" y1="339.0" x2="220" y2="339.0" stroke="#d4d1c9" stroke-width="0.4"/>
+<circle cx="116.0" cy="356.0" r="7.2" fill="#ffffff" stroke="#d4d1c9" stroke-width="0.8"/>
+<text x="116.0" y="356.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.2" font-weight="700" fill="#14161a">8</text>
+<text x="20" y="356.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.6" font-weight="400" fill="#1b4965">0</text>
+<text x="48" y="356.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.6" fill="#14161a">8</text>
+<rect x="69.0" y="349.5" width="14" height="13.0" rx="2.2" fill="#e7f0f6" stroke="#1b4965" stroke-width="0.75"/>
+<text x="76" y="356.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.8" font-weight="700" fill="#1b4965">0</text>
+<text x="97" y="356.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.8" font-weight="700" fill="#1b4965">4</text>
+<text x="135" y="356.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.8" font-weight="700" fill="#9e2a1c">3</text>
+<rect x="149.0" y="349.5" width="14" height="13.0" rx="2.2" fill="#e7f0f6" stroke="#1b4965" stroke-width="0.75"/>
+<text x="156" y="356.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.8" font-weight="700" fill="#1b4965">0</text>
+<text x="184" y="356.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.6" fill="#14161a">7</text>
+<text x="212" y="356.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.6" font-weight="400" fill="#9e2a1c">1</text>
+<line x1="97" y1="362.3" x2="97" y2="380.2" stroke="#1b4965" stroke-width="0.9" marker-end="url(#f8-blu)" opacity="0.75"/>
+<line x1="135" y1="362.3" x2="135" y2="380.2" stroke="#9e2a1c" stroke-width="0.9" marker-end="url(#f8-acc)" opacity="0.75"/>
+<line x1="12" y1="373.0" x2="104" y2="373.0" stroke="#d4d1c9" stroke-width="0.4"/>
+<line x1="128" y1="373.0" x2="220" y2="373.0" stroke="#d4d1c9" stroke-width="0.4"/>
+<circle cx="116.0" cy="390.0" r="7.2" fill="#ffffff" stroke="#d4d1c9" stroke-width="0.8"/>
+<text x="116.0" y="390.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.2" font-weight="700" fill="#14161a">9</text>
+<text x="20" y="390.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.6" font-weight="400" fill="#1b4965">0</text>
+<text x="48" y="390.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.6" fill="#14161a">7</text>
+<rect x="69.0" y="383.5" width="14" height="13.0" rx="2.2" fill="#faeae7" stroke="#9e2a1c" stroke-width="0.75"/>
+<text x="76" y="390.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.8" font-weight="700" fill="#9e2a1c">1</text>
+<text x="97" y="390.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.8" font-weight="700" fill="#1b4965">4</text>
+<text x="135" y="390.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.8" font-weight="700" fill="#9e2a1c">3</text>
+<rect x="149.0" y="383.5" width="14" height="13.0" rx="2.2" fill="#faeae7" stroke="#9e2a1c" stroke-width="0.75"/>
+<text x="156" y="390.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.8" font-weight="700" fill="#9e2a1c">1</text>
+<text x="184" y="390.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.6" fill="#14161a">6</text>
+<text x="212" y="390.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.6" font-weight="400" fill="#9e2a1c">1</text>
+<line x1="97" y1="396.3" x2="97" y2="414.2" stroke="#1b4965" stroke-width="0.9" marker-end="url(#f8-blu)" opacity="0.75"/>
+<line x1="135" y1="396.3" x2="135" y2="414.2" stroke="#9e2a1c" stroke-width="0.9" marker-end="url(#f8-acc)" opacity="0.75"/>
+<line x1="12" y1="407.0" x2="104" y2="407.0" stroke="#d4d1c9" stroke-width="0.4"/>
+<line x1="128" y1="407.0" x2="220" y2="407.0" stroke="#d4d1c9" stroke-width="0.4"/>
+<circle cx="116.0" cy="424.0" r="7.2" fill="#ffffff" stroke="#d4d1c9" stroke-width="0.8"/>
+<text x="116.0" y="424.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.2" font-weight="700" fill="#14161a">10</text>
+<text x="20" y="424.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.6" font-weight="400" fill="#1b4965">0</text>
+<text x="48" y="424.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.6" fill="#14161a">10</text>
+<rect x="69.0" y="417.5" width="14" height="13.0" rx="2.2" fill="#e7f0f6" stroke="#1b4965" stroke-width="0.75"/>
+<text x="76" y="424.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.8" font-weight="700" fill="#1b4965">0</text>
+<text x="97" y="424.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.8" font-weight="700" fill="#1b4965">5</text>
+<text x="135" y="424.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.8" font-weight="700" fill="#9e2a1c">3</text>
+<rect x="149.0" y="417.5" width="14" height="13.0" rx="2.2" fill="#faeae7" stroke="#9e2a1c" stroke-width="0.75"/>
+<text x="156" y="424.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.8" font-weight="700" fill="#9e2a1c">1</text>
+<text x="184" y="424.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.6" fill="#14161a">6</text>
+<text x="212" y="424.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.6" font-weight="400" fill="#9e2a1c">1</text>
+<line x1="97" y1="430.3" x2="97" y2="448.2" stroke="#1b4965" stroke-width="0.9" marker-end="url(#f8-blu)" opacity="0.75"/>
+<line x1="135" y1="430.3" x2="135" y2="448.2" stroke="#9e2a1c" stroke-width="0.9" marker-end="url(#f8-acc)" opacity="0.75"/>
+<line x1="12" y1="441.0" x2="104" y2="441.0" stroke="#d4d1c9" stroke-width="0.4"/>
+<line x1="128" y1="441.0" x2="220" y2="441.0" stroke="#d4d1c9" stroke-width="0.4"/>
+<circle cx="116.0" cy="458.0" r="7.2" fill="#ffffff" stroke="#d4d1c9" stroke-width="0.8"/>
+<text x="116.0" y="458.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.2" font-weight="700" fill="#14161a">11</text>
+<text x="20" y="458.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.6" font-weight="400" fill="#1b4965">0</text>
+<text x="48" y="458.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.6" fill="#14161a">9</text>
+<rect x="69.0" y="451.5" width="14" height="13.0" rx="2.2" fill="#faeae7" stroke="#9e2a1c" stroke-width="0.75"/>
+<text x="76" y="458.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.8" font-weight="700" fill="#9e2a1c">1</text>
+<text x="97" y="458.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.8" font-weight="700" fill="#1b4965">5</text>
+<text x="135" y="458.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.8" font-weight="700" fill="#9e2a1c">3</text>
+<rect x="149.0" y="451.5" width="14" height="13.0" rx="2.2" fill="#e7f0f6" stroke="#1b4965" stroke-width="0.75"/>
+<text x="156" y="458.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.8" font-weight="700" fill="#1b4965">0</text>
+<text x="184" y="458.2" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.6" fill="#14161a">7</text>
+<text x="212" y="458.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="7.6" font-weight="400" fill="#9e2a1c">1</text>
+<rect x="10" y="479.0" width="96" height="34" rx="2.5" fill="#e7f0f6" stroke="#1b4965" stroke-width="0.75"/>
+<text x="58" y="490.0" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.8" font-weight="700" fill="#1b4965">+27: ceiling carry</text>
+<text x="58" y="499.0" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.1" fill="#474c56">carries lift; crosses at</text>
+<text x="58" y="508.0" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.1" fill="#474c56">m = 59 (27 &#x21A6; 23)</text>
+<rect x="126" y="479.0" width="96" height="34" rx="2.5" fill="#faeae7" stroke="#9e2a1c" stroke-width="0.75"/>
+<text x="174" y="490.0" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.8" font-weight="700" fill="#9e2a1c">&#x2212;5: floor carry</text>
+<text x="174" y="499.0" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.1" fill="#474c56">locks into 3-cycle</text>
+<text x="174" y="508.0" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.1" fill="#474c56">101 101&#x2026; (never crosses)</text>
+</svg>

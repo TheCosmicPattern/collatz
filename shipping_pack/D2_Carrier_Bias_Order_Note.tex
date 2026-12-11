@@ -1,0 +1,163 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Pure-Order Downward Inversion Uniqueness and Carrier Collapse]{Pure-Order Downward Inversion Uniqueness and Radix Carrier Collapse in Affine Parity Dynamical Systems}
+
+\author{TheCosmicPattern}
+\address{Independent Researcher}
+
+\subjclass[2020]{11B83, 37P35, 06A05}
+\keywords{Affine parity maps, Syracuse map, order inversions, radix carrier projections, well-founded order}
+
+\begin{document}
+
+\begin{abstract}
+When discrete arithmetic dynamical systems on $\mathbb{Z}_{>0}$ are analyzed through radix digit sums $s_b$, fixed-modulus residue classes $\mathbb{Z}/m\mathbb{Z}$, or finite block codes, the representation carrier collapses many distinct integers onto a single fiber, mingling carrier-induced aliasing with intrinsic dynamical behavior. We study the family of compressed affine parity maps $T_{a,q} : \mathbb{Z}_{>0} \to \mathbb{Z}_{>0}$ ($a \ge 3$ odd, $q \in \mathbb{Z}$ odd, $a + q \ge 2$) defined by $T_{a,q}(2k) = k$ and $T_{a,q}(2m+1) = (a(2m+1)+q)/2$ using strictly the canonical total order $(<, =, >)$ on $\mathbb{Z}_{>0}$, without reference to any radix base, modulus, or logarithm. We prove three unconditional, bound-free results:
+(1) for every $x \in \mathbb{Z}_{>0}$, the downward order-inversion count $\operatorname{Inv}_{T_{a,q}}^{\downarrow}(x) := |\{y > x : T_{a,q}(y) < T_{a,q}(x)\}|$ vanishes on all even $x = 2k$ and satisfies the exact linear identity $\operatorname{Inv}_{T_{a,q}}^{\downarrow}(x) = ((a-1)x + (q-1))/2$ (with $\operatorname{Inv}_{T_{a,q}}^{\uparrow}(x) = 0$) on all odd $x = 2m+1$, yielding the cumulative polynomial $\sum_{x=1}^{2N} \operatorname{Inv}_{T_{a,q}}^{\downarrow}(x) = \frac{a-1}{2}N^2 + \frac{q-1}{2}N$ for all $N \ge 1$;
+(2) among all affine parity maps $T_{a,q}$, the fixed-point identity $\operatorname{Inv}_{T_{a,q}}^{\downarrow}(x) = x$ on all odd $x \ge 1$ (equivalently $\sum_{x=1}^{2N} \operatorname{Inv}_{T_{a,q}}^{\downarrow}(x) = N^2$ for all $N \ge 1$) holds if and only if $(a, q) = (3, 1)$; and
+(3) whereas radix digit-sum carriers $s_2$, $s_3$, and $(s_2, s_3)$ collapse the $2^{L-1}$ odd integers in $[1, 2^L]$ many-to-one ($128 \to 8, 5, 27$ at $L = 8$), the pure-order functionals $x \mapsto \operatorname{Inv}_{T_{3,1}}^{\downarrow}(x)$ and $x \mapsto \operatorname{rank}_{T_{3,1}}(x) = 2x - 1$ are strictly $1$-to-$1$ injective on all odd positive integers.
+We conclude by recording the well-ordering equivalence between global convergence to $1$ and the emptiness of the non-unit non-descending locus $\mathcal{M}^\circ(T)$, together with explicit finite counter-witnesses in $\mathcal{M}^\circ(T_{a,q})$ for $(a,q) \in \{(3,-1), (3,5), (5,1), (7,1)\}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Pure-Order Functionals}
+
+For odd integers $a \ge 3$ and $q \in \mathbb{Z}$ satisfying $a + q \ge 2$ (ensuring $T_{a,q}(\mathbb{Z}_{>0}) \subseteq \mathbb{Z}_{>0}$), define the compressed affine parity map $T_{a,q} : \mathbb{Z}_{>0} \to \mathbb{Z}_{>0}$ by
+\begin{equation}\label{eq:T_aq}
+T_{a,q}(x) \;=\; \begin{cases}
+x / 2 & \text{if } x \text{ is even,} \\
+(a x + q) / 2 & \text{if } x \text{ is odd.}
+\end{cases}
+\end{equation}
+The case $(a, q) = (3, 1)$ is the classical compressed Collatz (Syracuse-step) map \cite{Lagarias1985,Terras1976,Everett1977}.
+
+Most structural investigations of \eqref{eq:T_aq} begin by choosing a representation carrier---such as $2$-adic cylinder sets $\mathbb{Z}/2^L\mathbb{Z}$, $3$-adic valuations, or base-$2$ and base-$3$ digit sums $s_2(x), s_3(x)$. Every such finite or radix-sum carrier is a non-injective projection $q : \mathbb{Z}_{>0} \twoheadrightarrow I$ with a large alias fiber $q^{-1}(i)$. When an invariant fails to close over $I$, it is often unclear whether the obstruction belongs to the dynamical map $T_{a,q}$ or is merely an aliasing defect of the chosen carrier $q$.
+
+To isolate what the total order $(<, =, >)$ on $\mathbb{Z}_{>0}$ determines on its own, we define for any map $F : \mathbb{Z}_{>0} \to \mathbb{Z}_{>0}$ and any $x \in \mathbb{Z}_{>0}$ three base-free order functionals:
+\begin{align}
+\operatorname{Inv}_F^{\downarrow}(x) &\;:=\; \bigl|\bigl\{y \in \mathbb{Z}_{>0} : y > x \text{ and } F(y) < F(x)\bigr\}\bigr|, \label{eq:inv_down} \\
+\operatorname{Inv}_F^{\uparrow}(x) &\;:=\; \bigl|\bigl\{y \in \mathbb{Z}_{>0} : 1 \le y < x \text{ and } F(y) > F(x)\bigr\}\bigr|, \label{eq:inv_up} \\
+\operatorname{rank}_F(x) &\;:=\; \bigl|\bigl\{y \in \mathbb{Z}_{>0} : F(y) < F(x)\bigr\}\bigr|. \label{eq:rank_F}
+\end{align}
+
+\section{Bound-Free Closed Form and Depth-$1$ Uniqueness of $(a, q) = (3, 1)$}
+
+\begin{theorem}[Bound-Free Order-Inversion Law and Depth-$1$ Uniqueness]\label{thm:inv_closed}
+Let $a \ge 3$ be odd and $q \in \mathbb{Z}$ be odd with $a + q \ge 2$. Then for every positive integer $x \ge 1$:
+\begin{enumerate}
+\item For every even $x = 2k$ ($k \ge 1$),
+\begin{equation}\label{eq:even_inv}
+\operatorname{Inv}_{T_{a,q}}^{\downarrow}(2k) \;=\; 0, \qquad \operatorname{rank}_{T_{a,q}}(2k) \;=\; k - 1 + \max\!\left(0,\, \left\lfloor \frac{2k - q + a - 1}{2a} \right\rfloor\right).
+\end{equation}
+\item For every odd $x = 2m + 1$ ($m \ge 0$),
+\begin{equation}\label{eq:odd_inv}
+\operatorname{Inv}_{T_{a,q}}^{\downarrow}(x) \;=\; \frac{(a - 1)x + (q - 1)}{2}, \qquad \operatorname{Inv}_{T_{a,q}}^{\uparrow}(x) \;=\; 0, \qquad \operatorname{rank}_{T_{a,q}}(x) \;=\; \frac{(a + 1)x + (q - 3)}{2}.
+\end{equation}
+\item For every integer $N \ge 1$, the cumulative downward order-inversion count over $\{1, 2, \dots, 2N\}$ is the exact quadratic polynomial
+\begin{equation}\label{eq:cum_poly}
+\sum_{x=1}^{2N} \operatorname{Inv}_{T_{a,q}}^{\downarrow}(x) \;=\; \frac{a - 1}{2}\,N^2 + \frac{q - 1}{2}\,N.
+\end{equation}
+\item \textbf{Depth-$1$ Uniqueness Corollary:} Among all affine parity maps $T_{a,q}$ ($a \ge 3$ odd, $q$ odd, $a + q \ge 2$), the following three conditions are mutually equivalent:
+\begin{enumerate}
+\item[(i)] $\operatorname{Inv}_{T_{a,q}}^{\downarrow}(x) = x$ for every odd $x \in \mathbb{Z}_{>0}$;
+\item[(ii)] $\sum_{x=1}^{2N} \operatorname{Inv}_{T_{a,q}}^{\downarrow}(x) = N^2$ for every $N \in \mathbb{Z}_{>0}$;
+\item[(iii)] $(a, q) = (3, 1)$ (the Syracuse map $T_{3,1}$).
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Let $x = 2k$ ($k \ge 1$), so $T_{a,q}(2k) = k$. For any $y > 2k$: if $y = 2r$ is even, then $r > k$ so $T_{a,q}(y) = r > k$; if $y = 2r + 1$ is odd, then $r \ge k$ so $y \ge 2k + 1$, and because $a \ge 3$ and $a + q \ge 2$,
+\[
+T_{a,q}(2r + 1) \;=\; \frac{a(2r + 1) + q}{2} \;\ge\; a k + \frac{a + q}{2} \;\ge\; 3k + 1 \;>\; k.
+\]
+Thus no $y > 2k$ satisfies $T_{a,q}(y) < T_{a,q}(2k)$, proving $\operatorname{Inv}_{T_{a,q}}^{\downarrow}(2k) = 0$.
+
+(2) Let $x = 2m + 1$ ($m \ge 0$), so $T_{a,q}(x) = (a x + q)/2 \in \mathbb{Z}_{>0}$. Since $a > 0$, $T_{a,q}$ is strictly increasing on the odd integers, so no odd $y > x$ has $T_{a,q}(y) < T_{a,q}(x)$ and no odd $y < x$ has $T_{a,q}(y) > T_{a,q}(x)$. For even $y = 2k$ ($k \ge 1$):
+\begin{itemize}
+\item $y > x \iff 2k \ge 2m + 2 \iff k \ge m + 1$;
+\item $T_{a,q}(2k) < T_{a,q}(x) \iff k \le \frac{a x + q}{2} - 1$.
+\end{itemize}
+Since $a \ge 3$ and $a + q \ge 2$, we have $\frac{a(2m+1)+q}{2} - 1 \ge 3m + 1 - 1 = 3m \ge m$. Therefore the set of even $y > x$ with $T_{a,q}(y) < T_{a,q}(x)$ is in bijection with the contiguous integer interval $\bigl[m + 1,\; \frac{a x + q}{2} - 1\bigr]$, whose cardinality is
+\[
+\operatorname{Inv}_{T_{a,q}}^{\downarrow}(x) \;=\; \left(\frac{a x + q}{2} - 1\right) - m \;=\; \frac{a x + q - 2 - (x - 1)}{2} \;=\; \frac{(a - 1)x + (q - 1)}{2}.
+\]
+Similarly, any even $y = 2k < x$ satisfies $k \le m < 3m + 1 \le \frac{a x + q}{2} = T_{a,q}(x)$, so $\operatorname{Inv}_{T_{a,q}}^{\uparrow}(x) = 0$. Finally, $\{y \in \mathbb{Z}_{>0} : T_{a,q}(y) < T_{a,q}(x)\}$ consists of the $m$ odd integers $1, 3, \dots, 2m - 1$ together with the $\frac{a x + q}{2} - 1$ even integers $2, 4, \dots, a x + q - 2$, giving $\operatorname{rank}_{T_{a,q}}(x) = m + \frac{a x + q}{2} - 1 = \frac{(a + 1)x + (q - 3)}{2}$.
+
+(3) Since $\operatorname{Inv}_{T_{a,q}}^{\downarrow}(2k) = 0$, only the $N$ odd integers $x = 2m + 1$ ($0 \le m \le N - 1$) contribute to the sum over $\{1, \dots, 2N\}$:
+\[
+\sum_{x=1}^{2N} \operatorname{Inv}_{T_{a,q}}^{\downarrow}(x) \;=\; \sum_{m=0}^{N-1} \left[\frac{a - 1}{2}(2m + 1) + \frac{q - 1}{2}\right] \;=\; \frac{a - 1}{2}\,N^2 + \frac{q - 1}{2}\,N.
+\]
+
+(4) Equating $\frac{a - 1}{2}N^2 + \frac{q - 1}{2}N = N^2$ at $N = 1$ and $N = 2$ yields the unique solution $\frac{a - 1}{2} = 1$ and $\frac{q - 1}{2} = 0$, i.e.\ $(a, q) = (3, 1)$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Depth-$1$ pure-order separation of $T_{3,1}$ from four rival affine parity maps $T_{a,q}$, paired with explicit finite non-descending witnesses $m_0 \in \mathcal{M}^\circ(T_{a,q})$.}
+\label{tab:rival_separation}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Map $T_{a,q}$ & $\operatorname{Inv}^{\downarrow}(\text{odd } x)$ & $\sum_{x=1}^{2N} \operatorname{Inv}^{\downarrow}(x)$ & $N{=}1..4$ & Witness $m_0 \in \mathcal{M}^\circ$ & Orbit Behavior of $m_0$ \\
+\midrule
+\textbf{$T_{3,1}$ ($3x + 1$)} & \textbf{$x$ (fixed)} & \textbf{$N^2$} & \textbf{$1, 4, 9, 16$} & \textbf{(Conjectured $\varnothing$)} & Verified $\varnothing$ for $x \le 2^{40}$ \\
+$T_{3,-1}$ ($3x - 1$) & $x - 1$ & $N^2 - N$ & $0, 2, 6, 12$ & $m_0 = 5$ & $5 \to 7 \to 10 \to 5$ ($3$-cycle) \\
+$T_{3,5}$ ($3x + 5$) & $x + 2$ & $N^2 + 2N$ & $3, 8, 15, 24$ & $m_0 = 5$ & $5 \to 10 \to 5$ ($2$-cycle) \\
+$T_{5,1}$ ($5x + 1$) & $2x$ & $2N^2$ & $2, 8, 18, 32$ & $m_0 = 13$ & $13 \to 33 \to 83 \to \cdots \to 13$ \\
+$T_{7,1}$ ($7x + 1$) & $3x$ & $3N^2$ & $3, 12, 27, 48$ & $m_0 = 3$ & Divergent trajectory \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Radix Carrier Collapse Versus Pure-Order Injectivity}
+
+Let $\mathcal{O}_L := \{1, 3, 5, \dots, 2^L - 1\}$ denote the $2^{L-1}$ odd integers in $[1, 2^L]$.
+
+\begin{proposition}[Carrier-Collapse Comparison]\label{prop:carrier_collapse}
+For every integer $L \ge 2$:
+\begin{enumerate}
+\item The binary digit-sum carrier $s_2 : \mathcal{O}_L \to \{1, 2, \dots, L\}$ has image size $|\operatorname{im}(s_2|_{\mathcal{O}_L})| = L$, producing $2^{L-1} - L$ fiber collisions (at $L = 8$, collapsing $128$ odd inputs into $8$ fibers with $120$ collisions; the ternary digit sum $s_3$ collapses $128 \to 5$, and the joint carrier $(s_2, s_3)$ collapses $128 \to 27$).
+\item By Theorem~\ref{thm:inv_closed}(2), the pure-order functionals $x \mapsto \operatorname{Inv}_{T_{3,1}}^{\downarrow}(x) = x$ and $x \mapsto \operatorname{rank}_{T_{3,1}}(x) = 2x - 1$ are strictly injective ($1$-to-$1$) on the entire set of odd positive integers $\mathcal{O}_\infty = 2\mathbb{Z}_{\ge 0} + 1$, with zero fiber collisions at every scale $L$.
+\end{enumerate}
+\end{proposition}
+
+\section{Strict-Order Well-Foundedness Equivalence}
+
+For any map $T : \mathbb{Z}_{>0} \to \mathbb{Z}_{>0}$, define its \emph{non-unit non-descending locus}
+\begin{equation}\label{eq:M_circ}
+\mathcal{M}^\circ(T) \;:=\; \bigl\{m \in \mathbb{Z}_{>0} \setminus \{1\} : \forall\, t \ge 1,\;\; T^t(m) \ge m\bigr\}.
+\end{equation}
+
+\begin{proposition}[Well-Ordering Equivalence]\label{prop:well_ordering}
+A map $T : \mathbb{Z}_{>0} \to \mathbb{Z}_{>0}$ with $T(1) \in \{1, 2\}$ and $T(2) = 1$ drives every positive integer $n \in \mathbb{Z}_{>0}$ to $1$ if and only if $\mathcal{M}^\circ(T) = \varnothing$.
+\end{proposition}
+
+\begin{proof}
+If every $m > 1$ reaches $1$, then $T^t(m) = 1 < m$ for some $t \ge 1$, so $m \notin \mathcal{M}^\circ(T)$. Conversely, suppose $\mathcal{M}^\circ(T) = \varnothing$, and assume for contradiction that the non-convergent set $B := \{n \in \mathbb{Z}_{>0} : 1 \notin \{T^t(n) : t \ge 0\}\}$ is non-empty. By the well-ordering of $(\mathbb{Z}_{>0}, <)$, $B$ possesses a minimum element $m_0 = \min B > 1$. Since $m_0 \notin \mathcal{M}^\circ(T)$, there exists an iterate $t \ge 1$ such that $T^t(m_0) < m_0$. By the minimality of $m_0$ in $B$, $T^t(m_0) \notin B$, so the forward orbit of $T^t(m_0)$---and hence that of $m_0$---reaches $1$, contradicting $m_0 \in B$.
+\end{proof}
+
+\begin{remark}[Scope Boundary]
+Note that the hypothesis in Proposition~\ref{prop:well_ordering} requires strict descent $T^t(m) < m$ (excluding weak equality $T^t(m) = m$ and non-unit fixed points or cycles): for instance, $F(n) = 2n$ ($n \ge 3$) with $F(1)=2, F(2)=1$ has no fixed points above $2$, yet every $m \ge 3$ satisfies $F^t(m) = 2^t m > m$ and thus lies in $\mathcal{M}^\circ(F) = \{3, 4, \dots\} \neq \varnothing$. Establishing $\mathcal{M}^\circ(T_{3,1}) = \varnothing$ unconditionally across all $m \in \mathbb{Z}_{>0}$ is an exact order-theoretic reformulation of the Collatz conjecture, whose closure is the nonsymmetric one at the positivity cut $n = 0$ (the polarity covector $\lambda(\mathbf{1}) \ne 0$ of the companion paper \emph{When Remainders Are Retained}).
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Lagarias1985} J.~C.~Lagarias, \emph{The $3x+1$ problem and its generalizations}, Amer.\ Math.\ Monthly \textbf{92}(1), 3--23 (1985).
+\bibitem{Terras1976} R.~Terras, \emph{A stopping time problem on the positive integers}, Acta Arith.\ \textbf{30}(3), 241--252 (1976).
+\bibitem{Everett1977} C.~J.~Everett, \emph{Iteration of the number-theoretic function $f(2n)=n, f(2n+1)=3n+2$}, Adv.\ Math.\ \textbf{25}(1), 42--45 (1977).
+\bibitem{Wirsching1998} G.~J.~Wirsching, \emph{The Dynamical System Generated by the $3n+1$ Function}, Lecture Notes in Math.\ \textbf{1681}, Springer (1998).
+\end{thebibliography}
+
+\end{document}

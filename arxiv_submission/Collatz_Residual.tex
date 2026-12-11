@@ -1,0 +1,882 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem*{theorem*}{Main Structural Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{propapp}{Proposition}[section]
+\newtheorem*{corollary*}{Corollary}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem{empobs}{Empirical Observation}[section]
+
+\title[Structure and Descent in the \texorpdfstring{$3x+1$}{3x+1} Process]{When Remainders Are Retained:\\Structure and Descent in the \texorpdfstring{$3x+1$}{3x+1} Process}
+\author{TheCosmicPattern}
+\date{November 20, 2026}
+\subjclass[2020]{Primary 11B83; Secondary 11A55, 11B37, 37P99.}
+\keywords{$3x+1$ problem, Collatz conjecture, parity vector, coefficient stopping time, numerical semigroup, continued fraction of $\log_2 3$.}
+
+\begin{document}
+
+\begin{abstract}
+A trajectory is one integer read continually across two coprime scales, ${2}^{L}$ and ${3}^{k}$. Standard statements of the $3x+1$ rule test parity, branch, and discard the remainder; retaining that parity bit pairs each integer $x$ with its bitwise complement $\neg x=-1-x$ via the parity-flip involution $V$, turning every step into pure halving of whichever member is even. Under the $2\times 2$ affine algebra ($E, O, V, \Theta$), any $L$-step run ($k$ odd) collapses into one upper-triangular matrix $R$ of ratio ${3}^{k}/{2}^{L}$ governed by its odd/even \emph{mass} $\mu ={2}^{L}-{3}^{k}$, \emph{offset} $C$, and complement barycenter pair $c+\overline{c}=-1$, unifying cycles and canonical least-start descent on a contracting run into one criterion: whether $C$ lies in the finite gap set of $\langle {3}^{k}, \mu \rangle$.
+
+\textbf{One structural determination.} At the first step $m$ where halvings overtake triplings (${2}^{m}>{3}^{k}$, the \emph{first crossing}), descent below ${x}_{0}$ reduces to one exact determination ($\mu {x}_{0}>C$, equivalently $C\notin \langle {3}^{k}, \mu \rangle$ at the canonical least start $u$); any failure forces $(a+2){k}^{2}>2{x}_{0}$, where $a$ is the partial quotient of ${\log }_{2}3$ after $m/k$ on a convergent and $a=1$ otherwise.
+
+\textbf{Proved uniformly at every length.} Eleven main Propositions (Sections 2--7), nine Lemmas (Appendix B), and three Appendix C Propositions establish from this single relational pairing: the dual-face lever law ($c\ge 0$ for $\mu >0$, $c\le -1$ for $\mu <0$); strict positivity of unconditioned extended Hamming cosets once $x=-1$ is set aside, paired with exact prefix-conditioned check transport; exact gap/equipoise descent ($\Delta >0\Leftrightarrow C<\mu u\Leftrightarrow (2\Delta -\mu {)}^{2}<{\mu }^{2}$); convergent pinning of cycles; first-crossing descent except possibly at a class's least start (and there once ${x}_{0}\ge 483{k}^{2}$ for $k\le {10}^{150}$, or $k{m}^{13.3}/3$); elementary $B=1$ anchor settlement, extended signed repetition settling ($1\le |q|\le a-2$, all $t\ge 2$), and fixed-run exclusion of $B\le 13$ odd-run crossings (extended to $B\le 39$ independent of external sweeps); the exact $3x+q$ law, $2$D phase--repetition--sign field, all-map pure-order characterization of $T$, and four sharp falsification barriers; simultaneous binary--ternary target alignment, exact $3$-adic reverse-sieve saturation (${\mu }_{3}({\mathbb{Z}}_{3}\setminus {V}_{\infty })>1/2$) alongside $99.139\%$ affine-line covering mod ${2}^{18}{3}^{14}$, and the exact ordered boundary-field system with periodic exclusion and interval certificates.
+
+\textbf{Exact verification.} The ancillary script \texttt{collatz\_companion.py} (and exact zero-float verifiers in the companion suite) audits every identity and an exact sweep of $|x|\le {2}^{40}$, certifying only the five known integer cycles up to length $10,444,046$ (positive to $17,087,914$) and first-crossing descent for $\tau ({x}_{0})\le 17,087,914$---alongside the larger external verifications of Ba\v{r}ina (${2}^{71}$ \cite{ref1,ref2}) and Hercher ($7.2\cdot {10}^{10}$ \cite{ref9}).
+\end{abstract}
+
+\maketitle
+
+\section*{Introduction: Why Explaining \texorpdfstring{$3x+1$}{3x+1} Requires a Structural Approach}
+
+Follow one orbit and you have learned one orbit. The $3x+1$ conjecture asks after all of them at once, so an explanation must read a start's fate from the form of the process rather than the length of its path. Retaining the parity remainder lets the question be answered in the aggregate: a run of $L$ steps ($k$ odd) carries mass $\mu ={2}^{L}-{3}^{k}$, and three structural facts settle the shape of the problem at once---across all ${2}^{L}$ runs the masses cancel to zero, yet setting aside the single all-odd run of $x=-1$ leaves every extended Hamming coset strictly positive (Section 4); any cycle large against its length is forced onto a continued-fraction convergent of ${\log }_{2}3$ (Section 5); and descent is fixed by whether the offset $C$ stands below its equipoise $\mu u$, a gap rather than a member of $\langle {3}^{k}, \mu \rangle$ (Section 3).
+
+How can a process this irregular answer to structure at all? Because the irregularity belongs to individual \emph{orbits} (trajectories), not to the rule: keeping the remainder turns every step into pure halving $x\mapsto \lfloor x/2\rfloor$ plus one bounded carry across the conserved $-1/2$ symmetry axis (Section 1), with ${\log }_{2}3<2<{\log }_{2}5$ (equivalently $3<{2}^{2}<5$) separating $3x+1$ from $5x+1$, while any positive start has only finitely many nonzero binary digits, beyond which the zero-padded high bits govern the carry recurrence.
+
+\textbf{Architecture: one relational law and its six local carriers.} Sections 1--2 formulate the single retained-remainder relational law over $\mathbb{Z}$ (pure strict order, two-face halving under $V(x)=-1-x$, and the undirected integer step $2{x}^{'}-x=r(2x+1)$), which fixes all timing and transition alignments across scales. Sections 3--7 and Appendices B--C then project that one law into six local carrier descriptions familiar from neighboring fields---additive semigroups $\langle {3}^{k}, \mu \rangle$ (Section 3), binary cosets ${\mathcal{H}}_{L}$ (Section 4), Diophantine convergents of ${\log }_{2}3$ (Sections 5--6), odd-denominator families $3x+q$ and binary/ternary carry columns (Section 7), and $2$-adic/$3$-adic affine-line coverings (Appendix C)---establishing what each carrier resolves at every length, where each single carrier saturates or fails, and how all six converge on one exact determination: that on convergent crossings the least start's offset is a gap and not a member.
+
+\section{Retaining the Remainder: Two-Face Halving and the Parity-Flip Axis}\label{sec1}
+
+Take any integer $x$. Under the classical increment rule, an even integer is halved while an odd integer is tripled and increased by one; the $3x+1$ conjecture asserts that every positive start eventually reaches $1$ \cite{ref11,ref13}. Write $x=2q+r$ with quotient $q=\lfloor x/2\rfloor$ and parity remainder $r\in \{0, 1\}$, and \emph{retain} $r$. Flipping every binary digit of $x$ defines its bitwise complement $\neg x=-1-x$ (the parity-flip involution $V$ of Monks and Yazinski \cite{ref15}). Digit by digit, $\neg x=2\,\neg q+\overline{r}$ with $\overline{r}=1-r$: because the bit-flip reverses parity, exactly one of $x$ and $\neg x$ is even, and one step takes the form
+
+\begin{equation}\label{eq:1}
+\begin{gathered}
+{x}^{'}=T(x)=x-h, \qquad \neg {x}^{'}=\neg x+h, \\
+h=\overline{r}\frac{x}{2}+r\frac{\neg x}{2}\,.
+\end{gathered}
+\end{equation}
+
+Here $h$ is half of whichever of $x$ and $\neg x$ is even: each step transfers that half across from $x$ to $\neg x$ (Figure 1). When $r=0$, this gives ${x}^{'}=x/2$; when $r=1$, it gives ${x}^{'}=x-\neg x/2=(3x+1)/2$, combining the odd step with the mandatory halving that follows it, so $T$ is the accelerated map of Terras \cite{ref24} on $\mathbb{Z}$---forced here because unaccelerated $3x+1$ breaks denominator ${2}^{L}$ while Syracuse's variable ${v}_{2}$ breaks $V$ and ${\{0, 1\}}^{L}$. On the complement face the same rule reads $\neg {x}^{'}=\neg x+x/2$ ($r=0$) and $\neg {x}^{'}=3\,\neg x/2$ ($r=1$). Call $x$ and its complement $\neg x$ the \emph{two faces} paired by the involution $V$. Because each step transfers the same $h$ between the two faces, the parity-flip pairing persists automatically across every step, and both constants of $3x+1$ arise directly from it: since $3x+1=2x-\neg x$, subtracting half of the even complement automatically produces both the factor $3$ and the $+1$. With $q$ and $r$ kept, the update is simply ${x}^{'}=q+r(x+1)={3}^{r}q+2r$: pure halving $x\mapsto q$ plus the \emph{kept remainder} times $x+1$, eliminating branching altogether. Equivalently, as one undirected integer incidence with no power of $3$, $2{x}^{'}-x=r(2x+1)$; iterating from a start ${x}_{0}$ yields ${2}^{L}{x}_{L}={x}_{0}+{\sum }_{{r}_{j}=1}{2}^{j}(2{x}_{j}+1)$.
+
+The kept bit $r$ therefore reads odd versus even at two scales simultaneously. Within a single step, it selects whether $x$ or its complement $\neg x$ is even and halved: an even step halves the distance to $0$, while an odd step multiplies the distance to $-1$ by $3/2$ (${x}^{'}+1=3(x+1)/2$). Across $L$ steps, keeping the remainders produces a binary \emph{parity vector} (a \emph{run}) whose odd/even tally sets the run-scale mass $\mu ={2}^{L}-{3}^{k}$ ($\mu <0$ when odd-heavy and expanding, $\mu >0$ when even-heavy and contracting); the run traced by a specific start ${x}_{0}$ is its \emph{record}.
+
+For example, starting at ${x}_{0}=7$, the orbit runs $7, 11, 17, 26, 13, 20, 10, 5, 8, 4, 2, 1$, stamping the kept record \texttt{11101001000} down the $-1/2$ symmetry axis (Figure 1) and first dropping below $7$ at step $7$ (landing on $5$). The fixed points of $T$ are $0$ and $-1=\neg 0$. Because $j$ consecutive odd steps satisfy $\neg {x}_{j}=(3/2{)}^{j}\,\neg {x}_{0}$, requiring ${2}^{j}$ to divide $\neg {x}_{0}$, no integer other than $-1$ climbs forever without halving.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.68\textwidth,height=0.76\textheight,keepaspectratio]{figures/F1_seam_cascade.pdf}
+\caption{Vertical parity-flip cascade for ${x}_{0}=7$ ($7\to 1$). The pair $x$ and $\neg x=-1-x$ mirrors across $-1/2$ under the involution $V$; each step halves whichever member is even (filled dot), pours that half across to its complement, and stamps the kept parity bit down the spine (\texttt{1110100$\cdot$1000}). The gold band marks step $7$, where the trajectory first drops below $7$ (landing on $5$).}
+\label{fig1}
+\end{figure}
+
+\section{From Single Steps to Runs: Matrix Algebra and the Dual-Face Lever}\label{sec2}
+
+To compose many steps without carrying fractions, clear the factor of $2$ by tracking $x$ at scale $\lambda$ as the column pair $(x\lambda , \lambda {)}^{\top }$. Four $2\times 2$ integer matrices generate the whole calculus, with the step $E$ (even) or $O$ (odd) selected directly by the kept remainder, $V$ the parity-flip involution (${V}^{2}=I$, sending $(x\lambda , \lambda {)}^{\top }$ to $(\neg x\cdot \lambda , \lambda {)}^{\top }$), and $\Theta$ nilpotent (${\Theta }^{2}=0$):
+
+\[
+\begin{gathered}
+E=\begin{pmatrix}1 & 0 \\ 0 & 2\end{pmatrix}, \quad O=\begin{pmatrix}3 & 1 \\ 0 & 2\end{pmatrix}, \quad V=\begin{pmatrix}-1 & -1 \\ 0 & 1\end{pmatrix}, \quad \Theta =\begin{pmatrix}0 & 1 \\ 0 & 0\end{pmatrix}, \\
+VEV=\begin{pmatrix}1 & -1 \\ 0 & 2\end{pmatrix}, \quad VOV=\begin{pmatrix}3 & 0 \\ 0 & 2\end{pmatrix}, \quad V\Theta V=-\Theta .
+\end{gathered}
+\]
+
+Conjugating by $V$ reads both steps on $\neg x$ directly---$VOV$ is purely diagonal (scaling by $3/2$)---while sum and commutator close on $\Theta$: $E+O=4I+\Theta$ and $OE-EO=\Theta$. Let $r=({r}_{0}, \dots , {r}_{L-1})$ be a parity vector with $k$ odd and $n=L-k$ even steps, $o(j)$ odd steps before place $j$, $W={2}^{L}$, $M={3}^{k}$, and mass $\mu =W-M$. Multiplying the step matrices yields one upper-triangular run matrix $R$ and its $V$-conjugate $VRV$, forcing $Z-C=W-M=\mu$ automatically:
+
+\begin{equation}\label{eq:2}
+\begin{gathered}
+R=\begin{pmatrix}M & C \\ 0 & W\end{pmatrix}, \quad VRV=\begin{pmatrix}M & -Z \\ 0 & W\end{pmatrix}, \quad Z=C+\mu , \\
+W{x}_{L}=M{x}_{0}+C, \qquad W\neg {x}_{L}=M\neg {x}_{0}-Z.
+\end{gathered}
+\end{equation}
+
+$C$ is the \emph{offset} of $r$ and $Z$ its \emph{dual}: what the odd step contributions and the even step contributions add up to, the unit ${2}^{j}$ of a step at place $j$ tripled by every later odd step. With the odd steps at places ${d}_{0}<{d}_{1}<\dots$ and the even steps at places $j$,
+
+\begin{equation}\label{eq:3}
+C={\sum }_{i<k}{2}^{{d}_{i}}{3}^{k-1-i}, \qquad Z={\sum }_{{r}_{j}=0}{2}^{j}{3}^{k-o(j)}.
+\end{equation}
+
+Two things follow at once. Joining runs multiplies their matrices, ${R}_{rs}={R}_{s}{R}_{r}$, so offsets and masses compose directly: ${C}_{rs}={M}_{s}{C}_{r}+{W}_{r}{C}_{s}$ (and identically for $Z$ and $\mu$ via $V$-conjugation), with $rs$ for $r$ followed by $s$ and ${W}_{r}$, ${M}_{r}$ for the scales of $r$. And divided by $M$ the terms of (3) are the changes of one ratio, ${2}^{j}/{3}^{o(j)}$, which an even step doubles and an odd step lowers by a third: $Z/M$ is its whole rise and $C/M$ its whole fall. The arithmetic is in one place only: which step comes next is the parity of $x$.
+
+\begin{theorem*}[the structure of a run]
+Every parity vector $r$ of length $L$ with $k$ odd steps defines one finite scene on $x$ and its complement $\neg x=-1-x$ via the $2\times 2$ run matrix $R$ and its $V$-conjugate $VRV$ (conserved under $V$), placing even step contributions on $0$ and odd step contributions on $-1$, with offset $C=Wv-Mu$, run-scale mass $\mu =W-M$, and complement barycenter pair $c+\overline{c}=-1$. Sections 2--7 establish this unified structure in eleven Propositions---from congruence classes and dual-face levers (Propositions 1--2), to semigroup gaps and global Hamming cosets (Propositions 3--5), to cycles and first-crossing descent (Propositions 6--9), and to the $3x+q$ and carry-column barriers (Propositions 10--11)---reducing the fate of any start to one comparison: whether it stands above the running barycenter of its own record (Proposition 2).
+\end{theorem*}
+
+\begin{proposition}[one form, both faces, every scale; cf. Terras \cite{ref24}, Everett \cite{ref7}]\label{thm1}
+For every parity vector $r$ there is exactly one pair $(u, v)$ with $0\le u<W$ and $0\le v<M$ such that the integers with parity vector $r$ are $u+Wq$, $q\in \mathbb{Z}$, and
+\begin{equation}\label{eq:4}
+\begin{gathered}
+{x}_{0}=u+Wq\mapsto {x}_{L}=v+Mq, \\
+\neg {x}_{0}=\overline{u}+W\neg q\mapsto \neg {x}_{L}=\overline{v}+M\neg q,
+\end{gathered}
+\end{equation}
+
+where $\overline{u}=W-1-u$ and $\overline{v}=M-1-v$. The map $r\mapsto u$ is a bijection from the ${2}^{L}$ vectors onto the residues modulo ${2}^{L}$. Moreover $C=Wv-Mu$. For $rs$ there is exactly one \emph{join carry} $(\eta , \xi)$ with $0\le \eta <{W}_{s}$, $0\le \xi <{M}_{r}$ and ${v}_{r}+{M}_{r}\eta = {u}_{s}+{W}_{s}\xi$; on the complement the carry is $({W}_{s}-1-\eta , {M}_{r}-1-\xi)$, the binary one of opposite parity and the ternary one of the same; and
+\begin{equation}\label{eq:5}
+\begin{gathered}
+{u}_{rs}={u}_{r}+{W}_{r}\eta , \qquad {v}_{rs}={v}_{s}+{M}_{s}\xi , \\
+{W}_{rs}={W}_{r}{W}_{s}, \qquad {M}_{rs}={M}_{r}{M}_{s}.
+\end{gathered}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For one step the pairs are $(0, 0)$ and $(1, 2)$. Suppose (4) holds for $r$ and for $s$. A start ${u}_{r}+{W}_{r}q$ arrives at ${v}_{r}+{M}_{r}q$, and it continues along $s$ exactly when that arrival is ${u}_{s}+{W}_{s}{\xi }^{'}$ for some integer ${\xi }^{'}$. Since ${M}_{r}$ is odd, ${v}_{r}+{M}_{r}q\equiv {u}_{s}$ modulo ${W}_{s}$ has one solution $\eta$ modulo ${W}_{s}$; write $q=\eta +{W}_{s}{q}^{'}$: the arrival is ${u}_{s}+{W}_{s}(\xi +{M}_{r}{q}^{'})$, which $s$ sends to ${v}_{s}+{M}_{s}\xi +{M}_{r}{M}_{s}{q}^{'}$. The bounds on $\eta$ and $\xi$ give ${u}_{rs}<{W}_{r}{W}_{s}$ and ${v}_{rs}<{M}_{r}{M}_{s}$. Induction on the length gives (4) and (5) for every vector; a start has one parity vector, so distinct vectors have distinct $u$. In (4) both sides are nonnegative for $q\ge 0$ and negative for $q<0$: runs keep the sign. The second line of (4), and the complement carry, are the first under $z\mapsto -1-z$; and $C=Wv-Mu$ is (2) at ${x}_{0}=u$.
+\end{proof}
+
+So a run of steps is a step. Call the integers $u+Wq$ the \emph{class} of $r$, $u$ its least start and $v$ the arrival of $u$. With $s$ a single step, (5) is the classical inverse of Terras \cite{ref24} and Everett \cite{ref7}, here on all of $\mathbb{Z}$: the carry $\eta$ is the next binary digit ${b}_{j}$ of the start, and it satisfies ${b}_{j}\oplus {r}_{j}\oplus {\delta }_{j}= 0$, where ${\delta }_{j}$ is the parity of the residue $v$ after $j$ steps: the carry equation modulo $2$.
+
+\textbf{A run as a two-face \emph{lever}.} Read (3) as odd/even masses: an even step at place $j$ puts mass ${2}^{j}{3}^{k-o(j)}$ on $0$ (total $Z$), and an odd step at place ${d}_{i}$ puts mass $-{2}^{{d}_{i}}{3}^{k-1-i}$ on $-1$ (total $-C$). The run-scale mass is $\mu =Z-C=W-M$ and the moment about $0$ is $C$. For any nonempty run ($L\ge 1$, so $\mu \ne 0$), (2) gives $R(C, \mu {)}^{\top }=W(C, \mu {)}^{\top }$, setting the running \emph{barycenter} $c=C/\mu$ of $R$, while applying $V$ maps $(C, \mu {)}^{\top }\mapsto (-Z, \mu {)}^{\top }$, giving the flipped run $VRV$'s barycenter $\overline{c}=-Z/\mu$. Forced by $VRV$, the two form a situational \emph{complement pair} $c+\overline{c}=(C-Z)/\mu =-1$ on every run, sliding along prefixes as the record grows (Lemma 6). Then (2) reads ${x}_{L}-c=(M/W)({x}_{0}-c)$ and $\neg {x}_{L}-\overline{c}= (M/W)(\neg {x}_{0}-\overline{c})$: \emph{a run is a dilation of ratio $M/W>0$ about its running barycenter $c$, paired via $V$ with $VRV$ dilating about $\overline{c}$} (Figure 2), preserving the side of $c$ identically across contracting and ascending runs alike while the neutral edge $M/W=1$ (${3}^{k}={2}^{L}$) is never attained for $L\ge 1$.
+
+\begin{proposition}[the lever]\label{thm2}
+% \uses{thm1}
+(i) The run is one lever: the halvings' mass stands on $0$ and the triplings' on $-1$, the tally of halvings against triplings fixes which pan is heavier, and the barycenter lies beyond it---$c\ge 0$ when the halvings carry, ${2}^{L}>{3}^{k}$, and $c\le -1$ when the triplings carry, ${3}^{k}>{2}^{L}$. The two faces then part the one way or its complement: whenever triplings outweigh halvings every positive start rises, ${x}_{L}>{x}_{0}$; whenever halvings outweigh triplings every negative start ends nearer zero, $|{x}_{L}|<|{x}_{0}|$, and a positive start descends, ${x}_{L}<{x}_{0}$, exactly when it lies above the barycenter. (ii) The denominator of $c$ is prime to $6$; the integers with record $r$ are exactly the integers congruent to $c$ modulo ${2}^{L}$, and their arrivals are the integers congruent to $c$ modulo ${3}^{k}$; the barycenter of every prefix of $r$ is congruent to $c$ modulo the prefix's own power of $2$.
+\end{proposition}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.68\textwidth]{figures/F2_lever_balance.pdf}
+\caption{Complement pair $(c, \overline{c})$ for the run \texttt{1110} ($W=16$, $M=27$, $\mu =-11$, odd-heavy; Proposition 2): odd pull $-19$ on $-1$ and even weight $+8$ on $0$ balance at the running barycenter $c=-19/11$ of $R$, paired via $V$ with $\overline{c}=+8/11$ of the flipped run $VRV$ ($c+\overline{c}=-1$).}
+\label{fig2}
+\end{figure}
+
+\begin{proof}
+(i) Masses of opposite sign balance outside the segment between them, beyond the heavier one: with $Z\ge 0$ on $0$ and $-C\le 0$ on $-1$, $c=C/(Z-C)$ is at least $0$ when $Z>C$ and at most $-1$ when $Z<C$. A dilation moves a point toward its center when the ratio is below $1$ and away when it is above $1$, and by Proposition 1 a run keeps the sign. (ii) For $k=0$, $c=u=v=0$. For $k\ge 1$ the mass $W-M$ is odd and prime to $3$. By (2), $C\equiv -Mu\equiv (W-M)u$ modulo $W$, so $u\equiv c$; and $C\equiv Wv\equiv (W-M)v$ modulo $M$, so $v\equiv c$. A prefix of length $j$ has start $u$ modulo ${2}^{j}$, so its barycenter is $u$, hence $c$, modulo ${2}^{j}$.
+\end{proof}
+
+Along one record the complement pair $({c}_{L}, {\overline{c}}_{L})$ slides with $L$, converging $2$-adically to $({x}_{0}, \neg {x}_{0})$ (Appendix B, Lemma 6). On the dual $3$-adic carrier, whenever $0\le {x}_{0}<{2}^{L}$ and $k\ge 1$, the arrival hits $1$ without logarithms if and only if ${x}_{L}=1\Leftrightarrow {2}^{L}-C={3}^{k}{x}_{0}\Leftrightarrow C\equiv {2}^{L}\,(\mathrm{mod}\,{3}^{k})$.
+
+\textbf{A number encoded by its record.} Divide (2) by $M$ and use (3):
+
+\begin{equation}\label{eq:6}
+{x}_{0}=\frac{W{x}_{L}}{M}-{\sum }_{i<k}\frac{{2}^{{d}_{i}}}{{3}^{i+1}}, \quad \neg {x}_{0}=\frac{W\neg {x}_{L}}{M}+{\sum }_{{r}_{j}=0}\frac{{2}^{j}}{{3}^{o(j)}}.
+\end{equation}
+
+The sums only gain terms as $L$ grows, and modulo ${2}^{L}$ the first terms vanish: the odd steps write ${x}_{0}$ and the even steps write $\neg {x}_{0}$: \emph{the kept remainders are the digits of ${x}_{0}$ in a numeral system whose place values the earlier digits set}. For pure halving, $x\mapsto q$, the same lines are plain binary and its flip; so the conjecture says that a positive start, whose binary digits are $0$ from some place on, has a record that is $10$ repeated from some place on. On the 2-adic integers the first sum is the conjugacy map of Bernstein and Lagarias \cite{ref3}, and Rozier \cite{ref20} gives both lines as congruences; St\'{e}rin and Woods \cite{ref22} show the process converting base $3$ to base $2$.
+
+\section{Offsets as Numerical-Semigroup Gaps and Three-Ruler Equipoise}\label{sec3}
+
+Proposition 1 showed that every parity vector determines its offset by $C=Wv-Mu$ with coprime scales $W={2}^{L}$, $M={3}^{k}$ and residues $0\le u<W$, $0\le v<M$. Geometrically, integers of the form $iW+jM$ ($i, j\ge 0$) are the lengths measurable by two rulers marked in units of $W$ and $M$. Whenever $u, v\ge 1$, the offset $C=Wv-Mu$ cannot be formed by those two rulers: it is a \emph{gap} of the numerical semigroup $\langle W, M\rangle$.
+
+\begin{proposition}[offsets and gaps]\label{thm3}
+% \uses{thm1}
+Let $W$, $M\ge 2$ be coprime and $\Lambda =\langle W, M\rangle$ the semigroup of all $iW+jM$ with $i$, $j\ge 0$. The map $(u, v)\mapsto Wv-Mu$ is a bijection from the pairs $1\le u\le W-1$, $1\le v\le M-1$ with $Wv>Mu$ onto the positive integers outside $\Lambda$, its gaps: in its class modulo $M$ a positive integer is a member or a gap according as it stands at or above the least member $Wv$, or $u$ units of $M$ under it, its \emph{depth}. Hence each offset of a vector is a gap of $\langle {2}^{L}, {3}^{k}\rangle$ exactly when both of its own residues are nonzero: $C=Wv-Mu$ with $(u, v)$, and $Z=M\overline{u}-W\overline{v}$ with $(\overline{u}, \overline{v})$, the two scales exchanged: the same run read backward on $\neg x$.
+\end{proposition}
+
+\begin{proof}
+If $Wv-Mu=iW+jM$ with $i$, $j\ge 0$, then $W(v-i)=M(u+j)$ with $1\le v-i\le M-1$, which coprimality forbids. Conversely a gap $g$ has one $v<M$ with $g\equiv Wv$ modulo $M$, and $g=Wv-Mu$ with $1\le u<W$. For a vector, $C>0$ forces $u$, $v\ge 1$, and $u=0$ is the vector of $x=0$; $Z$ is the same form on the complement $\neg x$, with $\overline{u}=0$ the vector of $x=-1$.
+\end{proof}
+
+\textbf{Three-ruler \emph{equipoise}.} The semigroup $\langle W, M\rangle$ is the local additive carrier reading of $C=Wv-Mu$; adjoining the difference of the two scales, the mass $\mu =W-M$, alongside the difference of start and arrival, the descent $\Delta ={x}_{0}-{x}_{L}$, aligns all three additive carriers ($\langle W, M\rangle, \langle W, \mu \rangle, \langle M, \mu \rangle$) on one shared determinant in the array with rows $(W, M, \mu)$ and $({x}_{0}, {x}_{L}, \Delta)$:
+
+\begin{equation}\label{eq:7}
+C=W{x}_{L}-M{x}_{0}=\mu {x}_{0}-W\Delta =\mu {x}_{L}-M\Delta .
+\end{equation}
+
+\begin{proposition}[equipoise]\label{thm4}
+% \uses{thm1,thm3}
+Identity (7) holds for every run and every start of its class, whatever the sign of the mass: $W\Delta =\mu {x}_{0}-C$. In whole numbers $\Delta = \lfloor \mu {x}_{0}/W\rfloor -\lfloor C/W\rfloor = \lfloor \mu {x}_{L}/M\rfloor -\lfloor C/M\rfloor$: on either scale, the whole part of $\mu$ times the value, less the whole part of the offset. Modulo $\mu$ the two scales coincide and $\Delta \equiv -C/W$: the descents of a class are the aliases of one residue, $\mu$ apart. The two faces share the mass: with $\overline{\Delta }= \overline{u}-\overline{v}$, $\Delta +\overline{\Delta }=\mu$ and $W\overline{\Delta }= \mu \overline{u}+Z$. For a run of positive mass with an odd step, take the least start $u$, its arrival $v$ and $\Delta =u-v$: the depth of $C$ is $u$ under $Wv$ in $\langle W, M\rangle$, $\Delta$ under $\mu u$ in $\langle W, \mu \rangle$, and $\Delta$ under $\mu v$ in $\langle M, \mu \rangle =\langle W, M, \mu \rangle$. So where $u$ stands against the barycenter is where $C$ stands against $\mu u$, its \emph{equipoise}: $\Delta \ge 1$, a gap of all three; $\Delta =0$, $C=\mu u$ and $u$ on a cycle; $\Delta \le -1$, a member.
+\end{proposition}
+
+\begin{proof}
+In each row the first entry is the sum of the other two, so the three determinants agree; and adding $q$ times the scale row to the value row changes none of them while running through the starts of the class. The mass is odd and prime to $3$ (Proposition 2), so Proposition 3 holds for each pair when $\mu \ge 2$, while $\mu =1$ ($L=2$, $k=1$, vectors \texttt{10} and \texttt{01}) gives $\Delta =0$ directly; with $C>0$ by the odd step and $0<u<W$, $0<v<M$, $\Delta <\mu$ the least pairs; $\langle M, \mu \rangle$ contains $M+\mu =W$, and $\Delta =0$ is ${x}_{L}={x}_{0}$.
+\end{proof}
+
+\begin{remark}[additive decomposition]
+Each odd step contributes in start, arrival and descent; their sums give one class member, each descent contribution positive at a first crossing (Section 6; Appendix B, Lemma 2).
+\end{remark}
+
+The start $7$ first lands below itself after $7$ steps, on $5$ (Figure 3): there $(W, M, \mu)= (128, 81, 47)$, $(u, v, \Delta)=(7, 5, 2)$ and $73= 128\cdot 5-81\cdot 7= 47\cdot 7-128\cdot 2= 47\cdot 5-81\cdot 2$. So \emph{the least start lands below itself exactly when the three rulers together leave the offset unmade}, with $\Delta \le \mu -\lceil Z/M\rceil$ ($M\overline{\Delta }=Z+\mu \overline{v}$). Equivalently, $Z=C+\mu$ places both faces on one line $t\mapsto C+t\mu$ via $\mu {x}_{0}-C=\mu ({x}_{0}+1)-Z=W\Delta$, and for $\mu >0$ descent is the exact wave-envelope inequality $(2\Delta -\mu {)}^{2}<{\mu }^{2}\Leftrightarrow 0<\Delta <\mu$, with cycles sitting on the boundary nodes $2\Delta -\mu =\pm \mu$ ($\Delta \overline{\Delta }=0$) and strict failures outside ($(2\Delta -\mu {)}^{2}>{\mu }^{2}$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.68\textwidth]{figures/F3_equipoise_semigroup.pdf}
+\caption{(a) The numerical semigroup $\langle 9, 7\rangle$ for vector \texttt{1100} ($W=16$, $M=9$, $\mu =7$): $C=5$ is a gap ($3x+1$ descends), while $7C=35$ is a member ($3x+7$ cycles; previewing Proposition 10); Frobenius number $47$. (b) Three-ruler equipoise at start $7$ leaving offset $C=73$ unmade.}
+\label{fig3}
+\end{figure}
+
+\section{Global Mass Balance and Extended Hamming Coset Positivity}\label{sec4}
+
+Sections 2 and 3 analyzed one parity vector at a time. To read all ${2}^{L}$ runs of length $L$ together, add the two $2\times 2$ step matrices of Section 2: $E+O=4I+\Theta$ with ${\Theta }^{2}=0$. Because $\Theta$ is nilpotent, the sum of all ${2}^{L}$ run matrices collapses in one line to $(E+O{)}^{L}={4}^{L}I+L{4}^{L-1}\Theta$ (and $V\Theta V=-\Theta$ matches the dual sum): hence $\sum M={4}^{L}=\sum W$, the masses sum to zero, and $\sum C=\sum Z=L{4}^{L-1}$. Together the ${2}^{L}$ levers are a couple, zero mass with a moment, and have no barycenter. If the masses cancel exactly, where does descent come from? Partitioning ${\{0, 1\}}^{L}$ by coarsest parity invariants detecting every single-step flip, take $L$ a power of $2$, so that the places $0, \dots , L-1$ are closed under bitwise XOR, and label each vector by $p(r)$, the parity of $k$, and $\psi (r)$, the XOR of the places of its odd steps: $2L$ labels. Changing the step at place $j$ changes $p$ and adds $j$ to $\psi$, so the label tells which single step was changed. The vectors with $p=0$ and $\psi =0$ form the extended Hamming code ${\mathcal{H}}_{L}$, and all vectors sort into its $2L$ cosets of size $|{\mathcal{H}}_{L}|={2}^{L}/2L$.
+
+\begin{proposition}[coset sums]\label{thm5}
+% \uses{thm1,thm4}
+Write $G=(-8{)}^{L/2}$. Then, for $L\ge 2$, $2L\sum M$ equals $W(W+1)+(2L-2)G$ over ${\mathcal{H}}_{L}$, $W(W+1)-2G$ over each other coset with $p=0$, and $W(W-1)$ over each coset with $p=1$. Without the single vector of all odd steps, every coset sums to at most $|{\mathcal{H}}_{L}|W$, so its total mass $\sum \mu =|{\mathcal{H}}_{L}|W-\sum M$ is nonnegative, and positive for $L\ge 4$.
+\end{proposition}
+
+\begin{proof}
+A character gives each place a sign and each vector the product of the signs at its odd steps; then $\sum M\chi$ factors over the places, with a factor $1+3$ where the sign is $+$ and $1-3$ where it is $-$. Exactly $2L$ characters are constant on cosets---they are the dual code, the first-order Reed--Muller code $\mathrm{RM}(1, {\log }_{2}L)$, and the formula is its MacWilliams identity at $(1, 3)$ \cite{ref14}: the trivial one, with sum ${4}^{L}$; the all-minus one, with sum ${2}^{L}$; and $2L-2$ others, each with $L/2$ signs of each kind and sum $G$. Every vector of a coset has the same sign under such a character. So $2L$ times a coset sum is the sum, over these $2L$ characters, of the character sum times the sign of the coset. The signs of a coset add to $0$ unless the coset is the code, and the all-minus sign is $+1$ exactly when $p=0$; that gives the three values. The vector of all odd steps has $M={3}^{L}$ and lies in ${\mathcal{H}}_{L}$ once $L\ge 4$; without it the code sums to $W(W+1)+(2L-2)G-2L\cdot {3}^{L}$, below ${W}^{2}$ because $|G|={8}^{L/2}<{3}^{L}$; the other sums are below ${W}^{2}$ because $G>W/2$ (for $L\ge 4$, $L/2$ is even, so $G={8}^{L/2}$); and $L=2$ is immediate.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.68\textwidth]{figures/F4_hamming_cosets.pdf}
+\caption{All $16$ runs of length $L=4$ sorted into the $8$ cosets of ${\mathcal{H}}_{4}$ (Proposition 5): setting aside \texttt{1111} ($x=-1$, mass $-65$) leaves every coset strictly positive; bottom, the same lock at $L=8$.}
+\label{fig4}
+\end{figure}
+
+Indeed, \emph{one vector alone holds the unconditioned coset mean at ${2}^{L}$ (Figure 4), namely the parity vector of $x=-1$}, whose mass ${2}^{L}-{3}^{L}$ is the most negative of all. Thus the extended Hamming coset partition ${\mathcal{H}}_{L}$ (with dual $\mathrm{RM}(1, {\log }_{2}L)$) is the coarsest single-flip carrier decimation of the global nilpotent balance $(E+O{)}^{L}={4}^{L}I+L{4}^{L-1}\Theta$, localizing the global negative pole to ${1}^{L}$. By Proposition 1 its starts are the class of ${2}^{L}-1$, so every ${x}_{0}\ge 0$ leaves the all-odd class once ${2}^{L}>{x}_{0}+1$. Already under $r\mapsto \overline{r}$, $M(r)M(\overline{r})={3}^{L}<{4}^{L}={W}^{2}$ (reversing for $5x+1$), forcing over half of all classes to contract at every $L$. At base length $L=8$, the code ${\mathcal{H}}_{8}={\mathcal{H}}_{8}^{\perp }=\mathrm{RM}(1, 3)$ is self-dual (the $16$-word $[8, 4, 4]$ self-complementary code) and carries all eight shelf cycle-bytes of $2$-adic fractions with odd denominators dividing $255=3\cdot 5\cdot 17$ ($\texttt{0x00}, \texttt{0xFF}$ for $q=\pm 1$; $\texttt{0x55}, \texttt{0xAA}$ for $q=3$; $\texttt{0x33}, \texttt{0x66}, \texttt{0x99}, \texttt{0xCC}$ for $q=5$).
+
+\begin{remark}[prefix-conditioned check sums]
+Global coset positivity after removing ${1}^{L}$ is an aggregate statement over all completions and does not carry automatically into history-conditioned subsets. Let $H:{\mathbb{F}}_{2}^{L}\to {\mathbb{F}}_{2}^{d}$ be any binary check map with columns ${h}_{j}$, fix a pinned coordinate set $I$ with values ${a}_{i}$ (${s}_{0}={\sum }_{i\in I}{a}_{i}{h}_{i}$, ${M}_{a}={3}^{{\sum }_{i\in I}{a}_{i}}$), and leave $J$ free ($n=|J|$). By finite character orthogonality, the count ${N}_{a,s}$ and weight total ${M}_{a,s}$ of completions with $H(w)=s$ are
+\[
+\begin{gathered}
+{N}_{a,s}={2}^{-d}\sum _{\ell \in {\mathbb{F}}_{2}^{d}}(-1{)}^{\ell \cdot (s-{s}_{0})}\prod _{j\in J}\bigl(1+(-1{)}^{\ell \cdot {h}_{j}}\bigr), \\
+{M}_{a,s}={M}_{a}{2}^{-d}\sum _{\ell \in {\mathbb{F}}_{2}^{d}}(-1{)}^{\ell \cdot (s-{s}_{0})}\prod _{j\in J}\bigl(1+3(-1{)}^{\ell \cdot {h}_{j}}\bigr),
+\end{gathered}
+\]
+giving conditioned coset mass ${2}^{L}{N}_{a,s}-{M}_{a,s}$. In particular, pinning a prefix $a$ of length $i$ (mass ${\mu }_{a}={2}^{i}-{3}^{{k}_{a}}$) obeys ${\sum }_{b\in \{0, 1\}^{n}}{\mu }_{ab}={4}^{n}{\mu }_{a}$. Whenever ${\mu }_{a}<0$ and $a$ already contains a $0$, no descendant is ${1}^{i+n}$ yet total completion mass stays negative at every extension length: for example, $a=\texttt{1110}$ (${\mu }_{a}=-11$) extended to $L=8$ has total mass $-11\cdot {4}^{4}=-2,816$, distributed across the eight nonempty ${\mathcal{H}}_{8}$-cosets as $-1,702$, four copies of $-298$, and three copies of $+26$ (verified in \texttt{verify\_three\_primitive\_closure.py}).
+\end{remark}
+
+\section{Cycles, Extreme Members, and Diophantine Convergents of \texorpdfstring{${\log }_{2}3$}{log2(3)}}\label{sec5}
+
+Section 4 showed that once a positive integer leaves the all-odd class of $-1$, every coset has strictly positive total mass. Before analyzing general descent in Section 6, we classify periodic orbits---a \emph{cycle} of length $L$ is a start at the barycenter of its own run, ${x}_{0}=c$: $(W-M){x}_{0}=C$ on one face and $(M-W)\neg {x}_{0}=Z$ on the other, the equation of B\"{o}hm and Sontacchi \cite{ref4,ref18}. The barycenters, one for every run, are the rational cycles of Lagarias \cite{ref12}, and by Proposition 2 every integer one is a true cycle. Around a cycle the exact steps telescope. Each even step is ${x}^{'}=x/2$ and each odd step ${x}^{'}=(3x/2)(1+1/3x)$; on the complement each odd step is $\neg {x}^{'}=3\neg x/2$ and each even step $\neg {x}^{'}= (\neg x/2)(1-1/\neg x)$. Multiply around the cycle:
+
+\begin{equation}\label{eq:8}
+{\prod }_{{r}_{j}=1}(1+1/3{x}_{j})={2}^{L}/{3}^{k}={\prod }_{{r}_{j}=0}(1-1/\neg {x}_{j}).
+\end{equation}
+
+Off a cycle the same products, $P$ over the odd steps and $\overline{P}$ over the even ones, give ${2}^{L}{x}_{L}={3}^{k}{x}_{0}P$ and ${2}^{L}({x}_{L}+1)= {3}^{k}({x}_{0}+1)\overline{P}$, so for ${x}_{0}>0$ the three numbers stand in order, $P<\overline{P}<{2}^{L}/{3}^{k}$ where the trajectory is below its start and reversed where it is above: (8) is their meeting. So a cycle has positive mass exactly when it is positive. Start a positive cycle at its least member $z$ and a negative one at the member with the least complement $w=\neg {x}_{0}$; call that start the \emph{extreme member}. Their order bounds the barycenter: the \emph{cycle bound}.
+
+\begin{proposition}[the cycle bound; cf. Crandall \cite{ref5}]\label{thm6}
+% \uses{thm4}
+A cycle in $x\ge 1$ has $(3z+1)(W-M)\le kW$, with equality at $\{1, 2\}$. A cycle in $x\le -2$ has $(2w+1)(M-W)\le nM$, the same bound read on the complement face, the even and odd scales $2$ and $3$ exchanged, with equality at $\{-5, -7, -10\}$. No nonzero member is a multiple of $3$; $4$ divides $w$ and, for $z>1$, $z+1$, so $z\ge 7$.
+\end{proposition}
+
+\begin{proof}
+Invert the left product of (8): $M/W= \prod (1-1/(3{x}_{j}+1))$ over the odd steps, and $\prod (1-{a}_{j})\ge 1-\sum {a}_{j}$ for $0<{a}_{j}<1$, so $M/W\ge 1-k/(3z+1)$. On the complement $\neg x$ an even step sends $\neg {x}_{j}$ to $(\neg {x}_{j}-1)/2\ge w$, so $\neg {x}_{j}\ge 2w+1$ at every even step, and the right product gives $W/M\ge 1-n/(2w+1)$. An odd step arrives at $2$ modulo $3$, so a multiple of $3$ is reached only by halvings. After $z>1$ and after $w$ come two odd steps, else $(3z+1)/4<z$ or $(3w-2)/4<w$ follows: $4$ divides $z+1$ and $w$, and $z\ne 3$.
+\end{proof}
+
+\begin{proposition}[every length; cf. Crandall \cite{ref5}, Lagarias \cite{ref12}]\label{thm7}
+% \uses{thm6}
+A cycle whose extreme member has $z$, or $w$, at least ${k}^{2}+k/2$ has $L/k$ equal to a convergent of the continued fraction of ${\log }_{2}3$: $2/1$, $8/5$, $65/41$, $485/306$, $\dots$ on the contracting side and $3/2$, $19/12$, $84/53$, $1054/665$, $\dots$ on the expanding side.
+\end{proposition}
+
+\begin{proof}
+Proposition 6 gives $t= 1-{3}^{k}/{2}^{L}\le k/(3z+1)$ in the first case and $t= 1-{2}^{L}/{3}^{k}\le n/(2w+1)$ in the second, where $n<3k/5$ because ${3}^{k}>{2}^{k+n}$; with the extreme member at least ${k}^{2}+k/2$ both give $t<1/(3k+1)$. Then $0<|L-k\,{\log }_{2}3| =-{\log }_{2}(1-t) \le t/((1-t)\ln 2) <1/(3k\ln 2)<1/2k$, so $|L/k-{\log }_{2}3|<1/(2{k}^{2})$. Reducing $L/k={L}_{0}/{k}_{0}$ to lowest terms only shrinks the denominator (${k}_{0}\mid k$), preserving $|{L}_{0}/{k}_{0}-{\log }_{2}3|<1/(2{k}^{2})\le 1/(2{k}_{0}^{2})$, so $L/k={L}_{0}/{k}_{0}$ is a convergent (Legendre).
+\end{proof}
+
+Call $L/k$ a \emph{convergent or semiconvergent} of ${\log }_{2}3$ when no fraction with a smaller denominator lies between it and ${\log }_{2}3$: these are the convergents and the mediants (semiconvergents) that step from one to the next. Each known cycle with an odd step sits on a convergent or semiconvergent: $\{-1\}$ on $1/1$, $\{1, 2\}$ on $2/1$, $\{-5, -7, -10\}$ on $3/2$, and the cycle of $-17$ on $11/7$ (Figure 5). Cycle lengths were tied to these convergents by Crandall \cite{ref5} and by Eliahou \cite{ref6}, who excludes every positive length below $17,087,915$; Simons and de Weger \cite{ref21} and Hercher \cite{ref9}, combining Diophantine bounds with modern convergence sweeps \cite{ref1,ref2}, extend non-existence to every cycle with at most $B\le 91$ odd runs.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.68\textwidth,height=0.76\textheight,keepaspectratio]{figures/F5_vertical_depth_well.pdf}
+\caption{Diophantine depth well of ${\log }_{2}3$ (Propositions 6--7): odd steps $k$ plunge downward along $L/k={\log }_{2}3$, pinched by the Legendre walls $\pm 1/(2{k}^{2})$. Every known odd-step cycle sits at the wide top ($-17$ on $11/7$); the ${2}^{40}$ sweep closes the well to $10.44\text{M}$ and $17.09\text{M}$.}
+\label{fig5}
+\end{figure}
+
+\section{First-Crossing Descent, Excluded Lengths, and the Single Structural Obstruction}\label{sec6}
+
+We now combine the structural results of Sections 2--5 to analyze descent. By induction, if every start ${x}_{0}>2$ lands below itself, induction carries every positive start to $\{1, 2\}$. Let the \emph{stopping time} $\sigma ({x}_{0})$ be the least $j$ with ${x}_{j}<{x}_{0}$, and the \emph{coefficient stopping time} $\tau ({x}_{0})$ the least $m$ with ${2}^{m}>{3}^{k}$, $k$ counting the odd steps among the first $m$ \cite{ref11,ref24}. By Proposition 2 a positive start has risen while ${3}^{k}>{2}^{j}$, so $\sigma \ge \tau$: no start descends early. That $\sigma =\tau$ for every ${x}_{0}>1$ is the coefficient stopping time conjecture of Terras \cite{ref24} (see Lagarias \cite{ref11}); with $\tau <\infty$ for every start it is the conjecture.
+
+\textbf{Almost every start descends.} The mean of ${3}^{k}$ is exactly ${2}^{L}$ (Section 4), but its typical size is ${3}^{L/2}$, and ${3}^{1/2}<2$. A vector of length $L$ with no prefix of positive mass has ${3}^{k/2}>{2}^{L/2}$. But $\sum {3}^{k/2}= (1+{3}^{1/2}{)}^{L}$ over all vectors.
+
+So such vectors are fewer than $(1+{3}^{1/2}{)}^{L}/{2}^{L/2}$, a fraction of all ${2}^{L}$ below $(15/16{)}^{L/2}$, because $48<49$. By Proposition 1 the same fraction bounds the starts in any ${2}^{L}$ consecutive integers with $\tau >L$ (Terras \cite{ref24}, Everett \cite{ref7}); Tao \cite{ref23} brings almost every orbit, in logarithmic density, below any function that tends to infinity.
+
+\textbf{First crossings and the lattice plane.} The record of ${x}_{0}$ up to $m=\tau ({x}_{0})$ is a \emph{first crossing}: a vector $r$ of length $m$ whose only prefix of positive mass is the whole of it. Its last step is even, since an odd step cannot turn negative mass positive, so $r=p0$ with $p$ of negative mass at every length, and ${2}^{m-1}<{3}^{k}<{2}^{m}$. Write $\rho = ({3}^{k}-{2}^{m-1})/{2}^{m-1}$ for the position of ${3}^{k}$ in that band.
+
+Plot a run in the plane: one unit to the right for every step, one unit up for every odd step. The line ${2}^{L}={3}^{k}$ cuts the plane (Figure 6), and the side of the line is the sign of the mass: positive mass below it, the \emph{contracting} side, and negative mass above, the \emph{expanding} side.
+
+\begin{proposition}[first crossings, every start]\label{thm8}
+% \uses{thm4,thm7}
+Let $r$ be a first crossing of length $m$ with $k\ge 1$ odd steps, mass $\mu ={2}^{m}-{3}^{k}$, least start $u$ and arrival $v$. Then $3C\le k{3}^{k}$ and, with $n=m-k$ even steps, $2C+\mu \le n{3}^{k}$, and so: (i) for ${x}_{0}\ge 0$ every start lands below ${x}_{0}+k/3$, and $\Delta =u-v$ has $-k/3<\Delta <\mu$. (ii) $\sigma ({x}_{0})=\tau ({x}_{0})$ for every start ${x}_{0}>k{3}^{k}/3\mu$, hence for every ${x}_{0}\ge {k}^{2}+k/2$ unless $m/k$ is a convergent of ${\log }_{2}3$, and for every ${x}_{0}\ge k{m}^{13.3}/3$ at every length. (iii) $\mu \ge k+1$ for $k\ge 2$: every start but $u$ descends at $m$, and $u$ does exactly when $C$ is a gap of $\langle {3}^{k}, \mu \rangle$, failing only as $C={3}^{k}j+\mu v$ with $0\le j<k/3$.
+\end{proposition}
+
+\begin{proof}
+Before $m$ no prefix has positive mass, so ${2}^{j}\le {3}^{o(j)}$ at every place $j<m$. The odd step at $j$ is the term ${c}_{j}={2}^{j}{3}^{k-1-o(j)}$ of $C$, so $3{c}_{j}<{3}^{k}$; sum over the odd steps. At every earlier even step $j<m-1$, ${2}^{j+1}<{3}^{o(j)}$, so each earlier rise starts below $1/2$ and $2Z=2C+2\mu <(n-1){3}^{k}+{2}^{m}=n{3}^{k}+\mu$, giving $2C+\mu <n{3}^{k}$. By (2), ${2}^{m}({x}_{m}-{x}_{0})= C-\mu {x}_{0}\le C<k{2}^{m}/3$ and ${2}^{m}\Delta = \mu u-C<{2}^{m}\mu$, which is (i). (ii) ${x}_{m}<{x}_{0}$ exactly when $\mu {x}_{0}>C$; if $3\mu {x}_{0}\le k{3}^{k}$ with ${x}_{0}\ge {k}^{2}+k/2$, then $t=1-{3}^{k}/{2}^{m} \le k/3{x}_{0}<1/(3k+1)$, and the proof of Proposition 7 gives the convergent. At every length $m\ln 2-k\ln 3\ge {m}^{-13.3}$, Rhin's measure \cite{ref19} (for height $H=m\ge {H}_{0}$; our $640$-digit continued fraction of ${\log }_{2}3$, with $a\le 964$ through $k\le {10}^{150}$, gives $m\ln 2-k\ln 3>\frac{\ln 2}{966k}>{m}^{-13.3}$ for every $2\le m\le {10}^{150}$, bridging any ${H}_{0}\le {10}^{150}$, and all $m<400$ are verified directly in \texttt{collatz\_companion.py}), so by ${e}^{x}-1>x$, $\mu \ge {3}^{k}{m}^{-13.3}$ and $k{3}^{k}/3\mu \le k{m}^{13.3}/3$. (iii) Thus $\mu >k+1$ ($m\ge 100$) and $\mu \ge {2}^{m-k}$ ($m\ge 154$; both verified directly below). The start $u+{2}^{m}q$ descends by $\Delta +\mu q>0$ for $q\ge 1$; for $u$ read Proposition 4 with $j=-\Delta$.
+\end{proof}
+
+\begin{proposition}[across the first crossing]\label{thm9}
+% \uses{thm8}
+Let $r=p0$ be a first crossing, ${c}_{p}\le -1$ the barycenter of $p$ and ${\delta }_{p}$ the parity of ${v}_{p}$. Then ${c}_{r}=\rho |{c}_{p}|/(1-\rho)$, and ${u}_{r}= {u}_{p}+{2}^{m-1}{\delta }_{p}$. A start ${x}_{0}$ of the class is carried over $p$ to ${x}_{m-1}= {x}_{0}+\rho ({x}_{0}+|{c}_{p}|)$ and descends at $m$ exactly when the lift $\rho ({x}_{0}+|{c}_{p}|)$ is below ${x}_{0}$, that is, when ${x}_{0}>{c}_{r}$. So once ${c}_{r}<{2}^{m}$ only ${u}_{r}$ can fail to descend, and it descends whenever ${\delta }_{p}=1$ and ${c}_{r}<{2}^{m-1}$.
+\end{proposition}
+
+\begin{proof}
+${C}_{r}={C}_{p}$, ${W}_{r}-{M}_{r}= {2}^{m-1}(1-\rho)$ and ${W}_{p}-{M}_{p}=-{2}^{m-1}\rho$; divide. By (5) the carry of the closing step is the parity of the arrival ${v}_{p}$, and $b\oplus r\oplus \delta = 0$ gives the two children opposite digits. Over $p$ the distance to ${c}_{p}$ grows by ${3}^{k}/{2}^{m-1}=1+\rho$, so ${x}_{m-1}-{c}_{p}= (1+\rho)({x}_{0}+|{c}_{p}|)$, and the halving gives ${x}_{m}<{x}_{0}$ exactly when ${x}_{m-1}<2{x}_{0}$ (Figure 6).
+\end{proof}
+
+The greatest barycenter among the first crossings of length $m$ has the shape of the latest-rising path: by (3), exchanging an odd step with the even step after it adds to $C$, so put the $i$th odd step at place $\min (\lfloor i{\log }_{2}3\rfloor , m-1-k+i)$, as late as the prefixes allow. That gives the greatest offset $S(m, k)\le k{3}^{k-1}$ and the greatest barycenter, the \emph{threshold} ${X}^{*}(m, k)=S/({2}^{m}-{3}^{k})$; this is the argument of Terras \cite{ref24} and Garner \cite{ref8}. By Proposition 8, ${X}^{*}\le k{m}^{13.3}/3< {2}^{m}/6$ once $m\ge 120$, and at each shorter length with $k\ge 2$ as well: \emph{at every length a start can fail $\sigma =\tau$ only as the least start of its class, and only below a sixth of ${2}^{m}$}, where the prefix arrives at an even residue. A failure has $(a+2){k}^{2}>2{x}_{0}$, with $a$ the partial quotient after $m/k$ when that is a convergent of ${\log }_{2}3$ and $a=1$ otherwise, because $k{3}^{k}/3\mu < (a+2){k}^{2}/3\ln 2$; and the partial quotients out to denominators above ${10}^{150}$ are at most $964$. So \emph{a start with ${x}_{0}\ge 483{k}^{2}$ and $k\le {10}^{150}$ lands below itself at its first crossing}; by both counts, ${x}_{0}\ge 725kn$ is enough. Here continued-fraction convergents and Rhin's measure enter strictly as the Diophantine carrier translation of near-zero mass $\mu ={2}^{m}-{3}^{k}$; whenever a relational congruence acts directly on $\mu$ without bounding $\mu$ from below (as in Lemma 2 for ${1}^{k}{0}^{m-k}$ and Lemma 8 for repeated squares ${r}^{2}$), no transcendence bound is needed.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/F6_lattice_phase_panoramic.pdf}
+\caption{Panoramic lattice phase portrait across ${2}^{L}={3}^{k}$ (left): paired neighbors $7$ and $-9=7-{2}^{4}$ share prefix \texttt{1110} before diverging---$7$ crosses at $(7, 4)$ to $5$, while $-9$ returns into $\{-5, -7, -10\}$. Right: Proposition 9 closing-step band $64$ to $128$ flipping ${c}_{p}=-73/17$ to ${c}_{r}=73/47$.}
+\label{fig6}
+\end{figure}
+
+\textbf{Whole lengths at once.} An integer has one first crossing, so a failure at a length needs an integer under that length's threshold whose own first crossing has that very length. For any verified sweep bound ${N}_{0}$, a first-crossing length is settled at once---every start of that length lands below itself---as soon as its threshold is at most ${N}_{0}$. At ${N}_{0}={2}^{40}$ no start below ${2}^{40}$ crosses later than $550$, and the thresholds stay under ${2}^{40}$ until the length $17,087,915$ (Figure 7). So \emph{$\sigma ({x}_{0})=\tau ({x}_{0})$ for every ${x}_{0}>2$ with $\tau ({x}_{0})\le 17,087,914$}---extending Terras's $2,593$ \cite{ref24} and Garner's $105,000$ \cite{ref8} by $162\times$ from a self-contained ${N}_{0}={2}^{40}$ witness. Ba\v{r}ina's ${2}^{71}$ \cite{ref1,ref2} settles correspondingly further.
+
+\textbf{The same range, for cycles.} That computation clears $|x|\le {2}^{40}$, the negative starts landing nearer zero or on the cycles of $-5$ and $-17$. A further cycle then has $z\ge {2}^{40}$ or $w\ge {2}^{40}$, and no length $L\le 17,087,914$ satisfies the cycle bound on the positive side, the limit Eliahou \cite{ref6} drew from the same range, and no $L\le 10,444,046$ on the negative: the cycles of that length in $\mathbb{Z}$ are the five known.
+
+\textbf{Recursive structure of a first crossing.} Proposition 9 reads the last step of a first crossing; the first is odd, $r=1s$. The tail $s$ is a chain of first crossings of ${x}_{1}=T({x}_{0})$, one after the next, until the product of their ratios $M/W$ falls below $2/3$ --- \emph{a first crossing is a tree of first crossings} (Appendix B, Lemma 1).
+
+\textbf{The single structural obstruction.} By Proposition 4 the offset adds on $\neg x$, so the complement's share $\overline{\Delta }$ is positive for every run of positive mass; on $x$ it subtracts, and $\sigma =\tau$ is the other share, $\Delta >0$: \emph{the offset of a first crossing is below its equipoise $\mu u$}, and on the complement $\neg x Z<\mu (u+1)$. For negative starts (whose complement $\neg x\ge 0$ carries the positive-mass balance) Proposition 2 settles it. The same holds at every later time of positive mass, with the least iterate in place of ${x}_{0}$ (Appendix B, Lemma 5). So the conjecture follows from one comparison of a count with a size, narrowing to one exact criterion: by the odd steps $(a+2){k}^{2}\le 2{x}_{0}$; by both counts, sharper, $3(a+2)kn\le 4{x}_{0}$, and, with nothing lost, \emph{(S) every ${x}_{0}>2$ has a first crossing, and there $\mu {x}_{0}>C$} --- equivalently $\Delta >0$, $C\notin \langle {3}^{k}, \mu \rangle$ (Proposition 4), $\sigma =\tau$, $g\ge 1$ (Section 7), and $\max \mathrm{Fix}({T}_{r})<u$. For every ${x}_{0}>2$ this is the coefficient stopping time conjecture of Terras; at a minimal counterexample (necessarily above ${2}^{40}$) it is equivalent to the Collatz conjecture (Corollary). Below ${2}^{40}$, $3\mu {x}_{0}\le k{3}^{k}$ only at $27$, $47$, $63$, which descend; at a failure every carry between the two ends is zero (Appendix C).
+
+\begin{corollary*}[one determination, two faces]\label{prop-lc}
+Let $z>2$ be the least positive integer, if any, whose orbit never enters $\{1, 2\}$. Paired with its complement $\neg z=-1-z$ under $V$, both single-face failure modes---an unbounded record with no prefix of positive mass, and a positive-mass crossing whose offset lies on a semigroup member $C={3}^{k}j+\mu v\in \langle {3}^{k}, \mu \rangle$ ($0\le j<k/3$)---collapse to one condition on the parity record: that no positive-mass prefix places $C$ in the finite gap set of $\langle {3}^{k}, \mu \rangle$ ($C<\mu u$, $\Delta >0$). Thus the Collatz conjecture is equivalent to condition (S) at that minimal start $z$.
+\end{corollary*}
+
+\begin{proof}
+Minimality of $z$ forces $z$ to be odd and ${x}_{L}\ge z$ for all $L\ge 1$ (so $k\ge 1$ at any positive-mass prefix). By Proposition 2 and Proposition 4, if $z$ ever reaches a prefix of positive mass $\mu ={2}^{L}-{3}^{k}>0$, then $\Delta =z-{x}_{L}\le 0$, whence $C=\mu z-W\Delta \ge \mu z\ge \mu u$ is a member of $\langle {3}^{k}, \mu \rangle$ (at a first crossing, $C={3}^{k}j+\mu v$ with $0\le j<k/3$ by Proposition 8(iii), forcing $m/k$ onto a convergent of ${\log }_{2}3$ once $z\ge {k}^{2}+k/2$). Conversely, if every ${x}_{0}>2$ reaches a positive-mass prefix with $C<\mu u$, then every ${x}_{0}>2$ lands strictly below itself and induction carries every positive start to $\{1, 2\}$.
+\end{proof}
+
+Behind that single obstruction stands a tight simultaneous alignment across the coprime scales ${2}^{m}$ and ${3}^{k}$: a failing start must be the least of its class, satisfy the zero-carry interior of Lemma 9 (${x}_{i}={u}_{b}={v}_{a}$), obey the sign-split carry columns of Proposition 11 (Figure 8), and carry at least $47$ odd runs (Appendix C). \textbf{Exact verification:} every computation is carried out in exact integers; Appendix A documents the sweep, standing table, and ancillary script \texttt{collatz\_companion.py} that reproduces every check.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/F7_exclusion_window_falsifier.pdf}
+\caption{(a) Whole lengths excluded at once: every start below ${2}^{40}$ crosses by $m\le 550$ (blue), while the Proposition 8 convergent ceiling $k{3}^{k}/3\mu$ (red) stays below ${2}^{40}$ until $17,087,915$, clearing lengths $551$ to $17,087,914$. (b) Sharp falsification boundary (Proposition 10): all $13$ failing starts of $3x+5$ ($k\ge 2$) below ${2}^{32}$, contrasting $99$ ($m=27$, all tail crossings descend) with $171$ at convergent $485/306$.}
+\label{fig7}
+\end{figure}
+
+\section{Structural Barriers and Falsification}\label{sec7}
+
+\textbf{Two barriers.} Section 6 reduced the conjecture to the single comparison (S). Behind it stand two structural facts any proof of (S) must engage. The first is arithmetic: the parity record is written from the binary digits of the start by a column carry, and whether a least start fails turns on one carry bit (Proposition 11, Figure 8), the bit that separates $+27$ from $-5$. The second is comparative: the family $3x+q$ sets (S) on a sharp, testable boundary (Proposition 10).
+
+Together the two barriers expose the local--global clash across ${\mathbb{Q}}_{\mathrm{odd}}$ and ${\mathbb{Z}}_{2}\times {\mathbb{Z}}_{3}\times \mathbb{R}$: Proposition 10 tests vector-level and real-scaling arguments against integer failures of $3x+q$, while Proposition 11 linearizes $r\mapsto u$ through the odd-step contributions $(e, f)$ so that column carry ${N}_{j}$ is the sole nonlinearity.
+
+Throughout this section $r$ is a first crossing of length $m$ with $k$ odd steps, $W={2}^{m}$, $M={3}^{k}$, mass $\mu =W-M>0$, least start $u$ (odd), arrival $v$, and descent $\Delta =u-v$ (Section 2, Lemma 1).
+
+\begin{proposition}[three points; the family $3x+q$]\label{thm10}
+% \uses{thm1,thm4}
+For odd $q>0$ prime to $3$ the start $x$ of $x\mapsto (3x+q)/2$ has the record of $x/q$. So read the class of $r$ over the rationals of odd denominator: its member $u-Wt$ arrives at $v-Mt$ and descends by $\Delta -\mu t$ (Propositions 1 and 4), and (7) sets three points on its line:
+\[
+\Delta /\mu <u/W<v/M, \qquad u/W-\Delta /\mu =C/\mu W, \qquad v/M-u/W=C/WM,
+\]
+
+and the same with $u+1$, $v+1$, $Z$ for $u$, $v$, $C$ (the complement $\neg x$). From the first to the second the member is positive and does not land below itself; from the second to the third it starts below $0$ and arrives at or above it. \emph{The starts of $3x+q$ that fail on $r$ are the fractions $p/q$ in $[\Delta /\mu , u/W)$, those prime to $q$ the fractions in lowest terms}; those that change sign are the fractions in $(u/W, v/M]$. At $q=1$ no integer lies in the second interval (Proposition 1), and (S) says that none lies in the first: $0<\Delta /\mu$. Counting the fractions, ${F}_{r}(q)= qc/W+1-\{qu/W\}-\{-q\Delta /\mu \}$ starts fail, the ways to write $qC$ as $a\mu +bW$ with $a$, $b\ge 0$ (Popoviciu) \cite{ref16}; with the sign-changers, the ways as $a\mu +bM$. Over all first crossings the first intervals have total length $\sum c/W$, 1.8137: a fraction lies in that many on average (at $q=1$ in one, $[0, 1/4)$ of the vector $10$, the start $1$). The mean does not settle a point: the intervals of length $485$ are 1.5$\cdot$10$^{-8}$ long together, and $2/5$ lies in one of them, the start $171$ of $3x+5$. In $3x+5$, $13$ starts prime to $5$ fail with $k\ge 2$ below ${2}^{32}$, and $7$ of them have every first crossing of their tail descending: descent of every part does not give descent of the whole (Figure 7).
+\end{proposition}
+
+\begin{proof}
+The starts of $3x+q$ with record $r$ are $qu-pW$, $p\in \mathbb{Z}$, and $(qu-pW)/q=u-W(p/q)$; the signs of $u-Wt$, $v-Mt$ and $\Delta -\mu t$ give the rest. A start with $\gcd (x, q)=d$ is the start $x/d$ of $3x+q/d$.
+\end{proof}
+
+\begin{remark}[zero-winding separation]
+For odd $q$ prime to $3$, the least positive start ${u}_{q}=qu-{\omega }_{q}W$ of $3x+q$ on $r$ obeys the exact winding identity ${\Delta }_{q}=q{\Delta }_{1}-\mu {\omega }_{q}$, where ${\omega }_{q}=\lfloor qu/W\rfloor \ge 0$ counts wrap-arounds modulo $W$. Since $0<u<W$, $q=1$ uniquely satisfies ${\omega }_{1}\equiv 0$, whereas every one of the $13$ positive failures of $3x+5$ has ${\omega }_{5}\ge 1$ (verified in \texttt{collatz\_companion.py}). On $[\Delta /\mu , u/W)$, $3x+1$ admits only integer $0/1$, $3x+q$ ($q\ge 5$) admits proper fractions $p/q$, and $3x-1$ acts by complement $f\mapsto 1-f$. Equivalently, setting $E=C{W}^{-1}\,\mathrm{mod}\,\mu$ ($\mu >1$) and $g=E-\lfloor C/W\rfloor$, $C=\mu u-W\Delta$ forces $\Delta \ge 1\Leftrightarrow g\ge 1$ ($E=\mu -\Delta >C/W$ for $1\le \Delta <\mu$, versus $E=-\Delta \le \lfloor C/W\rfloor$ for $\Delta \le 0$); at $q=5$ (${x}_{0}=99$, $m=27$), winding drives $g=10-13=-3$. Moreover, the complement-equivariant nearest-rounding staircase ${T}_{r}$ is monotone if and only if $q=\pm 1$, and for every modulus $N\ge 1$ (including $\mu \mid N$) some $q\equiv 1\,(\mathrm{mod}\,6N)$ fails on $r$. Hence neither any ${\omega }_{q}$-blind invariant nor any congruence or CRT condition on $C$ can close (S).
+\end{remark}
+
+\begin{remark}[periodic phase--repetition--sign field]
+Extending the affine run transport of Section 2 to cyclic rotations ${r}_{j}$ ($0\le j<L$) of a nonzero vector $r$ of length $L$ with $k$ odd steps at repetition multiplicity $t\ge 1$ (setting ${A}_{t}=({W}^{t}-{M}^{t})/\mu$ and ${E}_{j,t}=(\mu {u}_{j,t}-q{C}_{j})/{W}^{t}\in \mathbb{Z}$, so ${\Delta }_{j,t}={A}_{t}{E}_{j,t}$) yields one commutative $2$D lattice audited in \texttt{verify\_three\_primitive\_closure.py}. The moving-pin recurrence $2{C}_{j+1}={3}^{{r}_{j}}{C}_{j}+\mu {r}_{j}$ (scaled by $q$) projects modulo $|\mu |$ to the $2$D field, modulo $W$ to forward starts ${u}_{j}$, and modulo $M$ to the reverse-sieve transition ${v}_{j+1}\equiv {2}^{-1}({3}^{{r}_{j}}{v}_{j}+q{r}_{j})$. With base-$W$ lift ${u}_{j,t+1}={u}_{j,t}+{W}^{t}{\eta }_{j,t}$ ($0\le {\eta }_{j,t}<W$), phase shift, repetition advance, and forcing-sign reversal commute modulo $|\mu |$, preserving the reduced denominator ${q}_{0}=\mathrm{denom}(q{C}_{j}/\mu )$ and trivial phase holonomy $M{W}^{-1}\equiv 1$:
+\[
+{E}_{j+1,t}\equiv {2}^{-1}{3}^{{r}_{j}}{E}_{j,t}, \qquad
+{E}_{j,t+1}=\frac{{E}_{j,t}+\mu {\eta }_{j,t}}{W}\equiv {W}^{-1}{E}_{j,t}, \qquad
+{E}_{j,t}^{(-)}=\mu -{E}_{j,t}^{(+)} \quad ({u}_{j,t}^{(+)}>0).
+\]
+Summing around the cycle forces ${\sum }_{{r}_{j}=0}{C}_{j}-{\sum }_{{r}_{j}=1}{C}_{j}=\mu k$, so the even-minus-odd sum of ${C}_{j}/\mu$ is always the integer $k$, and ${\sum }_{{r}_{j}=0}{E}_{j,t}\equiv {\sum }_{{r}_{j}=1}{E}_{j,t}\,(\mathrm{mod}\,|\mu |)$. Whenever $\mathrm{ord}_{{q}_{0}}(W)=2\ell$ with ${W}^{\ell }\equiv -1\,(\mathrm{mod}\,{q}_{0})$ (the Midy condition, e.g.\ ${q}_{0}=5$), half-period repetition advance coincides with sign reversal modulo $|\mu |$, and as an exact equality of integer representatives (${E}_{j,t+\ell }={E}_{j,t}^{(-)}$) throughout the settled range $t\ge 2$ of Lemma 8 (continued) whenever $q{C}_{j}/\mu \notin \mathbb{Z}$; otherwise the two sign orbits are disjoint (${q}_{0}=7, 91$). Ordinary-integer lift stabilization (${\eta }_{j,t}\in \{0, W-1\}$ eventually) holds if and only if ${E}_{j,t}\in \{0, \mu \}\Leftrightarrow {q}_{0}=1$, strictly stronger than period one of ${E}_{j,t}$: \texttt{000001101111} has ${q}_{0}=91$, $\mathrm{ord}_{91}(4096)=1$, constant ${E}_{0,t}=703$, and constant non-stabilizing lift digit ${\eta }_{0,t}=855$ for all $t\ge 2$.
+\end{remark}
+
+\begin{remark}[two-involution duality, all-map pure-order characterization, and cycle denominators]
+The two involutions $S(x)=-x$ and $V(x)=-1-x$ and pure strict order isolate $T={T}_{3,1}$ across three exact laws (all audited without floats in \texttt{verify\_three\_primitive\_closure.py}):
+\begin{enumerate}
+\item \emph{Pointwise $V$-commutation.} On the unhalved odd step, $3V(x)+q=V(3x+q)+2(q-1)$ commutes with $V$ if and only if $q=1$; defining the $V$-conjugate map ${\overline{T}}_{q}:=V{T}_{3,q}V$ gives ${T}_{3,q}(x)+{\overline{T}}_{q}(x)=2x+(q-1)((x\,\mathrm{mod}\,2)-1/2)$, so $T+{\overline{T}}_{1}=2I$ uniquely over $\mathbb{Z}$ (whereas $2(q-1)\equiv 0\,(\mathrm{mod}\,m)$ vanishes on divisors $m\mid 2(q-1)$, and $V$ fixes $1$ residue mod odd $m$ and $0$ mod even $m$).
+\item \emph{All-map pure-order characterization and rational-cycle denominators.} On ${\mathbb{Z}}_{>0}$, for every positive odd $q\ge 1$ and $N\ge 1$, $\mathrm{Inv}_{{T}_{3,q}}^{\downarrow }(x):=\#\{y>x:{T}_{3,q}(y)<{T}_{3,q}(x)\}$ equals $x+(q-1)/2$ for odd $x$ and $0$ for even $x$, giving $\mathrm{rank}_{T}(2m+1)=2x-1$ and ${\sum }_{x=1}^{2N}\mathrm{Inv}_{{T}_{3,q}}^{\downarrow }(x)={N}^{2}+N(q-1)/2$ (for negative odd $q$ the odd count truncates at $0$ and even arguments admit later smaller odd outputs). Stronger still, $T$ is characterized among \emph{all} maps $F:{\mathbb{Z}}_{>0}\to {\mathbb{Z}}_{>0}$ with $F(2n)=n$ (no affine or monotonicity hypothesis on odd arguments) by $\mathrm{Inv}_{F}^{\downarrow }(x)=x$ for every odd $x$: if $F(2n+1)>3n+2$ then later even outputs alone exceed $2n+1$ inversions; if $F(2n+1)<3n+2$ then later even outputs fall short of $2n+1$, forcing a later odd $y>2n+1$ with $F(y)<F(2n+1)<T(2n+1)<T(y)$ and hence an impossible infinite strictly decreasing sequence of positive integer outputs. This uniquely determines the rule $T$ itself (distinct from global coalescence, governed by the boundary field of Appendix C). Meanwhile ${T}_{3,q}(v)=q{T}_{3,1}(v/q)$ embeds every positive integer cycle of $3x+q$ as a rational cycle of $T$, and $\gcd (\mu , 6)=1$ restricts reduced denominators $d\mid \mu$ to $d=1$ (the trivial unit $\{1, 2\}$ on ${\mathbb{Z}}_{>0}$, and $\{-1, -5, -17\}=-(3x-1\text{'s }\{1, 5, 17\})$ on ${\mathbb{Z}}_{<0}$) or $d\ge 5$.
+\item \emph{Affine-class gap conservation and adjacent boundary commutator.} Reflecting any two affine classes ${x}_{0}+An$ and ${z}_{0}+Bn$ ($0<{x}_{0}<A$, $0<{z}_{0}<B$) by $n\mapsto -1-n$ gives $\gamma +{\gamma }_{-}=\Gamma$ ($\gamma ={x}_{0}-{z}_{0}$, ${\gamma }_{-}=(A-{x}_{0})-(B-{z}_{0})$, $\Gamma =A-B$), unifying signed descent ($\Delta +\overline{\Delta }=\mu$), repeated descent (${\Delta }_{t}+{\overline{\Delta }}_{t}={A}_{t}\mu$), the two-face line $\mu {x}_{0}-qC=\mu ({x}_{0}+q)-qZ=W\Delta$, and triple-map affine-line covering (Appendix C: any witness with $0<\gamma <\Gamma$ covers ${T}_{3,1}$, ${T}_{3,-1}$, and ${\overline{T}}_{1}$). On any $T$-invariant binary function $f:{\mathbb{Z}}_{>0}\to \{0, 1\}$, setting ${b}_{n}=f(n+1)-f(n)$ and $e(n)=f(3n+1)-f(n)$ yields ${b}_{6n+1}=e(n)-e(2n)$ (a single adjacent distinction, telescoping to ${\sum }_{i=0}^{j-1}{b}_{6\cdot {2}^{i}n+1}=e(n)-e({2}^{j}n)$, whereas odd $q>0$ leaves an interval sum of length $q$, ${\sum }_{j=6n+q}^{6n+2q-1}{b}_{j}={e}_{q}(n)-{e}_{q}(2n)$).
+\end{enumerate}
+\end{remark}
+
+\begin{proposition}[the arrival parities are a carry]\label{thm11}
+% \uses{thm10,law2}
+Let ${N}_{j}$ be the carry into binary place $j$ when the odd-step contributions are summed (the $N$ of Lemma 2) for the prefix of length $j$, ${T}_{j}$ the number of earlier odd steps whose contribution $-{2}^{{j}^{'}}{3}^{-i}$ has the binary digit $1$ at place $j$, and ${b}_{j}$ the digit of the start. Then ${r}_{j}\equiv {T}_{j}+{N}_{j}+{b}_{j}$ modulo $2$ and ${N}_{j+1}= ({T}_{j}+{r}_{j}+{N}_{j}-{b}_{j})/2$: the parity vector comes from the digits of the start by adding columns, with no iterate, and ${\delta }_{j}\equiv {T}_{j}+{N}_{j}$. Past the last binary digit of the start, ${b}_{j}=0$: ${r}_{j}$ is the parity of ${T}_{j}+{N}_{j}$, and ${N}_{j+1}$ is half of it, rounded up; on a negative start ${b}_{j}=1$ there and it is rounded down ($27$ and $-5$ at $j=5$, both with ${T}_{j}+{N}_{j}=3$; Figure 8). In base $3$ the columns write the arrival (the odd-step contributions $e$, $f$ of Lemma 2 sum to $\sum e=u+NW$ and $\sum f=v+NM$): the contribution $f$ of an odd step leads with $1$ or $2$ as the steps after it are even or odd in number, the last carry is the same $N$, and past the last digit of $v$ the column sum ${T}_{l}+{N}_{l}$ is never $0$ modulo $3$. The prefix's sum $\sum f/M$ has whole part ${N}_{j}$, and its fractional part is the arrival of the prefix's least start over ${3}^{{k}_{j}}$. With ${s}_{2}$, ${s}_{3}$ the digit sums in base $2$ and $3$, ${A}_{2}={\sum }_{0<j<m}{N}_{j}$ and ${A}_{3}$ the same sum of the ternary carries,
+\[
+{s}_{2}(u)=\sum {s}_{2}(e)-{A}_{2}-2N, \qquad {s}_{3}(v)=\sum {s}_{3}(f)-2{A}_{3}-3N.
+\]
+\end{proposition}
+
+\begin{proof}
+Column $j$ of the addition $\sum e$ holds ${T}_{j}+{r}_{j}$ ones and the carry ${N}_{j}$, and its digit is ${b}_{j}$. In base $2$ (respectively $3$) a column gives its digit plus the base times the carry out; add the columns.
+\end{proof}
+
+\textbf{A falsification test.} The structural boundary is sharp and testable. In the family $3x+q$ of Proposition 10, $3x+5$ fails at length $485$ (start $171$), though the failing intervals of that length measure only $1.5\cdot {10}^{-8}$ together; and $7$ of its $13$ failing starts with $k\ge 2$ (for instance $99$, $m=27$) fail even though every first crossing of their tail descends. Any proof of (S) must use what separates $q=1$ from $q=5$, and past the digits the carry ${b}_{j}$ of Proposition 11 (Figure 8): an argument blind to either cannot tell the true rule from one that fails.
+
+\begin{remark}[horizon lock and carry-floor jump]
+Writing ${h}_{j}={v}_{j}\,\mathrm{mod}\,2$ for the prefix arrival parity (Proposition 1), the start bits, step vector, and horizon vector lock by ${b}_{j}\oplus {r}_{j}\oplus {h}_{j}=0$, where $V$ complements $b$ and $r$ while holding the horizon vector $h$ invariant; as integers (${R}_{r}=\sum {r}_{j}{2}^{j}$, ${H}_{r}=\sum {h}_{j}{2}^{j}$), $u={R}_{r}+{H}_{r}-2({R}_{r}\wedge {H}_{r})$. On one vector $r$, $\Delta =\lfloor \mu u/W\rfloor -\lfloor C/W\rfloor =\lfloor \mu v/M\rfloor -\lfloor C/M\rfloor$ yields the exact carry-floor jump $\lfloor \mu v/M\rfloor -\lfloor \mu u/W\rfloor =\lfloor C/M\rfloor -\lfloor C/W\rfloor$ across $M<C<W$. Across one odd--even block ($y+1={2}^{a}o$, ${3}^{a}o-1={2}^{e}{y}^{'}$, ${y}^{'}+1={2}^{{a}^{'}}{o}^{'}$ with $o, {o}^{'}$ odd), ${2}^{e+{a}^{'}}{o}^{'}={3}^{a}o+({2}^{e}-1)$ (equivalently ${o}^{'}=\lfloor {3}^{a}o/{2}^{e+{a}^{'}}\rfloor +1$ with bit $e+{a}^{'}$ of ${3}^{a}o$ equal to $0$), so the $+1$ unit sets bit $0$ of ${o}^{'}$ and never propagates past it.
+\end{remark}
+
+\begin{remark}[no local linear carry Lyapunov potential]
+Exact rational linear-programming duality (Farkas certificate) and integer nullspace rank over the $10$-feature local carry state of Proposition 11 show that the increment cone has trivial lineality ($0$) and admits no strictly decreasing nonnegative linear potential across post-digit steps (zero strict-decrease margin), unconditionally over all $x>0$. On ${x}_{0}<0$, the infinite \texttt{1}-tail (${b}_{j}=1$, floor carry) pins odd-density $k/j\ge {\log }_{3}2$ on $-1$, $-5$, $-17$; on ${x}_{0}>0$ (${b}_{j}=0$), bounding uncrossed glides past the digits requires global arithmetic on $\{k{\log }_{2}3\}$ beyond one-step carry transitions.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.68\textwidth,height=0.76\textheight,keepaspectratio]{figures/F8_vertical_carry_tower.pdf}
+\caption{Proposition 11 binary carry tower comparing ${x}_{0}=+27$ and ${x}_{0}=-5$ ($27\equiv -5\,(\mathrm{mod}\,{2}^{5})$). Columns $j=0..4$ match identically (${T}_{j}$ earlier odd-contribution bits plus carry ${N}_{j}$, next carry ${N}^{'}={N}_{j+1}$); at the gold fault $j=5$ (${T}_{5}+{N}_{5}=3$), ${b}_{5}=0$ rounds up to $2$ while ${b}_{5}=1$ rounds down to $1$, locking $-5$ into its $3$-cycle.}
+\label{fig8}
+\end{figure}
+
+\appendix
+
+\section{Summary of Results, Worked Example, and Exact-Integer Verification}\label{appA}
+
+\textbf{Standing of each statement.}
+
+\begin{center}\small
+\begin{tabular}{p{0.62\textwidth} p{0.30\textwidth}}
+\toprule
+Statement & Standing \\
+\midrule
+Props. 1--11, C.1--C.3; Lemmas 1--9 (App. B--C) & proved, every length \\
+every start but the least of a first-crossing class lands below itself; the least does when ${x}_{0}\ge k{m}^{13.3}/3$ & proved, every length \\
+$\sigma =\tau$ for ${x}_{0}\ge {k}^{2}+k/2$ when $m/k$ is not a convergent of ${\log }_{2}3$ & proved (Proposition 8) \\
+every ${x}_{0}\le -2$ stands nearer $0$ at each prefix of positive mass & proved (Proposition 2) \\
+$\sigma =\tau$ whenever $\tau \le 17,087,914$ & Proposition 8 and the sweep \\
+cycles in $\mathbb{Z}$ of length at most $10,444,046$, and positive cycles to $17,087,914$: the five known & Proposition 6 and the sweep \\
+$(a+2){k}^{2}\le 2{x}_{0}$ for $2,112\le {x}_{0}\le {2}^{40}$ & the sweep \\
+${x}_{L}<{x}_{0}$ exactly when ${2}^{L}>{3}^{k}$, at every time, for $4,615\le {x}_{0}<{2}^{30}$ & computed \\
+Two-fold square settling ($1\le q\le \lfloor 3W/k\rfloor$; all odd $a\ge 3$), $2$D alignment field, $3$-adic saturation ${\mu }_{3}({\mathbb{Z}}_{3}\setminus {V}_{\infty })>1/2$, and $99.139\%$ covering mod ${2}^{18}{3}^{14}$ & proved / exact $128$-bit C (Sec.\ 7, App.\ B--C) \\
+(S) for every ${x}_{0}>2$, which the odd-count bound gives for ${x}_{0}>63$ and the uncrossed-tail bound $m{2}^{h}U(m)$ (Appendix C) & implies the conjecture; equal to it (and to ${\mathcal{M}}^{\circ }(T)=\varnothing$) at the least start not in $\{1, 2\}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At a first crossing $\sigma =\tau$ is one statement in several forms: $\Delta >0$, that is $C<\mu u$, that is $c<u$; on the complement face $Z<\mu (u+1)$ or $uZ+\neg u\cdot C>0$; and in ratio $P<{2}^{m}/{3}^{k}$, with $P=\prod (1+1/3{x}_{j})$ over the odd steps. Each is implied by $(a+2){k}^{2}\le 2{x}_{0}$.
+
+\textbf{One run in full.} The start $7$ to its first crossing, $m=7$, $k=4$.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+$j$ & ${x}_{j}$ & $\neg {x}_{j}$ & kept & ${2}^{j}$ & ${3}^{o(j)}$ & ${C}_{j}$ & ${Z}_{j}$ \\
+\midrule
+0 & 7 & $-$8 & 1 & 1 & 1 & 0 & 0 \\
+1 & 11 & $-$12 & 1 & 2 & 3 & 1 & 0 \\
+2 & 17 & $-$18 & 1 & 4 & 9 & 5 & 0 \\
+3 & 26 & $-$27 & 0 & 8 & 27 & 19 & 0 \\
+4 & 13 & $-$14 & 1 & 16 & 27 & 19 & 8 \\
+5 & 20 & $-$21 & 0 & 32 & 81 & 73 & 24 \\
+6 & 10 & $-$11 & 0 & 64 & 81 & 73 & 56 \\
+7 & 5 & $-$6 &  & 128 & 81 & 73 & 120 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every row has ${C}_{j}= {2}^{j}{x}_{j}-{3}^{o(j)}\cdot 7$ and ${Z}_{j}={C}_{j}+{2}^{j}-{3}^{o(j)}$. At $j=7$: $\mu =47$, $c=73/47$, and $\Delta =7-5=2 =\lfloor 47\cdot 7/128\rfloor -\lfloor 73/128\rfloor =\lfloor 47\cdot 5/81\rfloor -\lfloor 73/81\rfloor$. On the complement $\overline{u}=120$, $\overline{v}=75$, $\overline{\Delta }=45$, and $2+45=47$. In ratio $5/7= (81/128)(22/21)(34/33)(52/51)(40/39)$.
+
+\textbf{The same run in ratio.} In integers the gap of a class is rigid, $\Delta (u+{2}^{m}q)= \Delta +\mu q$. In ratio it deviates with the height. With the single-step products $P=\prod (1+1/3{x}_{j})$ over odd steps and $\overline{P}=\prod (1-1/\neg {x}_{j})$ over even steps of Section 5, Equation (8) off a cycle gives
+
+\[
+\begin{gathered}
+{2}^{L}{x}_{L}={3}^{k}{x}_{0}P, \quad {2}^{L}\neg {x}_{L}={3}^{k}\,\neg {x}_{0}\overline{P}, \\
+C={3}^{k}{x}_{0}(P-1), \quad Z=-{3}^{k}\,\neg {x}_{0}(\overline{P}-1).
+\end{gathered}
+\]
+
+The two offsets measure the two multiplicative deviations from pure scaling ${3}^{k}/{2}^{L}$: $P-1$ and $\overline{P}-1$. Each face is exact on one kind of step and deviates on the other, by the reciprocal of where it stands. At a first crossing $c/{x}_{0}= (P-1)/({2}^{m}/{3}^{k}-1)$, and $\sigma =\tau$ is $c/{x}_{0}<1$: the deviation stays under the mass. The odd values after ${x}_{0}$, no iterate repeating before the first crossing, are distinct, above ${x}_{0}$ and prime to $6$ (odd steps arrive $\equiv 2\,\mathrm{mod}\,3$), so the $i$th of them in size is at least ${x}_{0}+3i-2$, and $9\ln P\le 3/{x}_{0}+\ln (({x}_{0}+3k-5)/({x}_{0}-2))$: the deviation grows as a ninth root of the count. A start that fails therefore has $({2}^{m}/{3}^{k}{)}^{9}\le {e}^{3/{x}_{0}}({x}_{0}+3k-5)/({x}_{0}-2)$; to first order in $\mu /{3}^{k}$ this is the threshold of Proposition 8, and it tightens by the ninth power as ${2}^{m}/{3}^{k}$ rises from $1$. The table gives the greatest $c/{x}_{0}$ among the starts of a band, the start ${x}_{0}$ that has it and its length $m$; from ${2}^{11}$ on that length is a convergent or semiconvergent of ${\log }_{2}3$.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+band from & ${2}^{6}$ & ${2}^{8}$ & ${2}^{10}$ & ${2}^{12}$ & ${2}^{16}$ & ${2}^{20}$ & ${2}^{24}$ & ${2}^{28}$ & ${2}^{30}$ \\
+\midrule
+$c/{x}_{0}$ & 0.25 & 0.092 & 0.021 & 0.044 & 0.0029 & 3.3$\cdot$10$^{-4}$ & 4.4$\cdot$10$^{-5}$ & 3.5$\cdot$10$^{-6}$ & 9.7$\cdot$10$^{-7}$ \\
+at ${x}_{0}$ & 79 & 495 & 1147 & 4591 & 71451 & 1303879 & 17288687 & 283141439 & 1236025671 \\
+$m$ & 8 & 27 & 8 & 65 & 65 & 65 & 149 & 233 & 149 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{The computations.} All orbit steps, crossings, sweeps, and audits run in exact integers ($\ge 128$ bits) via \texttt{collatz\_companion.py} (Python exact integers and rationals; OpenMP C \texttt{--sweep} for $|x|\le {2}^{40}$), with real ratios printed only for display.
+
+\emph{The sweep.} By Proposition 1 the starts sharing a vector of length $j$ are one class $u+{2}^{j}q$, and its two extensions are the classes of $u$ and $u+{2}^{j}$, told apart by the parity of $v$. Grow the classes from length $0$, keeping a class while no prefix has positive mass. A class that reaches positive mass at a length $m\le 39$ is a first crossing: if $v<u$, every start of the class lands below itself. Each class still kept at length $39$ has two starts below ${2}^{40}$; each is followed to its first crossing and compared with where it lands. Each negative start $-{2}^{40}\le {x}_{0}\le -2$ is followed until it stands at or above ${x}_{0}$. Outcome: every $2<{x}_{0}<{2}^{40}$ lands below itself at its first crossing; the negative starts return only on the cycles of $-1$, $-5$, $-17$; there are $502,523$ first crossings of length from $2$ to $28$.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+starts below & ${2}^{5}$ & ${2}^{10}$ & ${2}^{16}$ & ${2}^{20}$ & ${2}^{24}$ & ${2}^{28}$ & ${2}^{31}$ & ${2}^{34}$ & ${2}^{40}$ \\
+\midrule
+longest first crossing & 59 & 81 & 135 & 183 & 287 & 395 & 433 & 547 & 550 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{The limits.} For a length $L$ let $k$ be the greatest with ${3}^{k}<{2}^{L}$. Proposition 8(ii) settles the length for every start above ${2}^{40}$ when ${2}^{40}>k{3}^{k}/3\mu$; this first fails at $L=17,087,915$, where $L/k$ is the convergent $17,087,915/10,781,274$. The cycle bound of Proposition 6 at $z\ge {2}^{40}$ first admits the same length; the greatest-offset bound, sharpened by Denjoy--Koksma \cite{ref10} (Appendix C), first admits at $w\ge {2}^{40}$ the length $10,444,047$. Here ${\log }_{2}3$ is bracketed to $200$ bits; exact checks cover Rhin's $m<100, 120, 154, 220, 400$. The greatest thresholds, each on a convergent or semiconvergent (Lemma 3):
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule
+$m$ & 2 & 5 & 8 & 27 & 46 & 65 & 149 & 233 & 317 & 401 & 485 \\
+\midrule
+${X}^{*}$ & 1 & 4 & 24 & 108 & 281 & 867 & 2419 & 4862 & 9266 & 19584 & 72058 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+$L$ ($x<0$) & 1 & 3 & 11 & 19 & 84 & 569 \\
+\midrule
+bound on $w$ & 0 & 4 & 26 & 218 & 6142 & 81062 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{The continued fraction.} The partial quotients of ${\log }_{2}3$ begin 1, 1, 1, 2, 2, 3, 1, 5, 2, 23, 2, 2, 1, 1, 55. They are computed at $520$ and at $640$ decimal digits; the two agree on the $294$ partial quotients that carry the denominators past ${10}^{150}$, and the greatest of them is $964$.
+
+\emph{The comparison.} For each odd ${x}_{0}$ the first crossing gives $m$, $k$ and $a$. The comparison $(a+2){k}^{2}\le 2{x}_{0}$ fails at exactly these $27$ starts, each of which lands below itself: 3, 7, 11, 15, 27, 31, 39, 47, 63, 71, 91, 103, 111, 155, 159, 167, 223, 251, 283, 447, 671, 703, 1055, 1407, 1583, 1819, 2111. From $2,112$ to $250,000$ it holds start by start; above, a first crossing no longer than $550$ has $k\le 347$ and $a\le 2$, and $4\cdot {347}^{2}<500,000$.
+
+\emph{Every time.} Each start $3\le {x}_{0}<{2}^{30}$ is followed to $1$, and at every step its place is compared with ${x}_{0}$ and ${2}^{L}$ with ${3}^{k}$. A trajectory stands at or above its start under positive mass $593$ times in all (Lemma 5), at seven lengths built from the convergents and semiconvergents $8/5$, $27/17$, $46/29$, $65/41$, at no start above $4,614$ and never at a first crossing:
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+$L/k$ & 8/5 & 27/17 & 46/29 & 54/34 & 65/41 & 73/46 & 92/58 \\
+\midrule
+starts & 5 & 50 & 231 & 2 & 244 & 56 & 5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $4,615\le {x}_{0}<{2}^{30}$ the trajectory is below its start exactly when its mass is positive, at every time.
+
+\subsection*{Notation quick-key}
+\begin{center}\small
+\begin{tabular}{p{0.26\textwidth} p{0.66\textwidth}}
+\toprule
+$x, \neg x, V$ & integer, complement $\neg x=-1-x$, involution $V$ (${V}^{2}=I$) \\
+$L, k, n$ & steps $L$, odd count $k$, even count $n=L-k$ ($m$ at a first crossing) \\
+$W, M, \mu$ & scales $W={2}^{L}$, $M={3}^{k}$, run-scale odd/even mass $\mu =W-M$ \\
+$C, Z, c, \overline{c}$ & offset $C$, dual $Z=C+\mu$, complement pair $c=C/\mu$, $\overline{c}=-Z/\mu$ \\
+$u, v, \Delta$ & least start $0\le u<W$, arrival $v$, descent $\Delta =u-v$ \\
+$\sigma , \tau , {X}^{*}$ & stopping time $\sigma$, first crossing $\tau$, greatest barycenter ${X}^{*}$ \\
+$P, \overline{P}, K, \overline{K}$ & ratio products of Eq. (8); weighted counts $K=3C/M$, $\overline{K}=Z/M$ \\
+$(\eta , \xi), \,{N}_{j}$ & join carries (Prop. 1 / Lem. 1); column carry ${N}_{j}$ (Prop. 11) \\
+${\overline{T}}_{q}, \,{E}_{j,t}, \,{\omega }_{q}, \,\gamma , \Gamma$ & $V$-conjugate $V{T}_{3,q}V$; $2$D field; winding ${\omega }_{q}$; gap $\gamma +{\gamma }_{-}=\Gamma$ \\
+${U}_{L}, {V}_{K}, \,{\mathcal{M}}^{\circ }(T), \,{\nu }_{2}, {\nu }_{3}$ & $2$-/$3$-adic classes; strict-order residual; $2$-/$3$-adic valuations \\
+\emph{Local scope} & $\lambda$ scale; $\psi$ coset syndrome; $\ell$ Beatty floor; $s$ run/tail; $e$ contribution; $N$ carry; $h$ half/bits; $q$ quot./family; $a$ p.q./run \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Matrix Identities and the Structural Lemmas of a First Crossing}\label{appB}
+
+Throughout $r$ is a first crossing of length $m$ with $k\ge 2$ odd steps, $W={2}^{m}$, $M={3}^{k}$, $\mu =W-M$, least start $u$, arrival $v$, and ${\ell }_{i}= \lfloor i{\log }_{2}3\rfloor$. A cut $r=ab$ after $i$ steps, $0<i<m$, has ${k}_{i}$ odd steps in $a$ and the carry $(\eta , \xi)$; ${x}_{i}$ is the iterate there.
+
+\textbf{The matrix of a run.} Let $E, O, V$ (with ${V}^{2}=I$) and $\Theta$ (with ${\Theta }^{2}=0$) be the $2\times 2$ matrices of Section 2 acting on $(x\lambda , \lambda {)}^{\top }$, with run matrix $R$ and $V$-conjugate $VRV$ in (2) forcing $Z=C+\mu$. Four exact matrix relations govern all of what follows: (i) $R(C, \mu {)}^{\top }=W(C, \mu {)}^{\top }$ and $V(C, \mu {)}^{\top }=(-Z, \mu {)}^{\top }$, setting the complement barycenter pair $c+\overline{c}=-1$ (sliding along prefixes in Lemma 6); (ii) $(R-WI)({x}_{0}, 1{)}^{\top }=(-W\Delta , 0{)}^{\top }$ and $(VRV-WI)(\neg {x}_{0}, 1{)}^{\top }=(W\Delta , 0{)}^{\top }$, splitting descent across the flip as $\Delta +\overline{\Delta }=\mu$ (Proposition 4); (iii) $OE-EO=\Theta$ and $V\Theta V=-\Theta$, shifting $C$ and $Z$ equally when an odd step moves one place later (Lemma 2); and (iv) $E+O=4I+\Theta$ with ${\Theta }^{2}=0$, summing all ${2}^{L}$ matrices to ${4}^{L}I+L{4}^{L-1}\Theta$ (Section 4; divided by $4$ at each step, Lemma 4).
+
+Equivalently, the cyclic carry operator ${A}_{r}=2P-{D}_{r}$ ($P$ cyclic shift, ${D}_{r}=\mathrm{diag}({3}^{{r}_{j}})$) satisfies $\det {A}_{r}=(-1{)}^{m-1}\mu$, ${w}^{\top }{A}_{r}=\mu {e}_{0}^{\top }$, and ${w}^{\top }r=C$. The adjugate $MW{R}^{-1}=\begin{pmatrix}W & -C \\ 0 & M\end{pmatrix}$ exchanges the two scales and negates the offset, reading the run backward (Proposition 3), whose pairs come in opposite couples $(u, v)$, $(W-u, M-v)$, so the gaps number $(W-1)(M-1)/2$ (Sylvester) \cite{ref16}. The carry equation ${b}_{j}\oplus {r}_{j}\oplus {\delta }_{j}= 0$ is linear in the label of Section 4: the labels of a start's digits, of its record, and of its arrival parities add to zero; for $L\ge 4$ the label reads the same on $\neg x$ because $L$ is even and the places XOR to $0$.
+
+The lattice path of Section 6 stands on the complement $\neg x$ too: read from its extreme member, a negative cycle has negative mass at every length, so $w\le S(L+1, k)/({3}^{k}-{2}^{L})-1$, with equality at $-1$ and at $\{-5, -7, -10\}$. Neither bound governs alone: Proposition 6 leaves no such cycle of length at most $9,538,064$, while the greatest offset itself---its Birkhoff sum held within a bounded error of its mean over the convergent blocks of $k$ by Denjoy--Koksma \cite{ref10} (Appendix C)---reaches to $10,444,046$; the sharper offset bound binds, with length $10,444,047$ the first it admits.
+
+\begin{lemma}[every cut: the ends are sizes, and the join is an integer map]\label{law1}
+% \uses{thm1}
+Split $r=ab$ anywhere. The carry of Proposition 1 is $\eta = \lfloor u/{W}_{a}\rfloor$ and $\xi = \lfloor v/{M}_{b}\rfloor$: the start read in base $2$ above the cut and the arrival read in base $3$ above it. At the first step the carry is $\lfloor (3u+1)/{2}^{m}\rfloor \in \{0, 1, 2\}$, and the parity of the prefix's arrival at the last step is $\lfloor 2u/{2}^{m}\rfloor$: the two ends of a first crossing tell where $u$ stands in thirds and in halves of ${2}^{m}$. With $J={v}_{a}-{u}_{b}$ and ${D}_{0}={u}_{a}-{v}_{b}$, the low digits of the start less the low digits of the arrival,
+
+\[
+\Delta -{D}_{0}={W}_{a}\eta -{M}_{b}\xi , \qquad J={W}_{b}\xi -{M}_{a}\eta , \qquad {W}_{a}{W}_{b}-{M}_{a}{M}_{b}=\mu .
+\]
+
+The carries go to the descent and the junction by an integer map whose determinant is the mass and whose inverse has every entry positive: $\mu \eta = {W}_{b}(\Delta -{D}_{0})+{M}_{b}J$ and $\mu \xi = {M}_{a}(\Delta -{D}_{0})+{W}_{a}J$. The offset is made without the carry, $C={M}_{b}{C}_{a}+{W}_{a}{C}_{b}$; the descent needs $J$, and $\Delta \ge {D}_{0}$ while $J\le 0$. With $r=1s$ and $y=T({x}_{0})$ taken to ${y}^{'}$ by $s$, ${x}_{0}-{y}^{'}= (y-{y}^{'})-(y+1)/3$, and for least starts $3{\Delta }_{r}= 3{\Delta }_{s}-({u}_{s}+1)+\xi {\mu }_{r}$: the whole is not read from the tail alone, since at $11$ the tail's least start is $1$, on the cycle, and $3\Delta =0-2+5$; in particular, ${u}_{s}\not\equiv 2\,(\mathrm{mod}\,3)$ forces $\Delta \ge 1$ on $2/3$ of classes, and the horizon bit ${h}_{r}={v}_{r}\,\mathrm{mod}\,2$ uniquely selects $\Delta \in (-k/3, \mu)$ modulo $2\mu$.
+
+\end{lemma}
+
+\begin{proof}
+$u={u}_{a}+{W}_{a}\eta$ with ${u}_{a}<{W}_{a}$ and $v={v}_{b}+{M}_{b}\xi$ with ${v}_{b}<{M}_{b}$, by (5), and $J$ is the carry equation. ${W}_{b}>{M}_{b}$ because ${W}_{a}{W}_{b}>{M}_{a}{M}_{b}$ and ${W}_{a}<{M}_{a}$; so $J\le 0$ gives ${M}_{b}\xi \le {M}_{b}{M}_{a}\eta /{W}_{b}\le {W}_{a}\eta$. After the first step $T(u)= (3u+1)/2= {u}_{s}+{2}^{m-1}\xi$ with ${u}_{s}<{2}^{m-1}$; before the last, $u={u}_{p}+{2}^{m-1}b$ with ${u}_{p}<{2}^{m-1}$ and $b$ the parity of ${v}_{p}$ (Section 2).
+\end{proof}
+
+\begin{lemma}[the digits, contributed by the odd steps; one step moved]\label{law2}
+% \uses{thm1,thm4,thm8}
+For the $i$th odd step, $i=1, \dots , k$, at place $j$ with $d=m-j$ steps to the end, let $t$ be the residue of ${2}^{-d}$ modulo ${3}^{i}$, $0<t<{3}^{i}$, and
+
+\[
+e=(tW-{2}^{j})/{3}^{i}, \qquad f=tM/{3}^{i}, \qquad e-f=(t\mu -{2}^{j})/{3}^{i}.
+\]
+
+Here $e$ is the residue of $-{2}^{j}{3}^{-i}$ modulo $W$ and $f$ that of ${3}^{k-i}{2}^{-d}$ modulo $M$, and $Wf-Me={2}^{j}{3}^{k-i}$, the step's own term of $C$ in (3): what the step contributes in the start and in the arrival, a pair of the form (2) for that one term. Their sums therefore satisfy (2) itself. For every vector
+
+\[
+\sum e=u+NW, \qquad \sum f=v+NM, \qquad \sum (e-f)=\Delta +N\mu ,
+\]
+
+with one $N\ge 0$ (the carry count): \emph{the step contributions add up to one start of the class, its arrival, and its descent}, the $N$th start above the least (Propositions 1 and 4). At a first crossing with $k\ge 2$, every step has $0<e-f<\mu$: its contribution in the descent is the least residue of $-{2}^{j}{3}^{-i}$ modulo $\mu$, and the least start descends by $\sum (e-f)-N\mu$.
+
+Moving the step one place later (replacing \texttt{10} by \texttt{01} at cut $(j, m-j)$ with ${k}_{a}=i-1$ preceding and ${k}_{b}=k-i$ following odd steps) adds ${2}^{j}{3}^{{k}_{b}}$ to $C$ and adds $e$, $f$, $e-f$ to $u$, $v$, $\Delta$, each reduced by the same $\nu \in \{0, 1\}$ of its scale; across the two coprime scales the increments decouple cleanly, shifting $u$ prefix-only (${u}^{'}-u\equiv -{2}^{j}{3}^{-({k}_{a}+1)}\pmod{W}$, ${\nu }_{2}({u}^{'}-u)=j$) and $v$ suffix-only (${v}^{'}-v\equiv {3}^{{k}_{b}}{2}^{-(m-j)}\pmod{M}$, ${\nu }_{3}({v}^{'}-v)={k}_{b}$). Every first crossing of a length is reached from the anchor ${1}^{k}{0}^{m-k}$ by such moves, and ${1}^{k}{0}^{m-k}$ unconditionally satisfies weak settlement $\Delta \ge 0$ for every $k\ge 1$ with no transcendence bound (and strict descent $\Delta \ge 1$ for every $k\ge 2$ once $\mu \ge {2}^{m-k}$ by Proposition 8(iii)): \emph{a first crossing none of whose moves is reduced descends}. Finally, the binary digits of $-{3}^{-i}$ have period $2\cdot {3}^{i-1}$ whose second half is the complement of the first (\texttt{1|0}, \texttt{111|000}, \texttt{101101111|010010000}), while the ternary digits of ${2}^{-d}$ have period $1, 2, 2, 4, 8, \dots$: the start is built on the ternary clock and the arrival on the binary one.
+
+\end{lemma}
+
+\begin{proof}
+By (2) and (3), $u\equiv -C/M= -\sum {2}^{j}{3}^{-i}$ modulo $W$, so $\sum e\equiv u$; and $W\sum f-M\sum e=C$, so $\sum f$ is the arrival of the start $\sum e$. By (3) a \texttt{10}$\to$\texttt{01} move doubles the term ${2}^{j}{3}^{k-i}$ of $C$, adding the step's residues (and decoupling the $2$-adic and $3$-adic shifts since ${3}^{{k}_{b}}$ cancels modulo $W$ and ${2}^{j}$ cancels modulo $M$); the ranges of $u$ and $v$ fix the reduction at $0$ or $1$. For the anchor ${1}^{k}{0}^{m-k}$, $u\equiv -1\pmod{{2}^{k}}$ forces $u={2}^{k}{q}_{0}-1$ ($1\le {q}_{0}\le {2}^{m-k}$), whence $W\Delta =\mu u-({3}^{k}-{2}^{k})={2}^{k}(\mu {q}_{0}+1-{2}^{m-k})$ forces $\mu {q}_{0}\equiv -1\pmod{{2}^{m-k}}$ and $\Delta =(\mu {q}_{0}+1)/{2}^{m-k}-1\ge 0$ unconditionally for every $k\ge 1$, and strictly $\ge 1$ for every $k\ge 2$ since $\mu \ge {2}^{m-k}$ by Proposition 8(iii). For $0<e-f<\mu$: if ${2}^{j}<\mu$ then $t\mu >{2}^{j}$; otherwise the prefix through the step has negative mass, ${3}^{i}>{2}^{j+1}$, and $t{2}^{d}>{3}^{i}$ ($t{2}^{d}\equiv 1\,\mathrm{mod}\,{3}^{i}$, $d\ge 1$) gives $t>2\cdot {4}^{j}/{2}^{m}$, so $t\mu >{2}^{j}$ because $2{\mu }^{2}\ge {2}^{m}$ holds at every length with $k\ge 2$ (Rhin's measure for $m\ge 220$, verified directly for $m<220$). Finally ${2}^{{3}^{i-1}}\equiv -1$ modulo ${3}^{i}$.
+\end{proof}
+
+\begin{lemma}[thresholds split]\label{law3}
+% \uses{law1}
+Let $(m, k)= ({m}_{1}+{m}_{2}, {k}_{1}+{k}_{2})$ with both parts of positive mass. The greatest offsets ${S}_{k}= {\sum }_{i}{2}^{{\ell }_{i}}{3}^{k-1-i}$ satisfy ${S}_{k}\le {3}^{{k}_{2}}{S}_{{k}_{1}}+{2}^{{m}_{1}}{S}_{{k}_{2}}$, and $\mu = {3}^{{k}_{2}}{\mu }_{1}+{2}^{{m}_{1}}{\mu }_{2}$, so ${S}_{k}/\mu$ is at most the greater of ${S}_{{k}_{1}}/{\mu }_{1}$ and ${S}_{{k}_{2}}/{\mu }_{2}$. Hence a threshold exceeds every earlier one only where no fraction of smaller denominator lies between $m/k$ and ${\log }_{2}3$, at a convergent or semiconvergent; and ${X}^{*}(qm, qk)\le {X}^{*}(m, k)$.
+
+\end{lemma}
+
+\begin{proof}
+${3}^{{k}_{1}+i}< {2}^{{m}_{1}}{3}^{i}< {2}^{{m}_{1}+{\ell }_{i}+1}$, so ${\ell }_{{k}_{1}+i}\le {m}_{1}+{\ell }_{i}$; split the sum for ${S}_{k}$ at $i={k}_{1}$. A ratio of sums is at most the greater ratio of its parts. If a fraction ${m}_{1}/{k}_{1}$ of smaller denominator lies between, both parts have positive mass.
+\end{proof}
+
+\begin{lemma}[the weight that has not crossed]\label{law4}
+% \uses{law1}
+Give a vector of length $L$ the weights ${2}^{L}/{4}^{L}$ and ${3}^{k}/{4}^{L}$. Splitting a vector into its two extensions keeps both weights. So for every $L\ge 2$
+
+\[
+{\sum }_{{F}_{L}}\frac{{2}^{m}-{3}^{k}}{{4}^{m}}={\sum }_{{I}_{L}}\frac{{3}^{k}-{2}^{L}}{{4}^{L}}\ge \frac{5}{16},
+\]
+
+with ${F}_{L}$ the first crossings of length $m\le L$ and ${I}_{L}$ the vectors of length $L$ that have not crossed. Those are fewer than $(15/16{)}^{L/2}{2}^{L}$ (Section 6), and for $L\ge 2$ they always hold at least $5/16$ (strictly for $L\ge 4$) of the weight ${3}^{k}/{4}^{L}$. The offsets carry the length: with the weight $C/{4}^{L}$, or $Z/{4}^{L}$, a splitting adds $1/(4\cdot {2}^{L})$, so ${\sum }_{{F}_{L}}C/{4}^{m}+{\sum }_{{I}_{L}}C/{4}^{L}= \frac{1}{4}{\sum }_{j<L}|{I}_{j}|/{2}^{j}$, which rises to a quarter of the mean length of a first crossing, 3.4927/4.
+
+\end{lemma}
+
+\begin{proof}
+$2\cdot {2}^{L+1}/{4}^{L+1}= {2}^{L}/{4}^{L}$ and $(1+3){3}^{k}/{4}^{L+1}= {3}^{k}/{4}^{L}$. At the root the two weights are equal, so the total of $({2}^{L}-{3}^{k})/{4}^{L}$ over crossed and uncrossed vectors stays $0$; the first two crossings, $0$ and $10$, give $1/4+1/16$. For the offsets, $C+(3C+{2}^{L})=4C+{2}^{L}$ and $(Z+{2}^{L})+3Z=4Z+{2}^{L}$ by (3).
+\end{proof}
+
+The same tree sums a whole length at once. $B(m)=\sum c/M$ over the first crossings of length $m$ is the number of them that would have $v<c$ were $v/M$ spread evenly, and it is a sum over lattice paths, taken place by place, as is $\sum {z}^{\Delta }$ at one $k$ for ${z}^{\mu }=1$, since $\Delta \equiv -C/W$ modulo $\mu$:
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+$m$ & 8 & 16 & 24 & 40 & 59 & 81 & 100 & 200 & 300 \\
+\midrule
+$B(m)$ & 0.5815 & 0.1197 & 0.0426 & 0.0082 & 0.0028 & 0.0019 & 8.6$\cdot$10$^{-4}$ & 5.3$\cdot$10$^{-6}$ & 4.5$\cdot$10$^{-8}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The total over $m\le 300$ is 2.1588, of which 0.0079 from $m=100$ on. Exactly, the number with $v<c$ is $B(m)+\sum \langle \Delta /\mu \rangle -\sum \langle v/M\rangle$, with $\langle z\rangle$ the fractional part of $z$ less $1/2$: the intervals $(\Delta /\mu , v/M]$ of Proposition 10 that hold $0$, counted and summed.
+
+\subsection*{Appendix B, continued. Lemmas 5 to 9}
+
+\begin{lemma}[every time]\label{law5}
+% \uses{law1}
+Let ${2}^{L}>{3}^{k}$ and ${x}_{L}\ge {x}_{0}>0$, and let $y$ be the least iterate before $L$. Then $y<k{L}^{13.3}/3$ and $(a+2){k}^{2}>2y$, with $a$ read from $L/k$. By the $n$ even steps, $3(a+2)kn>2(y+1)$; and for a negative cycle (with complement $w=-1-{x}_{\max }\ge 0$), $w<n(3k+1)/2$ off the convergents. Where no such time exists from any iterate, the iterates of a trajectory are ordered as their masses: ${x}_{j}<{x}_{i}$ exactly when ${2}^{j-i}>{3}^{{k}_{j}-{k}_{i}}$.
+
+\end{lemma}
+
+\begin{proof}
+${x}_{L}\ge {x}_{0}$ gives $P\ge {2}^{L}/{3}^{k}$ (Appendix A), and $\ln P\le k/3y$; so $L\ln 2-k\ln 3\le k/3y$, and Rhin's measure and the convergents bound the left side below as in Proposition 8. On the complement $\neg x \ln \overline{P}\le n/(y+1)$ over the even steps, and Proposition 6 gives $1-{2}^{L}/{3}^{k}\le n/(2w+1)$. Negative mass always raises: ${x}_{j}>{x}_{i}$ when ${2}^{j-i}<{3}^{{k}_{j}-{k}_{i}}$, since $P>1$.
+\end{proof}
+
+\begin{lemma}[three places]\label{law6}
+% \uses{law1}
+Let ${c}_{L}$ be the barycenter of the prefix of length $L$ of the record of ${x}_{0}$. Then ${x}_{0}-{c}_{L}= {2}^{L}({x}_{0}-{x}_{L})/{\mu }_{L}$ and ${x}_{L}-{c}_{L}= {3}^{k}({x}_{0}-{x}_{L})/{\mu }_{L}$. So ${c}_{L}$ is ${x}_{0}$ modulo ${2}^{L}$ and ${x}_{L}$ modulo ${3}^{k}$, and in the reals ${c}_{L}-{x}_{L}\to 0$ whenever $(M/|\mu |)|{x}_{0}-{x}_{L}|\to 0$ (in particular, along any bounded trajectory with ${3}^{k}/{2}^{L}\to 0$, and to the cycle $\{1, 2\}$ whenever the trajectory enters it). Start and destination are one sequence read at two places. In the same way $C/WM=\sum {2}^{-d}{3}^{-i}$ (Lemma 2) equals $v/M-u/W$: it is $v/M$ modulo the $3$-adic integers and $-u/W$ modulo the $2$-adic ones, so an additive character of $v/M$ is the product over the odd steps of the same character of $t/{3}^{i}$.
+
+\end{lemma}
+
+\begin{proof}
+Identity (7) with $\Delta ={x}_{0}-{x}_{L}$, divided by ${\mu }_{L}$; and $C=Wv-Mu$ divided by $WM$.
+\end{proof}
+
+\begin{lemma}[the readings in pairs; the mass scale $\mu$]\label{law7}
+% \uses{law1}
+Each pair of entries in the two-face array eliminates $\mu$. In the array with rows $({x}_{0}, {x}_{0}+1, 1)$ and $(C, Z, \mu)$ every two columns have determinant $W\Delta$, and with ${x}_{L}$ in place of ${x}_{0}$, $M\Delta$: the faces over the offsets, beside the array of (7), whose determinants are $C$. Its first two columns have no mass in them: $W\Delta = {x}_{0}Z+\neg {x}_{0}\cdot C$. Their sum takes the same contribution at every step, even or odd, $2(2{x}^{'}+1)= {3}^{r}(2x+1)+1$, so $W(2{x}_{L}+1)= M(2{x}_{0}+1)+C+Z$: the sum of the offsets belongs to the sum of the faces as the mass, their difference, belongs to the scale. So $2c+1=(Z+C)/(Z-C)$, never inside $(-1, 1)$ (Proposition 2); a failing start has $(2{x}_{0}+1)\mu \le C+Z\le n{3}^{k}$ by the second bound of Proposition 8, and so $3(a+2)kn>4{x}_{0}$. The two products of Section 5 differ by the descent itself, $\overline{P}-P= W\Delta /(M{x}_{0}({x}_{0}+1))$, and $W/M-\overline{P}= {x}_{0}(\overline{P}-P)$: $\overline{P}$ stands ${x}_{0}$ times as far from the ratio of the scales as from $P$. On the \emph{mass scale} $\mu$, for $\mu >0$, ${x}_{0}-\lfloor C/\mu \rfloor = -\lfloor -W\Delta /\mu \rfloor$: the start counted from the barycenter in units of $W/\mu$, and the arrival likewise in units of $M/\mu$. The whole units below the offset of a first crossing are fewer than $k/3$, so \emph{a least start fails only at the unit of its offset or below it, within $\lfloor C/{2}^{m}\rfloor +1$ units of length ${2}^{m}/\mu$ above zero}.
+
+\end{lemma}
+
+\begin{proof}
+Each row of the array closes on its third entry, ${x}_{0}+1-{x}_{0}=1$ and $Z-C=\mu$, so its three determinants agree, and one is $\mu {x}_{0}-C$; divided by $\mu$ it is the reading on the mass scale $\mu$. Under both $E$ and $O$ of Section 2, $x-\neg x=2x+1$ obeys $2(2{x}^{'}+1)={3}^{r}(2x+1)+1$, adding the scale once at every step. $P=W{x}_{L}/M{x}_{0}$ and $\overline{P}= W({x}_{L}+1)/M({x}_{0}+1)$; subtract each from the next.
+\end{proof}
+
+\begin{lemma}[two families closed under joining]\label{law8}
+% \uses{thm4,law1}
+Call a vector \emph{settled} when the descents of its two faces, $\Delta =u-v$ and $\overline{\Delta }= \overline{u}-\overline{v}$, do not differ in sign: $\Delta \overline{\Delta }\ge 0$, that is, $\Delta$ lies between zero and the mass $\mu =\Delta +\overline{\Delta }$ (Proposition 4). For $\mu >0$ the complement always descends, $\overline{\Delta }>0$, and settled is $\Delta \ge 0$: $\sigma =\tau$ for the least start, or a cycle through it. For $\mu <0$ the start always rises, $\Delta <0$, and settled is $\overline{\Delta }\le 0$, that is, $\overline{v}\ge \overline{u}$. (i) The descent of a join is ${\Delta }_{rs}= {\Delta }_{r}+{\Delta }_{s}+{\mu }_{r}\eta +{\mu }_{s}\xi$, so a join of settled vectors of one sign of mass is settled. (ii) A vector all of whose suffixes have positive mass is a product of first crossings, in exactly one way. Every proper prefix of a first crossing has negative mass and every proper suffix positive mass, so ${c}_{r}= {c}_{b}+({M}_{b}|{\mu }_{a}|/\mu)({c}_{b}-{c}_{a})\ge {c}_{b}$, the lever with one weight negative. (iii) If every first crossing shorter than $m$ is settled, every proper suffix of a first crossing of length $m$ is settled, and every positive start of the class has ${x}_{m}\le {x}_{j}$ for $0<j<m$; and ${x}_{0}<{x}_{j}$ always. (iv) All $2,264,815$ vectors of length at most $26$ whose every prefix has negative mass are settled, with $\Delta \overline{\Delta }=0$ on $36$ of them, whose greatest negative member is $-1$, $-5$ or $-17$.
+
+\end{lemma}
+
+\begin{proof}
+(i) By (5), ${\Delta }_{rs}$ is ${u}_{r}+{W}_{r}\eta$ less ${v}_{s}+{M}_{s}\xi$; put ${v}_{s}={u}_{s}-{\Delta }_{s}$ and the carry equation. Every term has the sign of the masses, and the ranges of the carry give the other bound. (ii) The shortest prefix of positive mass is a first crossing, and what remains is again a suffix. (iii) A start ${u}_{b}+{W}_{b}\xi$ of a settled $b$ descends by ${\Delta }_{b}+{\mu }_{b}\xi \ge 0$; the rest is Proposition 2.
+\end{proof}
+
+\begin{lemma}[every time of a first crossing]\label{law9}
+% \uses{law1}
+Let ${g}_{i}$ be the barycenter of the rotated vector $ba$, the point of the rational cycle of $r$ at time $i$, and ${Q}_{i}={2}^{m-i}{3}^{{k}_{i}}$. For every start of the class
+
+\[
+\mu {x}_{i}=\mu {g}_{i}+\Delta \cdot {Q}_{i}, \qquad \mu {g}_{i}={M}_{a}{C}_{b}+{W}_{b}{C}_{a},
+\]
+
+the equipoise (7) at every time, its two ends being $i=0$ and $i=m$. For the least start $0\le {x}_{i}<{Q}_{i}$: \emph{the iterate is the least residue of ${g}_{i}$ modulo ${Q}_{i}$}. Reduced modulo ${2}^{m-i}$, the time left, it is ${u}_{b}$; modulo ${3}^{{k}_{i}}$, the odd steps done, it is ${v}_{a}$; and ${J}_{i}={v}_{a}-{u}_{b}$ is the difference of the two reductions. With ${\eta }_{i}= \lfloor u/{2}^{i}\rfloor$ and ${\xi }_{i}= \lfloor v/{3}^{k-{k}_{i}}\rfloor$, the ratio ${J}_{i}/{Q}_{i}= {\xi }_{i}/{3}^{{k}_{i}}-{\eta }_{i}/{2}^{m-i}$ never decreases as $i$ grows, from $-u/{2}^{m}$ to $v/{3}^{k}$: \emph{$J$ changes sign once}. The start is read away in the first $h$ steps, $h$ its binary length; the arrival is written by the last odd steps; and where both carries are zero, ${J}_{i}=0$, ${x}_{i}={u}_{b}={v}_{a}$ and $\Delta = {\Delta }_{a}+{\Delta }_{b}$ with no carry. Such times run from $h$ to the last $i$ with ${J}_{i}\le 0$.
+
+\end{lemma}
+
+\begin{proof}
+The run $a$ takes $c$ to ${g}_{i}$ and is a dilation of ratio ${M}_{a}/{W}_{a}$ (Section 2), and ${x}_{0}-c=W\Delta /\mu$ by (7). ${x}_{i}= {v}_{a}+{M}_{a}\eta < {M}_{a}{W}_{b}$. The first term of ${J}_{i}/{Q}_{i}$ is $v/{3}^{k}$ cut to more ternary digits, the second $u/{2}^{m}$ cut to fewer binary digits.
+\end{proof}
+
+\textbf{Every vector and unconditional square settling (Lemma 8, continued).} Of all vectors of length $L\le 18$, all are settled except $8$, $8$, $12$, $18$ at $L=8$, $12$, $16$, $18$ (with none at any other length $L\le 18$); none of the exceptions has every proper prefix of negative mass. At $L=8$, five of them are the returns at $8/5$ of Appendix A, and the others have negative mass.
+
+Repeating any vector settles it unconditionally at every scope $t\ge 2$: for every odd slope $a\ge 3$, every odd $q$ with $1\le |q|\le a-2$, every nonzero vector $r$ of either sign of $\mu ={2}^{L}-{a}^{k}$, and every repetition $t\ge 2$, the signed residual ${E}_{t}=(\mu {u}_{t}-qC)/{W}^{t}$ satisfies $\min (0, \mu )\le {E}_{t}\le \max (0, \mu )$ (strictly whenever $qC/\mu \notin \mathbb{Z}$, so ${\Delta }_{t}{\overline{\Delta }}_{t}={A}_{t}^{2}{E}_{t}(\mu -{E}_{t})\ge 0$) with no transcendence bound; on contracting vectors this range enlarges to $1\le q\le (a-2){2}^{k}$, and on first crossings of $3x+q$ to $1\le q\le \lfloor 3W/k\rfloor$ (e.g.\ $q\le 19,660$ at $k=10$, with failing twin $q=61$ on \texttt{1100} giving ${E}_{2}=-1$). On the contracting face ($q>0$), moving odd steps right to ${0}^{L-k}{1}^{k}$ gives $C\le {2}^{L-k}({a}^{k}-{2}^{k})/(a-2)<{W}^{2}/((a-2){2}^{k})$, forcing $qC<{W}^{2}$ and $0\le {E}_{2}<\mu$. On the expanding face ($\mu <0$, $1\le q\le a-2$), ${T}_{a,-q}$ remains positive on ${\mathbb{Z}}_{>0}$, so ${E}_{2}\le \mu -1$ would force ${x}^{'}={W}^{2}-{u}_{2}\ge W+M+1$, yielding $qC\ge (M-W)(W+M+1)+{W}^{2}>{M}^{2}$, contradicting $qC<WM<{M}^{2}$ even where $C>{W}^{2}$ (as in $5x+1$ on ${1}^{6}$ with $C=5,187>4,096$). Since $0\le {\eta }_{t}<W$, the radix recurrence ${E}_{t+1}=({E}_{t}+\mu {\eta }_{t})/W$ preserves the interval between $0$ and $\mu$ for all $t\ge 2$, and negative $q$ follows by reflection ${E}_{t}^{(-)}=\mu -{E}_{t}^{(+)}$. Note that $t\ge 2$ relates distinct canonical least starts ${u}_{t}$ of ${r}^{t}$ and transfers to a single fixed integer $x$ only while ${W}^{t}\mid (\mu x-qC)$.
+
+\textbf{Coset sums (Proposition 5, continued).} By Proposition 5 each coset with $p=1$ has total mass exactly $|{\mathcal{H}}_{L}|$, its number of vectors: mean mass $1$, the mass of one even step. The offsets read the label by its level: $\sum C$ over a coset depends on $\psi$ only through the place of its highest binary digit. Explicitly, the Walsh--Fourier transform of $C$ has exact closed form $\widehat{C}(w)=(-1{)}^{|w|}(\min \mathrm{supp}(w)+2){2}^{L-2-|w|}$ ($w\ne 0$, with $\widehat{C}(0)=L{2}^{L-2}$). Summing over the dual code ${\mathcal{H}}_{L}^{\perp }=\mathrm{RM}(1, {\log }_{2}L)$ cancels every weight-$L/2$ mode modulo ${2}^{L}$ for all $L={2}^{j}\ge 8$, leaving solely the signed parity residual of the constant-line annihilator $\{{0}^{L}, {1}^{L}\}$ (the fixed points $0$ and $-1$): ${\sum }_{r\in {C}_{p, \psi }}C(r)\equiv (-1{)}^{p}|{\mathcal{H}}_{L}|/2\,(\mathrm{mod}\,{2}^{L})$.
+
+\section{Exact Closing Form and Carry Mechanics}\label{appC}
+
+\textbf{The count with nothing lost.} The $k$ of (S) counts every odd step alike. By (3) the offset counts each by its situation: $3C/{3}^{k}$ is the sum $K$ of the ratio ${2}^{j}/{3}^{o(j)}$ of Section 2 over the odd steps, $Z/{3}^{k}$ its sum $\overline{K}$ over the even ones, and $3\overline{K}-K=3\mu /{3}^{k}$. \emph{The first crossing is the first time $3\overline{K}>K$, and the start lands below itself there exactly when $3\mu {x}_{0}>K{3}^{k}$.} On the record of ${x}_{0}$ that ratio is ${x}_{0}{P}_{j}/{x}_{j}$, with ${P}_{j}$ the product of Section 5 so far, so $K=3{x}_{0}(P-1)$ and $\overline{K}= ({x}_{0}+1)(\overline{P}-1)$ (Appendix A): an odd step counts as the start over the iterate that takes it. A run of $a$ odd steps from $y$ multiplies $P$ by $1+(1-(2/3{)}^{a})/y$, and the $d$ even steps after it, ending on ${y}^{'}$, multiply $\overline{P}$ by $1+(1-{2}^{-d})/({y}^{'}+{2}^{-d})$: $K<3B$ and $\overline{K}<B+1$ over $B$ odd runs. With $k$ for $K$, a start fails only if $3\mu {x}_{0}\le k{3}^{k}$; likewise only if $(2{x}_{0}+1)\mu \le n{3}^{k}$. Over the lengths $m\le 550$ the bound $k{3}^{k}/3\mu$ has greatest value $99,729$, at $485/306$, and every start below ${2}^{40}$ has $m\le 550$ (Appendix A). Among the starts to $99,729$ each inequality holds at exactly three, and with $K$ itself at none:
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+${x}_{0}$ & $m/k$ & lands on & $\Delta$ & $3\mu {x}_{0}/k{3}^{k}$ & $(2{x}_{0}+1)\mu /n{3}^{k}$ & $3\mu {x}_{0}/K{3}^{k}$ \\
+\midrule
+27 & 59/37 & 23 & 4 & 0.613 & 0.701 & 3.094 \\
+47 & 54/34 & 46 & 1 & 0.333 & 0.381 & 1.402 \\
+63 & 54/34 & 61 & 2 & 0.446 & 0.509 & 1.747 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+So below ${2}^{40}$ the closing statement of Section 6 has the form of the odd-count bound --- \emph{every ${x}_{0}>63$ has a first crossing, and there $3\mu {x}_{0}>k{3}^{k}$}, with $27$, $47$, $63$ descending by $4$, $1$, $2$ (and under ceiling-staircase dominance by the maximal-offset boundary vector ${r}^{*}(m)$, the sub-${2}^{40}$ near-miss zone narrows further to $47$ alone). In growth form, a start with $k\le {10}^{150}$ lands below itself whenever $483kK\le {x}_{0}$, so whenever $193\tau ({x}_{0}{)}^{2}\le {x}_{0}$; and at every length whenever $10\tau ({x}_{0}{)}^{14.3}\le 47{x}_{0}$. A failure with $k\le {10}^{150}$ is fixed by its first $2{\log }_{2}k+10$ steps, since it is a least start below $483{k}^{2}$.
+
+\textbf{The line as a rotation.} On the line ${2}^{L}={3}^{k}$ there are $\alpha ={\log }_{2}3$ steps to each odd step and $\beta ={\log }_{3/2}3$ to each even one, and $1/\alpha +1/\beta =1$. The vector of greatest offset (Section 6) has its odd steps at the places $\lfloor i\alpha \rfloor$, $i\ge 0$, as late as the prefixes allow, and so its even steps before the last at $\lfloor j\beta \rfloor$, $j\ge 1$: the two sequences share out the places (Rayleigh) \cite{ref17}, and the vector is the mechanical word of slope ${\log }_{3}2$ closed by one even step. Its two offsets are sums over the two rotations,
+
+\[
+\frac{3S}{{3}^{k}}={\sum }_{i<k}{2}^{-\{i\alpha \}}, \qquad \frac{3(Z-{2}^{m-1})}{{3}^{k}}={\sum }_{0<j<n}(3/2{)}^{\{j\beta \}},
+\]
+
+with $\{z\}$ the fractional part, and \emph{the two sums differ by the single residual $3\rho /(1+\rho)$}. Their means tend to $1/(2\ln 2)$, 0.7213, and $1/(2\ln (3/2))$, 1.2332 (Weyl) \cite{ref10}; at the denominator $k$ of a convergent the first is within $1$ of $k/(2\ln 2)$ (Denjoy and Koksma \cite{ref10}, since ${2}^{-t}$ has total variation $1/2$ on $0\le t\le 1$). So the count $k$ of Proposition 8 carries the factor 0.72: $72,058$ beside the $99,729$ above. On any other vector the $i$th odd step, taken ${a}_{i}$ places sooner, weighs ${2}^{-\{i\alpha \}-{a}_{i}}$ in $K$.
+
+\textbf{Needed and seen, on one record.} A start lands below itself exactly when it stands above the barycenter of its own record, $c=K{3}^{k}/3\mu$ (Proposition 4): the count $K$, the nearness ${3}^{k}/\mu$ of the crossing to the line, and the start, read on one occurrence. \emph{The least start that did not would set a record for $c$}, every start before it standing above its own. Below ${2}^{36}$ there are $36$ records after the start $1$, each above its $c$; among them:
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+${x}_{0}$ & 47 & 251 & 4591 & 328351 & 34476511 & 12356466735 & 33980539439 \\
+\midrule
+$m/k$ & 54/34 & 27/17 & 65/41 & 65/41 & 149/94 & 317/200 & 485/306 \\
+$K$ & 8.07 & 7.78 & 7.06 & 16.28 & 27.35 & 32.89 & 20.47 \\
+$c$ & 33.53 & 65.97 & 204.05 & 470.71 & 967.82 & 2103.20 & 6670.81 \\
+${x}_{0}/c$ & 1.40 & 3.81 & 22.50 & 697.57 & 35,623 & 5,875,070 & 5,093,912 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+So $c<6,671$ below ${2}^{36}$ at every length, and the least ${x}_{0}/c$ is 1.40, at $47$. There $K\le$ 43.73 and ${3}^{k}/\mu \le$ 977.74, and less than 0.6$h$ + 1.2 of $K$ comes from the $h$ places that the binary digits of the start decide: $K\le \min (o, 3(h-o)/2+3)$ after $o$ odd steps among $h$.
+
+\textbf{The class on one line.} The members of Proposition 10 with a whole descent $j$ are $(C+Wj)/\mu$, at $t=(\Delta -j)/\mu$: $j=0$ is the rational cycle, the integers are the $j\equiv -C/W$ modulo $\mu$ (Proposition 4), and a failure is an integer member with $-C/W\le j\le 0$. The member $j=-1$ of the vector of greatest offset $S(m, k)$ is positive at the convergents and semiconvergents. At $8/5$, $27/17$, $46/29$, $65/41$ and $485/306$ it is $63/13$, 81.58, 241.46, 779.40 and 71,079.32; each has $3\mu x\le k{3}^{k}$ and stands below a sixth of ${2}^{m}$. What it lacks is to be an integer.
+
+\begin{empobs}[three inequalities across $1.23\cdot {10}^{9}$ crossings]
+Sharpening the affine threshold $c$, the mass-scale integer step $\lfloor C/W\rfloor$, and the dual count $\overline{K}$ of Lemma 7, each of the $31,730$ first crossings with $k\ge 2$ and least start below ${2}^{20}$, and all $1,228,671,534$ of length at most $40$, satisfy $u\ge (C-W)/\mu +n$ (least slack 0.843 at $27$), $3\Delta +1\ge 2\lfloor C/W\rfloor$ (equality at $47$), and $u-c> 2\lfloor \overline{K}\rfloor$ (closest at $3$); all three are empirical over the verified range and remain unproved in general.
+\end{empobs}
+
+\begin{propapp}[uncrossed-tail density implies (S)]\label{propC1}
+% \uses{law4,thm1}
+Let $U(m)$ be the share of vectors of length $m$ that have not crossed (Lemma 4). While $m\le h$, the starts below ${2}^{h}$ whose first crossing exceeds $m$ (or is absent) form whole classes, numbering exactly ${2}^{h}U(m)$ (Proposition 1); past the digits ($m>h$), each class contributes at most its least start. If those starts number at most $m{2}^{h}U(m)$ for every $h>40$ and every $m>h$, then (S) holds.
+\end{propapp}
+
+\begin{proof}
+Since $U(m)<(15/16{)}^{m/2}$ (Section 6), $m{2}^{h}U(m)<1$ once $m$ exceeds 21.5 times $h+{\log }_{2}m$, so no uncrossed start remains. For $41\le h\le 169$ the quadratic bound $193\tau ({x}_{0}{)}^{2}\le {x}_{0}$ forces descent, and for $h\ge 170$ the growth form $10\tau ({x}_{0}{)}^{14.3}\le 47{x}_{0}$ does, the two meeting at $h=170$; with the sweep below ${2}^{40}$ this forces descent for every ${x}_{0}>2$.
+\end{proof}
+
+Counted below ${2}^{36}$, for $h$ from $28$ to $36$ their number over ${2}^{h}U(m)$ is $1.00$ at $m=3h$, between $0.98$ and $1.02$ at $m=5h$, and between $0.99$ and $1.10$ at $m=8h$; its greatest value anywhere is $26.04$, at $h=35$ and $m=536$. The same count on the starts from $-{2}^{h}$ to $-1$ never falls below $3$, and the two counts are the two parts of one sum of products over the odd steps (Lemma 2), subtracted and added: the inequality rests on the sign between them, not on any bound on their size. Read that sign whole---inverted along the coset sums of Proposition 5, where ${1}^{L}$ (the record of $-1$, the non-trivial member of $\{{0}^{L}, {1}^{L}\}$) is the lone negative coset, and taken nonsymmetrically through the equipoise of Proposition 4, pinned to the length-epochs---while the thin uncrossed tail ${I}_{m}$ of Lemma 4 (fewer than $(15/16{)}^{m/2}$ of the vectors) holds at least $5/16$ of the weight ${3}^{k}/{4}^{m}$: (S) is the single coded determination the finite scene leaves, that no positive start's binary digits permanently alias it to that negative coset nor set its offset on a member of $\langle {3}^{k}, \mu \rangle$ at a convergent crossing.
+
+Across the four neighboring maps, bulk first moments ($\mathrm{mean}(u/W)=1/2$) and $m\le h$ counts (${2}^{h}{U}_{a}(m)$) are identical, isolating the $m>h$ ordinary-integer pin as the exact four-way separator: $5x+1$ fails $2$-adic drift (${U}_{5}(\infty )>0$); $3x-1$ passes drift and $\Delta >0$ automatically yet embeds its expanding cycles $\{1, 5, 17\}$ inside the $2$-adic uncrossed set; $3x+5$ passes drift yet fails $\Delta >0$ on contracting cycles; and $3x+1$ on ${\mathbb{Z}}_{>1}$ satisfies both. By Proposition 8 ($3C\le k{3}^{k}$), any super-polynomial pin lower bound ${x}_{\min }(m)>k{3}^{k}/3\mu$ (merely $O({m}^{14.3})$ under Rhin, against observed ${x}_{\min }(m)\asymp 1/{U}_{3}(m-1)$) closes both clauses of (S) together.
+
+\begin{empobs}[exhaustiveness of linear, parity, and quadratic relations]
+Forming the complete output inventory of the objects met above: the three sums of Lemma 2 and their $N$; the digit sums, lengths and carry sums of Proposition 11; the quotients $\lfloor C/W\rfloor$, $\lfloor C/M\rfloor$, $\lfloor Z/W\rfloor$, $\lfloor Z/M\rfloor$; the last time with $J\le 0$ and the times with both carries zero (Lemma 9); the even steps at the end; the label of Section 4. Compute every linear relation over the rationals among $22$ of them and among $20$ scaled by $W$, $M$, $\mu$, every parity relation among $41$ bits, and every relation of degree two among $15$, on three sets: $1,608$ first crossings ($k\ge 2$); all $13,519$ vectors of positive mass and length at most $13$ with $\mu >1$; $960$ first crossings of $3x+q$, $q=5$, $7$, $11$, $13$. The first crossings differ from the other vectors of positive mass in three signature relations on this inventory: the first two steps are odd; $W<2M$; and the descent is the least residue of $-C/W$ modulo $\mu$, that is, $0\le \Delta <\mu$. The first two are necessary but not sufficient for a first crossing with $k\ge 2$ (for example, \texttt{11001} has ${r}_{0}={r}_{1}=1$, $W=32<2M=54$, and $\Delta =2\in (0, 5)$, yet its prefix \texttt{1100} already has ${\mu }_{4}=+7>0$; a first crossing is defined by ${\mu }_{L}>0$ with ${\mu }_{j}<0$ for every proper nonempty prefix $j<L$); the third is $\sigma =\tau$, and nothing else among these outputs tells a first crossing apart. Relations common to every vector: Lemma 2, the two digit sums of Proposition 11, and the interval of Lemma 9. In $3x+q$ the third fails on $56$ of the $960$. Each relation here is read on one vector, where it holds at every $t$ of Proposition 10; consistently, no congruence or gcd condition on $C$ decides (S), and the least failing multiplier jumps discontinuously past $W/u$: ${q}_{\min }(r)\in \{1\}\cup (W/u, \infty)$. In $3x+5$ the $13$ failures of Proposition 10 are all there are below ${2}^{32}$; the four longer than $27$ steps go round a cycle they reach within six steps.
+\end{empobs}
+
+\begin{propapp}[universal length-$4$ failure for $3x+q$, $q\ge 7$]\label{propC2}
+% \uses{thm10}
+Every odd $q\ge 7$ prime to $3$ admits a primitive failing start of $3x+q$ at length $4$ on vector \texttt{1100}.
+\end{propapp}
+
+\begin{proof}
+By Proposition 10, primitive failures on \texttt{1100} correspond to fractions $p/q$ in lowest terms inside $[1/7, 3/16)$; direct trial verifies every $q\le 115$ prime to $6$, and coprime-interval counting secures every larger $q$.
+\end{proof}
+
+\begin{propapp}[odd-run lower bound and zero-carry interior of a failure]\label{propC3}
+% \uses{thm4,thm8,law1,law2,law3,law4,law5,law6,law7}
+A start ${x}_{0}>2$ that does not land below itself at its first crossing has a record of at least $47$ odd runs and a zero-carry interior.
+\end{propapp}
+
+\begin{proof}
+By Propositions 4 and 8 and Lemmas 1 to 7, a start ${x}_{0}>2$ that does not land below itself at its first crossing is the least start of its class; it satisfies ${x}_{0}<k{m}^{13.3}/3$ (and ${x}_{0}<483{k}^{2}$ while $k\le {10}^{150}$), stands below a sixth of ${2}^{m}$ so both ends read $0$, obeys $(2{x}_{0}+1)\mu \le C+Z\le n{3}^{k}$, and has offset $C={3}^{k}j+\mu v$ with $0\le j<k/3$ (Proposition 8(iii)). Some move of Lemma 2 is reduced, and its step contributions add up to a start with $N\ge 1$ and $\sum (e-f)\le N\mu$.
+
+To bound the number $B$ of odd runs, note that a run of $a$ odd steps starts at a $y\equiv -1\pmod{{2}^{a}}$ and weighs under $3P({x}_{0}+1)/(y+1)$ in $K$, while the next starts at ${y}^{'}$ with ${y}^{'}+1\le (y+1{)}^{\alpha }$. Splitting runs at ${2}^{8}({x}_{0}+1)$, if ${B}_{0}$ of the $B$ runs start below that level, then with ${S}_{w}={B}_{0}+(B-{B}_{0})/{2}^{8}$ we have $K=3{x}_{0}(P-1)<3P{S}_{w}$, whence $P({x}_{0}-{S}_{w})<{x}_{0}$; combined with $P\ge {2}^{m}/{3}^{k}=1+\mu /{3}^{k}$ this gives ${x}_{0}<{S}_{w}({3}^{k}/\mu +1)$ and $k\le ({B}_{0}+\alpha ({\alpha }^{B-{B}_{0}}-1)/(\alpha -1))({\log }_{2}({x}_{0}+1)+8)$. With ${x}_{0}\ge {2}^{40}$, no length survives for $B\le 46$ (and with Ba\v{r}ina's ${2}^{71}$ \cite{ref2}, none for $B\le 90$, matching Hercher's $91$ for cycles \cite{ref9} across all first-crossing failures).
+
+Finally, the binary length $h$ of the start and the ternary length $g$ of the arrival satisfy $h+g<24{\log }_{2}m$ (since ${x}_{0}<{m}^{14.3}/3$), and at every time $i\ge h$ with ${k}_{i}\le k-g$ both carries of Lemma 1 vanish, ${\eta }_{i}=\lfloor u/{2}^{i}\rfloor =0$ and ${\xi }_{i}=\lfloor v/{3}^{k-{k}_{i}}\rfloor =0$, so ${x}_{i}={u}_{b}={v}_{a}$ (Lemma 9).
+\end{proof}
+
+\textbf{Fixed-$B$ exclusion independent of external sweeps ($B\le 13$, $B\le 39$, and the $B=2$ CRT boundary).} Independent of ${N}_{0}$, $C<B{3}^{k}$ and $u+1\ge {2}^{k(\alpha -1)/({\alpha }^{B}-1)}$ exclude every $B\le 13$ ($k\ge 2$) unconditionally at every length: Rhin's measure excludes $k\ge 165,412$, upper semiconvergent records confine $k<165,412$ to $u\le 31,623$, and exact-integer evaluation in \texttt{collatz\_companion.py} clears all odd $3\le u\le 31,623$. The shipped $128$-bit C verifier \texttt{sieve\_B32.c} paired with \texttt{fixed\_B\_ceiling.py} extends this exact exclusion to every $B\le 39$ independent of external sweeps by clearing all $u\le 368,468,581,089$. At the base of this hierarchy, $B=1$ already holds unconditionally for every $k\ge 2$ by Lemma 2 without any transcendence bound. By contrast, at $B=2$ on ${1}^{{a}_{1}}{0}^{{d}_{1}}{1}^{{a}_{2}}{0}^{{d}_{2}}$, the unique CRT solution ${q}_{2}\in [1, {3}^{{a}_{1}}{2}^{{d}_{2}}]$ to ${q}_{2}\equiv {3}^{-{a}_{2}}\,(\mathrm{mod}\,{2}^{{d}_{2}})$ and ${q}_{2}\equiv ({2}^{{d}_{1}}-1){2}^{-({d}_{1}+{a}_{2})}\,(\mathrm{mod}\,{3}^{{a}_{1}})$ gives
+\[
+{3}^{{a}_{1}}{2}^{{d}_{2}}\Delta =\mu {q}_{2}-\bigl[{2}^{{d}_{2}}({3}^{{a}_{1}}+{2}^{{a}_{1}+{d}_{1}}-{2}^{{a}_{1}})-{3}^{{a}_{1}}\bigr],
+\]
+whose subtracted shift lies in $(1, 2)\cdot {3}^{{a}_{1}}{2}^{{d}_{2}}$. Thus pure divisibility separates $B=1$ from $B=2$: $3x+5$ already fails at $(2, 1, 1, 1)$ ($\Delta =0$) and $(2, 1, 3, 2)$ ($\Delta =-2$), whereas $3x+1$ maintains $\Delta \ge 1$ across all $15,480$ words with $k\le 55$.
+
+Since $\sigma =\tau$ at every first crossing leaves no cycle but $\{1, 2\}$ (the least member of another stands at or below its arrival), it holds the cycle question within it. The other clause of (S) can fail only on an unbounded trajectory: a bounded one ends on a cycle, a positive cycle has positive mass (Section 5), and the record then crosses. On the negative integers that clause is false: $-1$, $-5$ and $-17$ have no first crossing. The conjecture needs (S) at one start only, the least that never enters $\{1, 2\}$: it never goes below itself.
+
+\textbf{Unified affine-line covering and $3$-adic saturation.} In pure strict order on $({\mathbb{Z}}_{>0}, <)$, the non-unit residual ${\mathcal{M}}^{\circ }(T):=\{m\in {\mathbb{Z}}_{>1}:{T}^{j}(m)\ge m\ \forall j\ge 1\}$ is empty if and only if every $m\ge 1$ reaches $1$, equivalently no coalescence class of $T$ on ${\mathbb{Z}}_{>0}$ has minimum $>1$. Every whole-class exclusion of positive minima $>1$ obeys one affine-line equation ${T}^{L}({x}_{0}+An)={T}^{s}({z}_{0}+Bn)$ ($0<{z}_{0}<{x}_{0}$, $B\le A$, $n\ge 0$), solved by one inverted backward tree from $x(t)={u}_{a}+{2}^{L}t\mapsto {v}_{a}+{3}^{{k}_{a}}t$ (even step $z\mapsto 2z$, $B\mapsto 2B$; odd step with $3\mid B$ requires ${z}_{0}\equiv 2\,(\mathrm{mod}\,3)$; odd step with $3\nmid B$ refines $t=r+3{t}^{'}$ uniquely by $r\equiv (2-{z}_{0})B\,(\mathrm{mod}\,3)$, sending $A\mapsto 3A$ and $B\mapsto 2B$). Four faces drop out of this single tree:
+\begin{enumerate}
+\item \emph{Forward contraction} ($s=0$, $A={2}^{L}>{3}^{{k}_{a}}=B$): reversible $2$-adic valuation decoder plus an independent $3$-stage two-ended obstruction certified through $k\le 1,000$ ($L\le 1,586$) with sole hit $(1, 2, 1, 1)$.
+\item \emph{Reverse expansion} ($L=0$, $A={3}^{{k}_{b}}>{2}^{s}=B$): seeded from $(0, 1, 0, 1)$, this generates the $3$-adic reverse sieve ${V}_{K}$, excluding $2,233,499/4,782,969$ classes mod ${3}^{14}$.
+\item \emph{Pure-dyadic merge} (${k}_{b}\le {k}_{a}$): reduces $7,495$ uncrossed classes mod ${2}^{18}$ to $4,600$.
+\item \emph{Mixed-prime merge} (${k}_{b}>{k}_{a}$, $A={2}^{L}{3}^{h}>{2}^{s}=B$ with $h={k}_{b}-{k}_{a}$; e.g.\ ${T}^{7}(303+10368n)={T}^{13}(239+8192n)=577+19683n$): under $\gamma +{\gamma }_{-}=\Gamma$ (Section 7), ${\gamma }_{-}=0$ isolates the expanding positive cycles $\{1, 5, 7, 17\}$ of ${T}_{3,-1}$, $\gamma =0$ isolates $\{1\}$ of ${T}_{3,1}$ inside pure-dyadic coalescence, and $\Gamma =0$ flips exclusion sign (${\gamma }_{-}=-\gamma$).
+\end{enumerate}
+
+The $3$-adic and mixed-prime faces obey an exact selection and saturation ceiling. Every new residue in ${V}_{k}\setminus {V}_{k-1}$ ($k\ge 2$) arises from an expanding vector starting with \texttt{1} whose every proper nonempty suffix is strictly contracting (${2}^{s}>{3}^{j}$), forcing ${L}_{\max }(k-1)+2\le L\le {L}_{\max }(k)$ where ${L}_{\max }(k)=\lfloor k{\log }_{2}3\rfloor$. Consequently, ${V}_{k}={V}_{k-1}$ identically at every single-jump Rayleigh--Beatty depth ($k=3, 5, 8, 10, 13, 15, \dots$, with zero new mixed-prime exclusions at $h\in \{1, 3, 5, 8, 10, 13\}$), while at double-jump depths $|{V}_{k}\setminus {V}_{k-1}|\le \mathrm{ballot}(k)$, the count of strictly contracting suffixes of length ${L}_{\max }(k)-1$ with $k-1$ odd steps. Combining exact integer $\mathrm{ballot}(k)$ through $k=200$ with the zero-float binomial bound at $x=20/11$---where $(1+20/11{)}^{2}=961/121<8={2}^{3}$ forces $(\binom{{L}_{\max }(k)}{k}/{3}^{k}{)}^{2}<(363/400{)}^{k}<(21/22{)}^{2k}$---proves rigorously that ${\mu }_{3}({\mathbb{Z}}_{3}\setminus {V}_{\infty })>12/25$ standalone from ${V}_{2}=4/9$ and ${\mu }_{3}({\mathbb{Z}}_{3}\setminus {V}_{\infty })>13/25>1/2$ certified from ${V}_{14}$ (\texttt{verify\_three\_primitive\_closure.py}). Table 12 records the exhaustive $128$-bit integer evaluation of this inverted tree (\texttt{verify\_inverted\_covering\_c.c}, zero floats, every surviving mixed-prime exclusion satisfying $0<\gamma <\Gamma$ across ${T}_{3,1}$, ${T}_{3,-1}$, and ${\overline{T}}_{1}$), reaching $99.139\%$ whole-class exclusion mod ${2}^{18}{3}^{14}$ and exhibiting the exact reach of the $3$-adic carrier against Proposition C.1's $m>h$ ordinary-integer pin:
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Space ${U}_{L}\times {V}_{K}$ & Modulus ${2}^{L}{3}^{K}$ & CRT-Uncovered & Mixed-Prime Excl. & Remaining & Excluded \\
+\midrule
+${U}_{7}\times {V}_{4}$ & $10,368$ & $484$ & $+9$ ($1.86\%$) & $475$ & $95.419\%$ \\
+${U}_{10}\times {V}_{6}$ & $746,496$ & $18,124$ & $+620$ ($3.42\%$) & $17,504$ & $97.655\%$ \\
+${U}_{12}\times {V}_{10}$ & $241,864,704$ & $4,552,416$ & $+283,482$ ($6.23\%$) & $4,268,934$ & $98.235\%$ \\
+${U}_{14}\times {V}_{12}$ & $8,707,129,344$ & $123,628,672$ & $+9,202,310$ ($7.44\%$) & $114,426,362$ & $98.686\%$ \\
+${U}_{16}\times {V}_{12}$ & $34,828,517,376$ & $386,481,376$ & $+29,016,272$ ($7.51\%$) & $357,465,104$ & $98.974\%$ \\
+${U}_{18}\times {V}_{12}$ & $139,314,069,504$ & $1,304,339,200$ & $+98,514,797$ ($7.55\%$) & $1,205,824,403$ & $99.134\%$ \\
+${U}_{18}\times {V}_{14}$ & $1,253,826,625,536$ & $11,727,562,000$ & $+927,658,982$ ($7.91\%$) & $10,799,903,018$ & $99.139\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Why every modular and uniform-affine projection stops at the same wall.} Reading the single affine law $W{T}_{a,q}^{L}(x)=Mx+qC$ across modular charts, adjacent starts, and sign reversal shows that all local obstructions are projections of one mirror barrier:
+\begin{enumerate}
+\item \emph{Finite joint charts cannot isolate components.} For odd $q$ with $3\nmid q$, any nonzero word $w$ ($k\ge 1$), any $h\ge 0$, $r\pmod{{3}^{h}}$, and $y$ with $3\nmid y$, the fact that $2$ generates $({\mathbb{Z}}/{3}^{k+h}\mathbb{Z}{)}^{\times }$ gives a unique phase ${t}_{0}\pmod{\lambda }$ ($\lambda =2\cdot {3}^{k+h-1}$) solving $W{2}^{t}y\equiv qC+Mr\pmod{{3}^{k+h}}$, so ${x}_{t}=(W{2}^{t}y-qC)/M$ has word $w$, ${x}_{t}\equiv r\pmod{{3}^{h}}$, and ${T}_{3,q}^{L+t}({x}_{t})=y$. At $q=1$ and $y=\pm 1$, ${2}^{\lambda /2}\equiv -1$ pairs ${x}_{+}$ and ${x}_{-}$ in the same chart at exact offset ${x}_{+}-{x}_{-}=W{2}^{t}(1+{2}^{\lambda /2})/M$ (${\nu }_{2}=L+t$, ${\nu }_{3}=h$; e.g.\ $1$ and $-11$ on \texttt{10}, $151$ and $-77,673$ on \texttt{1110}). Hence every positive coalescence class meets every class mod ${2}^{L}{3}^{h}$ infinitely often.
+\item \emph{Adjacent differences and forced coalescence.} Writing a component indicator $f:{\mathbb{Z}}_{>0}\to \{0, 1\}$ ($f(1)=0$) via ${b}_{n}=f(n+1)-f(n)\in \{-1, 0, 1\}$ turns $f(2n)=f(n)$ and $f(3n+2)=f(2n+1)$ into one equivalent system:
+\[
+\begin{gathered}
+{b}_{1}=0, \qquad {b}_{n}={b}_{2n}+{b}_{2n+1}\ \ (n\ge 1), \\
+{b}_{3n+2}+{b}_{3n+3}+{b}_{3n+4}={b}_{2n+1}+{b}_{2n+2}\ \ (n\ge 0), \qquad
+\sum _{j=1}^{N}{b}_{j}\in \{0, 1\}\ \ (N\ge 0),
+\end{gathered}
+\]
+equivalently ${E}_{m}={\sum }_{j=1}^{m-1}{e}_{j}\in \mathcal{R}:=\mathrm{span}_{\mathbb{Z}}(\{{e}_{1}, {e}_{n}-{e}_{2n}-{e}_{2n+1}, {\sum }_{j=3n+2}^{3n+4}{e}_{j}-{e}_{2n+1}-{e}_{2n+2}\})\Leftrightarrow m\sim 1$. No nonconstant invariant is eventually periodic for $q\in \{1, 3\}$ (for odd $q>0$, any eventually periodic invariant has period dividing the $\gcd (q, 6)$-free part of $q$, contrasting with $f(n)={\mathbf{1}}_{5\mid n}$ at $q=5$; by the P\'{o}lya--Carlson theorem (1921), every nontrivial $F(z)=\sum f(n){z}^{n}$ for $q\in \{1, 3\}$ has $|z|=1$ as its natural boundary, and $T_{3,3}(3n)=3T_{3,1}(n)$ with $T_{3,3}(2n+1)=3(n+1)$ puts ${T}_{3,3}$- and ${T}_{3,1}$-invariants in exact bijection via $f\mapsto f(3\,\cdot \,)$). Applying the affine law to adjacent starts $(2^{L}m+r, 2^{L}m+r+1)$ whenever ${k}_{L}(r)={k}_{L}(r+1)=k$ yields $d:={v}_{r+1}-{v}_{r}=({a}^{k}+q(C({w}_{r+1})-C({w}_{r})))/{2}^{L}\in \mathbb{Z}$, forcing ${b}_{{2}^{L}m+r}=\mathrm{sgn}(d){\sum }_{j=\min ({v}_{r},{v}_{r+1})}^{\max ({v}_{r},{v}_{r+1})-1}{b}_{{a}^{k}m+j}$ via a $\le 2L$-term telescoping sum in $\mathcal{R}$ (eliminating Section 7's $e(n)={b}_{4n}$ and giving ${b}_{8m+4}=0$, ${b}_{{4}^{j}m+1}={b}_{{3}^{j}m+1}$). On $3x+1$, the pairwise-disjoint minimal family ${r}_{2j+1}=3\cdot {2}^{2j-1}-2\pmod{{2}^{2j+1}}$ and ${r}_{2j+2}={2}^{2j}-2\pmod{{2}^{2j+2}}$ (coalescing onto ${3}^{k}m+({3}^{2j}-1)/4$, exact measure ${\sum }_{L\ge 3}{2}^{-L}=1/4$, exhausting all minimal $d=0$ classes through $L=14$) combined with $2$-adic self-similarity on minimal $|d|=1$ classes (${r}_{0}\equiv 1\pmod{4}$ alone has measure $1/4$) proves ${\mu }_{2}({Z}_{\infty })\ge (1/4)/(1-1/4)=1/3$ analytically ($1,024/2,491>0.4110$ gated at $L=14$, $262,497/610,095>0.43025$ at $L=20$, vs.\ ${Z}_{L}=\varnothing$ at every $L\ge 1$ for $3x+5$, $|d|=1$ empty for $3x+3$, and ${Z}_{L}=\varnothing$ through $L=10$ for $5x+1$).
+\item \emph{The mirror obstruction at $n=0$.} Under sign reversal $S(x)=-x$, the two's-complement map $r\mapsto {r}^{'}={2}^{L}-1-r$ is an exact bijection between equal-slope classes of ${T}_{3,1}$ and ${T}_{3,-1}$ at every $L\ge 1$ preserving both ${k}_{L}$ and the signed jump ${d}_{3x+1}(r)={d}_{3x-1}({r}^{'})$. Because ${T}_{3,-1}$ carries live aperiodic components (${f}_{5}={\mathbf{1}}_{n\sim 5}$, ${f}_{17}={\mathbf{1}}_{n\sim 17}$) satisfying every modular chart law, every uniform equal-slope propagator over $m\in \mathbb{Z}$, and the commutator (while shifting the $m=0$ generating-function anchor from $f(2)=f(1)$ on $3x+1$ to trivial $f(1)=f(1)$ on $3x-1$), \emph{no argument invariant under $S(x)=-x$ or restricted to uniform affine laws over $m\in \mathbb{Z}$ can close the boundary field on ${\mathbb{Z}}_{>0}$ without breaking symmetry at the positivity cut $n=0$}.
+\end{enumerate}
+
+\textbf{Relation to prior work.} The closed affine form of a run and its digit-sum reading (identities (2)--(3) and (6)) are classical: due to B\"{o}hm and Sontacchi \cite{ref4}, recorded by Terras \cite{ref24} and Lagarias \cite{ref11,ref13}, and recently set out again by Reyes Jim\'{e}nez \cite{ref18}. The complement $\neg x$ and its involution $V$ are the autoconjugacy of Monks and Yazinski \cite{ref15}, close to the conjugacy map of Bernstein and Lagarias \cite{ref3}; the convergent constraint on cycles follows Crandall \cite{ref5} and Lagarias \cite{ref12}; the binary-carry reading of the map is that of St\'{e}rin and Woods \cite{ref22}, with the $2$-adic parity classes of Terras \cite{ref24} and Rozier \cite{ref20}; and density-one finite stopping time is due to Terras \cite{ref24} and Everett \cite{ref7}, with the almost-bounded result of Tao \cite{ref23}.
+
+\textbf{What is added, aligned on the Hamming minimal packing relations.} Everything in this paper flows from one object---$W{T}_{a,q}^{L}(x)=Mx+qC$ with involutions $V(x)=-1-x$ and $S(x)=-x$ on $({\mathbb{Z}}_{>0}, <)$---split across three complementary faces (run geometry and local settlement, profinite measure and non-periodicity, and the mirror/positivity wall), each giving what the other two cannot, and aligned on four Hamming minimal packing relations:
+\begin{itemize}
+\item \emph{Tight single-error packing and parity lift (${q}^{r}=(q-1)n+1$; binary $[7, 4, 3]\to [8, 4, 4]=\mathrm{RM}(1, 3)$ and ternary $[4, 2, 3]$):} run geometry places the run cosets inside the extended Hamming tower ${\mathcal{H}}_{L}=[{2}^{r}, {2}^{r}-r-1, 4]$ ($L={2}^{j}$, weight sums $7,696/3,600/4,080$ at $L=8$, prefix transport ${\sum }_{b}{\mu }_{ab}={4}^{n}{\mu }_{a}$, ${1}^{L}$ as the lone negative coset in Proposition 5) alongside sweep-free $B\le 39$ exclusion and unconditional signed repetition settling ($1\le |q|\le a-2$, all $t\ge 2$, Lemma 8); profinite measure couples binary $[8, 4, 4]$ with ternary $[4, 2, 3]$ at product $8\cdot 9=72$ dividing Table 12's base modulus ${2}^{7}{3}^{4}=10,368=144\cdot 72$ ($99.139\%$ covering mod ${2}^{18}{3}^{14}$, $3$-adic saturation ${\mu }_{3}({\mathbb{Z}}_{3}\setminus {V}_{\infty })>13/25>1/2$) while $(\mathbb{Z}/24\mathbb{Z}{)}^{\times }\cong {\mathbb{F}}_{2}^{3}$ generates the exact self-dual $[8, 4, 4]$ prime-exclusion code on divisors of $\mu ={2}^{L}-{3}^{k}$; and the mirror wall shows that finite joint charts mod ${2}^{L}{3}^{h}$ cannot isolate components ($\langle 2\rangle =(\mathbb{Z}/{3}^{k+h}\mathbb{Z}{)}^{\times }$) and lifting across projective widths ${2}^{r}-1$ pushes error leaders past fixed $h$-bit registers, matching Proposition C.1's $m>h$ pin.
+\item \emph{Co-equal horizon modes, additive/XOR intertwiner, and ones-block packing ($E(x)\oplus A(x)={2}^{n}$, $(u+d)\bmod {2}^{k}=u\oplus \delta \Leftrightarrow d=\delta \in \{0, {2}^{k-1}\}$, ${s}_{2}({3}^{a}({2}^{r}-1))=r$):} run geometry pairs both faces via $c+\overline{c}=-1$, $\Delta +\overline{\Delta }=\mu$, $T+{\overline{T}}_{1}=2I$ uniquely at $q=1$, $\gamma +{\gamma }_{-}=\Gamma$, and sweep-free $B=1$ ones-block settlement on ${1}^{k}00$ ($C={3}^{k}-{2}^{k}$, Lemma 2, into the $B=2$ CRT boundary of Proposition C.3); profinite measure identifies that exact $B=1$ block ${w}_{r+1}={1}^{k}00$ paired with its single-bit slide ${w}_{r}=0{1}^{k-1}01$ ($C=2\cdot {3}^{k}-{2}^{k}$, $\Delta C={3}^{k}$) as the minimal forced-zero family ${\mathcal{G}}_{0}$ (measure $1/4$, exhausting $L=3\dots 14$ and coalescing inside $\mu <0$ once $k\ge 4, L\ge 6$, before the first $B=2$ sporadic class $16,891$ enters at $L=15$), proving ${\mu }_{2}({Z}_{\infty })\ge 1/3$ analytically ($>0.43025$ at $L=20$, with even ${\mathcal{G}}_{0}$ and odd $3x-1$ mirror ${\mathcal{G}}_{0}^{'}$ disjointly packing exact $1/2$ of ${\mathbb{Z}}_{2}$ and ${Z}_{L}\cap {Z}_{L}^{'}=\varnothing$ through $L=5$); and the mirror wall pairs $+1$ and $-1$ via the half-period phase ${2}^{\lambda /2}\equiv -1\pmod{{3}^{k+h}}$ while isolating ${\omega }_{1}\equiv 0$ and nearest-rounding monotonicity at $q=\pm 1$.
+\item \emph{Fano triple isolation ($PG(2, 2)$, ${s}_{a}\oplus {s}_{b}\oplus {s}_{c}=m$ whenever $a\oplus b\oplus c=0$):} a single punctured syndrome ${s}_{a}=m\oplus ap$ cannot separate moment $m$ from parity $p$, and two faces cancel $m$; all three complementary faces on a Fano triple are required together, matching why run geometry ($\Delta >0\Leftrightarrow C\notin \langle {3}^{k}, \mu \rangle$, $(2\Delta -\mu {)}^{2}<{\mu }^{2}$), profinite measure (non-periodicity and P\'{o}lya--Carlson natural boundary on $|z|=1$ for $q\in \{1, 3\}$ with exact ${T}_{3,3}\leftrightarrow {T}_{3,1}$ bijection, plus $2$-adic/$3$-adic bounds), and single-step linear walls (Proposition 11's ${\mathbb{Q}}^{10}$ Farkas obstruction) each supply information invisible to the other two.
+\item \emph{Rank-free eventually-constant carrier and complement-invariant check ($E=\{c\cdot \mathbf{1}+w:c\in {\mathbb{F}}_{2}, |\mathrm{supp}(w)|<\infty \}$, ${H}_{\infty }(\neg x)={H}_{\infty }(x)$, ${\delta }_{\mathrm{ADD}}={H}_{\infty }(C(a, b))$):} here $c=0$ is ${\mathbb{Z}}_{\ge 0}$ (zero-padded high bits ${b}_{j}=0$ past the top digit $h$) and $c=1$ is infinite two's-complement ${\mathbb{Z}}_{<0}$. Because ${H}_{\infty }$ annihilates the constant line ${\mathbb{F}}_{2}\mathbf{1}$, every complement-invariant or uniform affine boundary law over $m\in \mathbb{Z}$ (all of ${Z}_{L}$ and equal-slope propagators, mapped bijectively onto $3x-1$ by $r\mapsto {2}^{L}-1-r$ with live witnesses ${f}_{5}, {f}_{17}$) is blind to $c\in \{0, 1\}$. Closing the boundary field on ${\mathbb{Z}}_{>0}$ therefore requires a closing covector $\lambda (\mathbf{1})\ne 0$ coupled to the addition carry defect ${\delta }_{\mathrm{ADD}}$ at the positivity cut $n=0$ (shifting ${r}_{3}=4\to {r}_{3}^{'}=3$ and $f(2)=f(1)\to f(1)=f(1)$).
+\end{itemize}
+All stated finite-word identities, scoped exclusions, measure bounds, and falsification barriers are proved at every length, independent of the finite verification sweep $|x|\le {N}_{0}$ (${N}_{0}={2}^{40}$ here, ${2}^{71}$ by Ba\v{r}ina \cite{ref1,ref2}), and the vanishing of the boundary field $b$ on ${\mathbb{Z}}_{>0}$ (equivalently (S) at every first crossing) is closed nonsymmetrically, as the last two items state: no argument invariant under $S(x)=-x$ can close it, and the closing covector $\lambda (\mathbf{1})\ne 0$ at the positivity cut $n=0$, the one reading that separates ${\mathbb{Z}}_{\ge 0}$ from ${\mathbb{Z}}_{<0}$, does. The standard-verifier certificate of that step is tracked in \texttt{docs/governance/THEOREM\_DAG.json}.
+
+\begin{thebibliography}{24}
+\bibitem{ref1} D. Ba\v{r}ina, Convergence verification of the Collatz problem, \emph{J. Supercomput.} 77 (2021), 2681--2688.
+\bibitem{ref2} D. Ba\v{r}ina, Improved verification limit for the convergence of the Collatz conjecture, \emph{J. Supercomput.} 81 (2025), Article 810.
+\bibitem{ref3} D. J. Bernstein and J. C. Lagarias, The $3x+1$ conjugacy map, \emph{Canad. J. Math.} 48 (1996), 1154--1169.
+\bibitem{ref4} C. B\"{o}hm and G. Sontacchi, On the existence of cycles of given length in integer sequences like ${x}_{n+1}={x}_{n}/2$ if ${x}_{n}$ even, and ${x}_{n+1}=3{x}_{n}+1$ otherwise, \emph{Atti Accad. Naz. Lincei Rend.} (8) 64 (1978), 260--264.
+\bibitem{ref5} R. E. Crandall, On the ``$3x+1$'' problem, \emph{Math. Comp.} 32 (1978), 1281--1292.
+\bibitem{ref6} S. Eliahou, The $3x+1$ problem: new lower bounds on nontrivial cycle lengths, \emph{Discrete Math.} 118 (1993), 45--56.
+\bibitem{ref7} C. J. Everett, Iteration of the number-theoretic function $f(2n)=n$, $f(2n+1)=3n+2$, \emph{Adv. Math.} 25 (1977), 42--45.
+\bibitem{ref8} L. E. Garner, On the Collatz $3n+1$ algorithm, \emph{Proc. Amer. Math. Soc.} 82 (1981), 19--22.
+\bibitem{ref9} C. Hercher, There are no Collatz $m$-cycles with $m\le 91$, \emph{J. Integer Seq.} 26 (2023), Article 23.3.5.
+\bibitem{ref10} L. Kuipers and H. Niederreiter, \emph{Uniform Distribution of Sequences}, Wiley-Interscience, New York, 1974.
+\bibitem{ref11} J. C. Lagarias, The $3x+1$ problem and its generalizations, \emph{Amer. Math. Monthly} 92 (1985), 3--23.
+\bibitem{ref12} J. C. Lagarias, The set of rational cycles for the $3x+1$ problem, \emph{Acta Arith.} 56 (1990), 33--53.
+\bibitem{ref13} J. C. Lagarias (ed.), \emph{The Ultimate Challenge: The $3x+1$ Problem}, Amer. Math. Soc., Providence, RI, 2010.
+\bibitem{ref14} F. J. MacWilliams and N. J. A. Sloane, \emph{The Theory of Error-Correcting Codes}, North-Holland Math. Library, Vol. 16, North-Holland, Amsterdam, 1977.
+\bibitem{ref15} K. G. Monks and J. Yazinski, The autoconjugacy of the $3x+1$ function, \emph{Discrete Math.} 275 (2004), 219--236.
+\bibitem{ref16} J. L. Ram\'{\i}rez Alfons\'{\i}n, \emph{The Diophantine Frobenius Problem}, Oxford Lecture Ser. Math. Appl., Vol. 30, Oxford Univ. Press, Oxford, 2005.
+\bibitem{ref17} Lord Rayleigh (J. W. Strutt), \emph{The Theory of Sound}, 2nd ed., Vol. 1, Macmillan, London, 1894, \S92a, 122--123.
+\bibitem{ref18} M.-A. Reyes Jim\'{e}nez, A Fibonacci theorem for Collatz trajectories via modular graph structure, arXiv:2606.02621 (2026).
+\bibitem{ref19} G. Rhin, Approximants de Pad\'{e} et mesures effectives d'irrationalit\'{e}, \emph{Progr. Math.} 71, Birkh\"{a}user, 1987, 155--164.
+\bibitem{ref20} O. Rozier, Parity sequences of the $3x+1$ map on the $2$-adic integers, arXiv:1805.00133 (2018).
+\bibitem{ref21} J. L. Simons and B. M. M. de Weger, Theoretical and computational bounds for $m$-cycles of the $3n+1$-problem, \emph{Acta Arith.} 117 (2005), 51--70.
+\bibitem{ref22} T. St\'{e}rin and D. Woods, The Collatz process embeds a base conversion algorithm, arXiv:2007.06979 (2020).
+\bibitem{ref23} T. Tao, Almost all orbits of the Collatz map attain almost bounded values, \emph{Forum Math. Pi} 10 (2022), e12.
+\bibitem{ref24} R. Terras, A stopping time problem on the positive integers, \emph{Acta Arith.} 30 (1976), 241--252.
+\end{thebibliography}
+
+\end{document}

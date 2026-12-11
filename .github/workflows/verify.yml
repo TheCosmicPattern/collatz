@@ -1,0 +1,101 @@
+name: Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    # The one gate: manifest, shipped verifiers, companion, .tex structure,
+    # .tex claim typing + dependencies + live compile.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install TeX for the live compile stage
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-science
+
+      - name: ./verify_all.sh
+        run: ./verify_all.sh
+
+  companion:
+    # The exact-integer verifier must also pass on the oldest supported Python
+    # and with no TeX present, so a reader can check the numbers alone.
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Exact-integer companion verifier
+        run: python3 -B manuscript/collatz_companion.py
+      - name: Shipped verifiers
+        run: |
+          for f in explore/verification/*.py; do
+            echo "== $f"
+            python3 -B "$f"
+          done
+
+  companion-py39:
+    # Python 3.9, the oldest version the sibling repositories test, in a container because
+    # the hosted runners no longer carry it; standard library only, no site packages.
+    runs-on: ubuntu-latest
+    container: python:3.9
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact-integer companion verifier (Python 3.9)
+        run: python3 -B -S manuscript/collatz_companion.py
+      - name: Shipped verifiers (Python 3.9)
+        run: |
+          for f in explore/verification/*.py; do
+            echo "== $f"
+            python3 -B -S "$f"
+          done
+
+  typing:
+    # The claim-typing invariant on its own: the .tex may not claim more than
+    # THEOREM_DAG.json types as DERIVED, and (S)/H1 stay open.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Manifest places every file
+        run: python3 -B tools/check_manifest.py
+      - name: .tex structure parity
+        run: python3 -B tools/check_tex_parity.py
+      - name: Claim typing and dependency acyclicity
+        run: python3 -B tools/sop_gate.py --latex
+      - name: (S) and H1 are still recorded open
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          d = json.load(open("docs/governance/THEOREM_DAG.json"))
+          openset = d.get("open", {})
+          missing = [k for k in ("S", "H1", "collatz") if k not in openset]
+          if missing:
+              sys.exit(f"THEOREM_DAG.json no longer records as open: {missing}. "
+                       "If one of these closed, that is a major result and this "
+                       "check should be updated deliberately, not incidentally.")
+          print("open:", sorted(openset))
+          PY

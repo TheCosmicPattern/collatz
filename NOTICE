@@ -1,0 +1,35 @@
+When Remainders Are Retained: Structure and Descent in the 3x+1 Process
+Copyright 2026 TheCosmicPattern (https://github.com/TheCosmicPattern)
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Scope of the licence:
+The Apache-2.0 grant covers the software in this repository — `verify_all.sh`,
+`manuscript/collatz_companion.py`, and everything under `tools/` and
+`explore/verification/` — and the prose of the manuscript as a copyrightable
+work. It grants no claim over the mathematics itself, which is published openly
+as permanent public prior art (including for the purposes of 35 U.S.C. § 102,
+EPC Article 54, and international equivalents) so that anyone may freely
+implement, adapt and build upon it without restriction or third-party patent
+monopolization.
+
+Standing of the mathematics:
+This repository asserts a REDUCTION, not a proof of the Collatz conjecture.
+The manuscript proves that two statements together give the conjecture — (S),
+descent at every first crossing, and H1, that every start has a first crossing
+— and proves neither. Both are recorded as `UNRESOLVED` under `open` in
+`docs/governance/THEOREM_DAG.json`, and the release gate fails if the
+manuscript claims more than that file types as `DERIVED`.
+
+What is proved stands at every length and every scale: the Main Structural
+Theorem (Propositions 1-11), the nine Lemmas, the coset mass sums over the
+extended Hamming code, the convergent restriction for cycles, the first-crossing
+bounds, the sweep-free unconditional odd-run exclusion for all B <= 13, the
+cyclic carry matrix and both-face box bound, and the four sharp barriers
+separating 3x+1 on the positive integers from 3x+q and from the negative
+integers.
+
+What is computed is computed: cycles in the integers up to length 10,444,046
+(positive cycles to 17,087,914), and the whole-class exclusion modulo
+2^18 * 3^14. Finite computation is not a universal proof and is not presented
+as one.
