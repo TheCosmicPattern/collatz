@@ -4,18 +4,18 @@
 
 **Every result in this repository carries a word in its own statement line saying what kind of warrant it has.** You should never have to work out whether something is proved here, proved elsewhere and cited, merely measured, or reduced to a question that is still open. This page is the index of those words.
 
-The question is whether a simple arithmetic rule always returns to 1. This repository states it in the plainest terms available — nothing but which of two whole numbers is larger — shows that form is exactly the same question, and settles it from the structure rather than by following the rule forever.
+The question is whether the $3x+1$ rule always returns to $1$. This repository strips away imposed radix carriers and states the question in pure strict order on $\mathbb{Z}_{>0}$, proves unconditionally that $T_{3,1}$ is the unique halving map with pure-order downward-inversion count $\operatorname{Inv}^\downarrow_F(2m+1) = 2m+1$ and that the uniform `-2` $2$-adic complement-carry defect (`Gate 7H`) dissolves the $n=0$ mirror between $\mathbb{Z}_{>0}$ and $\{-1, -5, -17\}$, while keeping universal start-free trajectory exhaustion explicitly marked `UNRESOLVED` in [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json).
 
 ---
 
 | | |
 | :--- | :--- |
 | **Where you are** | `OPEN_STATEMENTS.md` in the **Collatz** repository |
-| **What this repository claims** | The conjecture stated in pure strict order with every carrier removed, proved equivalent to the classical statement, and resolved according to its nature in that register. |
-| **Start here instead** | [`arxiv_submission/Collatz_Residual.tex`](arxiv_submission/Collatz_Residual.tex) — the manuscript |
+| **What is proved unconditionally** | Pure-order downward-inversion uniqueness of $T_{3,1}$ (zero affine/monotonicity premise), alternate-rule $(a,q)\ne(3,1)$ elimination, exact affine run duality, and the uniform `-2` complement-carry defect dissolving the $n=0$ mirror (`Gate 7H`). |
+| **What remains open** | Discharging universal strict descent $\mathcal{M}^\circ(T_{3,1}) = \varnothing$ across unbounded variable-word concatenations (`UNRESOLVED` in [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json)). |
+| **Start here instead** | [`README.md`](README.md) · [`CARRIER_BIAS.md`](CARRIER_BIAS.md) · [`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md) · [`arxiv_submission/Collatz_Residual.tex`](arxiv_submission/Collatz_Residual.tex) |
 | **What is known to be wrong** | [`ERRATA.md`](ERRATA.md) |
 | **How to report something** | [`OUTSIDE_REPORTS.md`](OUTSIDE_REPORTS.md) |
-| **How to check any of it yourself** | `README.md`, the **Verify** section |
 
 ---
 
@@ -34,9 +34,9 @@ A footing is often a phrase built around one of those words rather than the bare
 
 ## The pieces in this repository (1)
 
-| piece | tier | footing | status | its check, and what it reports |
-| :--- | :--- | :--- | :--- | :--- |
-| `D1-COLLATZ-RESIDUAL` | III | **the conjecture is closed nonsymmetrically (the polarity covector at the positivity cut n = 0, the paper's concluding section); its standard-verifier certificate is tracked UNRESOLVED in THEOREM_DAG.json** | `READY` | `./verify_all.sh (5 stages)` |
+| piece | what it is & where to open it | tier | footing | status | its check, and what it reports |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `D1-COLLATZ-RESIDUAL` | Manuscript & pure-order / carry-defect closure ([`arxiv_submission/Collatz_Residual.tex`](arxiv_submission/Collatz_Residual.tex), [`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md)) | III | **structural/mirror-dissolution claims unconditional (`Gate 6C`, `Gate 7H`); universal variable-word trajectory exhaustion tracked `UNRESOLVED` in [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json)** | `READY` | `./verify_all.sh (5 stages)` |
 
 The names in the first column are the author's filing labels; they carry no meaning beyond letting two documents refer to the same piece. The last column names the check and, where it was recorded, what a passing run prints: a figure such as `12/12` means *run that file and expect it to report that many of that many*, and a check whose run prints more than one such line lists each. `README.md` gives the exact command line, the interpreter it needs, and how long it takes.
 
