@@ -28,8 +28,7 @@ artifacts of the carriers, not of the relation. Remove the carrier and the relat
 stated in **pure order** among the integers (`<, =, >`), the epimorphism and its residuals, the scene read
 from the whole. Order, equipoise, the scene — these are **relations, not carriers**; they need no frame.
 
-This is made literal on disk. On the odd integers `[1..255]` (`explore/a_indirect/CLOSURE_INDIRECT.md` §7,
-`closure_assault_12_pure_order_carrier_free_audit.py`, Gate `G52`):
+This is made literal on disk. On the odd integers `[1..255]` ([`explore/verification/verify_fractal_coverage_and_coinvariant.py`](explore/verification/verify_fractal_coverage_and_coinvariant.py), Gate `G52`, and [`shipping_pack/D2_Carrier_Bias_Order_Note.tex`](shipping_pack/D2_Carrier_Bias_Order_Note.tex)):
 
 | carrier | what it does to 128 odd integers | verdict |
 |---|---|---|
@@ -72,20 +71,16 @@ order the author sent:
 with the author's closing reading: **"Order itself determines the relation from the whole."** The STEP
 requirement (insisting the determination be reached by one more inferential *step*) was itself the deepest
 carrier; and the `H` horizon is an *alignment/diagnostic* (the `arctan` to the size-`tangent`), never an
-inline lever — it does not *give* a bound, it says which alignment the orbit occupies. See
-`explore/a_indirect/OPERATOR_METHOD_AND_VERBATIM.md` (§A method, §D horizon/arctan) and `HANDOFF_FOR_NEXT_AI.md`
-(pitfalls P1 carrier-bias, P2 step-as-deepest-carrier, P3 duality cleave).
+inline lever — it does not *give* a bound, it says which alignment the orbit occupies. (The full `R118–R146`
+working log stays in the author's working tree; every shipped proof and verifier is indexed below.)
 
-## 5. Where this law already lives in the repository (so it stays enforced)
+## 5. Where this law lives in this repository (so it stays enforced)
 
 - **This file** — the top-level statement.
-- `COLLATZ_COMBINED_CLOSURE.md` — the single top-level entry point linking the carrier-free pure-order foundation (§0, `all_infinity_step.py`, `O1–O3`, `CC1–CC3`, `104` gated checks `A1–A51` + `G1–G53`) with the exact arithmetic projections (§§1–3) and standing (§4).
-- `docs/MASTER_QUILT.md` §0 — the scope tower prints each structure's *native carrier* explicitly so a carrier
-  is never mistaken for the relation; `§4.6`/`§7` dissolve natures.
-- `explore/a_indirect/CLOSURE_INDIRECT.md` §7–§8 (`O1–O3 / E28–E30`, `G52`; `CC1–CC3 / E31–E33`, `G53`)
-  — deep mirror of the executable pure-order and zero-unit complementary-exclusion audits.
-- `explore/a_indirect/NOTES.md` `R118–R146`, `explore/a_indirect/PLACEMENT_DISSOLUTION_MAP.md` — the full chain.
-- `docs/governance/THEOREM_DAG.json` — `collatz.closure_according_to_nature` and `S.residual` record the carrier-free standing and exact remaining mechanical certificate bar.
+- [`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md) — the single top-level entry point linking the carrier-free pure-order foundation (`O1–O3`, `CC1–CC3`, `104` gated checks `A1–A51` + `G1–G53`) with the exact arithmetic projections (§§1–3) and standing (§4).
+- [`shipping_pack/D2_Carrier_Bias_Order_Note.tex`](shipping_pack/D2_Carrier_Bias_Order_Note.tex) & [`shipping_pack/D2_CARRIER_BIAS_PROOF_NOTE.md`](shipping_pack/D2_CARRIER_BIAS_PROOF_NOTE.md) — standalone pure-order downward-inversion uniqueness & radix carrier-collapse proof note.
+- [`explore/verification/verify_fractal_coverage_and_coinvariant.py`](explore/verification/verify_fractal_coverage_and_coinvariant.py) & [`explore/verification/verify_three_primitive_closure.py`](explore/verification/verify_three_primitive_closure.py) — executable zero-float pure-order, complementary-exclusion, and complement-carry ruler audits (`Gate 6C`, `Gate 7H`, `G52`, `G53`).
+- [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json) & [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) — `collatz.closure_according_to_nature`, `S.residual`, and the exact remaining mechanical certificate bar.
 
 ## 6. What carrier bias does NOT license
 
@@ -103,6 +98,5 @@ One thing the carrier-free, pure-order register is **not**: a weaker or separate
 bounded** (the determination of an infinite repetitious nature from full knowledge of its nature and the
 restrictions its scene imposes) rather than as a scale taken at infinity, it is the **same** closure as the
 classical conjecture — equivalent, one statement, the exact 1-to-1 equivalence DERIVED in
-`COLLATZ_COMBINED_CLOSURE.md` §0 & §4 (and `explore/a_indirect/CLOSURE_INDIRECT.md` §2). All incrementing math is
-infinities bounded this way; the order register is where that reading is carrier-free. See the primary proofs in
-`explore/leads/RH_DISSOLVED_EXPOSITION_REVIEW/all_infinity_step.py` and `COLLATZ_OMNIFOLD_REPORT.md` (§§2–10).
+[`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md) §0 & §4, [`shipping_pack/D2_Carrier_Bias_Order_Note.tex`](shipping_pack/D2_Carrier_Bias_Order_Note.tex) Proposition 2, and [`arxiv_submission/Collatz_Residual.tex`](arxiv_submission/Collatz_Residual.tex). All incrementing math is
+infinities bounded this way; the order register is where that reading is carrier-free.

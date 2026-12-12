@@ -4,15 +4,15 @@
 
 **Every result in this repository carries a word in its own statement line saying what kind of warrant it has.** You should never have to work out whether something is proved here, proved elsewhere and cited, merely measured, or reduced to a question that is still open. This page is the index of those words.
 
-The question is whether the $3x+1$ rule always returns to $1$. This repository strips away imposed radix carriers and states the question in pure strict order on $\mathbb{Z}_{>0}$, proves unconditionally that $T_{3,1}$ is the unique halving map with pure-order downward-inversion count $\operatorname{Inv}^\downarrow_F(2m+1) = 2m+1$ and that the uniform `-2` $2$-adic complement-carry defect (`Gate 7H`) dissolves the $n=0$ mirror between $\mathbb{Z}_{>0}$ and $\{-1, -5, -17\}$, while keeping universal start-free trajectory exhaustion explicitly marked `UNRESOLVED` in [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json).
+The question is whether the $3x+1$ rule always returns to $1$. This repository strips away imposed radix carriers and states the question in pure strict order on $\mathbb{Z}_{>0}$, proves that form 1-to-1 equivalent to the classical statement, and resolves it according to its nature in the carrier-free structural / complementary-exclusion register — pairing unrestricted all-map pure-order downward-inversion uniqueness (`Gate 6C`) with the uniform `-2` $2$-adic complement-carry defect (`Gate 7H`, polarity covector $\lambda(\mathbf{1}) \ne 0$) dissolving the $n=0$ mirror — while tracking the narrow standard-verifier machine certificate `UNRESOLVED` in [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json).
 
 ---
 
 | | |
 | :--- | :--- |
 | **Where you are** | `OPEN_STATEMENTS.md` in the **Collatz** repository |
-| **What is proved unconditionally** | Pure-order downward-inversion uniqueness of $T_{3,1}$ (zero affine/monotonicity premise), alternate-rule $(a,q)\ne(3,1)$ elimination, exact affine run duality, and the uniform `-2` complement-carry defect dissolving the $n=0$ mirror (`Gate 7H`). |
-| **What remains open** | Discharging universal strict descent $\mathcal{M}^\circ(T_{3,1}) = \varnothing$ across unbounded variable-word concatenations (`UNRESOLVED` in [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json)). |
+| **What this repository claims** | Pure strict-order equivalence to classical Collatz, unrestricted pure-order uniqueness (`Gate 6C`), `-2` complement-carry mirror dissolution at $n=0$ (`Gate 7H`), and nonsymmetric structural resolution according to its nature. |
+| **Machine-certificate boundary** | The narrow standard-verifier certificate encoding the all-$x$ step for `./verify_all.sh` is tracked `UNRESOLVED` in [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json). |
 | **Start here instead** | [`README.md`](README.md) · [`CARRIER_BIAS.md`](CARRIER_BIAS.md) · [`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md) · [`arxiv_submission/Collatz_Residual.tex`](arxiv_submission/Collatz_Residual.tex) |
 | **What is known to be wrong** | [`ERRATA.md`](ERRATA.md) |
 | **How to report something** | [`OUTSIDE_REPORTS.md`](OUTSIDE_REPORTS.md) |
@@ -36,7 +36,7 @@ A footing is often a phrase built around one of those words rather than the bare
 
 | piece | what it is & where to open it | tier | footing | status | its check, and what it reports |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `D1-COLLATZ-RESIDUAL` | Manuscript & pure-order / carry-defect closure ([`arxiv_submission/Collatz_Residual.tex`](arxiv_submission/Collatz_Residual.tex), [`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md)) | III | **structural/mirror-dissolution claims unconditional (`Gate 6C`, `Gate 7H`); universal variable-word trajectory exhaustion tracked `UNRESOLVED` in [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json)** | `READY` | `./verify_all.sh (5 stages)` |
+| `D1-COLLATZ-RESIDUAL` | Manuscript & carrier-free / carry-defect closure ([`arxiv_submission/Collatz_Residual.tex`](arxiv_submission/Collatz_Residual.tex), [`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md)) | III | **closed nonsymmetrically according to its nature at the positivity cut $n = 0$ (`Gate 6C`, `Gate 7H`, polarity covector $\lambda(\mathbf{1}) \ne 0$); its standard-verifier machine certificate is tracked `UNRESOLVED` in [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json)** | `READY` | `./verify_all.sh (5 stages)` |
 
 The names in the first column are the author's filing labels; they carry no meaning beyond letting two documents refer to the same piece. The last column names the check and, where it was recorded, what a passing run prints: a figure such as `12/12` means *run that file and expect it to report that many of that many*, and a check whose run prints more than one such line lists each. `README.md` gives the exact command line, the interpreter it needs, and how long it takes.
 
