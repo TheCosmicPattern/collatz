@@ -55,12 +55,12 @@ The gate must be **green before** a change is proposed and green after it.
 3. **One meaning per symbol.** Symbols in the manuscript are deliberately
    detangled so each single letter carries one meaning. Keep it that way.
 4. **Type every claim.** A new statement goes into
-   `docs/MASTER_QUILT.md` with its type tag and into
+   `arxiv_submission/Collatz_Residual.tex` with its type tag and into
    `docs/governance/THEOREM_DAG.json` with its dependencies. The gate checks
-   that the three agree.
+   that the manuscript and DAG agree.
 5. **The manuscript is the master.** `arxiv_submission/Collatz_Residual.tex` is
-   edited directly. `manuscript/Collatz_Residual.pdf` is a frozen render and is
-   not a source.
+   edited directly. `manuscript/Collatz_Residual.html` is a frozen v26b render
+   and is not a source.
 6. **Everything found is preserved.** `explore/` takes any directory, any name,
    with no bounds. Nothing there is judged; a result is judged only when it
    leaves through a shipped verifier.
