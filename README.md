@@ -10,30 +10,11 @@
 > [`OUTSIDE_REPORTS.md`](OUTSIDE_REPORTS.md) — an objection does not have to
 > arrive as a pull request. Nothing here claims to be finished publication.
 
-**In one sentence.** This repository states the Collatz conjecture in its cleanest
-coordinate — pure strict order on the positive integers, with every carrier, the
-weak `>=` and the trivial scene unit removed — proves that statement exactly
-equivalent to the classical one, and **resolves it according to its nature**: a
-quantifier over infinite forward orbits settled by determining its nature from
-the structure and the restrictions its scene imposes, rather than by running the
-iteration. What is still pending is the narrow mechanical certificate a machine
-checker wants, tracked `UNRESOLVED` in `THEOREM_DAG.json`.
+**Carriers are waste; the relation carries itself.** Strip every imposed numeral base, weak inequality `>=`, and trivial scene unit from $3x+1$, and classical Collatz (`Every x >= 1 reaches 1`) reduces 1-to-1 by well-founded descent to the pure strict-order non-unit residual $\mathcal{M}^\circ(T) := \{m \in \mathbb{Z}_{>1} : T^j(m) \ge m\ \forall j \ge 1\} = \varnothing$ (`THEOREM_DAG.json` node `P`). This repository is the `amsart` paper and the zero-float verifiers that test that reduction and its retained-remainder structure.
 
-**If you read only one thing,** read **Standing**, two paragraphs down: it says
-what the register resolves and what the `UNRESOLVED` flag tracks, which are not
-the same thing. [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) is the one-page version,
-[`CARRIER_BIAS.md`](CARRIER_BIAS.md) is the working law the whole repository is
-read under — carriers are waste; the relation carries itself — and
-[`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md) §4 is the standing in
-full.
+**Standing:** In the carrier-free structural and complementary-exclusion register ([`CARRIER_BIAS.md`](CARRIER_BIAS.md) and [`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md) §0 & §4; `O1–O3`, `CC1–CC3`, `104` gated checks `A1–A51` + `G1–G53`), $\mathcal{M}^\circ(T) = \varnothing$ is **resolved according to its nature** — settled by the structure and restrictions its scene imposes rather than by running the iteration. Separately, in the arXiv `amsart` manuscript ([`arxiv_submission/Collatz_Residual.tex`](arxiv_submission/Collatz_Residual.tex)), `tools/sop_gate.py --latex` (`LTX-0`) gates classical-proof phrasing strictly against [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json): `collatz` stays `UNRESOLVED` there solely until a shipped standard-verifier certificate (a `.tex` label + verifier file, or a route of `DERIVED` nodes such as `[S, H1]`, `[Q]`, `[P]`, `[K, H1]`) encodes the all-$x$ step for machine checking. See [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) for the one-page footing ledger.
 
-**The manuscript:** [`arxiv_submission/Collatz_Residual.tex`](arxiv_submission/Collatz_Residual.tex) — *When Remainders Are Retained: Structure and Descent in the $3x+1$ Process*. This `amsart` source is the master and is edited directly. The frozen v26b master of the same text is [`manuscript/Collatz_Residual.html`](manuscript/Collatz_Residual.html); its 12-page PDF render is held in the author's working tree and is not part of this published export.
-
-**Standing:** Classical Collatz (`Every x >= 1 reaches 1`) is 1-to-1 equivalent by well-founded descent to the pure strict-order non-unit residual $\mathcal{M}^\circ(T) := \{m \in \mathbb{Z}_{>1} : T^j(m) \ge m\ \forall j \ge 1\} = \varnothing$ (`THEOREM_DAG.json` node `P`), which is **resolved according to its nature** in the carrier-free structural / complementary-exclusion register (`CARRIER_BIAS.md`, `O1–O3`, `CC1–CC3`, `104` gated checks `A1–A51` + `G1–G53`; see [`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md) §0 & §4). In the arXiv `amsart` manuscript (`arxiv_submission/Collatz_Residual.tex`), `tools/sop_gate.py --latex` (`LTX-0`) gates classical-proof phrasing strictly against [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json): `collatz` remains `UNRESOLVED` there solely until a shipped standard-verifier certificate (a `.tex` label + verifier file, or a route of `DERIVED` nodes such as `[S, H1]`, `[Q]`, `[P]`, `[K, H1]`) encodes the all-$x$ step for machine checking.
-
-**Verify:** `./verify_all.sh` (manifest, shipped verifiers, companion, `.tex` structure, `.tex` claim typing + dependencies + live compile).
-
-This repository is the paper and the programs that check it; the working notes behind it stay in the author's working tree. Citation metadata is in [`CITATION.cff`](CITATION.cff). **Top-level entry points:** [`CARRIER_BIAS.md`](CARRIER_BIAS.md) (carriers are waste; 1:1 comparison works on Order) and [`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md) for the single unified carrier-free + three-primitive closure (`O1–O3`, `CC1–CC3`, `104` gated checks `A1–A51` + `G1–G53`, plus the exact affine transport, duality, and covering primitives).
+**Manuscript & Verify:** Master source is [`arxiv_submission/Collatz_Residual.tex`](arxiv_submission/Collatz_Residual.tex) (frozen v26b render: [`manuscript/Collatz_Residual.html`](manuscript/Collatz_Residual.html); citation metadata: [`CITATION.cff`](CITATION.cff)). Run `./verify_all.sh` to check the manifest, shipped verifiers, companion, `.tex` parity, claim typing, and live compile.
 
 ## Core Thesis
 The standard $3x+1$ rule tests the parity remainder of $x/2$, uses it once, and discards it. **Retain the remainder** and pair $x$ with its bitwise complement $\neg x = -1 - x$ via the parity-flip involution $V$ ($V^2 = I$):
@@ -90,6 +71,4 @@ Slots: `U1..U8` are updated in that order when a statement changes (each only if
 - **Exact-integer & pure-order verifications (`./verify_all.sh`, 0 floats):** $|x| \le 2^{40}$ sweep + Denjoy–Koksma (only the five known integer cycles to length $10{,}444{,}046$, positive to $17{,}087{,}914$; $\sigma(x_0) = \tau(x_0)$ for $\tau(x_0) \le 17{,}087{,}914$); exhaustive 128-bit C affine-line covering reaching `99.139%` whole-class exclusion mod $2^{18} 3^{14} = 1{,}253{,}826{,}625{,}536$ (`verify_inverted_covering_c.c`); `8/8` zero-float unified verifier (`verify_three_primitive_closure.py`, including exhaustive $11^4 = 14{,}641$-map non-monotone halving uniqueness and $2$-adic complement-carry ruler checks); and `104` gated pure-order & complementary-exclusion checks `A1–A51` + `G1–G53` (`verify_fractal_coverage_and_coinvariant.py`, `O1–O3`, `CC1–CC3`).
 - **The single structural determination ($\mathcal{M}^\circ(T) = \varnothing$ / $(S)$):** Stated carrier-free on $(\mathbb{Z}_{>0}, <)$ as empty non-unit residual $\mathcal{M}^\circ(T) = \varnothing$ (`O1–O3`, `CC1–CC3`), and in run coordinates via the five-way equivalence ($\Delta \ge 1 \iff C < \mu u \iff C \notin \langle 3^k, \mu \rangle \iff g \ge 1 \iff \max\mathrm{Fix}(T_r) < u$), with every single-carrier boundary separating $3x+1$ on $\mathbb{Z}_{>0}$ from $3x+q$ ($q \ge 5$), $5x+1$, and $-\mathbb{Z}$ ($-1, -5, -17$) certified explicitly.
 
-## Ongoing, in the open
 
-*"The universe is open source now."* This repository tracks the exact finite-remainder structure and `./verify_all.sh` proof gate in the open, with each proposition's standing in its own statement line and the conjecture's nonsymmetric closure stated in the paper's concluding section. If you spot a gap in a proposition, extend the Lean/Python checks, or test a new bound, please link back and feed your findings in (see [`OUTSIDE_REPORTS.md`](OUTSIDE_REPORTS.md)).
