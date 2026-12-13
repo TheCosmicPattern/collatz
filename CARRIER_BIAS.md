@@ -55,14 +55,13 @@ then verify the carrier was only a lens, never load-bearing. The determination l
 vanishes when the carrier is removed, it was the carrier's artifact and was never a determination.
 
 **Corollary (never a single reader).** Not only never *one* reader — never privilege a *carrier* at all. All
-readers are co-present and mutually restricting; a carrier that must be chosen before the others can speak is
-already a bias.
+readings arise from and mutually restrict one another within the same whole; a carrier that must be chosen
+before the others can speak is already a bias.
 
 ## 4. The dissolution chain that produced this law (so it is not re-walked)
 
-The `R118–R130` arc of `explore/a_indirect/NOTES.md` was one repeated instance of this failure: each time a
-terminus was reached, a carrier was grabbed to "finish," and each had to be dissolved again, in this exact
-order the author sent:
+During development (the `R118–R130` working log, kept in the author's working tree), each time a terminus was
+reached, a carrier was grabbed to "finish," and each had to be dissolved again, in this exact order:
 
 > `tower → gcd → range → arc → orbit → coset → subgroup → group → log → exponent → base relativity → mod →
 > mod again → cycle / pinch / linearity → "connecting member" / twin / involution → log → mod → duality →
@@ -71,8 +70,8 @@ order the author sent:
 with the author's closing reading: **"Order itself determines the relation from the whole."** The STEP
 requirement (insisting the determination be reached by one more inferential *step*) was itself the deepest
 carrier; and the `H` horizon is an *alignment/diagnostic* (the `arctan` to the size-`tangent`), never an
-inline lever — it does not *give* a bound, it says which alignment the orbit occupies. (The full `R118–R146`
-working log stays in the author's working tree; every shipped proof and verifier is indexed below.)
+inline lever — it does not *give* a bound, it says which alignment the orbit occupies. Every shipped proof and
+verifier is indexed below.
 
 ## 5. Where this law lives in this repository (so it stays enforced)
 
