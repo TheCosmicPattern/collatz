@@ -4,13 +4,20 @@
 
 This paper proves that two statements together give the Collatz conjecture —
 **(S)**, descent at every first crossing, and **H1**, that every start has a
-first crossing — and closes them nonsymmetrically: no reading invariant under
-$x \mapsto -x$ can close the boundary field on the positive integers, and the
-polarity covector at the positivity cut $n = 0$ does (the concluding section of
+first crossing (1-to-1 equivalent in pure order to
+$\mathcal{M}^\circ(T) = \varnothing$, $\mathcal{Q}_0(T) = \{[1]\}$, and seam
+monotonicity $[y] \sqsubseteq [R(y)]$) — and closes the boundary field
+nonsymmetrically in the co-closed scene: no reading invariant under
+$x \mapsto -x$ can close the boundary field on the positive integers, whereas
+the well-founded scene floor $u = 1$, unrestricted all-map pure-order
+uniqueness of $T_{3,1}$, and the uniform $-2$ odd-step complement-carry defect
+across $n = 0$ do (the concluding section of
 `arxiv_submission/Collatz_Residual.tex`). Both stay `UNRESOLVED` under `open` in
-[`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json) until that
-step ships as a standard-verifier certificate, and the release gate **fails** if
-the manuscript claims more than that file types as `DERIVED`.
+[`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json) until
+standalone first-order seam monotonicity $[y] \sqsubseteq [R(y)]$ (downstream
+shadow $b_{6k+4} \le 0$) ships as a standard-verifier certificate, and the
+release gate **fails** if the manuscript claims more than that file types as
+`DERIVED`.
 
 Any route to the classical statement counts. A proof need not pass through (S)
 or H1; it adds its own statements and a route, to that same file.
@@ -23,10 +30,10 @@ or H1; it adds its own statements and a route, to that same file.
    wants found, and it will be recorded with your attribution.
 2. **A cited number that does not reproduce** from
    `manuscript/collatz_companion.py`.
-3. **Prose that claims more than the file types as `DERIVED`.** What is proved
-   at every length, what is closed nonsymmetrically, and what the certificate
-   still has to encode are three different things, and any sentence that blurs
-   them is a bug.
+3. **Prose that claims more than `THEOREM_DAG.json` types as `DERIVED`.** What
+   is proved at every length, what is closed nonsymmetrically in the co-closed
+   scene, and what the standalone standard-verifier certificate still has to
+   encode are distinct registers, and any sentence that blurs them is a bug.
 4. **A counterexample** to a stated identity, bound, barrier or exclusion —
    including against `3x+q` and the negative integers, where the paper's four
    sharp barriers live.

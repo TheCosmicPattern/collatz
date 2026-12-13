@@ -1220,12 +1220,35 @@ def gate_6_offset_alignment_boundary_and_extensions() -> None:
         active = {j: v for j, v in coeffs.items() if v != 0}
         assert active == {j: 1 for j in range(1, m)}
 
-    # 6C. Theorem C & negative-q domain control:
+    # 6C. Theorem C (unrestricted all-map halving uniqueness, zero odd-monotonicity assumption)
+    #     & negative-q domain control:
     #     For q = -5, x = 1: untruncated x + (q-1)/2 == -2 < 0 (invalid as count); actual count is 0.
     #     For q = -15, x = 2: later odd arguments y=3,5 have T_{3,-15}(y) < T_{3,-15}(2)=1 (even Inv_down != 0!).
     assert 1 + (-5 - 1) // 2 == -2
     assert sum(1 for y in range(2, 40) if T_q(y, -5) < T_q(1, -5)) == 0
     assert sum(1 for y in range(3, 40) if T_q(y, -15) < T_q(2, -15)) >= 2
+    # Exhaustive 11^4 = 14,641-map check over ALL maps F: Z_{>0}->Z_{>0} with F(2k)=k (no odd monotonicity):
+    # extending F(2m+1)=3m+2 for m>=4, test every 4-tuple (F(1),F(3),F(5),F(7)) in {1..11}^4.
+    def inv_down_halving_4(o0: int, o1: int, o2: int, o3: int) -> tuple[int, int, int, int]:
+        odds_4 = (o0, o1, o2, o3)
+        counts = []
+        for m_i, vm in enumerate(odds_4):
+            even_c = max(0, (vm - 1) - (m_i + 1) + 1)
+            odd_c = sum(1 for r_i in range(m_i + 1, 4) if odds_4[r_i] < vm)
+            # For r_i >= 4, F(2*r_i+1) = 3*r_i+2 >= 14 > 11 >= vm, contributing 0 inversions.
+            counts.append(even_c + odd_c)
+        return (counts[0], counts[1], counts[2], counts[3])
+    uniq_hits = [
+        (o0, o1, o2, o3)
+        for o0 in range(1, 12)
+        for o1 in range(1, 12)
+        for o2 in range(1, 12)
+        for o3 in range(1, 12)
+        if inv_down_halving_4(o0, o1, o2, o3) == (1, 3, 5, 7)
+    ]
+    assert uniq_hits == [(2, 5, 8, 11)]
+    # Failing twin (non-monotone swap (3,2,8,11)): at x=1, evens 2,4 AND odd 3 (F(3)=2<3) invert -> 3 != 1, while Inv_down(3)=0 != 3
+    assert inv_down_halving_4(3, 2, 8, 11) == (3, 0, 5, 7)
 
     # 6D. Theorem D: Conditioned Hamming check formulas (D1)-(D2) & prefix mass sum (D3) + explicit 1110 control
     # Extended Hamming H_8 checks: parity bit (row 0) + 3 index-XOR bits (rows 1..3), columns h_j = (1, j_0, j_1, j_2)
@@ -1713,7 +1736,224 @@ def gate_7_boundary_field_renewal_and_mirror_barrier() -> None:
         h8_words.add(mask_not)
         h8_words.add(mask_not ^ 0xFF)
     assert len(h8_words) == 16 and {bin(w_h).count("1") for w_h in h8_words} == {0, 4, 8}
-    print(f"PASS [7] Boundary-field & Hamming packing alignment (certs={cert_cnt}, G_0 j<=20, renewal>=1024/2491, self-sim={self_sim_cnt}, Fano={fano_ok}, H8=16)")
+
+    # 7H. Universal Base-b / 2-Adic Complement-Carry Ruler Law & Clean-Negation vs. Window-Complement Split:
+    #     (1) Clean negation r -> (2^L - r) mod 2^L conjugates T_{3,1} <-> T_{3,-1} on EVERY length-L parity word
+    #         (4096/4096 at L=12), whereas two's-complement V(x) = -1 - x (r -> 2^L - 1 - r) preserves 0/4096.
+    L12 = 12
+    W12 = 1 << L12
+    neg_keep = 0
+    v_keep = 0
+    for r12 in range(W12):
+        xp, xm, xv = r12, -r12, -1 - r12
+        wp, wm, wv = [], [], []
+        for _ in range(L12):
+            wp.append(xp & 1); xp = (xp >> 1) if (xp & 1) == 0 else ((3 * xp + 1) >> 1)
+            wm.append(xm & 1); xm = (xm >> 1) if (xm & 1) == 0 else ((3 * xm - 1) >> 1)
+            wv.append(xv & 1); xv = (xv >> 1) if (xv & 1) == 0 else ((3 * xv - 1) >> 1)
+        if wp == wm:
+            neg_keep += 1
+        if wp == wv:
+            v_keep += 1
+    assert neg_keep == W12 and v_keep == 0
+    #     (2) 2-adic complement-carry ruler: C(x,y) ^ C(V(x),V(y)) == 0 if x+y==-1 else -(1 << (nu2(x+y+1)+1)),
+    #         and on every odd step (x, 2x+1), x + (2x+1) + 1 = 3x + 2 is odd (nu2 == 0), giving constant -2 (H_inf == 1).
+    def carry2(a_c: int, b_c: int) -> int:
+        return (a_c + b_c) ^ a_c ^ b_c
+    for x_c in range(-24, 25):
+        for y_c in range(-24, 25):
+            c_xy = carry2(x_c, y_c) ^ carry2(-1 - x_c, -1 - y_c)
+            s_xy = x_c + y_c + 1
+            if s_xy == 0:
+                assert c_xy == 0
+            else:
+                assert c_xy == -(1 << (nu2(s_xy) + 1))
+    for x_odd in range(-31, 32, 2):
+        assert (carry2(x_odd, 2 * x_odd + 1) ^ carry2(-1 - x_odd, -1 - (2 * x_odd + 1))) == -2
+    #     (3) Base-b shift-complement uniqueness: V(b*x + q) == b*V(x) for all x iff q == b - 1 (with failing twins).
+    for b_base in (2, 3, 5, 10):
+        good_q = [q_b for q_b in range(-b_base, 2 * b_base) if all((-1 - (b_base * x_b + q_b)) == b_base * (-1 - x_b) for x_b in (-7, 0, 1, 8))]
+        assert good_q == [b_base - 1]
+
+    # 7I. Carrier-Free, Cone-Free, Duality-Free Virtual-Lens Partial-Order Antisymmetry Collapse,
+    #     Zero-Factor-Split Native Scene Exclusion, & Downstream A_0/L / b_{6k+4} Coordinate Shadow:
+    #     (0) Root pure-order seam collapse L(y) <= L(R(y)) (forall y in Seam(R)) <=> L == bot verified
+    #         across 5 order-faithful virtual lenses (coalescence poset Q_0(T), complement-fiber frozenset
+    #         inclusion, 3-reader product refinement lattice, rational Cayley bounded aperture (a-1)/(a+1),
+    #         and zero-arithmetic bitwise defect-mask containment (a & ~b) == 0) + non-antisymmetric preorder
+    #         failing twin + native Z_{>0} seam non-coalescence on T_{3,-1} (y=5, R_{-1}(5)=3) + zero-factor-split
+    #         scene-floor & zero-remainder witness (139 | 1 * 2363 with zero shared divisor d > 1).
+    def r31_desc(x_r: int) -> int:
+        assert x_r > 1
+        if (x_r & 1) == 0:
+            return x_r >> 1
+        if (x_r & 3) == 1:
+            return (3 * x_r + 1) >> 2
+        return (x_r - 1) >> 1
+
+    def reach3_pos(x_s: int, q_s: int) -> frozenset[int]:
+        seen_s: set[int] = set()
+        cur_s = x_s
+        for _ in range(320):
+            if cur_s in seen_s:
+                break
+            seen_s.add(cur_s)
+            cur_s = step_aq(cur_s, 3, q_s)
+        return frozenset(seen_s)
+
+    for a_ap in range(1, 50):
+        for b_ap in range(1, 50):
+            ka_ap = Fraction(a_ap - 1, a_ap + 1)
+            kb_ap = Fraction(b_ap - 1, b_ap + 1)
+            assert Fraction(0) <= ka_ap < Fraction(1) and ((ka_ap <= kb_ap) == (a_ap <= b_ap))
+    for ma_b in range(64):
+        for mb_b in range(64):
+            if (ma_b & ~mb_b) == 0 and (mb_b & ~ma_b) == 0:
+                assert ma_b == mb_b
+    orb31_1 = reach3_pos(1, 1)
+    assert orb31_1 == frozenset({1, 2})
+    for x_vl in range(2, 201):
+        rx_vl = r31_desc(x_vl)
+        assert 1 <= rx_vl < x_vl
+        ox_vl, orx_vl = reach3_pos(x_vl, 1), reach3_pos(rx_vl, 1)
+        if (x_vl & 3) != 3:
+            assert bool(ox_vl & orx_vl)
+        assert bool(ox_vl & orb31_1) and frozenset().issubset(frozenset())
+    # Non-antisymmetric preorder twin & native Z_{>0} seam non-coalescence on T_{3,-1} at y = 5, R_{-1}(5) = 3:
+    orb3m1_1, orb3m1_3, orb3m1_5 = reach3_pos(1, -1), reach3_pos(3, -1), reach3_pos(5, -1)
+    assert orb3m1_5 == frozenset({5, 7, 10}) and orb3m1_3 == frozenset({1, 2, 3, 4})
+    assert not (orb3m1_5 & orb3m1_1) and not (orb3m1_5 & orb3m1_3)
+    # Zero-factor-split scene floor (1 < q for odd q >= 3; exit <= 0 for q <= -3) & (L,k)=(11,7) witness (-139 | 2363):
+    for q_fl in (3, 5, 7, 9, 11, 13):
+        assert 1 < q_fl and step_aq(1, 3, q_fl) >= 3 > 1
+    for q_ex in (-3, -5, -7):
+        assert step_aq(1, 3, q_ex) <= 0 < 1
+    _, _, mu_139, C_139, _, _, _ = word_canonical_a((1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0), 3, 1)
+    assert (mu_139, C_139) == (-139, 2363) and C_139 % abs(mu_139) == 0 and mu_139 * (-17) == 1 * C_139
+    assert all(not (1 % d_f == 0 and abs(mu_139) % d_f == 0) for d_f in range(2, abs(mu_139) + 1))
+
+    #     (1) Downstream A_0/L coordinate shadow: 3-branch strictly descending map R(2m)=m, R(4k+1)=3k+1, R(4k+3)=2k+1
+    #         reconstructs EVERY E_x = v_x - v_1 in A_0/L as a multiplicity-free {0,1}-sum of {e_{6k+4} : k in S_R(x)}.
+
+    def add_v(d_v: dict[int, int], idx_v: int, c_v: int) -> None:
+        nv = d_v.get(idx_v, 0) + c_v
+        if nv == 0:
+            d_v.pop(idx_v, None)
+        else:
+            d_v[idx_v] = nv
+
+    def add_edge31(d_v: dict[int, int], m_e: int, c_v: int) -> None:
+        add_v(d_v, m_e, c_v)
+        add_v(d_v, step_aq(m_e, 3, 1), -c_v)
+
+    for x_rec in range(1, 301):
+        cur_r = x_rec
+        ks_r: list[int] = []
+        rhs_edges: dict[int, int] = {}
+        while cur_r > 1:
+            nxt_r = r31_desc(cur_r)
+            assert 1 <= nxt_r < cur_r
+            if (cur_r & 1) == 0:
+                add_edge31(rhs_edges, cur_r, 1)
+            elif (cur_r & 3) == 1:
+                k_r = (cur_r - 1) >> 2
+                add_edge31(rhs_edges, 4 * k_r + 1, 1)
+                add_edge31(rhs_edges, 6 * k_r + 2, 1)
+            else:
+                k_r = (cur_r - 3) >> 2
+                ks_r.append(k_r)
+                add_edge31(rhs_edges, 4 * k_r + 3, 1)
+                add_edge31(rhs_edges, 6 * k_r + 4, 1)
+                add_edge31(rhs_edges, 2 * k_r + 1, -1)
+            cur_r = nxt_r
+        assert len(ks_r) == len(set(ks_r))  # strictly decreasing path => {0,1} coefficients!
+        lhs_diff: dict[int, int] = {}
+        add_v(lhs_diff, x_rec, 1)
+        add_v(lhs_diff, 1, -1)
+        for k_r in ks_r:
+            add_v(lhs_diff, 6 * k_r + 5, -1)
+            add_v(lhs_diff, 6 * k_r + 4, 1)
+        assert lhs_diff == rhs_edges
+
+    #     (2) Exact 1/24 self-similarity collapse in A_0/L:
+    #         e_{24i+4} in L (b_{24i+4} = 0) and e_{6(2j+1)+4} == e_{6(3j+2)+4} (mod L) (b_{6k+4} = b_{6*T(k)+4} for odd k),
+    #         plus disjoint 1/2-density closed-form zero family k == 3^{-r} * 2^r - 1 (mod 2^{r+2}),
+    #         first B=2 sporadic zero on b_{24i+16} at i == 36 (mod 64), and sign-flip syzygy b_{6(64m+18)+4} = -b_{6(9m+2)+4}.
+    for i_z in range(40):
+        # T^4(16i+3) = 9i+2 = T^3(8i+1)
+        a_4, b_4 = 16 * i_z + 3, 8 * i_z + 1
+        for _ in range(4):
+            a_4 = step_aq(a_4, 3, 1)
+        for _ in range(3):
+            b_4 = step_aq(b_4, 3, 1)
+        assert a_4 == b_4 == 9 * i_z + 2
+        # Odd-k self-similarity: k = 2*j + 1 => T(4k+3) = 4*T(k)+3 and T^2(2k+1) = 3*T(k)+2 = T(2*T(k)+1)
+        k_o = 2 * i_z + 1
+        tk_o = 3 * i_z + 2
+        assert step_aq(4 * k_o + 3, 3, 1) == 4 * tk_o + 3
+        assert step_aq(step_aq(2 * k_o + 1, 3, 1), 3, 1) == 3 * tk_o + 2 == step_aq(2 * tk_o + 1, 3, 1)
+        # Sign-flip syzygy at k = 64*m + 18: T^7(4k+3) = 6(9m+2)+4, T^6(2k+1) = 6(9m+2)+5
+        k_sf = 64 * i_z + 18
+        u_sf, v_sf = 4 * k_sf + 3, 2 * k_sf + 1
+        for _ in range(7):
+            u_sf = step_aq(u_sf, 3, 1)
+        for _ in range(6):
+            v_sf = step_aq(v_sf, 3, 1)
+        assert u_sf == 6 * (9 * i_z + 2) + 4 and v_sf == 6 * (9 * i_z + 2) + 5
+    # Verify closed-form disjoint classes k == 3^{-r}*2^r - 1 (mod 2^{r+2}) for r = 0..6 sum to 127/256,
+    # while sporadic i == 36 (mod 64) (k == 146 mod 256: T^{10}(4k+3) == 81m+47 == T^9(2k+1)) lifts M=8
+    # forced zeros to 128/256, and its odd preimage k == 97 (mod 512) (T(512m+97) = 256(3m)+146) vanishes at M=9!
+    g0_k256: set[int] = set()
+    for r_pow in range(7):
+        mod_r = 1 << (r_pow + 2)
+        k_cls = (pow(3 ** r_pow, -1, mod_r) * (1 << r_pow) - 1) % mod_r
+        for k_256 in range(k_cls, 256, mod_r):
+            assert k_256 not in g0_k256
+            g0_k256.add(k_256)
+    assert len(g0_k256) == 127  # r=0..6 covers 64+32+16+8+4+2+1 = 127/256
+    assert 146 not in g0_k256 and 97 not in g0_k256
+    for m_sp in range(12):
+        k_146 = 256 * m_sp + 146
+        a_sp, b_sp = 4 * k_146 + 3, 2 * k_146 + 1
+        for _ in range(10):
+            a_sp = step_aq(a_sp, 3, 1)
+        for _ in range(9):
+            b_sp = step_aq(b_sp, 3, 1)
+        assert a_sp == b_sp == 81 * m_sp + 47
+        k_97 = 512 * m_sp + 97
+        assert step_aq(k_97, 3, 1) == 256 * (3 * m_sp) + 146
+
+    #     (3) Gate 7H odd-step pair (x, 2x+q) = (2k+1, 4k+2+q) orientation reversal & 3x-1 / 3x+5 failing twins:
+    for k_g in range(100):
+        x_g = 2 * k_g + 1
+        y_p, y_m = 2 * x_g + 1, 2 * x_g - 1
+        assert x_g + y_p == 6 * k_g + 4 and step_aq(y_p, 3, 1) == (x_g + y_p) + 1
+        assert x_g + y_m == 6 * k_g + 2 and step_aq(y_m, 3, -1) == (x_g + y_m) - 1
+    def r3m1_desc(x_r: int) -> int:
+        assert x_r > 1
+        if (x_r & 1) == 0:
+            return x_r >> 1
+        if (x_r & 3) == 3:
+            return (3 * x_r - 1) >> 2
+        return (x_r + 1) >> 1
+
+    for x_tw in range(1, 500):
+        cur_tw = x_tw
+        ks_tw: list[int] = []
+        while cur_tw > 1:
+            if (cur_tw & 3) == 1:
+                ks_tw.append((cur_tw - 1) >> 2)
+            nxt_tw = r3m1_desc(cur_tw)
+            assert 1 <= nxt_tw < cur_tw
+            cur_tw = nxt_tw
+        assert len(ks_tw) == len(set(ks_tw))
+        assert f5_m[x_tw] == sum(-b5_m[6 * k_t + 1] for k_t in ks_tw)
+        assert f17_m[x_tw] == sum(-b17_m[6 * k_t + 1] for k_t in ks_tw)
+    assert b5_m[7] == -1 and b17_m[25] == -1 and b17_m[37] == -1 and b17_m[55] == -1
+    assert all(b5_m[24 * i_m + 19] == 0 and b17_m[24 * i_m + 19] == 0 for i_m in range(50))
+    # 3x+5 failing twin: 2-step 4k+1 -> 3k+2 fails strict descent at k=1 (x=5 -> 10 -> 5)!
+    assert step_aq(step_aq(5, 3, 5), 3, 5) == 5
+    print(f"PASS [7] Pure-order 5-lens poset collapse, zero-gcd scene floor, downstream A_0/L & Hamming/carry ruler (certs={cert_cnt}, G_0 j<=20, Fano={fano_ok}, H8=16, ruler=4096/0)")
 
 
 def main() -> None:

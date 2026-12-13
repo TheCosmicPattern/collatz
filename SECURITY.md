@@ -37,14 +37,19 @@ Vulnerability Reporting** rather than a public issue.
 A wrong theorem is not a vulnerability, but it is the defect this repository
 most wants reported.
 
-This paper proves that (S) and H1 together give the Collatz conjecture, and
-closes them nonsymmetrically: no reading invariant under $x \mapsto -x$ can
-close the boundary field on the positive integers, and the polarity covector at
-the positivity cut $n = 0$ does (the concluding section of
+This paper proves that (S) and H1 together give the Collatz conjecture —
+1-to-1 equivalent in pure order to $\mathcal{M}^\circ(T) = \varnothing$,
+$\mathcal{Q}_0(T) = \{[1]\}$, and seam monotonicity $[y] \sqsubseteq [R(y)]$ —
+and closes the boundary field nonsymmetrically in the co-closed scene: no
+reading invariant under $x \mapsto -x$ can close the boundary field on the
+positive integers, whereas the well-founded scene floor $u = 1$, unrestricted
+all-map pure-order uniqueness of $T_{3,1}$, and the uniform $-2$ odd-step
+complement-carry defect across $n = 0$ do (the concluding section of
 `arxiv_submission/Collatz_Residual.tex`). `docs/governance/THEOREM_DAG.json`
-keeps (S) and H1 `UNRESOLVED` until that step ships as a standard-verifier
-certificate, and the gate fails if the manuscript claims more than that file
-types as `DERIVED`.
+keeps (S), H1, and `collatz` `UNRESOLVED` until standalone first-order seam
+monotonicity $[y] \sqsubseteq [R(y)]$ (downstream shadow $b_{6k+4} \le 0$) ships
+as a standard-verifier certificate, and the gate fails if the manuscript claims
+more than that file types as `DERIVED`.
 
 So the highest-value report this repository can receive is one of:
 

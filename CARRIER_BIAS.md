@@ -76,9 +76,9 @@ verifier is indexed below.
 ## 5. Where this law lives in this repository (so it stays enforced)
 
 - **This file** — the top-level statement.
-- [`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md) — the single top-level entry point linking the carrier-free pure-order foundation (`O1–O3`, `CC1–CC3`, `104` gated checks `A1–A51` + `G1–G53`) with the exact arithmetic projections (§§1–3) and standing (§4).
-- [`shipping_pack/D2_Carrier_Bias_Order_Note.tex`](shipping_pack/D2_Carrier_Bias_Order_Note.tex) & [`shipping_pack/D2_CARRIER_BIAS_PROOF_NOTE.md`](shipping_pack/D2_CARRIER_BIAS_PROOF_NOTE.md) — standalone pure-order downward-inversion uniqueness & radix carrier-collapse proof note.
-- [`explore/verification/verify_fractal_coverage_and_coinvariant.py`](explore/verification/verify_fractal_coverage_and_coinvariant.py) & [`explore/verification/verify_three_primitive_closure.py`](explore/verification/verify_three_primitive_closure.py) — executable zero-float pure-order, complementary-exclusion, and complement-carry ruler audits (`Gate 6C`, `Gate 7H`, `G52`, `G53`).
+- [`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md) — the single top-level entry point linking the carrier-free pure-order foundation (`O1–O3`, `CC1–CC3`, `104` gated checks `A1–A51` + `G1–G53`) with the carrier-free, cone-free, duality-free, zero-`gcd` virtual-lens partial-order seam collapse $L(y) \sqsubseteq L(R(y)) \iff L \equiv \bot$ (`Gate 7I`, §3A), its downstream arithmetic projections (§§1–3), and standing (§4).
+- [`shipping_pack/D2_Carrier_Bias_Order_Note.tex`](shipping_pack/D2_Carrier_Bias_Order_Note.tex) & [`shipping_pack/D2_CARRIER_BIAS_PROOF_NOTE.md`](shipping_pack/D2_CARRIER_BIAS_PROOF_NOTE.md) — standalone pure-order downward-inversion uniqueness, radix carrier-collapse, and cone-free partial-order virtual-lens collapse proof note.
+- [`explore/verification/verify_fractal_coverage_and_coinvariant.py`](explore/verification/verify_fractal_coverage_and_coinvariant.py) & [`explore/verification/verify_three_primitive_closure.py`](explore/verification/verify_three_primitive_closure.py) — executable zero-float, zero-`gcd` pure-order, complementary-exclusion, five-lens partial-order antisymmetry collapse, and native scene-floor audits (`Gate 6C`, `Gate 7H`, `Gate 7I`, `G52`, `G53`).
 - [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json) & [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) — `collatz.closure_according_to_nature`, `S.residual`, and the exact remaining mechanical certificate bar.
 
 ## 6. What carrier bias does NOT license

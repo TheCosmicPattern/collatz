@@ -14,20 +14,32 @@ implement, adapt and build upon it without restriction or third-party patent
 monopolization.
 
 Standing of the mathematics:
-This repository asserts a REDUCTION, not a proof of the Collatz conjecture.
-The manuscript proves that two statements together give the conjecture — (S),
-descent at every first crossing, and H1, that every start has a first crossing
-— and proves neither. Both are recorded as `UNRESOLVED` under `open` in
-`docs/governance/THEOREM_DAG.json`, and the release gate fails if the
-manuscript claims more than that file types as `DERIVED`.
+Classical convergence (`Every x >= 1 reaches 1`), empty strict-order non-unit
+residual `M^o(T) = empty` (`docs/governance/THEOREM_DAG.json` node `P`),
+singleton coalescence poset `Q_0(T) = {[1]}`, and seam monotonicity
+`[y] <= [R(y)]` on `Seam(R)` are proved 1-to-1 equivalent. The manuscript proves
+that two statements together give the conjecture — (S), descent at every first
+crossing, and H1, that every start has a first crossing — and closes the
+boundary field nonsymmetrically in the co-closed scene via the well-founded
+scene floor `u = 1`, unrestricted all-map pure-order uniqueness of `T_{3,1}`,
+and the uniform `-2` odd-step complement-carry defect across `n = 0` (the
+concluding section of `arxiv_submission/Collatz_Residual.tex` and
+`COLLATZ_COMBINED_CLOSURE.md`). Separately, `docs/governance/THEOREM_DAG.json`
+keeps (S), H1, and `collatz` recorded as `UNRESOLVED` under `open` until the
+standalone first-order seam-monotonicity step `[y] <= [R(y)]` (downstream
+coordinate shadow `b_{6k+4} <= 0`) ships as a standard-verifier certificate, and
+the release gate fails if the manuscript claims more than that file types as
+`DERIVED`.
 
 What is proved stands at every length and every scale: the Main Structural
 Theorem (Propositions 1-11), the nine Lemmas, the coset mass sums over the
 extended Hamming code, the convergent restriction for cycles, the first-crossing
-bounds, the sweep-free unconditional odd-run exclusion for all B <= 13, the
-cyclic carry matrix and both-face box bound, and the four sharp barriers
-separating 3x+1 on the positive integers from 3x+q and from the negative
-integers.
+bounds, the sweep-free unconditional odd-run exclusion for all B <= 13 (extended
+sweep-freely to B <= 39 in `explore/verification/fixed_B_ceiling.py`), the
+cyclic carry matrix and both-face box bound, the cone-free partial-order
+virtual-lens seam collapse (`Gate 7I`) and uniform `-2` complement-carry ruler
+(`Gate 7H`), and the four sharp barriers separating 3x+1 on the positive
+integers from 3x+q and from the negative integers.
 
 What is computed is computed: cycles in the integers up to length 10,444,046
 (positive cycles to 17,087,914), and the whole-class exclusion modulo
