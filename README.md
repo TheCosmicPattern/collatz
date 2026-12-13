@@ -58,6 +58,9 @@ with situational complement barycenters $c = C / \mu$, $\bar{c} = -Z / \mu$ sati
 
 Slots: `U1..U8` are updated in that order when a statement changes (each only if it changed); `GATE` is run by `./verify_all.sh`; `REF` is read when its topic comes up; `LEGACY` is the frozen v26b HTML render. `tools/check_manifest.py` (gate stage 1) fails if any file has no row or any row has no file, so this table cannot drift from the tree.
 
+<details>
+<summary><strong>Expand full Workspace Manifest (31 tracked file patterns — verified by gate stage 1)</strong></summary>
+
 <!-- manifest:begin -->
 | Pattern | Slot | Role | Updated when | Checked by |
 |---|---|---|---|---|
@@ -93,6 +96,8 @@ Slots: `U1..U8` are updated in that order when a statement changes (each only if
 | `OPEN_STATEMENTS.md` | REF | every unit this repository carries with the footing word that appears in its own statement line, and what holds any blocked unit. Generated from the release footing ledger | a unit's footing or status changes | `RELEASE/bin/make_draft_release.py --check`; gate stage 1 |
 | `OUTSIDE_REPORTS.md` | REF | the declared channel for an outside objection, so one need not arrive as a pull request; states what this repository claims, so a reader knows what to attack | the claim or the reporting route changes | gate stage 1 |
 <!-- manifest:end -->
+
+</details>
 
 ---
 
