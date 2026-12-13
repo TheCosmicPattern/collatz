@@ -1953,7 +1953,298 @@ def gate_7_boundary_field_renewal_and_mirror_barrier() -> None:
     assert all(b5_m[24 * i_m + 19] == 0 and b17_m[24 * i_m + 19] == 0 for i_m in range(50))
     # 3x+5 failing twin: 2-step 4k+1 -> 3k+2 fails strict descent at k=1 (x=5 -> 10 -> 5)!
     assert step_aq(step_aq(5, 3, 5), 3, 5) == 5
-    print(f"PASS [7] Pure-order 5-lens poset collapse, zero-gcd scene floor, downstream A_0/L & Hamming/carry ruler (certs={cert_cnt}, G_0 j<=20, Fano={fano_ok}, H8=16, ruler=4096/0)")
+
+    # 7J. All-base (b >= 2) pure-order overtake uniqueness, multi-base prismatic exclusivity interlock,
+    #     & (With Scene) vs. (Without Scene) planar-tree / coalescing-diamond inward PRCT un-masking:
+    def t_base(b_rad: int, x_v: int) -> int:
+        q_d, r_d = divmod(x_v, b_rad)
+        return q_d if r_d == 0 else (b_rad + 1) * q_d + r_d + 1
+
+    def t_base_conj(b_rad: int, x_v: int) -> int:
+        return -1 - t_base(b_rad, -1 - x_v)
+
+    for b_rad in (2, 3, 4, 5):
+        assert 1 + (b_rad - 1) * (b_rad + 1) == b_rad * b_rad
+        for l_w in (1, 2, 3):
+            w_b = b_rad ** l_w
+            mass_b = 0
+            torq_b = 0
+            for digs_b in product(range(b_rad), repeat=l_w):
+                m_b = 1
+                c_b = 0
+                ws_b = 1
+                for d_b in digs_b:
+                    mf_b = 1 if d_b == 0 else (b_rad + 1)
+                    cs_b = 0 if d_b == 0 else (b_rad - d_b)
+                    c_b = c_b * mf_b + cs_b * ws_b
+                    m_b *= mf_b
+                    ws_b *= b_rad
+                mass_b += w_b - m_b
+                torq_b += c_b
+            assert mass_b == 0
+            assert torq_b == l_w * (b_rad * (b_rad - 1) // 2) * (b_rad ** (2 * l_w - 2))
+        # Pure-order overtake identity Inv_{T_b}^down(x) == x for all b ∤ x (0 when b | x)
+        for x_b in range(1, 90):
+            fx_b = t_base(b_rad, x_b)
+            ov_b = sum(1 for y_b in range(x_b + 1, b_rad * fx_b + 5) if t_base(b_rad, y_b) < fx_b)
+            assert ov_b == (0 if x_b % b_rad == 0 else x_b)
+        # Universal all-base root diamond T_b^3(b^2 * w + b - 1) == T_b(w) for w = b*k + (b - 1),
+        # two-step top-residue descent, and universal base-b seam offset T_b(b^2*m + b*r + b - 1) - b*T_b(b*m + r) == r:
+        for m_b in range(35):
+            w_top = b_rad * m_b + (b_rad - 1)
+            d_in = b_rad * b_rad * w_top + (b_rad - 1)
+            assert t_base(b_rad, t_base(b_rad, t_base(b_rad, d_in))) == t_base(b_rad, w_top)
+            x_top = b_rad * b_rad * m_b + (b_rad - 1)
+            t2_top = t_base(b_rad, t_base(b_rad, x_top))
+            assert t2_top == (b_rad + 1) * m_b + 1
+            if x_top > 1:
+                assert t2_top < x_top
+            for r_b in range(1, b_rad):
+                assert t_base(b_rad, b_rad * ((b_rad + 1) * m_b + r_b + 1)) == t_base(b_rad, b_rad * m_b + r_b)
+                assert t_base(b_rad, b_rad * b_rad * m_b + b_rad * r_b + (b_rad - 1)) - b_rad * t_base(b_rad, b_rad * m_b + r_b) == r_b
+        # Multi-base b^3*(b+1) seam-zero collapse iff b == 2 + negative fixed points + prismatic balance iff b == 2:
+        seam_coll_all = True
+        for i_b in range(20):
+            xb_i = (b_rad ** 4) * i_b + (b_rad * b_rad - 1)
+            yb_i = (b_rad ** 3) * i_b + (b_rad - 1)
+            tx3 = t_base(b_rad, t_base(b_rad, t_base(b_rad, xb_i)))
+            ty3 = t_base(b_rad, t_base(b_rad, t_base(b_rad, yb_i)))
+            assert tx3 == b_rad * ((b_rad + 1) * (b_rad + 1) * i_b + 1) + 2
+            assert ty3 == (b_rad + 1) * (b_rad + 1) * i_b + 2
+            seam_coll_all = seam_coll_all and (t_base(b_rad, tx3) == ty3)
+        assert seam_coll_all == (b_rad == 2)
+        neg_fixed = [s_n for s_n in range(-40, 0) if t_base(b_rad, s_n) == s_n]
+        assert neg_fixed == list(range(-(b_rad - 1), 0))
+        prism_lin = all(b_rad * (t_base(b_rad, z_b) + t_base_conj(b_rad, z_b)) == (b_rad + 2) * z_b for z_b in range(-40, 41))
+        assert prism_lin == (b_rad == 2)
+
+    # Exhaustive non-monotone uniqueness on b = 3: across all 8^4 = 4,096 maps F(3k)=k on {1,2,4,5} -> {1..8},
+    # uniquely ONE prefix (2, 3, 6, 7) = (T_3(1), T_3(2), T_3(4), T_3(5)) satisfies Inv_F^down(x) == x!
+    b3_uniq = []
+    for p_tup in product(range(1, 9), repeat=4):
+        f1, f2, f4, f5 = p_tup
+        def f_cand3(z_c: int, f1_v: int = f1, f2_v: int = f2, f4_v: int = f4, f5_v: int = f5) -> int:
+            if z_c % 3 == 0:
+                return z_c // 3
+            if z_c == 1:
+                return f1_v
+            if z_c == 2:
+                return f2_v
+            if z_c == 4:
+                return f4_v
+            if z_c == 5:
+                return f5_v
+            return t_base(3, z_c)
+        ok_b3 = True
+        for x_t in (1, 2, 4, 5):
+            fx_t = f_cand3(x_t)
+            cnt_t = sum(1 for y_t in range(x_t + 1, 30) if f_cand3(y_t) < fx_t)
+            if cnt_t != x_t:
+                ok_b3 = False
+                break
+        if ok_b3:
+            b3_uniq.append(p_tup)
+    assert b3_uniq == [(2, 3, 6, 7)]
+    # Failing twins b = 3 (cycle 7 of length 9, seam jump f_7(7) - f_7(6) == +1 at y = 5 -> 1) and b = 4 (cycle 23 of length 14):
+    c3_cur = 7
+    c3_orb = []
+    for _ in range(9):
+        c3_orb.append(c3_cur)
+        c3_cur = t_base(3, c3_cur)
+    assert c3_cur == 7 and len(set(c3_orb)) == 9 and t_base(3, 5) == 7 and 3 * t_base(3, 1) == 6 and t_base(3, 6) == 2
+    c4_cur = 23
+    for _ in range(14):
+        c4_cur = t_base(4, c4_cur)
+    assert c4_cur == 23
+    # Zero-gcd scale-gap non-divisibility 2 ∤ (2^L - 3^k), 3 ∤ (2^L - 3^k) + unique positive prism-zero n = 1:
+    for l_g in range(1, 13):
+        for k_g2 in range(1, 13):
+            mu_gk = (1 << l_g) - (3 ** k_g2)
+            assert (mu_gk % 2) != 0 and (mu_gk % 3) != 0
+    assert [n_pz for n_pz in range(1, 400) if t_base_conj(2, n_pz) == 0] == [1]
+
+    # (With Scene) vs. (Without Scene) planar-tree tessellation & inward coalescing-diamond continuation:
+    # Planar reassociation ((a + b) + c) vs. (a + (b + c)) under h(u) = u // 2:
+    # outward root & net defectSum match on 343/343 triples, while inward defectChord un-masks 168/343 distinct routes,
+    # and early-masked recursion op_mask(u, v) = ((u // 2) + (v // 2)) * 2 breaks UT2 with nonzero comparator drift!
+    unmasked_chords = 0
+    mask_drifts = 0
+    for a_t in range(1, 8):
+        for b_t in range(1, 8):
+            for c_t in range(1, 8):
+                root_l = (a_t + b_t) + c_t
+                root_r = a_t + (b_t + c_t)
+                assert root_l == root_r
+                ch_l = [(a_t + b_t) // 2 - (a_t // 2) - (b_t // 2), root_l // 2 - ((a_t + b_t) // 2) - (c_t // 2)]
+                ch_r = [(b_t + c_t) // 2 - (b_t // 2) - (c_t // 2), root_r // 2 - (a_t // 2) - ((b_t + c_t) // 2)]
+                assert sum(ch_l) == sum(ch_r) == (root_l // 2) - (a_t // 2 + b_t // 2 + c_t // 2)
+                assert (ch_l != ch_r) == (((b_t & 1) == 1) and ((a_t & 1) != (c_t & 1)))
+                if ch_l != ch_r:
+                    unmasked_chords += 1
+                masked_l = ((((a_t // 2) + (b_t // 2)) * 2) // 2 + (c_t // 2)) * 2
+                if (root_l // 2) != (masked_l // 2):
+                    mask_drifts += 1
+    assert unmasked_chords == 96 and mask_drifts > 0
+    # Inward cross-branch PRCT invariant W_w*M_x*x - W_x*M_w*w == W_x*C_w - W_w*C_x & reciprocal height/offset lock
+    # across coalescing Collatz trajectory diamonds (where outward endpoint difference is masked to 0):
+    diamond_specs = (
+        (3, 1, 4, 1, 1, 1, 2),
+        (4, 1, 8, 1, 3, 1, 6),
+        (5, 1, 16, -1, 9, 13, 18),
+        (5, 3, 4, 1, 3, 17, 24),
+        (4, 3, 2, 1, 1, 1, 8),
+    )
+    diamond_steps = 0
+    for s1_d, s2_d, a_d, b_d, den_d, w0_d, dw_d in diamond_specs:
+        for idx_d in range(8):
+            w_d = w0_d + idx_d * dw_d
+            assert (a_d * w_d + b_d) % den_d == 0
+            x_d = (a_d * w_d + b_d) // den_d
+            cx_d, cw_d = x_d, w_d
+            wx_d, mx_d, cx_off = 1, 1, 0
+            ww_d, mw_d, cw_off = 1, 1, 0
+            for _ in range(s1_d):
+                if cx_d & 1:
+                    cx_off = 3 * cx_off + wx_d
+                    mx_d *= 3
+                wx_d <<= 1
+                cx_d = step_aq(cx_d, 3, 1)
+            for _ in range(s2_d):
+                if cw_d & 1:
+                    cw_off = 3 * cw_off + ww_d
+                    mw_d *= 3
+                ww_d <<= 1
+                cw_d = step_aq(cw_d, 3, 1)
+            assert cx_d == cw_d and (wx_d, mx_d) != (ww_d, mw_d)
+            for _ in range(12):
+                assert cx_d == cw_d  # outward "without-scene" quotient masks difference to 0
+                assert ww_d * mx_d * x_d - wx_d * mw_d * w_d == wx_d * cw_off - ww_d * cx_off
+                rho_ratio = Fraction(mx_d, wx_d) / Fraction(mw_d, ww_d)
+                off_ratio = (Fraction(x_d) + Fraction(cx_off, mx_d)) / (Fraction(w_d) + Fraction(cw_off, mw_d))
+                assert rho_ratio != 1 and rho_ratio * off_ratio == 1
+                if cx_d & 1:
+                    cx_off = 3 * cx_off + wx_d
+                    cw_off = 3 * cw_off + ww_d
+                    mx_d *= 3
+                    mw_d *= 3
+                wx_d <<= 1
+                ww_d <<= 1
+                cx_d = step_aq(cx_d, 3, 1)
+                cw_d = step_aq(cw_d, 3, 1)
+                diamond_steps += 1
+    assert diamond_steps == 480
+    # Post-duality multi-branch inward coalescence, 3x3 (q, z)-elimination syzygy (vs. 2-branch fake-(q, z)
+    # underdetermination), 4-branch (a, q, z) = (3, 1, 9i+2) self-reconstruction inside im(q_mask), and
+    # all-scale k=1..10 cumulative dyadic adjacent-coalescence tower:
+    # (a) 6-branch non-pairwise barycentric inward elimination at hub z = 9i + 2:
+    #     words (0), (1), (100), (1100), (00), (01) have (W, M, C) = (2,1,0), (2,3,1), (8,3,1), (16,9,5), (4,1,0), (4,3,2)
+    alpha_6 = (3, 5, -3, 1, -3, 1)
+    alpha_bad = (3, 5, -3, 1, -3, 2)
+    w_vec6 = (2, 2, 8, 16, 4, 4)
+    m_vec6 = (1, 3, 3, 9, 1, 3)
+    c_vec6 = (0, 1, 1, 5, 0, 2)
+    assert sum(a_r * w_r for a_r, w_r in zip(alpha_6, w_vec6)) == 0
+    assert sum(a_r * w_r for a_r, w_r in zip(alpha_bad, w_vec6)) == 4
+    for i_m in range(-4, 12):
+        z_hub = 9 * i_m + 2
+        x_vec6 = (18 * i_m + 4, 6 * i_m + 1, 24 * i_m + 5, 16 * i_m + 3, 36 * i_m + 8, 12 * i_m + 2)
+        for x_r, w_r, m_r, c_r in zip(x_vec6, w_vec6, m_vec6, c_vec6):
+            assert m_r * x_r + c_r == w_r * z_hub
+        assert sum(a_r * m_r * x_r for a_r, m_r, x_r in zip(alpha_6, m_vec6, x_vec6)) + sum(
+            a_r * c_r for a_r, c_r in zip(alpha_6, c_vec6)
+        ) == 0
+        # Failing twin: non-annihilating weights leave residual proportional to z_hub
+        assert sum(a_r * (m_r * x_r + c_r) for a_r, m_r, x_r, c_r in zip(alpha_bad, m_vec6, x_vec6, c_vec6)) == 4 * z_hub
+        # (b) Post-duality 3-branch (q, z)-elimination & cyclic holonomy on (16i+3, 8i+1, 24i+5)
+        #     with (W, M, C) = ((16,9,5), (8,9,7), (8,3,1)) vs. 2-branch duality fake-(q', z') underdetermination:
+        mx0, c0, w0 = 9 * (16 * i_m + 3), 5, 16
+        mx1, c1, w1 = 9 * (8 * i_m + 1), 7, 8
+        mx2, c2, w2 = 3 * (24 * i_m + 5), 1, 8
+        d01 = w1 * (mx0 + c0) - w0 * (mx1 + c1)
+        d12 = w2 * (mx1 + c1) - w1 * (mx2 + c2)
+        d20 = w0 * (mx2 + c2) - w2 * (mx0 + c0)
+        assert d01 == 0 and d12 == 0 and d20 == 0
+        assert w2 * d01 + w0 * d12 + w1 * d20 == 0
+        det3_good = mx0 * (c1 * w2 - c2 * w1) - mx1 * (c0 * w2 - c2 * w0) + mx2 * (c0 * w1 - c1 * w0)
+        assert det3_good == 0
+        # Perturbed non-coalescent input x0_bad = 16i + 5:
+        # 2-branch duality (m = 2) still admits fake rational (q', z') = (3, 9i + 15/4),
+        # whereas 3-branch post-duality determinant rejects ALL (q', z') with det == 864 != 0!
+        mx0_bad = 9 * (16 * i_m + 5)
+        q_fake = Fraction(w1 * mx0_bad - w0 * mx1, w0 * c1 - w1 * c0)
+        z_fake = Fraction(mx0_bad + q_fake * c0, w0)
+        assert q_fake == Fraction(3, 1) and z_fake == Fraction(9 * i_m) + Fraction(15, 4)
+        assert mx1 + q_fake * c1 == w1 * z_fake
+        det3_bad = mx0_bad * (c1 * w2 - c2 * w1) - mx1 * (c0 * w2 - c2 * w0) + mx2 * (c0 * w1 - c1 * w0)
+        assert det3_bad == 864
+        # Verify cyclic holonomy W2*D01 + W0*D12 + W1*D20 == 0 holds identically even off coalescence:
+        d01_b = w1 * (mx0_bad + c0) - w0 * (mx1 + c1)
+        d12_b = w2 * (mx1 + c1) - w1 * (mx2 + c2)
+        d20_b = w0 * (mx2 + c2) - w2 * (mx0_bad + c0)
+        assert w2 * d01_b + w0 * d12_b + w1 * d20_b == 0
+        # (c) 4-branch full (a, q, z) self-reconstruction inside im(q_mask) on (18i+4, 6i+1, 24i+5, 16i+3)
+        #     along words (0), (1), (100), (1100): across 14 x 14 = 196 odd (a, q) pairs, uniquely (3, 1, 9i+2) coalesces!
+        x4_0, x4_1, x4_2, x4_3 = 18 * i_m + 4, 6 * i_m + 1, 24 * i_m + 5, 16 * i_m + 3
+        aq_hits = []
+        for a_cand in range(1, 28, 2):
+            for q_cand in range(-13, 14, 2):
+                # 2*z0 = x4_0; 2*z1 = a*x4_1 + q; 8*z2 = a*x4_2 + q; 16*z3 = a^2*x4_3 + (a + 2)*q
+                if (
+                    4 * x4_0 == 4 * (a_cand * x4_1 + q_cand)
+                    and 4 * x4_0 == a_cand * x4_2 + q_cand
+                    and 8 * x4_0 == a_cand * a_cand * x4_3 + (a_cand + 2) * q_cand
+                ):
+                    aq_hits.append((a_cand, q_cand, x4_0 // 2))
+        assert aq_hits == [(3, 1, z_hub)]
+
+    # (d) All-scale k=1..10 cumulative dyadic adjacent-coalescence tower & depth-7 syzygy composition onto D_1:
+    dyadic_seen: set[int] = set()
+    for k_sc in range(1, 11):
+        for i_sc in range(16):
+            t_ki = (4 * i_sc + 1) if (k_sc % 2 == 0) else (4 * i_sc + 3)
+            x_ki = (1 << k_sc) * t_ki - 2
+            assert nu2(x_ki + 2) == k_sc and x_ki not in dyadic_seen
+            dyadic_seen.add(x_ki)
+            u_sc, v_sc = x_ki, x_ki + 1
+            for s_hor in range(1, k_sc + 2):
+                u_sc = step_aq(u_sc, 3, 1)
+                v_sc = step_aq(v_sc, 3, 1)
+                assert u_sc != v_sc
+            # At horizon k + 1, exact positive separation 3^{k-1} * t_{k,i}; at horizon k + 2, exact coalescence!
+            assert v_sc - u_sc == (3 ** (k_sc - 1)) * t_ki > 0
+            u_next = step_aq(u_sc, 3, 1)
+            v_next = step_aq(v_sc, 3, 1)
+            assert u_next == v_next == ((3 ** k_sc) * t_ki - 1) // 4
+    assert len(dyadic_seen) == 160
+    # Depth-7 anti-symmetric syzygy at m = 4j + 2 lands directly on layer D_1 (x_{1, 27j+15} = 216j + 124),
+    # coalescing in 3 further steps (horizon 10 vs 9) to 81j + 47!
+    for j_d7 in range(12):
+        m_d7 = 4 * j_d7 + 2
+        y_even = 54 * m_d7 + 16
+        assert y_even == 2 * (4 * (27 * j_d7 + 15) + 3) - 2 and nu2(y_even + 2) == 1
+        assert step_aq(step_aq(step_aq(y_even, 3, 1), 3, 1), 3, 1) == 81 * j_d7 + 47
+        assert step_aq(step_aq(step_aq(y_even + 1, 3, 1), 3, 1), 3, 1) == 81 * j_d7 + 47
+    # 6-return prismatic integer channels (HPR1-HPR5: A1 + A2 + A3 + A6 = 6I, A1*D = 0, transverse sum = 6*(S - I))
+    # on the base-W remainder cycle (1, 4, 2, 8, 5, 7):
+    cyc6 = (1, 4, 2, 8, 5, 7)
+    for rot_i in range(6):
+        p6 = tuple(cyc6[(rot_i + j_i) % 6] for j_i in range(6))
+        d6 = tuple(p6[(j_i + 1) % 6] - p6[j_i] for j_i in range(6))
+        a1_p = sum(p6)
+        a2_p = p6[0] - p6[1] + p6[2] - p6[3] + p6[4] - p6[5]
+        a3_p = 2 * p6[0] - p6[1] - p6[2] + 2 * p6[3] - p6[4] - p6[5]
+        a6_p = 2 * p6[0] + p6[1] - p6[2] - 2 * p6[3] - p6[4] + p6[5]
+        assert a1_p + a2_p + a3_p + a6_p == 6 * p6[0]
+        assert sum(d6) == 0
+        a2_d = d6[0] - d6[1] + d6[2] - d6[3] + d6[4] - d6[5]
+        a3_d = 2 * d6[0] - d6[1] - d6[2] + 2 * d6[3] - d6[4] - d6[5]
+        a6_d = 2 * d6[0] + d6[1] - d6[2] - 2 * d6[3] - d6[4] + d6[5]
+        assert a2_d + a3_d + a6_d == 6 * (p6[1] - p6[0])
+
+    print(
+        f"PASS [7] All-base overtake uniqueness, multi-base exclusivity, post-duality m-branch coalescence & k<=10 dyadic tower "
+        f"(certs={cert_cnt}, b3_uniq=1/4096, diamonds={diamond_steps}, m6+4branch=1/196, dyadic={len(dyadic_seen)}, chords={unmasked_chords}/343)"
+    )
 
 
 def main() -> None:

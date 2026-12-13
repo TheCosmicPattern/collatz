@@ -40,16 +40,22 @@ most wants reported.
 This paper proves that (S) and H1 together give the Collatz conjecture —
 1-to-1 equivalent in pure order to $\mathcal{M}^\circ(T) = \varnothing$,
 $\mathcal{Q}_0(T) = \{[1]\}$, and seam monotonicity $[y] \sqsubseteq [R(y)]$ —
-and closes the boundary field nonsymmetrically in the co-closed scene: no
-reading invariant under $x \mapsto -x$ can close the boundary field on the
-positive integers, whereas the well-founded scene floor $u = 1$, unrestricted
-all-map pure-order uniqueness of $T_{3,1}$, and the uniform $-2$ odd-step
-complement-carry defect across $n = 0$ do (the concluding section of
-`arxiv_submission/Collatz_Residual.tex`). `docs/governance/THEOREM_DAG.json`
-keeps (S), H1, and `collatz` `UNRESOLVED` until standalone first-order seam
-monotonicity $[y] \sqsubseteq [R(y)]$ (downstream shadow $b_{6k+4} \le 0$) ships
-as a standard-verifier certificate, and the gate fails if the manuscript claims
-more than that file types as `DERIVED`.
+and closes rule selection and the boundary field nonsymmetrically across the
+undivided variable-interactivity comparator $(b \ge 2, a, q, T)$: no reading
+invariant under $x \mapsto -x$ can close the boundary field on the positive
+integers, whereas all-base pure-order overtake uniqueness
+$\mathrm{Inv}_F^\downarrow(x) = x\ (b \nmid x) \iff F = T_b$, the 4-way
+multiplicity-of-exclusivity interlock isolating $b = 2$ (dissolving
+$(4, 6, 16, 24)$ into $(b^2, b(b+1), b^4, b^3(b+1))$), unmasked-vs.-early-masked
+inward coalescence, the well-founded scene floor $u = 1$, and the uniform $-2$
+odd-step complement-carry defect across $n = 0$ do (the concluding section of
+`arxiv_submission/Collatz_Residual.tex`). `"Without scene"` is merely the
+early-masking projection $q_{\mathrm{mask}}$ withholding $(b, a, q, T)$;
+`docs/governance/THEOREM_DAG.json` keeps (S), H1, and `collatz` `UNRESOLVED`
+strictly until a standalone single-fiber standard-verifier certificate
+discharges $[y] \sqsubseteq [R(y)]$ inside the masked image of
+$q_{\mathrm{mask}}$, and the gate fails if the manuscript claims more than that
+file types as `DERIVED`.
 
 So the highest-value report this repository can receive is one of:
 

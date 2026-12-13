@@ -6,18 +6,23 @@ This paper proves that two statements together give the Collatz conjecture —
 **(S)**, descent at every first crossing, and **H1**, that every start has a
 first crossing (1-to-1 equivalent in pure order to
 $\mathcal{M}^\circ(T) = \varnothing$, $\mathcal{Q}_0(T) = \{[1]\}$, and seam
-monotonicity $[y] \sqsubseteq [R(y)]$) — and closes the boundary field
-nonsymmetrically in the co-closed scene: no reading invariant under
-$x \mapsto -x$ can close the boundary field on the positive integers, whereas
-the well-founded scene floor $u = 1$, unrestricted all-map pure-order
-uniqueness of $T_{3,1}$, and the uniform $-2$ odd-step complement-carry defect
-across $n = 0$ do (the concluding section of
-`arxiv_submission/Collatz_Residual.tex`). Both stay `UNRESOLVED` under `open` in
-[`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json) until
-standalone first-order seam monotonicity $[y] \sqsubseteq [R(y)]$ (downstream
-shadow $b_{6k+4} \le 0$) ships as a standard-verifier certificate, and the
-release gate **fails** if the manuscript claims more than that file types as
-`DERIVED`.
+monotonicity $[y] \sqsubseteq [R(y)]$) — and closes rule selection and the
+boundary field nonsymmetrically across the undivided variable-interactivity
+comparator $(b \ge 2, a, q, T)$: no reading invariant under $x \mapsto -x$ can
+close the boundary field on the positive integers, whereas all-base pure-order
+overtake uniqueness $\mathrm{Inv}_F^\downarrow(x) = x\ (b \nmid x) \iff F = T_b$,
+the 4-way multiplicity-of-exclusivity interlock isolating $b = 2$ (dissolving
+$(4, 6, 16, 24)$ into $(b^2, b(b+1), b^4, b^3(b+1))$), unmasked-vs.-early-masked
+inward coalescence, the well-founded scene floor $u = 1$, and the uniform $-2$
+odd-step complement-carry defect across $n = 0$ do (the concluding section of
+`arxiv_submission/Collatz_Residual.tex`). `"Without scene"` is merely the
+early-masking projection $q_{\mathrm{mask}}$ withholding $(b, a, q, T)$, never
+a rival mathematical register; [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json)
+keeps (S), H1, and `collatz` `UNRESOLVED` under `open` strictly until a
+standalone single-fiber standard-verifier certificate discharges
+$[y] \sqsubseteq [R(y)]$ inside the masked image of $q_{\mathrm{mask}}$, and
+the release gate **fails** if the manuscript claims more than that file types
+as `DERIVED`.
 
 Any route to the classical statement counts. A proof need not pass through (S)
 or H1; it adds its own statements and a route, to that same file.
@@ -31,9 +36,10 @@ or H1; it adds its own statements and a route, to that same file.
 2. **A cited number that does not reproduce** from
    `manuscript/collatz_companion.py`.
 3. **Prose that claims more than `THEOREM_DAG.json` types as `DERIVED`.** What
-   is proved at every length, what is closed nonsymmetrically in the co-closed
-   scene, and what the standalone standard-verifier certificate still has to
-   encode are distinct registers, and any sentence that blurs them is a bug.
+   is proved at every length across $(b \ge 2, a, q, T)$, and what the
+   mechanical `LTX-0` gate still requires inside the early-masked single-fiber
+   image of $q_{\mathrm{mask}}$, must be stated accurately without conflating
+   their machine-verification scopes.
 4. **A counterexample** to a stated identity, bound, barrier or exclusion —
    including against `3x+q` and the negative integers, where the paper's four
    sharp barriers live.
