@@ -1,20 +1,14 @@
 # When Remainders Are Retained: Structure and Descent in the $3x+1$ Process
 
-> **Status: draft working form.** Published while the work is in progress, in
-> the register of a live research repository rather than a finished paper.
-> What is claimed, and how each claim stands, is in
-> [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md), with the footing word in every
-> statement line. The known defects are recorded by the author in
-> [`ERRATA.md`](ERRATA.md), kept there after they are fixed rather than
-> deleted. To report one that is not there, see
-> [`OUTSIDE_REPORTS.md`](OUTSIDE_REPORTS.md) — an objection does not have to
-> arrive as a pull request. Nothing here claims to be finished publication.
+**What this repository brings, checkable in one command (`./verify_all.sh`, zero floats):** imposed numeral bases, weak inequalities `>=`, and external carriers smuggle false symmetry into $3x+1$ — making bitwise complement $V(x) = -1 - x$ look like a symmetric mirror onto $3x - 1$'s positive cycles (`-1, -5, -17`). Strip every imposed carrier down to pure strict order $(\mathbb{Z}_{>0}, <)$ (`CARRIER_BIAS.md`) and track indirect carry conservation across parity decimations:
 
-**Carriers are waste; the relation carries itself.** Strip every imposed numeral base, weak inequality `>=`, and trivial scene unit from $3x+1$, and classical Collatz (`Every x >= 1 reaches 1`) reduces 1-to-1 by well-founded descent to the pure strict-order non-unit residual $\mathcal{M}^\circ(T) := \{m \in \mathbb{Z}_{>1} : T^j(m) \ge m\ \forall j \ge 1\} = \varnothing$ (`THEOREM_DAG.json` node `P`). This repository is the `amsart` paper and the zero-float verifiers that test that reduction and its retained-remainder structure.
-
-**Standing:** In the carrier-free structural and complementary-exclusion register ([`CARRIER_BIAS.md`](CARRIER_BIAS.md) and [`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md) §0 & §4; `O1–O3`, `CC1–CC3`, `104` gated checks `A1–A51` + `G1–G53`), $\mathcal{M}^\circ(T) = \varnothing$ is **resolved according to its nature** — settled by the structure and restrictions its scene imposes rather than by running the iteration. Separately, in the arXiv `amsart` manuscript ([`arxiv_submission/Collatz_Residual.tex`](arxiv_submission/Collatz_Residual.tex)), `tools/sop_gate.py --latex` (`LTX-0`) gates classical-proof phrasing strictly against [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json): `collatz` stays `UNRESOLVED` there solely until a shipped standard-verifier certificate (a `.tex` label + verifier file, or a route of `DERIVED` nodes such as `[S, H1]`, `[Q]`, `[P]`, `[K, H1]`) encodes the all-$x$ step for machine checking. See [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) for the one-page footing ledger.
+- **Unrestricted all-map pure-order uniqueness (`Gate 6C`):** among *all* halving maps $F(2k) = k$ on $\mathbb{Z}_{>0}$ (zero affine or odd-monotonicity assumption; proved and checked exhaustively across $11^4 = 14{,}641$ maps), $T_{3,1}$ is uniquely fixed by pure-order downward inversion $\mathrm{Inv}_F^\downarrow(2m+1) = 2m+1$.
+- **Uniform `-2` $2$-adic complement-carry defect (`Gate 7H`):** clean negation $x \mapsto -x$ preserves `4096/4096` length-12 parity words, whereas $V(x) = -1 - x$ preserves `0/4096` and deposits a uniform `-2` carry defect across every odd step $(x, 2x+1)$ — dissolving the $n = 0$ mirror nonsymmetrically and separating $\mathbb{Z}_{>0}$ from $\{-1, -5, -17\}$, alongside `99.139%` affine-line covering mod $2^{18} 3^{14}$ (`104` gated checks `A1–A51` + `G1–G53`).
+- **Explicit two-register standing (zero overclaim):** in the carrier-free structural and complementary-exclusion register ([`CARRIER_BIAS.md`](CARRIER_BIAS.md), [`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md) §0 & §4), $\mathcal{M}^\circ(T) := \{m \in \mathbb{Z}_{>1} : T^j(m) \ge m\ \forall j \ge 1\} = \varnothing$ is **resolved according to its nature**. Separately, in the arXiv `amsart` manuscript ([`arxiv_submission/Collatz_Residual.tex`](arxiv_submission/Collatz_Residual.tex)), `tools/sop_gate.py --latex` (`LTX-0`) keeps `collatz` explicitly `UNRESOLVED` in [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json) until a shipped standard-verifier certificate encodes the all-$x$ step for machine checking.
 
 **Manuscript & Verify:** Master source is [`arxiv_submission/Collatz_Residual.tex`](arxiv_submission/Collatz_Residual.tex) (frozen v26b render: [`manuscript/Collatz_Residual.html`](manuscript/Collatz_Residual.html); citation metadata: [`CITATION.cff`](CITATION.cff)). Run `./verify_all.sh` to check the manifest, shipped verifiers, companion, `.tex` parity, claim typing, and live compile.
+
+> **Status: draft working form.** One-page footing ledger: [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md). Author-maintained errata: [`ERRATA.md`](ERRATA.md). Independent objections: [`OUTSIDE_REPORTS.md`](OUTSIDE_REPORTS.md).
 
 ## Core Thesis
 The standard $3x+1$ rule tests the parity remainder of $x/2$, uses it once, and discards it. **Retain the remainder** and pair $x$ with its bitwise complement $\neg x = -1 - x$ via the parity-flip involution $V$ ($V^2 = I$):
