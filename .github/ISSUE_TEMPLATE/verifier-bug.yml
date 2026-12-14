@@ -1,0 +1,27 @@
+name: Report a Verifier or Reproducibility Bug
+description: Report a failing check, a control that cannot fail, a non-reproducing number, or a CI/build failure.
+title: "[Verifier] "
+labels: ["verifier"]
+body:
+  - type: input
+    id: command
+    attributes:
+      label: Exact Command Run
+      placeholder: "e.g., ./verify_all.sh or python3 -B -I explore/verification/..."
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: OS, Python Version, and C Compiler
+      placeholder: "e.g., macOS 15, Python 3.12.7, clang 16"
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Observed Output / Defect
+      description: Paste the traceback, mismatched constant, or tautological assertion.
+      render: text
+    validations:
+      required: true

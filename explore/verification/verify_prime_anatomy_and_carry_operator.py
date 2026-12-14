@@ -15,16 +15,14 @@ explore/verification/verify_prime_anatomy_and_carry_operator.py -- pure-stdlib v
    - det(A_r) = (-1)^(m-1) * mu, left nullvector w_j = 2^j * 3^(k - o(j+1)) satisfies w^T A_r = mu * e_0^T, w^T r = C;
    - Homogeneous cyclotomic factorization mu = prod_{e|d} Phi_e(2^(m/d), 3^(k/d)) at d = gcd(m,k) > 1
      creates exact block-swap invariance on C mod Phi_e (verified at m=16 mod 499, m=20 mod 1753, m=24 mod 186793).
-4. Self-challenge of Next 1 4D compression:
-   - Lifting (j, k, N, T) to the 7D 2-bit symmetric-fold state eliminates the single-step zero-drift witnesses
-     (1,0,0,0) and (1,1,0,0), showing the 4D witnesses were compression artifacts, while the 7D convex hull
-     still blocks linear potentials without cross-prime {2, 3} coupling.
+4. Exact unscrambling of §13 Frontier B FFT spikes & Earlier-Mass Resonance Law:
+   - T(2^(m-s) mod mu) == sum_{r in F_m} exp(2*pi*i*(u_r/2^s - C_r/(2^s*mu))) for s=1..7 at m=16;
+   - 9*mu_24 - mu_27 = 2^24 (mu_24 == W/72 mod mu_27) and 3*(-mu_19) + mu_21 = 2^19 (-mu_19 == W/12 mod mu_21).
 """
 
 from __future__ import annotations
 import cmath
 import math
-from collections import Counter
 
 
 def _ifft_radix2(vec: list[complex]) -> list[complex]:

@@ -29,7 +29,6 @@ Verifies:
 """
 from __future__ import annotations
 import math
-from collections import Counter
 from itertools import product
 
 UNITS_24 = [1, 5, 7, 11, 13, 17, 19, 23]

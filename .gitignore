@@ -15,5 +15,6 @@ paper/_*.pdf
 *.fdb_latexmk
 *.synctex.gz
 
-# Generated review bundles (regenerable from the tree; never part of the product)
+# Generated review bundles and static GitHub Pages output (regenerable from the tree)
 review_packages/*.zip
+_site/

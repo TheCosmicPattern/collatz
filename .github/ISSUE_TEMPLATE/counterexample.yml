@@ -1,0 +1,32 @@
+name: Report a Counterexample or Failing Witness
+description: Submit explicit inputs that break a stated identity, bound, exclusion, or barrier.
+title: "[Counterexample] "
+labels: ["counterexample"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A counterexample needs no prose — the inputs and the broken statement are the whole report.
+        Every verified defect is recorded permanently in `ERRATA.md` with your attribution.
+  - type: input
+    id: target
+    attributes:
+      label: Claim, Proposition, or Verifier
+      description: File path and line number, Proposition/Lemma number, or verifier name.
+      placeholder: "e.g., arxiv_submission/Collatz_Residual.tex Proposition 8, or explore/verification/..."
+    validations:
+      required: true
+  - type: textarea
+    id: witness
+    attributes:
+      label: Explicit Counterexample Inputs
+      description: Exact integer inputs (e.g., x0, word r, parameters a, q, b) and observed vs. claimed values.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproduction Command (optional)
+      description: Python 3 or C command demonstrating the failure.
+      render: bash
