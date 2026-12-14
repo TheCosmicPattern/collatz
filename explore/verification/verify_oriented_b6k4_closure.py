@@ -527,6 +527,132 @@ def check_8_dissolved_triad_and_not_endpoint_bound(N: int = 200) -> None:
     print(f"PASS [8] Dissolved odd/even/NOT triad R(x)=x/(-NOT(x)) on full Z (POS+NEG tight at 4/3 & 8/9, Jensen B-block log-concave bound)")
 
 
+def check_9_pythagorean_hermetic_inchworm_and_field_of_fields() -> None:
+    """Gate [9]: Tangible Pythagorean-Hermetic Octave Chord & Inchworm across 12 forced (a, q) environments.
+
+    1. Exact Octave Chord Conservation (all odd a, q, all L >= 1, all b_0 + a_0 = 2^L):
+         T_{a,q}^t(b_0) + T_{a,-q}^t(a_0) == 2^{L - t} * a^{k_t}  for every step t in 0..L.
+       On 3x+1, T_{3,-1} preserves Z_{>0}, locking y_t >= 1 and 1 <= x_t <= 2^{L-t}*3^{k_t} - 1;
+       on 3x+5, T_{3,-5}(1) = -1 < 0 immediately breaches mirror positivity.
+    2. Exact Pythagorean Inchworm [rho_t, sigma_t] = [x_t / S_t, (x_t - x_*) / S_t] (S_t = 2^{L-t}*a^{k_t},
+       pole x_* = -q/(a-2)):
+         even step -> rear foot rho_t FROZEN, front foot sigma_t steps by +q/((a-2)*S_t);
+         odd step  -> front foot sigma_t FROZEN, rear foot rho_t steps by +q/(a*S_t).
+       Total foot travel reproduces (q*C_w, Z_pole) identically, and on every cycle q*C_w / Z_pole == R_*(x_0)
+       with global dual-face conservation sum_even x - (a-2)*sum_odd x == q*k and
+       sum_even (x - x_*) - (a-2)*sum_odd (x - x_*) == (q/(a-2))*(L - k).
+    3. 4-Way Field-of-Fields Uniqueness: (a, q) = (3, 1) is the UNIQUE odd pair with integer pole x_* in Z,
+       unit quantum |x_*| = 1, forward orientation q > 0, and sub-critical drift a < 4.
+    """
+    from fractions import Fraction
+
+    envs = (
+        (3, 1), (3, -1), (3, 5), (3, -5), (3, 7), (3, -7),
+        (3, 13), (5, 1), (5, -1), (5, 3), (7, 1), (9, 1),
+    )
+
+    # 1. Exact Octave Chord Conservation across all 12 environments
+    for a, q in envs:
+        for h in range(2, 7):
+            H = 1 << (h - 1)
+            for b0 in range(0, min(H, 16)):
+                a0 = H - b0
+                x0 = H + b0
+                xx, xb, xa, k = x0, b0, a0, 0
+                for t in range(h - 1):
+                    if xx & 1:
+                        k += 1
+                    xx = step_aq(xx, a, q)
+                    xb = step_aq(xb, a, q)
+                    xa = step_aq(xa, a, -q)
+                    S_t = (1 << (h - 1 - (t + 1))) * (a ** k)
+                    assert xb + xa == S_t
+                assert xx == (a ** k) + xb == 2 * (a ** k) - xa
+                assert ((xx & 1) == (xa & 1)) and ((xx & 1) != (xb & 1))
+                k_h = k + (xx & 1)
+                assert step_aq(xx, a, q) == (a ** k_h) - step_aq(xa, a, -q)
+
+    # Mirror positivity on 3x+1 vs immediate breach on 3x+5
+    for L in range(2, 8):
+        W = 1 << L
+        for x0 in range(1, W):
+            y = W - x0
+            for _ in range(L):
+                y = step_aq(y, 3, -1)
+                assert y >= 1
+    assert step_aq(1, 3, -5) == -1
+
+    # 2. Exact Pythagorean Inchworm across all 12 environments (POS + NEG starts)
+    for a, q in envs:
+        x_star = Fraction(-q, a - 2)
+        L = 5
+        W = 1 << L
+        for x0 in (-17, -5, -1, 1, 5, 13, 19, 27):
+            x, k, S = x0, 0, W
+            rho, sig = Fraction(x, S), Fraction(x - x_star, S)
+            C, Zp = 0, Fraction(0)
+            for t in range(L):
+                b = x & 1
+                xn = step_aq(x, a, q)
+                kn = k + b
+                Sn = (1 << (L - t - 1)) * (a ** kn)
+                rhon, sign = Fraction(xn, Sn), Fraction(xn - x_star, Sn)
+                if b == 0:
+                    assert rhon == rho
+                    assert sign - sig == Fraction(q, (a - 2) * S)
+                    Zp += Fraction(q, a - 2) * (1 << t)
+                else:
+                    assert sign == sig
+                    assert rhon - rho == Fraction(q, a * S)
+                    C = a * C + (1 << t)
+                    Zp *= a
+                assert sign - rhon == Fraction(q, (a - 2) * Sn)
+                x, k, S, rho, sig = xn, kn, Sn, rhon, sign
+            assert rho - Fraction(x0, W) == Fraction(q * C, W * (a ** k))
+            assert sig - Fraction(x0 - x_star, W) == Zp / (W * (a ** k))
+
+    # 3. 4-Way Field-of-Fields Uniqueness of (3, 1)
+    unique_aq = [
+        (a, q)
+        for a in range(3, 30, 2)
+        for q in range(-25, 26, 2)
+        if (q % (a - 2) == 0) and (abs(q // (a - 2)) == 1) and (q > 0) and (a < 4)
+    ]
+    assert unique_aq == [(3, 1)]
+
+    # 4. Exact C_w/Z_pole == R_*(x_0) & dual-face cycle sum conservation across 15 live POS+NEG cycles
+    live_cycles = (
+        (3, 1, 1), (3, 1, -1), (3, 1, -5), (3, 1, -17),
+        (3, -1, 5), (3, -1, 17),
+        (3, 5, 5), (3, 5, 19), (3, 5, 23),
+        (3, 7, 5), (3, 7, 7),
+        (3, 13, 1), (3, 13, 211),
+        (5, 1, 13), (5, 1, 17),
+    )
+    for a, q, x0 in live_cycles:
+        x_star = Fraction(-q, a - 2)
+        orb: list[int] = []
+        cur = x0
+        while cur not in orb:
+            orb.append(cur)
+            cur = step_aq(cur, a, q)
+        assert cur == x0
+        L = len(orb)
+        k = sum(x & 1 for x in orb)
+        C, Zp = 0, Fraction(0)
+        for t, x in enumerate(orb):
+            if x & 1:
+                C = a * C + (1 << t)
+                Zp *= a
+            else:
+                Zp += Fraction(q, a - 2) * (1 << t)
+        if x0 != x_star:
+            assert Fraction(q * C, 1) / Zp == Fraction(x0, x0 - x_star)
+        assert sum(x for x in orb if (x & 1) == 0) - (a - 2) * sum(x for x in orb if (x & 1) == 1) == q * k
+        assert sum(x - x_star for x in orb if (x & 1) == 0) - (a - 2) * sum(x - x_star for x in orb if (x & 1) == 1) == Fraction(q, a - 2) * (L - k)
+    print("PASS [9] Pythagorean-Hermetic octave chord (x_t+y_t=2^{L-t}a^{k_t}), inchworm [rho_t,sigma_t], 4-way (3,1) uniqueness, & 15 live cycles (12 envs)")
+
+
 def main() -> None:
     check_0_ast_purity()
     check_0b_pure_order_virtual_lens_and_scene_floor(300)
@@ -537,6 +663,7 @@ def main() -> None:
     check_6_odd_even_pair_collapse_T31(200)
     check_7_mod3_pair_collapse_and_carry_bounce(80)
     check_8_dissolved_triad_and_not_endpoint_bound(200)
+    check_9_pythagorean_hermetic_inchworm_and_field_of_fields()
     print("\nALL CARRIER-FREE VIRTUAL-LENS, POST-DUALITY COALESCENCE, ORIENTED CLOSURE, & PAIR-COLLAPSE CHECKS PASSED (100% exact int/Fraction, 0 floats, 0 gcd).")
 
 
