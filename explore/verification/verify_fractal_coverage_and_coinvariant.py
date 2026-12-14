@@ -63,7 +63,6 @@ All checks are exact integers / Fractions (zero floating-point rounding):
      (majority of NEG odd starts cross 0 into POS, while all NEG cycles are q*{-1,-5,-17}); exact [H0]
      transitivity across all 56 triples of 8 signed readings & [H20] multi-class recovery verified.
 """
-import sys
 from fractions import Fraction as Fr
 from math import gcd
 

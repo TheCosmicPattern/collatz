@@ -390,7 +390,7 @@ int main(void) {
     init_powers();
     build_reverse_sieve(K_MAX);
 
-    /* 1. Verify exact reverse sieve V_K counts through K = 12 (mod 3^12 = 531,441) */
+    /* 1. Verify exact reverse sieve V_K counts through K = 14 (mod 3^14 = 4,782,969) */
     uint64_t rev_cnt[K_MAX + 1];
     for (int k = 1; k <= K_MAX; k++) {
         uint64_t c = 0;

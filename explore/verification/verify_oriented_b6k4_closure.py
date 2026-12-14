@@ -73,6 +73,8 @@ def check_0b_pure_order_virtual_lens_and_scene_floor(N: int = 300) -> None:
                 break
             seen.add(cur)
             cur = step_aq(cur, 3, q)
+        else:
+            raise AssertionError(f"reach_set cap {cap} exceeded at x={x}, q={q}")
         return frozenset(seen)
 
     for a_v in range(1, 65):

@@ -221,11 +221,14 @@ if __name__ == "__main__":
     print(f"Corpus loaded: {len(pos)} 3x+1 POS, {len(neg)} 3x+1 NEG, {len(f5)} 3x+5 failures, {len(f7)} 3x+7.")
     # Sanity checks:
     # 1) Known Class-0 predicate: mu >= 2^{m-k}
-    run_gate("Canary Class-0 (mu >= 2^{m-k})", lambda c: c.mu >= (1 << c.n), pos, neg, f5, f7)
+    v0 = run_gate("Canary Class-0 (mu >= 2^{m-k})", lambda c: c.mu >= (1 << c.n), pos, neg, f5, f7)
+    assert v0.startswith("CLASS-0"), v0
     # 2) Known Class-1 exact separator: kappa_q == 0 (zero winding)
-    run_gate("Canary Class-1 (kappa_q == 0)", lambda c: c.kappa_q == 0, pos, neg, f5, f7)
+    v1 = run_gate("Canary Class-1 (kappa_q == 0)", lambda c: c.kappa_q == 0, pos, neg, f5, f7)
+    assert v1.startswith("GATED-PASS") and "catches 13/13" in v1, v1
     # 3) Known Class-1 exact criterion: Delta >= 1
-    run_gate("Canary Exact (Delta >= 1)", lambda c: c.Delta >= 1, pos, neg, f5, f7)
+    v2 = run_gate("Canary Exact (Delta >= 1)", lambda c: c.Delta >= 1, pos, neg, f5, f7)
+    assert v2.startswith("GATED-PASS") and "catches 13/13" in v2, v2
     # 4) Verify Z1 interior cardinality on 3x+1 POS vs 3x+5 failures
     print(f"   3x+5 |Z1| values: {[(c.x0, len(c.z1_cuts)) for c in f5]}")
     # Two readings of the zero-carry window on the 13 3x+5 failures (asserted; either can fail):

@@ -1804,6 +1804,8 @@ def gate_7_boundary_field_renewal_and_mirror_barrier() -> None:
                 break
             seen_s.add(cur_s)
             cur_s = step_aq(cur_s, 3, q_s)
+        else:
+            raise AssertionError(f"reach3_pos cap 320 exceeded at x={x_s}, q={q_s}")
         return frozenset(seen_s)
 
     for a_ap in range(1, 50):

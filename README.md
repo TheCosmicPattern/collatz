@@ -16,6 +16,7 @@ The standard $3x + 1$ rule tests the parity remainder of $x / 2$, uses it once, 
 
 | What you want to inspect | Open this hub |
 | :--- | :--- |
+| **10-second runnable tour (`<0.1s`, zero deps)** — complement half-transfer, `<81, 47>` gap, carrier collapse, & `b_{6k+4} <= 0` | **[`examples/worked_run_7.py`](examples/worked_run_7.py)** *(run first)* |
 | **Why imposed numeral bases hide the obstruction** (pure strict order vs. radix collapse) | **[`CARRIER_BIAS.md`](CARRIER_BIAS.md)** *(read first)* |
 | **Unified structural + classical closure map** (`O1–O3`, `CC1–CC3`, `Gates 7I–7J` all-base exclusivity, inward coalescence, & virtual-lens collapse, `104` gated checks) | **[`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md)** |
 | **Full arXiv `amsart` manuscript & 8 vector figures** (Main Structural Theorem, Propositions 1–11, Lemmas 1–9, Appendices A–C) | **[`arxiv_submission/Collatz_Residual.tex`](arxiv_submission/Collatz_Residual.tex)** · frozen HTML: [`manuscript/Collatz_Residual.html`](manuscript/Collatz_Residual.html) |
@@ -61,7 +62,7 @@ with situational complement barycenters $c = C / \mu$, $\bar{c} = -Z / \mu$ sati
 Slots: `U1..U8` are updated in that order when a statement changes (each only if it changed); `GATE` is run by `./verify_all.sh`; `REF` is read when its topic comes up; `LEGACY` is the frozen v26b HTML render. `tools/check_manifest.py` (gate stage 1) fails if any file has no row or any row has no file, so this table cannot drift from the tree.
 
 <details>
-<summary><strong>Expand full Workspace Manifest (30 tracked file patterns — verified by gate stage 1)</strong></summary>
+<summary><strong>Expand full Workspace Manifest (33 tracked file patterns — verified by gate stage 1)</strong></summary>
 
 <!-- manifest:begin -->
 | Pattern | Slot | Role | Updated when | Checked by |
@@ -82,6 +83,8 @@ Slots: `U1..U8` are updated in that order when a statement changes (each only if
 | `tools/check_tex_parity.py` | GATE | gate stage 4 | the `.tex` structure counts change | gate |
 | `tools/sop_gate.py` | GATE | gate stage 5 (`--latex`); legacy SOP-1..7 without the flag | a new invariant is worth locking | gate |
 | `tools/build_arxiv_figs.py` | U4 | SVG to pure-vector PDF | never, unless the figure pipeline changes | its output passes gate stage 5 |
+| `tools/build_pages.py` | REF | generates the static GitHub Pages landing page and inline SVG theorem DAG from `THEOREM_DAG.json` | a Pages layout or DAG visual changes | `.github/workflows/pages.yml` |
+| `examples/*` | REF | 10-second runnable tour (`worked_run_7.py`) of complement transfer, semigroup gap, carrier collapse, and oriented `b_{6k+4} <= 0` | a headline worked example changes | `python3 -B -I examples/worked_run_7.py` |
 | `CITATION.cff` | REF | citation metadata | a release | — |
 | `.gitignore` | REF | ignores compiled PDFs and LaTeX intermediates | a new generated file type appears | gate stage 1 sees what is not ignored |
 | `manuscript/Collatz_Residual.*` | LEGACY | frozen v26b HTML render of the same text | never | — |
@@ -91,7 +94,8 @@ Slots: `U1..U8` are updated in that order when a statement changes (each only if
 | `CODE_OF_CONDUCT.md` | REF | participation terms | never | gate stage 1 |
 | `AI_USE.md` | REF | what AI tooling was used, what it was not, and the written constraints it ran under, which predate the results | the constraints change | gate stage 1 |
 | `SECURITY.md` | REF | execution and threat model, and where to send a defect | a script gains a dependency | gate stage 1 |
-| `.github/workflows/*` | GATE | the same gate on every push and pull request: `./verify_all.sh`, the companion on Python 3.9 and 3.12, and the claim-typing invariant on its own | a gate stage is added | runs itself |
+| `.github/workflows/*` | GATE | the same gate on every push and pull request: `./verify_all.sh`, the companion on Python 3.9 and 3.12, the claim-typing invariant, and auto-built GitHub Pages PDFs + theorem DAG | a gate stage is added | runs itself |
+| `.github/ISSUE_TEMPLATE/*` | REF | structured issue forms for counterexamples, proof gaps, and verifier bugs | the reporting schema changes | gate stage 1 |
 | `shipping_pack/*` | REF | outward-facing drafts: the standalone note and its brief, prepared for an external reader and quarantined from the working documents | a unit is prepared for submission | the note's own verifiers in U1 |
 | `ERRATA.md` | REF | this repository's own defect record: what is wrong, how it is known, and what the fix is — kept after a defect is fixed rather than deleted, so the record of having been wrong survives the correction. Generated from the release liability ledger, not hand-written | a liability is filed, fixed or retyped | `RELEASE/bin/make_draft_release.py --check`; gate stage 1 |
 | `OPEN_STATEMENTS.md` | REF | every unit this repository carries with the footing word that appears in its own statement line, and what holds any blocked unit. Generated from the release footing ledger | a unit's footing or status changes | `RELEASE/bin/make_draft_release.py --check`; gate stage 1 |
