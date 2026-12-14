@@ -17,8 +17,10 @@ abstract: >-
   coset positivity and closed-form Walsh-Fourier offset residual (-1)^p |H_L|/2 mod 2^L,
   convergent cycle pinning, sweep-free unconditional odd-run exclusion for all B <= 13
   (extending to B >= 91 under 2^71), and four certified falsification barriers separating
-  3x+1 on positive integers from 3x+q and negative integers, audited in exact integers by
-  collatz_companion.py alongside an exact sweep of |x| <= 2^40.
+  3x+1 on positive integers from 3x+q and negative integers, together with the pure-order
+  overtake-uniqueness / odd-even pair-collapse note (D2) and the oriented b_{6k+4} <= 0
+  reconstruction, audited in exact integers by collatz_companion.py and 22 standalone
+  verifiers alongside an exact sweep of |x| <= 2^40.
 keywords:
   - "3x+1 problem"
   - "Collatz conjecture"
@@ -26,5 +28,7 @@ keywords:
   - "coefficient stopping time"
   - "numerical semigroup"
   - "continued fraction of log_2 3"
-date-released: 2026-11-20
-# NOTE (S5): license intentionally omitted -- set `license:` (e.g. CC-BY-4.0) after operator sign-off.
+date-released: 2026-12-14
+license: Apache-2.0
+repository-code: "https://github.com/TheCosmicPattern/collatz"
+url: "https://thecosmicpattern.github.io/collatz/"
