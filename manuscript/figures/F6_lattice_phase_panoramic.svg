@@ -1,6 +1,6 @@
 <svg viewBox="0 0 540 200" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block; background:#ffffff;">
 <defs><marker id="f6-acc" viewBox="0 0 8 8" refX="6.2" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0.5,1 L7,4 L0.5,7 z" fill="#9e2a1c"/></marker><marker id="f6-blu" viewBox="0 0 8 8" refX="6.2" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0.5,1 L7,4 L0.5,7 z" fill="#1b4965"/></marker><marker id="f6-ink" viewBox="0 0 8 8" refX="6.2" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0.5,1 L7,4 L0.5,7 z" fill="#14161a"/></marker><marker id="f6-ink-rev" viewBox="0 0 8 8" refX="1.8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M7.5,1 L1,4 L7.5,7 z" fill="#14161a"/></marker></defs>
-<text x="10" y="14" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="9.2" font-weight="700" fill="#14161a">The lattice plane across 2&#x1D38; = 3&#x1D4F; : shared congruence, divergence, and the closing step (Propositions 1, 4, 9)</text>
+<text x="10" y="14" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="9.2" font-weight="700" fill="#14161a">The lattice plane across 2<tspan dy="-2.2" font-size="6.4">L</tspan><tspan dy="2.2"> = 3</tspan><tspan dy="-2.2" font-size="6.4">k</tspan><tspan dy="2.2"> : shared congruence, divergence, and the closing step (Propositions 1, 4, 9)</tspan></text>
 <line x1="10" y1="19" x2="530" y2="19" stroke="#d4d1c9" stroke-width="0.6"/>
 <polygon points="40.0,170.0 40.0,28.0 348.0,28.0 348.0,44.4" fill="#faeae7" opacity="0.58"/>
 <polygon points="40.0,170.0 348.0,44.4 348.0,170.0" fill="#e7f0f6" opacity="0.62"/>
@@ -47,13 +47,13 @@
 <text x="194.0" y="192.0" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.4" font-style="italic" fill="#14161a">steps L (one right per step)</text>
 <text x="14" y="99.0" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.4" font-style="italic" fill="#14161a" transform="rotate(-90 14 99.0)">odd steps k</text>
 <line x1="40.0" y1="170.0" x2="348.0" y2="44.4" stroke="#14161a" stroke-width="1.1" stroke-dasharray="4,2.5"/>
-<text x="344.0" y="70.4" text-anchor="end" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.3" font-weight="700" fill="#14161a">2&#x1D38; = 3&#x1D4F;</text>
-<text x="49.4" y="39.3" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.2" font-weight="700" fill="#9e2a1c">3&#x1D4F; &gt; 2&#x1D38; (expanding, &#x03BC; &lt; 0)</text>
+<text x="344.0" y="70.4" text-anchor="end" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.3" font-weight="700" fill="#14161a">2<tspan dy="-2" font-size="5.1">L</tspan><tspan dy="2"> = 3</tspan><tspan dy="-2" font-size="5.1">k</tspan></text>
+<text x="49.4" y="39.3" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.2" font-weight="700" fill="#9e2a1c">3<tspan dy="-2" font-size="5.0">k</tspan><tspan dy="2"> &gt; 2</tspan><tspan dy="-2" font-size="5.0">L</tspan><tspan dy="2"> (expanding, &#x03BC; &lt; 0)</tspan></text>
 <text x="49.4" y="51.4" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.6" fill="#9e2a1c">every x&#x2080; &gt; 0 stands above itself</text>
-<text x="342.6" y="150.1" text-anchor="end" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.2" font-weight="700" fill="#1b4965">2&#x1D38; &gt; 3&#x1D4F; (contracting, &#x03BC; &gt; 0)</text>
+<text x="342.6" y="150.1" text-anchor="end" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.2" font-weight="700" fill="#1b4965">2<tspan dy="-2" font-size="5.0">L</tspan><tspan dy="2"> &gt; 3</tspan><tspan dy="-2" font-size="5.0">k</tspan><tspan dy="2"> (contracting, &#x03BC; &gt; 0)</tspan></text>
 <text x="342.6" y="162.2" text-anchor="end" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.6" fill="#1b4965">every x&#x2080; &#x2264; &#x2212;2 moves nearer 0</text>
 <polyline points="40.0,170.0 66.8,152.7 93.6,135.4 120.3,118.0 147.1,100.7 173.9,83.4 200.7,66.1 227.5,48.8 254.3,31.5" fill="none" stroke="#9e2a1c" stroke-width="1.05" stroke-dasharray="1.8,2"/>
-<text x="250.2" y="42.7" text-anchor="start" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.8" font-weight="700" fill="#9e2a1c">x = &#x2212;1 (1&#x1D38;)</text>
+<text x="250.2" y="42.7" text-anchor="start" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.8" font-weight="700" fill="#9e2a1c">x = &#x2212;1 (1<tspan dy="-1.8" font-size="4.8">L</tspan><tspan dy="1.8">)</tspan></text>
 <line x1="235.5" y1="43.6" x2="248.4" y2="43.6" stroke="#9e2a1c" stroke-width="0.55"/>
 <polyline points="147.1,118.0 173.9,118.0 200.7,100.7 227.5,100.7 254.3,83.4 281.0,66.1 307.8,66.1 334.6,48.8" fill="none" stroke="#9e2a1c" stroke-width="1.35" stroke-dasharray="3.5,2"/>
 <polyline points="147.1,118.0 173.9,100.7 200.7,100.7 227.5,100.7 254.3,83.4 281.0,83.4 307.8,83.4 334.6,83.4" fill="none" stroke="#1b4965" stroke-width="1.65"/>
@@ -87,8 +87,8 @@
 <text x="399.8" y="110.0" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.5" fill="#9e2a1c">17</text>
 <text x="466.8" y="110.0" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.5" fill="#1b4965">&#x03BC; = 47</text>
 <text x="380.0" y="127.0" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.1" fill="#14161a">Before halving (p = 111010):</text>
-<text x="386.0" y="138.0" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.0" fill="#9e2a1c">c&#x209A; = &#x2212;73/17 &#x2248; &#x2212;4.29 (x&#x2086; = 10)</text>
+<text x="386.0" y="138.0" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.0" fill="#9e2a1c">c<tspan dy="1.8" font-size="5.0">p</tspan><tspan dy="-1.8"> = &#x2212;73/17 &#x2248; &#x2212;4.29 (x&#x2086; = 10)</tspan></text>
 <text x="380.0" y="153.0" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.1" fill="#14161a">One halving flips the lever:</text>
-<text x="386.0" y="164.0" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.1" font-weight="700" fill="#1b4965">c&#x1D63; = &#x03C1;|c&#x209A;|/(1&#x2212;&#x03C1;) = 73/47 &#x2248; 1.55</text>
-<text x="386.0" y="174.5" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.7" fill="#474c56">x&#x2080; = 7 &gt; c&#x1D63; &#x21D2; lands on x&#x2087; = 5 &lt; 7</text>
+<text x="386.0" y="164.0" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.1" font-weight="700" fill="#1b4965">c<tspan dy="1.8" font-size="5.0">r</tspan><tspan dy="-1.8"> = &#x03C1;|c</tspan><tspan dy="1.8" font-size="5.0">p</tspan><tspan dy="-1.8">|/(1&#x2212;&#x03C1;) = 73/47 &#x2248; 1.55</tspan></text>
+<text x="386.0" y="174.5" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.7" fill="#474c56">x&#x2080; = 7 &gt; c<tspan dy="1.7" font-size="4.8">r</tspan><tspan dy="-1.7"> &#x21D2; lands on x&#x2087; = 5 &lt; 7</tspan></text>
 </svg>

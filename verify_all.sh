@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
 # verify_all.sh -- the one gate. The manuscript master is arxiv_submission/Collatz_Residual.tex.
 #
-#   ./verify_all.sh          the .tex gate (default; what a session runs at Check step 1)
-#   ./verify_all.sh --html   the .tex gate, then the legacy checks of the frozen v26b HTML/PDF render
+#   ./verify_all.sh          the 5-stage .tex & exact-verifier gate (default)
 #
-# The .tex gate, in order:
+# Stages, in order:
 #   1. tools/check_manifest.py        every file in the workspace has one row in the README manifest
 #   2. explore/verification/*         every shipped verifier runs and exits 0 (new files join automatically)
 #   3. manuscript/collatz_companion.py   the paper's exact-integer verifier (mathematics only)
@@ -14,17 +13,13 @@
 #                                     LTX-4 live tectonic compile (0 overfull > 1pt, 0 undefined refs,
 #                                     0 Type-3, every named result renders). INFO-skips without tectonic.
 #
-# Legacy (--html), unchanged from v26b: builder --check, tools/audit.py, tools/peer_deep_audit.py,
-# the companion's prose/numeric needles against the HTML and PDF, tools/sop_gate.py SOP-1..7.
-#
+# Legacy v26b HTML replay files are preserved in git tag `pre-tier-abc-consolidation-2026-12-14`.
 # Exits non-zero on the first failure. Standard library only; cc is used for *.c verifiers when present;
 # pdftotext/pdffonts and tectonic are used when present.
 set -euo pipefail
 cd "$(dirname "$0")"
 
-MODE="${1:-tex}"
-case "$MODE" in tex|--html) ;; *) echo "usage: ./verify_all.sh [--html]" >&2; exit 64 ;; esac
-N=5; [ "$MODE" = "--html" ] && N=10
+N=5
 
 echo "== 1/$N  workspace manifest (tools/check_manifest.py) =="
 python3 -B tools/check_manifest.py
@@ -47,8 +42,7 @@ for f in explore/verification/*.py explore/verification/*.c; do
       else skip_v "$f" "no C compiler"; fi ;;
     *)
       if grep -q '^import numpy\|^from numpy' "$f"; then
-        if python3 -B -c 'import numpy' >/dev/null 2>&1; then run_v "$f" python3 -B "$f"
-        else skip_v "$f" "numpy not installed"; fi
+        echo "   FAIL  $f (non-stdlib numpy import violates SECURITY.md)"; exit 1
       else run_v "$f" python3 -B -I "$f"; fi ;;
   esac
 done
@@ -62,22 +56,6 @@ python3 -B tools/check_tex_parity.py
 
 echo "== 5/$N  .tex claim typing, dependencies, compile (tools/sop_gate.py --latex) =="
 python3 -B tools/sop_gate.py --latex
-
-if [ "$MODE" = "--html" ]; then
-  HTML="manuscript/Collatz_Residual.html"
-  PDF="manuscript/Collatz_Residual.pdf"
-  BUILDER="$(python3 -c "import glob; print(sorted(glob.glob('tools/build_v[0-9]*.py'))[-1])")"
-  echo "== 6/$N  legacy: frozen HTML is byte-identical to its generator ($BUILDER --check) =="
-  python3 -B "$BUILDER" --check
-  echo "== 7/$N  legacy: HTML honesty + structure audit (tools/audit.py) =="
-  python3 -B tools/audit.py "$HTML"
-  echo "== 8/$N  legacy: multi-axis peer audit, HTML + PDF (tools/peer_deep_audit.py) =="
-  python3 -B tools/peer_deep_audit.py "$HTML" "$PDF"
-  echo "== 9/$N  legacy: companion needles against HTML + PDF =="
-  python3 -B manuscript/collatz_companion.py "$HTML" "$PDF"
-  echo "== 10/$N legacy: SOP-1..7 on the HTML (tools/sop_gate.py) =="
-  python3 -B tools/sop_gate.py "$HTML"
-fi
 
 echo
 echo "ALL VERIFIERS PASSED."

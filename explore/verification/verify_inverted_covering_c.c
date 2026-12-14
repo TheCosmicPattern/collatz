@@ -5,11 +5,11 @@
  *   T^L(x_0 + A*n) = T^s(z_0 + B*n),  0 < z_0 < x_0,  B <= A  (n >= 0)
  *
  * Zero floats, zero external libraries. Verifies:
- *   1. Exact reverse expanding-word sieve V_K through K = 12 (mod 3^12 = 531,441)
+ *   1. Exact reverse expanding-word sieve V_K through K = 14 (mod 3^14 = 4,782,969)
  *      + exact identity with the L = 0 unified affine-line tree through K = 6;
- *   2. Exact forward uncrossed + pure-dyadic coalescence U_L through L = 16;
+ *   2. Exact forward uncrossed + pure-dyadic coalescence U_L through L = 18;
  *   3. Exact exhaustive inverted affine-line mixed-prime coalescence across the full
- *      escalating ladder from U_7 x V_4 (mod 10,368) up to U_16 x V_12 (mod 34,828,517,376)
+ *      escalating ladder from U_7 x V_4 (mod 10,368) up to U_18 x V_14 (mod 1,253,826,625,536)
  *      with 100% triple-map certification (T_{3,1}, T_{3,-1}, and G = J T_{3,1} J) on witnesses.
  */
 

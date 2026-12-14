@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""verify_scope2_equipoise_closure.py -- the sign of (S) forced across the equipoise of two scopes.
+"""verify_scope2_equipoise_closure.py -- scope-2 equipoise annihilation & scope-1 separation canary.
 
-A non-cycle (S) failure (Delta_1 < 0) at the least start u_1 of a first-crossing word w is a
-pure scope-1 coboundary: push to the repeated word w^2 (the next disk/(NW) scope) and it is
-annihilated, UNCONDITIONALLY for every length L >= 4, with no sweep.
+A non-cycle (S) failure (Delta_1 < 0) at the least start u_1 of a first-crossing word w is
+annihilated when lifted to the repeated word w^2 (the next disk/(NW) scope), UNCONDITIONALLY
+for every length L >= 4, with no sweep.
 
 Exact scope-2 identities (W = 2^L, M = 3^k, mu = W - M, Pi = W + M, C the offset):
     u_2 = u_1 + W * d_1,          d_1 = (Delta_1 * M^{-1}) mod W   (base-W Midy digit)
@@ -11,18 +11,18 @@ Exact scope-2 identities (W = 2^L, M = 3^k, mu = W - M, Pi = W + M, C the offset
     S_push(u_2, 2L) - (W^2 - 1) u_2 = -W * Pi * (Delta_1 + mu * d_1)
 where S_push(n, L) = 2^L T^L(n) - n is the pushed remainder stream (2^L T^L(n) = n + S_push).
 
-Forcing: a non-cycle failure has 0 < -Delta_1 < k/3, so d_1 >= 1; and 3*mu > k for all L >= 4
-(min 3mu/k = 5.0 at L = 5; Rhin mu/3^k > L^{-13.3} for L >= 220). Hence
+Forcing at scope 2: a non-cycle failure has 0 < -Delta_1 < k/3, so d_1 >= 1; and 3*mu > k for
+all L >= 4 (min 3*mu/k = 5 at L = 5; Rhin mu/3^k > L^{-13.3} for L >= 220). Hence
     mu * d_1 >= mu > k/3 > -Delta_1   ==>   Delta_1 + mu*d_1 > 0   ==>   Delta_2 > 0.
-Only exact cycles (Delta_1 = 0  <=>  d_1 = 0) survive to scope 2. For 3x+1 first crossings with
-k >= 2 there are no Delta_1 = 0 cycles, so nothing survives: (S) at the first crossing.
+Only exact cycles (Delta_1 = 0  <=>  d_1 = 0) survive to scope 2.
 
-Cross-system: the same one step annihilates every non-cycle failure of 3x+q, q = 5,7,11,13.
-The companion Pi = W + M is Phi_2 of W^2 - M^2 = mu * Pi -- the Pythagorean companion; the
-Pythagorean form and this equipoise closure are one object. Pure stdlib, exact integers.
+Scope-1 separation canary (OPERATOR_CONSTRAINTS_AND_SESSION_TRACKER.md): because u_2 = u_1 + W*d_1
+is a DIFFERENT start (u_2 != u_1 whenever d_1 >= 1), the exact same mechanism annihilates every
+non-cycle failure of 3x+q for q = 5, 7, 11, 13 -- proving scope-2 annihilation alone does NOT
+close (S) at scope 1 (u_1). Pure stdlib, exact integers / Fractions (zero floats).
 """
 import sys
-from math import gcd
+from fractions import Fraction
 
 LMAX = int(sys.argv[1]) if len(sys.argv) > 1 else 20
 
@@ -79,8 +79,8 @@ def run():
         S_push_2 = W2 * v2 - u2
         assert S_push_1 - (W - 1) * u1 == -W * D1;         id_push1 += 1
         assert S_push_2 - (W2 - 1) * u2 == -W * (W + M) * (D1 + mu * d1); id_push2 += 1
-        # the unconditional gate 3*mu > k (all L >= 4)
-        r = (3 * mu) / k
+        # the unconditional gate 3*mu > k (all L >= 4), exact Fraction
+        r = Fraction(3 * mu, k)
         min_3mu_over_k = r if min_3mu_over_k is None else min(min_3mu_over_k, r)
         if 3 * mu <= k:
             gate_ok = False
@@ -91,18 +91,18 @@ def run():
             assert d1 == 0                                 # exact cycle <=> d1 = 0
         elif D1 < 0:                                       # a (non-cycle) scope-1 (S) failure
             noncyc1 += 1
-            assert 0 < -D1 < k / 3 + 1                     # the tiny band forcing d1 >= 1
+            assert 0 < -D1 and 3 * (-D1) < k + 3           # exact integer band forcing d1 >= 1
             assert d1 >= 1
             assert D2 > 0;                                 annihilated += 1
     print(f"3x+1  L<=%d, k>=2 first crossings: %d" % (LMAX, checks))
     print(f"  scope-2 identities : u2=u1+W d1 [{id_s2}], W D2=Pi(D1+mu d1) [{id_s2}], "
           f"S_push_1 [{id_push1}], S_push_2 [{id_push2}]  all exact")
     print(f"  3*mu > k gate      : {'HOLDS for every L>=4' if gate_ok else 'FAILS'}  "
-          f"(min 3mu/k = {min_3mu_over_k:.3f})")
+          f"(min 3mu/k = {min_3mu_over_k})")
     print(f"  scope-1 (S) failures Delta_1<0 (non-cycle): {noncyc1}; annihilated at scope 2 (Delta_2>0): "
           f"{annihilated}; exact cycles (Delta_1=0): {cyc}")
     assert noncyc1 == annihilated
-    assert cyc == 0, "3x+1 first crossings (k>=2) carry no exact cycle"
+    assert cyc == 0, "3x+1 first crossings (L<=LMAX, k>=2) carry no exact cycle"
 
 def run_q(q, LMAX_q):
     """Cross-system: for 3x+q, count non-cycle (S) failures at scope 1 that die at scope 2."""
@@ -144,7 +144,18 @@ if __name__ == "__main__":
               f"(all {a} annihilated; exact cycles among fails: {c})")
     print(f"  TOTAL non-cycle failures {total_before} -> 0 at scope 2 "
           f"({total_after}/{total_before} annihilated)")
-    assert total_after == total_before
+    assert total_before > 0 and total_after == total_before
+    # Explicit failing-twin separation: on 3x+7 (1100: W=16, M=9, C=5, C_7=35), u_1=5 is an exact
+    # cycle (Delta_1 = 0, d_1 = 0) that survives scope 2 with u_2 = u_1 = 5 and Delta_2 = 0.
+    W_t, M_t, C_t = 16, 9, 35
+    u1_t = (-C_t * pow(M_t, -1, W_t)) % W_t
+    v1_t = (M_t * u1_t + C_t) // W_t
+    assert (u1_t, v1_t, u1_t - v1_t) == (5, 5, 0)
+    W2_t, M2_t, C2_t = W_t * W_t, M_t * M_t, C_t * (W_t + M_t)
+    u2_t = (-C2_t * pow(M2_t, -1, W2_t)) % W2_t
+    v2_t = (M2_t * u2_t + C2_t) // W2_t
+    assert (u2_t, v2_t, u2_t - v2_t) == (5, 5, 0)
     print()
-    print("PASS: every non-cycle (S) failure is a scope-1 coboundary annihilated at w->w^2, "
-          "unconditionally for all L>=4; only exact cycles survive (none for 3x+1, k>=2).")
+    print("PASS: every non-cycle (S) failure at scope 1 is annihilated at w->w^2 (u_2 != u_1) for all")
+    print("      L>=4 across 3x+1 and 3x+{5,7,11,13}; exact cycles (e.g. 3x+7 at u=5) survive scope 2.")
+    print("      Canary confirmed: scope-2 annihilation alone does NOT close (S) at scope 1 (u_1).")

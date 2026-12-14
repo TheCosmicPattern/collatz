@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-explore/verification/verify_track_a_identities.py -- Track A (A/B protocol, 2026-11-22): exact identities.
+explore/verification/verify_barycenter_driver_and_rungs.py -- exact-integer / Fraction verification of the 2-adic/3-adic barycenter interpolant (A1), carry machine & driver state kappa (A2), and first admissible rung time L_1(p) (A3).
 
 Everything here is exact integer / Fraction arithmetic on FIVE systems run through one code path:
 3x+1 on positive starts, 3x+1 on negative starts, 3x+5, 3x+7, 3x-1.  A start x0 of 3x+q is the 2-adic
@@ -40,10 +40,10 @@ CONTROLS (each must trip):  a wrong driver digit; a phase taken modulo the wrong
 identity with 2^j and 3^k exchanged; L_1 computed from convergents only (semiconvergents dropped).
 
 TYPE (PROOF_METHOD_PRECEDENCE.rules, Rule 2): each identity is DERIVED (derivations in
-explore/a_indirect/NOTES.md); this file is its regression fixture.  All of them hold on all five systems:
+docs/MASTER_QUILT.md §4; historical discovery notes archived in git tag pre-tier-abc-consolidation-2026-12-14); this file is its regression fixture.  All of them hold on all five systems:
 they are Class-0.  What parts the systems is only WHERE kappa sits.
 
-Run:  python3 -B -I explore/verification/verify_track_a_identities.py
+Run:  python3 -B -I explore/verification/verify_barycenter_driver_and_rungs.py
 """
 from fractions import Fraction as F
 from math import gcd

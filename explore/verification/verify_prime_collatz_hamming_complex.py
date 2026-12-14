@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-dependency exact verifier for working/PRIME_COLLATZ_HAMMING_COMPLEX.md.
+"""Zero-dependency exact verifier for docs/research/PRIME_COLLATZ_HAMMING_COMPLEX.md.
 
 Verifies:
 1. Exact [8, 4, 4] Self-Dual Mod-24 Prime-Collatz Orthogonality Law:
@@ -122,7 +122,7 @@ def verify_1_mod24_844_code() -> dict[str, int]:
         for k in range(1, 42):
             for s_pm in (0, 1):
                 val = (1 << m) - ((-1) ** s_pm) * (3 ** k)
-                if val <= 1 or abs(m - k * math.log2(3)) > 2.0:
+                if val <= 1 or abs(m - (3 ** k).bit_length()) > 2:
                     continue
                 c = (m & 1, k & 1, s_pm)
                 facs, rem = factor(val)
@@ -142,7 +142,7 @@ def verify_1_mod24_844_code() -> dict[str, int]:
                     if s_pm == 0:
                         exp_r = {(0, 0): 7, (0, 1): 13, (1, 0): 23, (1, 1): 5}[(m & 1, k & 1)]
                         assert val % 24 == exp_r and exp_r != 1
-                        if val > 7 and is_prime(val) and m == int(math.floor(k * math.log2(3))) + 1:
+                        if val > 7 and is_prime(val) and m == (3 ** k).bit_length():
                             assert val % 24 in (5, 13, 23)
                             crossing_primes.append((m, k, val))
 

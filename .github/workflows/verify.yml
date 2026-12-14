@@ -48,11 +48,17 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Exact-integer companion verifier
         run: python3 -B manuscript/collatz_companion.py
-      - name: Shipped verifiers
+      - name: Shipped verifiers (Python stdlib + C)
         run: |
           for f in explore/verification/*.py; do
             echo "== $f"
-            python3 -B "$f"
+            python3 -B -I "$f"
+          done
+          BUILD="$(mktemp -d)"; trap 'rm -rf "$BUILD"' EXIT
+          for f in explore/verification/*.c; do
+            echo "== $f"
+            cc -O3 -o "$BUILD/$(basename "$f" .c)" "$f"
+            "$BUILD/$(basename "$f" .c)"
           done
 
   companion-py39:

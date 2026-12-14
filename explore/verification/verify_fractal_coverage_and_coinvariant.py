@@ -2021,20 +2021,24 @@ def verify_G9_G10_G11():
                 crs.append(x)
                 if len(crs) == 2: break
         assert crs[0] >= n40 and crs[1] < n40
-    # All-times wave Phi(t) & exact all-pairs cocycle on 3x+1 (27), 3x+5 (19), & 5x+1 (7):
+    # All-times wave Phi(t) = Po(t)/Pe(t) & exact all-pairs cocycle on 3x+1 (27), 3x+5 (19), & 5x+1 (7) (ZERO FLOATS):
     for a40, q40, x0, tag40 in ((3, 1, 27, "CONV"), (3, 5, 19, "CYC"), (5, 1, 7, "DIV")):
-        c40 = _Fr38(q40, a40 - 2); xs, lo, le = [x0], [0.0], [0.0]; x = x0
+        c40 = _Fr38(q40, a40 - 2); xs, Po, Pe = [x0], [_Fr38(1, 1)], [_Fr38(1, 1)]; x = x0
         for _ in range(70):
             if x & 1:
-                lo.append(lo[-1] + _log38(float(_Fr38(a40 * x + q40, a40 * x)))); le.append(le[-1]); x = (a40 * x + q40) >> 1
+                Po.append(Po[-1] * _Fr38(a40 * x + q40, a40 * x)); Pe.append(Pe[-1]); x = (a40 * x + q40) >> 1
             else:
-                lo.append(lo[-1]); le.append(le[-1] + _log38(float((_Fr38(x, 1) + 2 * c40) / (_Fr38(x, 1) + c40)))); x >>= 1
+                Po.append(Po[-1]); Pe.append(Pe[-1] * ((_Fr38(x, 1) + 2 * c40) / (_Fr38(x, 1) + c40))); x >>= 1
             xs.append(x)
-        phi = [lo[t] - le[t] for t in range(71)]
-        for t in range(71): assert abs(phi[t] - _log38(float((1 + c40 / x0) / (1 + c40 / xs[t])))) < 1e-11
-        if tag40 == "CONV": assert min(phi) < -0.5
-        elif tag40 == "CYC": assert min(phi) >= -1e-12 and lo[-1] > 1.0 and le[-1] > 1.0
-        else: assert min(phi) >= -1e-12 and abs(phi[-1] - _log38(float(1 + c40 / x0))) < 1e-3
+        phi_rat = [Po[t] / Pe[t] for t in range(71)]
+        for t in range(71):
+            assert phi_rat[t] == (1 + c40 / x0) / (1 + c40 / xs[t])
+        if tag40 == "CONV":
+            assert min(phi_rat) < _Fr38(2, 3)
+        elif tag40 == "CYC":
+            assert min(phi_rat) >= 1 and Po[-1] > 3 and Pe[-1] > 3
+        else:
+            assert min(phi_rat) >= 1 and abs(phi_rat[-1] - (1 + c40 / x0)) < _Fr38(1, 1000)
 
     # G41: Pure-Relations Adversarial Challenge (iter98, D-G102, ZERO FLOATS):
     #      Executes A1-A10 exact primitives against Track-G Collatz work across 9 systems:

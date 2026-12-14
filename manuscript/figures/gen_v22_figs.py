@@ -10,7 +10,7 @@ so all 8 figures embed safely inline in a single HTML5 / Print PDF document.
 
 Outputs inside manuscript/figures/:
   - F1_seam_cascade.svg              (§1, Native Vertical 225x520: 7 -> 1 mirrored across -1/2)
-  - F2_lever_balance.svg             (§2, Compact Margin 296x188: prefix 1110 lever & dual fulcrum)
+  - F2_lever_balance.svg             (§2, Compact Margin 296x188: prefix 1110 lever & dual barycenter)
   - F3_equipoise_semigroup.svg       (§3, Margin 320x326: <9,7> gaps vs 3x+7 + start-7 3-ruler lock)
   - F4_hamming_cosets.svg            (§4, Margin 320x376: L=4 all 8 H_4 cosets + L=8 lock)
   - F5_vertical_depth_well.svg       (§5, Native Vertical 225x520: Diophantine borehole k=1..10^7, spoiler-free)
@@ -317,7 +317,7 @@ def make_f3() -> str:
         b.append(f'<rect x="{x_gap_l:.1f}" y="{yy+9.5}" width="{73*sc:.1f}" height="8.5" fill="{ACC_SOFT}" stroke="{ACC}" stroke-width="1.0"/>')
         b.append(f'<text x="{(x_gap_l+xr)/2:.1f}" y="{yy+16.3}" text-anchor="middle" {SERIF} font-size="7.2" font-weight="700" fill="{ACC}">73</text>')
 
-    b.append(f'<text x="160" y="{h-7}" text-anchor="middle" {SERIF} font-size="7.2" fill="{INK2}">rulers W=128, M=81, &#x03BC;=47 leave C=73 unmade at depths u=7, &#x0394;=2, &#x0394;=2</text>')
+    b.append(f'<text x="160" y="{h-7}" text-anchor="middle" {SERIF} font-size="7.2" fill="{INK2}">rulers W=128, M=81, &#x03BC;=47 leave C=73 unmade at depths u=7, v=5, &#x0394;=2</text>')
     return wrap_svg(w, h, "\n".join(b))
 
 
@@ -475,8 +475,8 @@ def make_f5() -> str:
     b.append(f'<text x="{w/2}" y="25" text-anchor="middle" {SERIF} font-size="6.8" font-style="italic" fill="{INK2}">depth log&#x2081;&#x2080;(k) plunges downward; cycles locked in Legendre well</text>')
     b.append(f'<line x1="10" y1="30" x2="{w-10}" y2="30" stroke="{RULE}" stroke-width="0.6"/>')
 
-    b.append(f'<text x="26" y="42" {SERIF} font-size="6.9" font-weight="700" fill="{ACC}">&#x2190; 3&#x1D4F; &gt; 2&#x1D38; (&#x03BC;&lt;0)</text>')
-    b.append(f'<text x="{w-18}" y="42" text-anchor="end" {SERIF} font-size="6.9" font-weight="700" fill="{BLU}">2&#x1D38; &gt; 3&#x1D4F; (&#x03BC;&gt;0) &#x2192;</text>')
+    b.append(f'<text x="26" y="42" {SERIF} font-size="6.9" font-weight="700" fill="{ACC}">&#x2190; 3<tspan dy="-2" font-size="4.9">k</tspan><tspan dy="2"> &gt; 2</tspan><tspan dy="-2" font-size="4.9">L</tspan><tspan dy="2"> (&#x03BC;&lt;0)</tspan></text>')
+    b.append(f'<text x="{w-18}" y="42" text-anchor="end" {SERIF} font-size="6.9" font-weight="700" fill="{BLU}">2<tspan dy="-2" font-size="4.9">L</tspan><tspan dy="2"> &gt; 3</tspan><tspan dy="-2" font-size="4.9">k</tspan><tspan dy="2"> (&#x03BC;&gt;0) &#x2192;</tspan></text>')
 
     b.append(f'<rect x="{xc-half_w}" y="{y_top}" width="{half_w}" height="{y_bot-y_top}" fill="{ACC_SOFT}" opacity="0.35"/>')
     b.append(f'<rect x="{xc}" y="{y_top}" width="{half_w}" height="{y_bot-y_top}" fill="{BLU_SOFT}" opacity="0.35"/>')
@@ -603,7 +603,7 @@ def make_f6() -> str:
         return y0 - (k / Kmax) * (y0 - y1)
 
     b = []
-    b.append(f'<text x="10" y="14" {SERIF} font-size="9.2" font-weight="700" fill="{INK}">The lattice plane across 2&#x1D38; = 3&#x1D4F; : shared congruence, divergence, and the closing step (Propositions 1, 4, 9)</text>')
+    b.append(f'<text x="10" y="14" {SERIF} font-size="9.2" font-weight="700" fill="{INK}">The lattice plane across 2<tspan dy="-2.2" font-size="6.4">L</tspan><tspan dy="2.2"> = 3</tspan><tspan dy="-2.2" font-size="6.4">k</tspan><tspan dy="2.2"> : shared congruence, divergence, and the closing step (Propositions 1, 4, 9)</tspan></text>')
     b.append(f'<line x1="10" y1="19" x2="{w-10}" y2="19" stroke="{RULE}" stroke-width="0.6"/>')
 
     k_edge = Lmax / l23
@@ -625,15 +625,15 @@ def make_f6() -> str:
     b.append(f'<text x="14" y="{(y0+y1)/2:.1f}" text-anchor="middle" {SERIF} font-size="7.4" font-style="italic" fill="{INK}" transform="rotate(-90 14 {(y0+y1)/2:.1f})">odd steps k</text>')
 
     b.append(f'<line x1="{sx(0):.1f}" y1="{sy(0):.1f}" x2="{sx(Lmax):.1f}" y2="{sy(k_edge):.1f}" stroke="{INK}" stroke-width="1.1" stroke-dasharray="4,2.5"/>')
-    b.append(f'<text x="{sx(11.35):.1f}" y="{sy(5.75):.1f}" text-anchor="end" {SERIF} font-size="7.3" font-weight="700" fill="{INK}">2&#x1D38; = 3&#x1D4F;</text>')
+    b.append(f'<text x="{sx(11.35):.1f}" y="{sy(5.75):.1f}" text-anchor="end" {SERIF} font-size="7.3" font-weight="700" fill="{INK}">2<tspan dy="-2" font-size="5.1">L</tspan><tspan dy="2"> = 3</tspan><tspan dy="-2" font-size="5.1">k</tspan></text>')
 
-    b.append(f'<text x="{sx(0.35):.1f}" y="{sy(7.55):.1f}" {SERIF} font-size="7.2" font-weight="700" fill="{ACC}">3&#x1D4F; &gt; 2&#x1D38; (expanding, &#x03BC; &lt; 0)</text>')
+    b.append(f'<text x="{sx(0.35):.1f}" y="{sy(7.55):.1f}" {SERIF} font-size="7.2" font-weight="700" fill="{ACC}">3<tspan dy="-2" font-size="5.0">k</tspan><tspan dy="2"> &gt; 2</tspan><tspan dy="-2" font-size="5.0">L</tspan><tspan dy="2"> (expanding, &#x03BC; &lt; 0)</tspan></text>')
     b.append(f'<text x="{sx(0.35):.1f}" y="{sy(6.85):.1f}" {SERIF} font-size="6.6" fill="{ACC}">every x&#x2080; &gt; 0 stands above itself</text>')
-    b.append(f'<text x="{sx(11.3):.1f}" y="{sy(1.15):.1f}" text-anchor="end" {SERIF} font-size="7.2" font-weight="700" fill="{BLU}">2&#x1D38; &gt; 3&#x1D4F; (contracting, &#x03BC; &gt; 0)</text>')
+    b.append(f'<text x="{sx(11.3):.1f}" y="{sy(1.15):.1f}" text-anchor="end" {SERIF} font-size="7.2" font-weight="700" fill="{BLU}">2<tspan dy="-2" font-size="5.0">L</tspan><tspan dy="2"> &gt; 3</tspan><tspan dy="-2" font-size="5.0">k</tspan><tspan dy="2"> (contracting, &#x03BC; &gt; 0)</tspan></text>')
     b.append(f'<text x="{sx(11.3):.1f}" y="{sy(0.45):.1f}" text-anchor="end" {SERIF} font-size="6.6" fill="{BLU}">every x&#x2080; &#x2264; &#x2212;2 moves nearer 0</text>')
 
     b.append(f'<polyline points="{" ".join(f"{sx(a):.1f},{sy(c):.1f}" for a,c in pm1)}" fill="none" stroke="{ACC}" stroke-width="1.05" stroke-dasharray="1.8,2"/>')
-    b.append(f'<text x="{sx(7.85):.1f}" y="{sy(7.35):.1f}" text-anchor="start" {SERIF} font-size="6.8" font-weight="700" fill="{ACC}">x = &#x2212;1 (1&#x1D38;)</text>')
+    b.append(f'<text x="{sx(7.85):.1f}" y="{sy(7.35):.1f}" text-anchor="start" {SERIF} font-size="6.8" font-weight="700" fill="{ACC}">x = &#x2212;1 (1<tspan dy="-1.8" font-size="4.8">L</tspan><tspan dy="1.8">)</tspan></text>')
     b.append(f'<line x1="{sx(7.3):.1f}" y1="{sy(7.3):.1f}" x2="{sx(7.78):.1f}" y2="{sy(7.3):.1f}" stroke="{ACC}" stroke-width="0.55"/>')
 
     b.append(f'<polyline points="{" ".join(f"{sx(a):.1f},{sy(c):.1f}" for a,c in pm9[4:])}" fill="none" stroke="{ACC}" stroke-width="1.35" stroke-dasharray="3.5,2"/>')
@@ -677,10 +677,10 @@ def make_f6() -> str:
     b.append(f'<text x="{(x_3k+bx1)/2:.1f}" y="{by_bar+24}" text-anchor="middle" {SERIF} font-size="6.5" fill="{BLU}">&#x03BC; = 47</text>')
 
     b.append(f'<text x="{rx+12}" y="{ry+99}" {SERIF} font-size="7.1" fill="{INK}">Before halving (p = 111010):</text>')
-    b.append(f'<text x="{rx+18}" y="{ry+110}" {SERIF} font-size="7.0" fill="{ACC}">c&#x209A; = &#x2212;73/17 &#x2248; &#x2212;4.29 (x&#x2086; = 10)</text>')
+    b.append(f'<text x="{rx+18}" y="{ry+110}" {SERIF} font-size="7.0" fill="{ACC}">c<tspan dy="1.8" font-size="5.0">p</tspan><tspan dy="-1.8"> = &#x2212;73/17 &#x2248; &#x2212;4.29 (x&#x2086; = 10)</tspan></text>')
     b.append(f'<text x="{rx+12}" y="{ry+125}" {SERIF} font-size="7.1" fill="{INK}">One halving flips the lever:</text>')
-    b.append(f'<text x="{rx+18}" y="{ry+136}" {SERIF} font-size="7.1" font-weight="700" fill="{BLU}">c&#x1D63; = &#x03C1;|c&#x209A;|/(1&#x2212;&#x03C1;) = 73/47 &#x2248; 1.55</text>')
-    b.append(f'<text x="{rx+18}" y="{ry+146.5}" {SERIF} font-size="6.7" fill="{INK2}">x&#x2080; = 7 &gt; c&#x1D63; &#x21D2; lands on x&#x2087; = 5 &lt; 7</text>')
+    b.append(f'<text x="{rx+18}" y="{ry+136}" {SERIF} font-size="7.1" font-weight="700" fill="{BLU}">c<tspan dy="1.8" font-size="5.0">r</tspan><tspan dy="-1.8"> = &#x03C1;|c</tspan><tspan dy="1.8" font-size="5.0">p</tspan><tspan dy="-1.8">|/(1&#x2212;&#x03C1;) = 73/47 &#x2248; 1.55</tspan></text>')
+    b.append(f'<text x="{rx+18}" y="{ry+146.5}" {SERIF} font-size="6.7" fill="{INK2}">x&#x2080; = 7 &gt; c<tspan dy="1.7" font-size="4.8">r</tspan><tspan dy="-1.7"> &#x21D2; lands on x&#x2087; = 5 &lt; 7</tspan></text>')
 
     return wrap_svg(w, h, "\n".join(b), arrow_defs("f6"))
 
@@ -772,7 +772,7 @@ def make_f7() -> str:
 
     b.append(f'<text x="{ax0+4}" y="{sy_a(31):.1f}" {SERIF} font-size="6.6" fill="{BLU}">all starts &lt; 2&#x2074;&#x2070;</text>')
     b.append(f'<text x="{ax0+4}" y="{sy_a(25.5):.1f}" {SERIF} font-size="6.6" fill="{BLU}">cross by m &#x2264; 550</text>')
-    b.append(f'<text x="{sx_a(3000):.1f}" y="{sy_a(12):.1f}" {SERIF} font-size="6.6" font-weight="700" fill="{ACC}">Proposition 8 ceiling k&#x22C5;3&#x1D4F;/3&#x03BC;</text>')
+    b.append(f'<text x="{sx_a(3000):.1f}" y="{sy_a(12):.1f}" {SERIF} font-size="6.6" font-weight="700" fill="{ACC}">Proposition 8 ceiling k&#x22C5;3<tspan dy="-1.8" font-size="4.7">k</tspan><tspan dy="1.8">/3&#x03BC;</tspan></text>')
     b.append(f'<text x="{sx_a(3000):.1f}" y="{sy_a(6):.1f}" {SERIF} font-size="6.3" fill="{INK2}">(failure must sit below red)</text>')
 
     bx0, bx1 = 338.0, 526.0
@@ -909,21 +909,21 @@ def make_f8() -> str:
 
     b.append(f'<rect x="10" y="33" width="96" height="21" rx="2.5" fill="{BLU_SOFT}" stroke="{BLU}" stroke-width="0.7"/>')
     b.append(f'<text x="58" y="42.5" text-anchor="middle" {SERIF} font-size="7.6" font-weight="700" fill="{BLU}">x&#x2080; = +27</text>')
-    b.append(f'<text x="58" y="51" text-anchor="middle" {SERIF} font-size="5.8" fill="{INK2}">&#x2026;000011011&#x2082; (b&#x2C7C;=0 past j=4)</text>')
+    b.append(f'<text x="58" y="51" text-anchor="middle" {SERIF} font-size="5.8" fill="{INK2}">&#x2026;000011011&#x2082; (b<tspan dy="1.5" font-size="4.3">j</tspan><tspan dy="-1.5">=0 past j=4)</tspan></text>')
 
     b.append(f'<rect x="126" y="33" width="96" height="21" rx="2.5" fill="{ACC_SOFT}" stroke="{ACC}" stroke-width="0.7"/>')
     b.append(f'<text x="174" y="42.5" text-anchor="middle" {SERIF} font-size="7.6" font-weight="700" fill="{ACC}">x&#x2080; = &#x2212;5</text>')
-    b.append(f'<text x="174" y="51" text-anchor="middle" {SERIF} font-size="5.8" fill="{INK2}">&#x2026;111111011&#x2082; (b&#x2C7C;=1 past j=4)</text>')
+    b.append(f'<text x="174" y="51" text-anchor="middle" {SERIF} font-size="5.8" fill="{INK2}">&#x2026;111111011&#x2082; (b<tspan dy="1.5" font-size="4.3">j</tspan><tspan dy="-1.5">=1 past j=4)</tspan></text>')
 
-    b.append(f'<text x="20" y="{y0-4}" text-anchor="middle" {SERIF} font-size="5.8" fill="{MUTED}">b&#x2C7C;</text>')
+    b.append(f'<text x="20" y="{y0-4}" text-anchor="middle" {SERIF} font-size="5.8" fill="{MUTED}">b<tspan dy="1.5" font-size="4.3">j</tspan></text>')
     b.append(f'<text x="48" y="{y0-4}" text-anchor="middle" {SERIF} font-size="5.8" fill="{MUTED}">T+N</text>')
-    b.append(f'<text x="76" y="{y0-4}" text-anchor="middle" {SERIF} font-size="5.8" fill="{MUTED}">r&#x2C7C;</text>')
+    b.append(f'<text x="76" y="{y0-4}" text-anchor="middle" {SERIF} font-size="5.8" fill="{MUTED}">r<tspan dy="1.5" font-size="4.3">j</tspan></text>')
     b.append(f'<text x="97" y="{y0-4}" text-anchor="middle" {SERIF} font-size="5.8" fill="{MUTED}">N&#x2032;</text>')
 
     b.append(f'<text x="135" y="{y0-4}" text-anchor="middle" {SERIF} font-size="5.8" fill="{MUTED}">N&#x2032;</text>')
-    b.append(f'<text x="156" y="{y0-4}" text-anchor="middle" {SERIF} font-size="5.8" fill="{MUTED}">r&#x2C7C;</text>')
+    b.append(f'<text x="156" y="{y0-4}" text-anchor="middle" {SERIF} font-size="5.8" fill="{MUTED}">r<tspan dy="1.5" font-size="4.3">j</tspan></text>')
     b.append(f'<text x="184" y="{y0-4}" text-anchor="middle" {SERIF} font-size="5.8" fill="{MUTED}">T+N</text>')
-    b.append(f'<text x="212" y="{y0-4}" text-anchor="middle" {SERIF} font-size="5.8" fill="{MUTED}">b&#x2C7C;</text>')
+    b.append(f'<text x="212" y="{y0-4}" text-anchor="middle" {SERIF} font-size="5.8" fill="{MUTED}">b<tspan dy="1.5" font-size="4.3">j</tspan></text>')
     b.append(f'<text x="{xc}" y="{y0-4}" text-anchor="middle" {SERIF} font-size="5.8" font-weight="700" fill="{INK2}">j</text>')
 
     b.append(f'<rect x="10" y="{y0+1}" width="212" height="{5*row_h-3}" rx="3" fill="{WASH}" stroke="{RULE}" stroke-width="0.6"/>')
@@ -1003,8 +1003,11 @@ def main() -> None:
         ("F7_exclusion_window_falsifier.svg", make_f7),
         ("F8_vertical_carry_tower.svg", make_f8),
     ]
+    forbidden_entities = ("&#x209A;", "&#x1D63;", "&#x2C7C;", "&#x1D4F;", "&#x1D38;")
     for name, fn in makers:
         svg = fn()
+        for bad in forbidden_entities:
+            assert bad not in svg, f"{name} contains tofu-risk Unicode entity {bad}"
         (OUT / name).write_text(svg, encoding="utf-8")
         print(f"wrote {OUT / name} ({len(svg):,} bytes)")
 
