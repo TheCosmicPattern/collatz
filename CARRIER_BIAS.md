@@ -1,24 +1,24 @@
 # Carrier Bias — Reading the Relation in Its Scene
 
-Every mathematical description is a relationship between an object and the way it is read. A **reading** brings certain distinctions into view and leaves others unresolved.
+Every mathematical description is an imperfect reading of a structure, and the **scene** is always acting on that description — whether we state the scene explicitly or leave it assumed.
 
-This note states why **the scene itself is already the carrier** — and why false obstructions appear in $3x + 1$ only when we try to carry the relation manually through an external medium (a fixed radix, a modulus, a subgroup, or an accumulating tally in a descriptive script) instead of reading it directly in its **scene**: the well-founded strict order $(\mathbb{Z}_{>0}, <, 1)$.
+A **carrier** (a radix or digit sum, a modulus, a coset, a subgroup, an exponent, a logarithm, or a step tally) is not self-contained magic. It is an **interactivity that depends on what its scene enables**. Carrier bias is what happens when we treat a carrier as if it worked on its own while leaving its scene unquantified: the distinctions obscured by the carrier are silently lost instead of being held as offsets against the scene.
 
 ---
 
-## 1. The Principle: The Scene Is Already the Carrier
+## 1. The Principle: Quantify the Scene, Preserve the Offset
 
-> **Scene-as-Carrier Principle.** *The scene itself carries the relation. Carrier distortion enters only when we try to perform the carry manually through an external medium — by encoding the scene's relations in a fixed frame or accumulating a tally through a descriptive script.*
+> **Scene-Quantification Principle.** *Carriers are interactivities enabled by their scene, never standalone mechanisms. Because the scene is always acting on every imperfect description, explicitly quantifying the scene — rather than leaving it assumed — preserves what any reading's obscurations leave in offset relative to the scene on its own.*
 
-Because the scene already holds the relation, introducing an extra medium adds nothing to the determination — it only layers its own representational geometry on top. Two different manual mediums (say, binary vs. ternary digit sums, or a modulus vs. a step tally) then disagree in ways that are artifacts of the tallying medium, not features of $3x + 1$.
+When the scene is left implicit:
+- a many-to-one reading (such as binary or ternary digit sums) silently collapses distinct integers into the same fiber (`128 → 8` or `128 → 5`) and makes those collisions look like obstructions in $3x + 1$;
+- a local algebraic symmetry (such as $V(x) = -1 - x$) hides the ambient boundary conditions and makes $3x + 1$ on $\mathbb{Z}_{>0}$ look symmetric to $3x - 1$'s cycles.
 
-Conversely, **no single reading is privileged without a proof of sufficiency.** When a reading is many-to-one, its unresolved fibers are not noise to be discarded; they are the exact residuals that tell us which complementary readings from the same **scene** are needed to distinguish what the first reading collapsed.
+When the scene is **explicitly quantified** — naming the domain, its strict order $(<, =, >)$, its well-founded floor ($u = 1$), its carry structure, and the companion scenes ($3x - 1$, $3x + q$, $5x + 1$, $T_b$ for $b \ge 2$) — what a reading obscures is no longer discarded. It stays visible as an exact offset relative to the scene:
 
-Leave the carry in the scene itself, and the relation carries itself in:
-
-1. **The strict order** $(<, =, >)$ on the domain, together with its well-founded floor ($u = 1$ on $\mathbb{Z}_{>0}$);
-2. **The epimorphism and its residuals** (what a reading maps together, and what remains uncaptured in each fiber);
-3. **The ambient scene** — all boundary conditions and coupled readings considered jointly, rather than in isolation.
+1. **The strict order and floor** $(\mathbb{Z}_{>0}, <, 1)$ quantify what every base or modulus leaves implicit;
+2. **The epimorphism and its residuals** record what a reading maps together and what remains offset in each fiber;
+3. **Coupled readings across the same scene** turn unresolved fibers from one reading into exact diagnostics when read against another — no single reading is privileged without proving it suffices.
 
 ---
 
