@@ -59,13 +59,12 @@ with situational complement barycenters $c = C / \mu$, $\bar{c} = -Z / \mu$ sati
 Slots: `U1..U8` are updated in that order when a statement changes (each only if it changed); `GATE` is run by `./verify_all.sh`; `REF` is read when its topic comes up; `LEGACY` is the frozen v26b HTML render. `tools/check_manifest.py` (gate stage 1) fails if any file has no row or any row has no file, so this table cannot drift from the tree.
 
 <details>
-<summary><strong>Expand full Workspace Manifest (31 tracked file patterns — verified by gate stage 1)</strong></summary>
+<summary><strong>Expand full Workspace Manifest (30 tracked file patterns — verified by gate stage 1)</strong></summary>
 
 <!-- manifest:begin -->
 | Pattern | Slot | Role | Updated when | Checked by |
 |---|---|---|---|---|
-| `explore/verification/*` | U1 GATE | shipped verifiers: assertions plus a control that can fail | a cited number or identity is produced | gate stage 2 runs every file |
-| `explore/a_indirect/room.py` | U1 | the first-crossing word generator that `verify_fractal_coverage_and_coinvariant.py` imports | its verifier changes | gate stage 2, through that verifier |
+| `explore/verification/*` | U1 GATE | shipped standalone verifiers: assertions plus a control that can fail | a cited number or identity is produced | gate stage 2 runs every file |
 | `arxiv_submission/Collatz_Residual.tex` | U2 | the manuscript master; `DERIVED` statements only | a statement is proved or corrected | gate stages 4-5; Check 2: read the diff |
 | `docs/governance/THEOREM_DAG.json` | U3 | theorem dependencies and, under the key `open`, the statements whose standard-verifier certificate is pending: (S), H1, collatz | any `.tex` theorem or its deps change | gate stage 5 (LTX-0, LTX-1); Check 3 |
 | `manuscript/collatz_companion.py` | U4 GATE | the paper's exact-integer verifier (master copy) | a `.tex` statement gains or changes a computed claim | gate stage 3 |

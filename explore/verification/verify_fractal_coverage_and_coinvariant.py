@@ -67,8 +67,21 @@ import sys
 from fractions import Fraction as Fr
 from math import gcd
 
-sys.path.insert(0, "explore/a_indirect")
-from room import first_crossing_words
+def first_crossing_words(L):
+    """Exact generator of first-crossing parity words (k, C) of length L (2^L > 3^k, all proper prefixes <)."""
+    out = []
+    def rec(j, k, C):
+        if j == L:
+            if (1 << L) > 3 ** k:
+                out.append((k, C))
+            return
+        k2 = k + 1
+        if j + 1 == L or (1 << (j + 1)) < 3 ** k2:
+            rec(j + 1, k2, 3 * C + (1 << j))
+        if j + 1 == L or (1 << (j + 1)) < 3 ** k:
+            rec(j + 1, k, C)
+    rec(0, 0, 0)
+    return out
 
 
 def simplest_denom_in_closed_interval(lo, hi):
