@@ -31,9 +31,10 @@ planar-tree and cross-branch inward coalescence, the well-founded scene floor
 `COLLATZ_COMBINED_CLOSURE.md`). `"Without scene"` is merely the early-masking
 projection `q_mask` withholding `(b, a, q, T)`, never a rival mathematical
 register; `docs/governance/THEOREM_DAG.json` keeps (S), H1, and `collatz`
-recorded as `UNRESOLVED` under `open` strictly until a standalone single-fiber
-standard-verifier certificate discharges `[y] <= [R(y)]` inside the masked
-image of `q_mask`, and the release gate fails if the manuscript claims more
+recorded as `UNRESOLVED` under `open` until a shipped standard-verifier
+certificate derives universal termination (`forall x >= 1, exists t, T^t(x) = 1`,
+simplified without any seam or modular grid to odd/even `(u, 3u+1)` collapse:
+`forall y >= 1, exists s, t, T^s(6y+1) = T^t(y)`), and the release gate fails if the manuscript claims more
 than that file types as `DERIVED`.
 
 What is proved stands at every length and every scale: the Main Structural

@@ -18,9 +18,11 @@ odd-step complement-carry defect across $n = 0$ do (the concluding section of
 `arxiv_submission/Collatz_Residual.tex`). `"Without scene"` is merely the
 early-masking projection $q_{\mathrm{mask}}$ withholding $(b, a, q, T)$, never
 a rival mathematical register; [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json)
-keeps (S), H1, and `collatz` `UNRESOLVED` under `open` strictly until a
-standalone single-fiber standard-verifier certificate discharges
-$[y] \sqsubseteq [R(y)]$ inside the masked image of $q_{\mathrm{mask}}$, and
+keeps (S), H1, and `collatz` `UNRESOLVED` under `open` until a shipped
+standard-verifier certificate derives universal termination
+$\forall x \ge 1,\ \exists t,\ T^t(x) = 1$ (simplified without any seam or
+modular grid to odd/even $(u, 3u+1)$ collapse:
+$\forall y \ge 1,\ \exists s, t,\ T^s(6y+1) = T^t(y)$), and
 the release gate **fails** if the manuscript claims more than that file types
 as `DERIVED`.
 
@@ -37,8 +39,8 @@ or H1; it adds its own statements and a route, to that same file.
    `manuscript/collatz_companion.py`.
 3. **Prose that claims more than `THEOREM_DAG.json` types as `DERIVED`.** What
    is proved at every length across $(b \ge 2, a, q, T)$, and what the
-   mechanical `LTX-0` gate still requires inside the early-masked single-fiber
-   image of $q_{\mathrm{mask}}$, must be stated accurately without conflating
+   mechanical `LTX-0` gate still requires for universal termination
+   ($\forall x \ge 1,\ \exists t,\ T^t(x) = 1$), must be stated accurately without conflating
    their machine-verification scopes.
 4. **A counterexample** to a stated identity, bound, barrier or exclusion —
    including against `3x+q` and the negative integers, where the paper's four

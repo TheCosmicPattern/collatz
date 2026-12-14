@@ -52,9 +52,10 @@ odd-step complement-carry defect across $n = 0$ do (the concluding section of
 `arxiv_submission/Collatz_Residual.tex`). `"Without scene"` is merely the
 early-masking projection $q_{\mathrm{mask}}$ withholding $(b, a, q, T)$;
 `docs/governance/THEOREM_DAG.json` keeps (S), H1, and `collatz` `UNRESOLVED`
-strictly until a standalone single-fiber standard-verifier certificate
-discharges $[y] \sqsubseteq [R(y)]$ inside the masked image of
-$q_{\mathrm{mask}}$, and the gate fails if the manuscript claims more than that
+until a shipped standard-verifier certificate derives universal termination
+($\forall x \ge 1,\ \exists t,\ T^t(x) = 1$, simplified without any seam or
+modular grid to odd/even $(u, 3u+1)$ collapse:
+$\forall y \ge 1,\ \exists s, t,\ T^s(6y+1) = T^t(y)$), and the gate fails if the manuscript claims more than that
 file types as `DERIVED`.
 
 So the highest-value report this repository can receive is one of:
