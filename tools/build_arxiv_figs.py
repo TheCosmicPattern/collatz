@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the eight arXiv figure PDFs as pure-vector, Type-3-free PDFs.
 
-Pipeline per figure:  figures/v22/F*.svg  --rsvg-convert-->  (vector PDF, some Type-3 glyph
+Pipeline per figure:  manuscript/figures/F*.svg  --rsvg-convert-->  (vector PDF, some Type-3 glyph
 fonts)  --gs -dNoOutputFonts-->  arxiv_submission/figures/F*.pdf  (all text outlined to paths:
 0 fonts, 0 Type-3, 0 raster images).
 

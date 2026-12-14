@@ -2,29 +2,28 @@
 
 ## What this repository claims, so you know what to attack
 
-This paper proves that two statements together give the Collatz conjecture —
-**(S)**, descent at every first crossing, and **H1**, that every start has a
-first crossing (1-to-1 equivalent in pure order to
-$\mathcal{M}^\circ(T) = \varnothing$, $\mathcal{Q}_0(T) = \{[1]\}$, and seam
-monotonicity $[y] \sqsubseteq [R(y)]$) — and closes rule selection and the
-boundary field nonsymmetrically across the undivided variable-interactivity
-comparator $(b \ge 2, a, q, T)$: no reading invariant under $x \mapsto -x$ can
-close the boundary field on the positive integers, whereas all-base pure-order
-overtake uniqueness $\mathrm{Inv}_F^\downarrow(x) = x\ (b \nmid x) \iff F = T_b$,
-the 4-way multiplicity-of-exclusivity interlock isolating $b = 2$ (dissolving
-$(4, 6, 16, 24)$ into $(b^2, b(b+1), b^4, b^3(b+1))$), unmasked-vs.-early-masked
-inward coalescence, the well-founded scene floor $u = 1$, and the uniform $-2$
-odd-step complement-carry defect across $n = 0$ do (the concluding section of
-`arxiv_submission/Collatz_Residual.tex`). `"Without scene"` is merely the
-early-masking projection $q_{\mathrm{mask}}$ withholding $(b, a, q, T)$, never
-a rival mathematical register; [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json)
-keeps (S), H1, and `collatz` `UNRESOLVED` under `open` until a shipped
-standard-verifier certificate derives universal termination
-$\forall x \ge 1,\ \exists t,\ T^t(x) = 1$ (simplified without any seam or
-modular grid to odd/even $(u, 3u+1)$ collapse:
-$\forall y \ge 1,\ \exists s, t,\ T^s(6y+1) = T^t(y)$), and
-the release gate **fails** if the manuscript claims more than that file types
-as `DERIVED`.
+This paper proves that two statements together imply the Collatz conjecture —
+**(S)**, descent at every first crossing, and **H1**, that every positive start
+reaches a first crossing — and proves these are 1-to-1 equivalent in pure strict
+order to $\mathcal{M}^\circ(T) = \varnothing$, to the zero-seam odd/even pair
+collapse $(\forall y \ge 1,\ \exists s, t,\ T^s(6y+1) = T^t(y))$, and to the
+one-sided oriented inequality $(\forall k \ge 0,\ b_{6k+4} \le 0)$.
+
+Across all radices $b \ge 2$, it proves pure-order overtake uniqueness
+$\mathrm{Inv}_F^\downarrow(x) = x\ (b \nmid x) \iff F = T_b$, four
+independent properties isolating $b = 2$ from $b \ge 3$, multi-branch inward
+coalescence, cone-free partial-order collapse, the uniform $-2$ odd-step
+complement-carry defect, and explicit falsification witnesses separating $3x+1$
+on $\mathbb{Z}_{>0}$ from $3x+q$, $5x+1$, and $-\mathbb{Z}$ (see
+`arxiv_submission/Collatz_Residual.tex` and
+`shipping_pack/D2_Carrier_Bias_Order_Note.tex`).
+
+[`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json) keeps
+**(S)**, **H1**, and `collatz` recorded as `UNRESOLVED` under `open` until a
+standalone proof derives universal termination
+($\forall x \ge 1,\ \exists t,\ T^t(x) = 1$), and `tools/sop_gate.py --latex`
+(`LTX-0`) **fails** if the manuscript claims more than that file types as
+`DERIVED`.
 
 Any route to the classical statement counts. A proof need not pass through (S)
 or H1; it adds its own statements and a route, to that same file.
@@ -54,9 +53,10 @@ or H1; it adds its own statements and a route, to that same file.
 ./verify_all.sh
 ```
 
-Five stages: workspace manifest, the shipped verifiers, the companion, the
-`.tex` structure, and the `.tex` claim typing with dependencies plus a live
-compile. Add `--html` to include the legacy checks of the frozen v26b render.
+Five stages: workspace manifest, the shipped verifiers (Python stdlib + C), the
+companion, the `.tex` structure, and the `.tex` claim typing with dependencies
+plus a live compile. Legacy v26b HTML replay files are preserved in git tag
+`pre-tier-abc-consolidation-2026-12-14`.
 
 The gate must be **green before** a change is proposed and green after it.
 
@@ -70,15 +70,15 @@ The gate must be **green before** a change is proposed and green after it.
 3. **One meaning per symbol.** Symbols in the manuscript are deliberately
    detangled so each single letter carries one meaning. Keep it that way.
 4. **Type every claim.** A new statement goes into
-   `arxiv_submission/Collatz_Residual.tex` with its type tag and into
+   `docs/MASTER_QUILT.md` with its type tag and into
    `docs/governance/THEOREM_DAG.json` with its dependencies. The gate checks
-   that the manuscript and DAG agree.
+   that the three agree.
 5. **The manuscript is the master.** `arxiv_submission/Collatz_Residual.tex` is
-   edited directly. `manuscript/Collatz_Residual.html` is a frozen v26b render
-   and is not a source.
-6. **Everything found is preserved.** `explore/` takes any directory, any name,
-   with no bounds. Nothing there is judged; a result is judged only when it
-   leaves through a shipped verifier.
+   edited directly (alongside standalone note `shipping_pack/D2_Carrier_Bias_Order_Note.tex`);
+   compiled PDFs are rebuilt on demand via `tectonic` and are not committed sources.
+6. **Shipped verifiers stay standalone and manifest-registered.** New verifiers
+   go under `explore/verification/` using Python stdlib or pure C with an explicit
+   failing twin, and join `./verify_all.sh` automatically.
 7. **Give every new file a manifest row.** `README.md` holds the manifest and
    `tools/check_manifest.py` fails if a file has no row or a row has no file.
 
