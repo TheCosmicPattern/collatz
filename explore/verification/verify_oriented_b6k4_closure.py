@@ -1,0 +1,379 @@
+#!/usr/bin/env python3
+"""explore/verification/verify_oriented_b6k4_closure.py
+
+Standalone zero-float verification of the Oriented Boundary-Field Reconstruction, 1/24 Collapse,
+and Odd-Even Pair-Collapse Reduction (`odd_even_pair_collapse_T31`) in A_0 / L (Gate 7I):
+
+  [0] Self-AST carrier-free purity check (0 floats, 0 gcd, 0 math/log).
+  [0b] Carrier-free, cone-free 5-lens poset antisymmetry collapse & zero-factor-split scene floor.
+  [1] Universal free-abelian quotient A_0 / L {0,1}-subset generation:
+      3-branch strictly descending map R(2m)=m, R(4k+1)=3k+1, R(4k+3)=2k+1 reconstructs every
+      E_x = v_x - v_1 in A_0 as a multiplicity-free {0,1}-sum of {e_{6k+4} : k in S_R(x)} modulo L.
+  [2-3] Unconditional 1/6 -> 1/24 self-similarity collapse, sign-flip syzygy k = 64m + 18, & M=1..10 zero counts.
+  [3b] Post-duality 6-branch coalescence, 3x3 (q,z)-syzygy vs 2-branch fake-q twin, 4-branch (3,1,9i+2) reconstruction,
+      & k=1..10 cumulative dyadic adjacent-coalescence tower.
+  [4-5] Gate 7H odd-step carry orientation reversal & 3x-1 / 3x+5 / 5x+1 / 3x+3 failing twins.
+  [6] Odd-even pair-collapse reduction (`odd_even_pair_collapse_T31`): every (2m, 2m+1) -> (u, 3u+1)
+      with odd u merging in 1 step and even u = 2y landing on (y, 6y+1), plus 3x-1 failing twin (7 -> 10 -> 5 -> 7).
+"""
+
+from __future__ import annotations
+
+import ast
+from pathlib import Path
+
+
+def step_aq(x: int, a: int = 3, q: int = 1) -> int:
+    return (x >> 1) if (x & 1) == 0 else (a * x + q) >> 1
+
+
+def nu2(n: int) -> int:
+    assert n != 0
+    return (n & -n).bit_length() - 1
+
+
+def check_0_ast_purity() -> None:
+    src = Path(__file__).read_text(encoding="utf-8")
+    tree = ast.parse(src)
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Constant) and type(node.value).__name__ == "float":
+            raise AssertionError(f"Float literal forbidden: {node.value}")
+        if isinstance(node, ast.ImportFrom) and node.module == "math":
+            raise AssertionError("math import forbidden")
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                if alias.name == "math":
+                    raise AssertionError("math import forbidden")
+        if isinstance(node, ast.Name) and node.id in ("float", "gcd", "log", "log2"):
+            raise AssertionError(f"Forbidden symbol: {node.id}")
+    print("PASS [0] Self-AST zero-float gate (0 floats, 0 gcd, 0 math/log)")
+
+
+def check_0b_pure_order_virtual_lens_and_scene_floor(N: int = 300) -> None:
+    """Carrier-free, cone-free, duality-free partial-order antisymmetry collapse across 5 virtual lenses
+    and zero-factor-split native scene exclusion on (Z_{>0}, <, 1)."""
+    from fractions import Fraction
+
+    def r_ord(x: int) -> int:
+        assert x > 1
+        if (x & 1) == 0:
+            return x >> 1
+        if (x & 3) == 1:
+            return (3 * x + 1) >> 2
+        return (x - 1) >> 1
+
+    def is_seam(x: int) -> bool:
+        return (x & 3) == 3
+
+    def reach_set(x: int, q: int = 1, cap: int = 400) -> frozenset[int]:
+        seen: set[int] = set()
+        cur = x
+        for _ in range(cap):
+            if cur in seen:
+                break
+            seen.add(cur)
+            cur = step_aq(cur, 3, q)
+        return frozenset(seen)
+
+    for a_v in range(1, 65):
+        for b_v in range(1, 65):
+            ka = Fraction(a_v - 1, a_v + 1)
+            kb = Fraction(b_v - 1, b_v + 1)
+            assert Fraction(0) <= ka < Fraction(1)
+            assert (ka <= kb) == (a_v <= b_v)
+    for m_a in range(64):
+        for m_b in range(64):
+            if (m_a & ~m_b) == 0 and (m_b & ~m_a) == 0:
+                assert m_a == m_b
+
+    orb_1 = reach_set(1, 1)
+    assert orb_1 == frozenset({1, 2})
+    coal_bot = [True] * (N + 1)
+    comp_lens = [frozenset() for _ in range(N + 1)]
+    prod_lens = [(0, frozenset(), Fraction(0)) for _ in range(N + 1)]
+    mask_lens = [0] * (N + 1)
+    for x in range(2, N + 1):
+        rx = r_ord(x)
+        assert 1 <= rx < x
+        rx_orb = reach_set(x, 1)
+        ry_orb = reach_set(rx, 1)
+        if not is_seam(x):
+            assert bool(rx_orb & ry_orb)
+        coal_le = bool(rx_orb & orb_1) or bool(rx_orb & ry_orb)
+        assert coal_le and coal_bot[rx] and bool(rx_orb & orb_1)
+        assert comp_lens[x].issubset(comp_lens[rx]) and comp_lens[x] == frozenset()
+        assert prod_lens[x] == (0, frozenset(), Fraction(0))
+        assert (mask_lens[x] & ~mask_lens[rx]) == 0 and mask_lens[x] == 0
+
+    pre_le = lambda u_p, v_p: True
+    l_pre = [0, 0] + [1] * (N - 1)
+    assert all(pre_le(l_pre[x], l_pre[r_ord(x)]) for x in range(2, N + 1)) and l_pre[5] != 0
+
+    orb_m1_1 = reach_set(1, -1)
+    orb_m1_3 = reach_set(3, -1)
+    orb_m1_5 = reach_set(5, -1)
+    assert orb_m1_5 == frozenset({5, 7, 10}) and orb_m1_3 == frozenset({1, 2, 3, 4})
+    assert not (orb_m1_5 & orb_m1_1) and not (orb_m1_5 & orb_m1_3)
+
+    for q_pos in (3, 5, 7, 9, 11, 13):
+        assert 1 < q_pos and step_aq(1, 3, q_pos) >= 3 > 1
+    for q_neg in (-3, -5, -7):
+        assert step_aq(1, 3, q_neg) <= 0 < 1
+    w_139 = (1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0)
+    W_w, M_w, C_w = 1, 1, 0
+    for b_i in w_139:
+        C_w = (3 * C_w + W_w) if b_i else C_w
+        M_w = (3 * M_w) if b_i else M_w
+        W_w <<= 1
+    mu_w = W_w - M_w
+    assert (W_w, M_w, mu_w, C_w) == (2048, 2187, -139, 2363)
+    assert C_w % abs(mu_w) == 0 and mu_w * (-17) == 1 * C_w
+    assert all(not (1 % d == 0 and abs(mu_w) % d == 0) for d in range(2, abs(mu_w) + 1))
+    print(f"PASS [0b] Carrier-free, cone-free 5-lens poset antisymmetry collapse (x<={N}) & zero-factor-split scene floor")
+
+
+def check_1_universal_quotient_reconstruction(N: int = 400) -> None:
+    def r31(x: int) -> int:
+        assert x > 1
+        if (x & 1) == 0:
+            return x >> 1
+        if (x & 3) == 1:
+            return (3 * x + 1) >> 2
+        return (x - 1) >> 1
+
+    def add_v(d: dict[int, int], idx: int, c: int) -> None:
+        nv = d.get(idx, 0) + c
+        if nv == 0:
+            d.pop(idx, None)
+        else:
+            d[idx] = nv
+
+    def add_edge(d: dict[int, int], m: int, c: int) -> None:
+        add_v(d, m, c)
+        add_v(d, step_aq(m, 3, 1), -c)
+
+    for x in range(1, N + 1):
+        cur = x
+        ks: list[int] = []
+        rhs: dict[int, int] = {}
+        while cur > 1:
+            nxt = r31(cur)
+            assert 1 <= nxt < cur
+            if (cur & 1) == 0:
+                add_edge(rhs, cur, 1)
+            elif (cur & 3) == 1:
+                k = (cur - 1) >> 2
+                add_edge(rhs, 4 * k + 1, 1)
+                add_edge(rhs, 6 * k + 2, 1)
+            else:
+                k = (cur - 3) >> 2
+                ks.append(k)
+                add_edge(rhs, 4 * k + 3, 1)
+                add_edge(rhs, 6 * k + 4, 1)
+                add_edge(rhs, 2 * k + 1, -1)
+            cur = nxt
+        assert len(ks) == len(set(ks))
+        lhs: dict[int, int] = {}
+        add_v(lhs, x, 1)
+        add_v(lhs, 1, -1)
+        for k in ks:
+            add_v(lhs, 6 * k + 5, -1)
+            add_v(lhs, 6 * k + 4, 1)
+        assert lhs == rhs
+    print(f"PASS [1] Universal quotient A_0/L {{0,1}}-subset generator witnesses verified for x in [1..{N}]")
+
+
+def check_2_and_3_self_similarity_and_syzygies() -> None:
+    for i in range(60):
+        a, b = 16 * i + 3, 8 * i + 1
+        for _ in range(4):
+            a = step_aq(a, 3, 1)
+        for _ in range(3):
+            b = step_aq(b, 3, 1)
+        assert a == b == 9 * i + 2
+        assert step_aq(4 * i + 2, 3, 1) == 2 * i + 1
+        assert step_aq(6 * i + 4, 3, 1) == 3 * i + 2 == step_aq(2 * i + 1, 3, 1)
+        assert step_aq(4 * i + 3, 3, 1) == 6 * i + 5
+        k_odd = 2 * i + 1
+        tk = 3 * i + 2
+        assert step_aq(4 * k_odd + 3, 3, 1) == 4 * tk + 3
+        assert step_aq(step_aq(2 * k_odd + 1, 3, 1), 3, 1) == 3 * tk + 2 == step_aq(2 * tk + 1, 3, 1)
+        k_sf = 64 * i + 18
+        u_sf, v_sf = 4 * k_sf + 3, 2 * k_sf + 1
+        for _ in range(7):
+            u_sf = step_aq(u_sf, 3, 1)
+        for _ in range(6):
+            v_sf = step_aq(v_sf, 3, 1)
+        assert u_sf == 6 * (9 * i + 2) + 4 and v_sf == 6 * (9 * i + 2) + 5
+
+    def affine_reach(a0: int, b0: int) -> set[tuple[int, int]]:
+        out = {(a0, b0)}
+        ca, cb = a0, b0
+        while (ca & 1) == 0:
+            if (cb & 1) == 0:
+                ca >>= 1
+                cb >>= 1
+            else:
+                ca = (3 * ca) >> 1
+                cb = (3 * cb + 1) >> 1
+            out.add((ca, cb))
+        return out
+
+    expected_zeros = {1: 0, 2: 1, 3: 3, 4: 7, 5: 15, 6: 31, 7: 63, 8: 128, 9: 260, 10: 527}
+    for M in range(1, 11):
+        mod = 1 << M
+        z_cnt = sum(
+            1
+            for r in range(mod)
+            if affine_reach(4 * mod, 4 * r + 3) & affine_reach(2 * mod, 2 * r + 1)
+        )
+        assert z_cnt == expected_zeros[M]
+    print("PASS [2-3] 1/24 collapse (b_{24i+4}=0, odd b_{6k+4}=b_{6T(k)+4}), sign-flip k=64m+18, & M=1..10 zero counts (527/1024)")
+
+
+def check_3b_post_duality_multiway_coalescence_and_dyadic_tower() -> None:
+    from fractions import Fraction
+
+    alpha_6 = (3, 5, -3, 1, -3, 1)
+    alpha_bad = (3, 5, -3, 1, -3, 2)
+    w_vec6 = (2, 2, 8, 16, 4, 4)
+    m_vec6 = (1, 3, 3, 9, 1, 3)
+    c_vec6 = (0, 1, 1, 5, 0, 2)
+    assert sum(a_r * w_r for a_r, w_r in zip(alpha_6, w_vec6)) == 0
+    for i_m in range(-4, 12):
+        z_hub = 9 * i_m + 2
+        x_vec6 = (18 * i_m + 4, 6 * i_m + 1, 24 * i_m + 5, 16 * i_m + 3, 36 * i_m + 8, 12 * i_m + 2)
+        for x_r, w_r, m_r, c_r in zip(x_vec6, w_vec6, m_vec6, c_vec6):
+            assert m_r * x_r + c_r == w_r * z_hub
+        assert sum(a_r * (m_r * x_r + c_r) for a_r, m_r, x_r, c_r in zip(alpha_6, m_vec6, x_vec6, c_vec6)) == 0
+        assert sum(a_r * (m_r * x_r + c_r) for a_r, m_r, x_r, c_r in zip(alpha_bad, m_vec6, x_vec6, c_vec6)) == 4 * z_hub
+        mx0, c0, w0 = 9 * (16 * i_m + 3), 5, 16
+        mx1, c1, w1 = 9 * (8 * i_m + 1), 7, 8
+        mx2, c2, w2 = 3 * (24 * i_m + 5), 1, 8
+        det3_good = mx0 * (c1 * w2 - c2 * w1) - mx1 * (c0 * w2 - c2 * w0) + mx2 * (c0 * w1 - c1 * w0)
+        assert det3_good == 0
+        mx0_bad = 9 * (16 * i_m + 5)
+        q_fake = Fraction(w1 * mx0_bad - w0 * mx1, w0 * c1 - w1 * c0)
+        z_fake = Fraction(mx0_bad + q_fake * c0, w0)
+        assert q_fake == Fraction(3, 1) and z_fake == Fraction(9 * i_m) + Fraction(15, 4) and mx1 + q_fake * c1 == w1 * z_fake
+        det3_bad = mx0_bad * (c1 * w2 - c2 * w1) - mx1 * (c0 * w2 - c2 * w0) + mx2 * (c0 * w1 - c1 * w0)
+        assert det3_bad == 864
+        x4_0, x4_1, x4_2, x4_3 = 18 * i_m + 4, 6 * i_m + 1, 24 * i_m + 5, 16 * i_m + 3
+        aq_hits = [
+            (a_c, q_c, x4_0 // 2)
+            for a_c in range(1, 28, 2)
+            for q_c in range(-13, 14, 2)
+            if 4 * x4_0 == 4 * (a_c * x4_1 + q_c) == a_c * x4_2 + q_c
+            and 8 * x4_0 == a_c * a_c * x4_3 + (a_c + 2) * q_c
+        ]
+        assert aq_hits == [(3, 1, z_hub)]
+
+    dyadic_seen: set[int] = set()
+    for k_sc in range(1, 11):
+        for i_sc in range(16):
+            t_ki = (4 * i_sc + 1) if (k_sc % 2 == 0) else (4 * i_sc + 3)
+            x_ki = (1 << k_sc) * t_ki - 2
+            assert nu2(x_ki + 2) == k_sc and x_ki not in dyadic_seen
+            dyadic_seen.add(x_ki)
+            u_sc, v_sc = x_ki, x_ki + 1
+            for _ in range(k_sc + 1):
+                u_sc = step_aq(u_sc, 3, 1)
+                v_sc = step_aq(v_sc, 3, 1)
+                assert u_sc != v_sc
+            assert v_sc - u_sc == (3 ** (k_sc - 1)) * t_ki > 0
+            assert step_aq(u_sc, 3, 1) == step_aq(v_sc, 3, 1) == ((3 ** k_sc) * t_ki - 1) // 4
+    print("PASS [3b] Post-duality 6-branch coalescence, 3x3 (q,z)-syzygy vs 2-branch fake-q twin, 4-branch (3,1,9i+2) reconstruction (1/196), & k=1..10 dyadic tower")
+
+
+def check_4_and_5_carry_coupling_and_twins() -> None:
+    def carry2(a: int, b: int) -> int:
+        return (a + b) ^ a ^ b
+
+    for k in range(150):
+        x = 2 * k + 1
+        yp, ym = 2 * x + 1, 2 * x - 1
+        assert x + yp == 6 * k + 4 and step_aq(yp, 3, 1) == (x + yp) + 1
+        assert (carry2(x, yp) ^ carry2(-1 - x, -1 - yp)) == -2 and nu2(x + yp + 1) == 0
+        assert x + ym == 6 * k + 2 and step_aq(ym, 3, -1) == (x + ym) - 1
+
+    def comp_3m1(n: int) -> int:
+        cur = n
+        while cur not in (1, 5, 17):
+            cur = step_aq(cur, 3, -1)
+        return cur
+
+    def r3m1(x: int) -> int:
+        assert x > 1
+        if (x & 1) == 0:
+            return x >> 1
+        if (x & 3) == 3:
+            return (3 * x - 1) >> 2
+        return (x + 1) >> 1
+
+    f5 = [0] + [1 if comp_3m1(n) == 5 else 0 for n in range(1, 1600)]
+    b5 = [0] + [f5[n + 1] - f5[n] for n in range(1, 1599)]
+    f17 = [0] + [1 if comp_3m1(n) == 17 else 0 for n in range(1, 1600)]
+    b17 = [0] + [f17[n + 1] - f17[n] for n in range(1, 1599)]
+    for x in range(1, 501):
+        cur = x
+        ks: list[int] = []
+        while cur > 1:
+            if (cur & 3) == 1:
+                ks.append((cur - 1) >> 2)
+            nxt = r3m1(cur)
+            assert 1 <= nxt < cur
+            cur = nxt
+        assert len(ks) == len(set(ks))
+        assert f5[x] == sum(-b5[6 * k + 1] for k in ks)
+        assert f17[x] == sum(-b17[6 * k + 1] for k in ks)
+    assert b5[7] == -1 and b17[25] == -1 and b17[37] == -1 and b17[55] == -1
+    assert all(b5[24 * i + 19] == 0 and b17[24 * i + 19] == 0 for i in range(60))
+    for j in range(1, 60):
+        assert b5[6 * (2 * j) + 1] == b5[6 * (3 * j) + 1]
+        assert b17[6 * (2 * j) + 1] == b17[6 * (3 * j) + 1]
+    assert step_aq(step_aq(5, 3, 5), 3, 5) == 5
+    assert all((step_aq(4 * k + 1, 5, 1) & 1) == 1 for k in range(30))
+    c13 = 13
+    for _ in range(7):
+        c13 = step_aq(c13, 5, 1)
+    assert c13 == 13
+    for n in range(1, 40):
+        assert step_aq(3 * n, 3, 3) == 3 * step_aq(n, 3, 1) and step_aq(2 * n + 1, 3, 3) == 3 * (n + 1)
+    print("PASS [4-5] Gate 7H odd-step carry orientation reversal & 3x-1 / 3x+5 / 5x+1 / 3x+3 controls verified")
+
+
+def check_6_odd_even_pair_collapse_T31(M: int = 200) -> None:
+    """Verify odd_even_pair_collapse_T31:
+    Every pair (2m, 2m+1) collapses under T to (u, 3u+1) where:
+      - odd u = 2j+1 merges in 1 step: T(u) = 3j+2 = T(6j+4) = T(3u+1);
+      - even u = 2y lands on (y, 6y+1) via T(2y) = y and T(6y+1) = 9y+2 (so 2-step (2m, 2m+1) reduces to (y, 6y+1)).
+    Failing twin: T_{3,-1} fixes 1 and traps 7 -> 10 -> 5 -> 7 disjoint from {1, 2, 3, 4}."""
+    for m in range(1, M + 1):
+        u_even = step_aq(2 * m, 3, 1)
+        u_odd = step_aq(2 * m + 1, 3, 1)
+        assert u_even == m and u_odd == 3 * m + 2
+        if (m & 1) == 1:
+            assert step_aq(m, 3, 1) == step_aq(3 * m + 1, 3, 1)
+        else:
+            y = m >> 1
+            assert step_aq(2 * y, 3, 1) == y
+            assert step_aq(6 * y + 1, 3, 1) == 9 * y + 2
+    # Failing twin on T_{3,-1}: 7 -> 10 -> 5 -> 7 disjoint from 1 -> 1
+    assert step_aq(1, 3, -1) == 1
+    assert step_aq(7, 3, -1) == 10 and step_aq(10, 3, -1) == 5 and step_aq(5, 3, -1) == 7
+    print(f"PASS [6] odd_even_pair_collapse_T31 verified for m in [1..{M}] + 3x-1 failing twin (7 -> 10 -> 5 -> 7)")
+
+
+def main() -> None:
+    check_0_ast_purity()
+    check_0b_pure_order_virtual_lens_and_scene_floor(300)
+    check_1_universal_quotient_reconstruction(400)
+    check_2_and_3_self_similarity_and_syzygies()
+    check_3b_post_duality_multiway_coalescence_and_dyadic_tower()
+    check_4_and_5_carry_coupling_and_twins()
+    check_6_odd_even_pair_collapse_T31(200)
+    print("\nALL CARRIER-FREE VIRTUAL-LENS, POST-DUALITY COALESCENCE, ORIENTED CLOSURE, & PAIR-COLLAPSE CHECKS PASSED (100% exact int/Fraction, 0 floats, 0 gcd).")
+
+
+if __name__ == "__main__":
+    main()

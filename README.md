@@ -19,7 +19,7 @@ The standard $3x + 1$ rule tests the parity remainder of $x / 2$, uses it once, 
 | **Full arXiv `amsart` manuscript & 8 vector figures** (Main Structural Theorem, Propositions 1–11, Lemmas 1–9, Appendices A–C) | **[`arxiv_submission/Collatz_Residual.tex`](arxiv_submission/Collatz_Residual.tex)** · frozen HTML: [`manuscript/Collatz_Residual.html`](manuscript/Collatz_Residual.html) |
 | **Standalone pure-order & virtual-lens proof note** (`D2`, byte-identical to [`notes`](https://github.com/TheCosmicPattern/notes)) | **[`shipping_pack/D2_Carrier_Bias_Order_Note.tex`](shipping_pack/D2_Carrier_Bias_Order_Note.tex)** · [`D2_CARRIER_BIAS_PROOF_NOTE.md`](shipping_pack/D2_CARRIER_BIAS_PROOF_NOTE.md) |
 | **Exact standing, open certificate bar, & theorem DAG** | **[`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md)** · **[`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json)** |
-| **Zero-float executable verifiers & failing twins** (`21` programs + exact companion) | **[`explore/verification/`](explore/verification/)** · **[`manuscript/collatz_companion.py`](manuscript/collatz_companion.py)** |
+| **Zero-float executable verifiers & failing twins** (`22` programs + exact companion) | **[`explore/verification/`](explore/verification/)** · **[`manuscript/collatz_companion.py`](manuscript/collatz_companion.py)** |
 
 ---
 
@@ -29,7 +29,7 @@ The standard $3x + 1$ rule tests the parity remainder of $x / 2$, uses it once, 
 ./verify_all.sh
 ```
 
-Runs all five stages end-to-end: (1) workspace manifest coverage (`tools/check_manifest.py`), (2) all `21` shipped Python and C verifiers (`0` skipped), (3) exact-integer paper companion (`manuscript/collatz_companion.py`), (4) arXiv `.tex` parity and vector figure checks, and (5) claim-typing, `THEOREM_DAG.json` dependencies, and live `tectonic` compile (`tools/sop_gate.py --latex`, `46/46` checks, `0` overfull boxes, `0` Type-3 fonts).
+Runs all five stages end-to-end: (1) workspace manifest coverage (`tools/check_manifest.py`), (2) all `22` shipped Python and C verifiers (`0` skipped), (3) exact-integer paper companion (`manuscript/collatz_companion.py`), (4) arXiv `.tex` parity and vector figure checks, and (5) claim-typing, `THEOREM_DAG.json` dependencies, and live `tectonic` compile (`tools/sop_gate.py --latex`, `46/46` checks, `0` overfull boxes, `0` Type-3 fonts).
 
 ---
 
