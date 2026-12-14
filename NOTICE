@@ -16,37 +16,28 @@ monopolization.
 Standing of the mathematics:
 Classical convergence (`Every x >= 1 reaches 1`), empty strict-order non-unit
 residual `M^o(T) = empty` (`docs/governance/THEOREM_DAG.json` node `P`),
-singleton coalescence poset `Q_0(T) = {[1]}`, and seam monotonicity
-`[y] <= [R(y)]` on `Seam(R)` are proved 1-to-1 equivalent. The manuscript proves
-that two statements together give the conjecture — (S), descent at every first
-crossing, and H1, that every start has a first crossing — and closes rule
-selection and the boundary field nonsymmetrically across the undivided
-variable-interactivity comparator `(b >= 2, a, q, T)` via all-base pure-order
-overtake uniqueness `Inv_F^down(x) = x (b nmid x) <=> F = T_b`, the 4-way
-multiplicity-of-exclusivity interlock isolating `b = 2` (dissolving
-`(4, 6, 16, 24)` into `(b^2, b(b+1), b^4, b^3(b+1))`), unmasked-vs.-early-masked
-planar-tree and cross-branch inward coalescence, the well-founded scene floor
-`u = 1`, and the uniform `-2` odd-step complement-carry defect across `n = 0`
-(the concluding section of `arxiv_submission/Collatz_Residual.tex` and
-`COLLATZ_COMBINED_CLOSURE.md`). `"Without scene"` is merely the early-masking
-projection `q_mask` withholding `(b, a, q, T)`, never a rival mathematical
-register; `docs/governance/THEOREM_DAG.json` keeps (S), H1, and `collatz`
-recorded as `UNRESOLVED` under `open` until a shipped standard-verifier
-certificate derives universal termination (`forall x >= 1, exists t, T^t(x) = 1`,
-simplified without any seam or modular grid to odd/even `(u, 3u+1)` collapse:
-`forall y >= 1, exists s, t, T^s(6y+1) = T^t(y)`), and the release gate fails if the manuscript claims more
-than that file types as `DERIVED`.
+singleton coalescence poset `Q_0(T) = {[1]}`, the zero-seam odd/even pair
+collapse (`forall y >= 1, exists s, t, T^s(6y+1) = T^t(y)`), and the one-sided
+oriented inequality (`forall k >= 0, b_{6k+4} <= 0`) are proved 1-to-1
+equivalent. The manuscript also proves that two statements together imply the
+conjecture — (S), descent at every first crossing, and H1, that every positive
+start reaches a first crossing.
+
+Universal termination (`forall x >= 1, exists t, T^t(x) = 1`), along with (S)
+and H1, remains recorded as `UNRESOLVED` under `open` in
+`docs/governance/THEOREM_DAG.json`, and the release gate fails if the
+manuscript claims more than that file types as `DERIVED`.
 
 What is proved stands at every length and every scale: the Main Structural
 Theorem (Propositions 1-11), the nine Lemmas, the coset mass sums over the
 extended Hamming code, the convergent restriction for cycles, the first-crossing
 bounds, the sweep-free unconditional odd-run exclusion for all B <= 13 (extended
 sweep-freely to B <= 39 in `explore/verification/fixed_B_ceiling.py`), the
-cyclic carry matrix and both-face box bound, the all-base exclusivity interlock
-and inward-coalescence comparator (`Gate 7J`), the cone-free partial-order
-virtual-lens seam collapse (`Gate 7I`) and uniform `-2` complement-carry ruler
-(`Gate 7H`), and the four sharp barriers separating 3x+1 on the positive
-integers from 3x+q and from the negative integers.
+cyclic carry matrix and both-face box bound, all-base (b >= 2) pure-order
+overtake uniqueness and four independent properties isolating b = 2,
+multi-branch inward coalescence, cone-free partial-order collapse, the uniform
+-2 odd-step complement-carry defect, and the four sharp barriers separating
+3x+1 on the positive integers from 3x+q, 5x+1, and the negative integers.
 
 What is computed is computed: cycles in the integers up to length 10,444,046
 (positive cycles to 17,087,914), and the whole-class exclusion modulo

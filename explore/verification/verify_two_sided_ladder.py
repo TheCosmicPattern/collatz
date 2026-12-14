@@ -91,6 +91,8 @@ def main(LMAX=17, NEG=200001):
             if p2 > p3: assert -x < m; break
             assert -x >= m
             if -x == m: ret.append(m); break
+        else:
+            raise AssertionError(f"A15 cap=2000 reached without crossing or return at m={m}")
     assert ret == [1, 5, 17]
     _, _, x8 = run(7, 8); assert x8 == 8 and 2 ** 8 > 3 ** 5                                         # false past the leaf
     print(f"PASS  verify_two_sided_ladder: A12-A14 on {n} first-crossing words (L <= {LMAX}), exits at both parities, "
