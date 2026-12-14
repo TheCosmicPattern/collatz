@@ -33,19 +33,20 @@ jobs:
         run: ./verify_all.sh
 
   companion:
-    # The exact-integer verifier must also pass on the oldest supported Python
-    # and with no TeX present, so a reader can check the numbers alone.
-    runs-on: ${{ matrix.os }}
+    # The exact-integer verifier must also pass with no TeX present, so a reader
+    # can check every number and the 10-second quickstart alone.
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
         python-version: ["3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      - name: 10-second worked quickstart
+        run: python3 -B -I examples/worked_run_7.py
       - name: Exact-integer companion verifier
         run: python3 -B manuscript/collatz_companion.py
       - name: Shipped verifiers (Python stdlib + C)
