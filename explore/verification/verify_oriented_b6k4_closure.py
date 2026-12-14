@@ -366,6 +366,61 @@ def check_6_odd_even_pair_collapse_T31(M: int = 200) -> None:
     print(f"PASS [6] odd_even_pair_collapse_T31 verified for m in [1..{M}] + 3x-1 failing twin (7 -> 10 -> 5 -> 7)")
 
 
+def check_7_mod3_pair_collapse_and_carry_bounce(M: int = 80) -> None:
+    """Verify the factor-of-3 sharpening of odd_even_pair_collapse_T31 and AXIOMS dual-base carry-bounce conservation:
+      (1) b_{24i+16} = f(16i+11) - f(8i+5) = f(18i+13) - f(3i+2) = d(3i+2) for all i >= 0,
+          so (forall i >= 0, exists s,t, T^s(18i+13) = T^t(3i+2)) <=> (forall x >= 1, exists t, T^t(x) = 1).
+      (2) 3x-1 failing twin: T_{3,-1}^3(16m+5) = 18m+5 = 6(3m+1)-1 and T_{3,-1}^3(8m+3) = 3m+1,
+          so b_{24m+7} = -d_{-1}(3m+1), broken immediately at m=0 ((1,5), b_7=-1) and m=2 ((7,41 ->^6 17), b_55=-1).
+      (3) Dual-base carry-bounce cycle conservation (AXIOMS): sum_{odd} d_2(x) + sum_{all} d_3(T(x)) == L
+          on 3x+1 {1, 2} (2 == 2), failing on 3x-1 {1}, {5,7,10}, {17,...} and 3x+5 {1,4,2}, {5,10}, {19,...}."""
+    for i in range(M):
+        u, v = 16 * i + 11, 8 * i + 5
+        for _ in range(4):
+            u = step_aq(u, 3, 1)
+        for _ in range(3):
+            v = step_aq(v, 3, 1)
+        y = 3 * i + 2
+        assert u == 27 * i + 20 == step_aq(6 * y + 1, 3, 1) and v == y
+        # 3x-1 twin: 16m+5 ->^3 18m+5 = 6(3m+1)-1, 8m+3 ->^3 3m+1
+        um, vm = 16 * i + 5, 8 * i + 3
+        for _ in range(3):
+            um = step_aq(um, 3, -1)
+            vm = step_aq(vm, 3, -1)
+        assert um == 18 * i + 5 == 6 * (3 * i + 1) - 1 and vm == 3 * i + 1
+
+    c41 = 41
+    for _ in range(6):
+        c41 = step_aq(c41, 3, -1)
+    assert c41 == 17
+
+    def digit_sum(n: int, base: int) -> int:
+        s = 0
+        while n > 0:
+            s += n % base
+            n //= base
+        return s
+
+    def bounce_sum(cyc: tuple[int, ...]) -> int:
+        L = len(cyc)
+        tot = 0
+        for idx, x in enumerate(cyc):
+            nxt = cyc[(idx + 1) % L]
+            if (x & 1) == 1:
+                tot += digit_sum(3 * x, 2) - digit_sum(x, 2)
+            tot += digit_sum(2 * nxt, 3) - digit_sum(nxt, 3)
+        return tot
+
+    assert bounce_sum((1, 2)) == 2
+    assert bounce_sum((1,)) == 2 != 1
+    assert bounce_sum((5, 7, 10)) == 4 != 3
+    assert bounce_sum((17, 25, 37, 55, 82, 41, 61, 91, 136, 68, 34)) == 14 != 11
+    assert bounce_sum((1, 4, 2)) == 4 != 3
+    assert bounce_sum((5, 10)) == 3 != 2
+    assert bounce_sum((19, 31, 49, 76, 38)) == 11 != 5
+    print(f"PASS [7] Mod-3 pair-collapse sharpening b_{{24i+16}} = d(3i+2) (i<{M}), 3x-1 m=0/2 twin, & dual-base carry-bounce conservation")
+
+
 def main() -> None:
     check_0_ast_purity()
     check_0b_pure_order_virtual_lens_and_scene_floor(300)
@@ -374,6 +429,7 @@ def main() -> None:
     check_3b_post_duality_multiway_coalescence_and_dyadic_tower()
     check_4_and_5_carry_coupling_and_twins()
     check_6_odd_even_pair_collapse_T31(200)
+    check_7_mod3_pair_collapse_and_carry_bounce(80)
     print("\nALL CARRIER-FREE VIRTUAL-LENS, POST-DUALITY COALESCENCE, ORIENTED CLOSURE, & PAIR-COLLAPSE CHECKS PASSED (100% exact int/Fraction, 0 floats, 0 gcd).")
 
 
