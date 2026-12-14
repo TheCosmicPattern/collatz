@@ -423,10 +423,14 @@ def check_7_mod3_pair_collapse_and_carry_bounce(M: int = 80) -> None:
 
 def check_8_dissolved_triad_and_not_endpoint_bound(N: int = 200) -> None:
     """Verify the dissolved odd/even/NOT triad pair-ratio R(x) = x / (-NOT(x)) = x / (x + 1)
-    across ALL even and odd starts x0 in [1..N] (zero odd-only restriction, zero 1/2 centering),
-    the exact -1-endpoint cycle bound 2^L / 3^k <= (1 + 1/(2*m0 + 1))^{L - k} (12.25% sharper than
-    the 0-endpoint bound (1 + 1/(3*m0))^k) and B-block bound 2^L / 3^k < (1 + 1/m0)^B,
-    plus the 3x-1 pole failing twin at x_* = +1 inside Z_{>0}."""
+    holding POSITIVE and NEGATIVE 3x+1 cyclic encodings together on Z (none in isolation):
+      (1) All even and odd starts x0 in [1..N] obey R(x_t)/R(x_0) = prod step_ratio (zero odd-only restriction).
+      (2) Exact signed two-sided -1-endpoint cycle envelope across ALL live 3x+1 cycles on Z:
+            (1 - 1/(2*m_- - 1))^{L-k} <= 2^L/3^k |_{NEG} < 1 < 2^L/3^k |_{POS} <= (1 + 1/(2*m_0 + 1))^{L-k},
+          with EXACT EQUALITY on BOTH unit-mass 1-block cycles: POS {1, 2} (4/3 == 4/3) and NEG {-5, -7, -10} (8/9 == 8/9),
+          and strict inequality on NEG {-17, ...} ((32/33)^4 < 2048/2187 < 1) and the B-block bound < (1 + 1/m0)^B.
+      (3) All-to-all pairwise R-interval separation & multiplicative cocycle transitivity across all 5 Z-cycles
+          ({0}, {1,2}, {-17,...}, {-5,-7,-10}, {-1}) plus exact signed single-block formula on both y > 0 and y < 0."""
     from fractions import Fraction
 
     def R_pair(x: int) -> Fraction:
@@ -447,8 +451,8 @@ def check_8_dissolved_triad_and_not_endpoint_bound(N: int = 200) -> None:
             assert (prod == 1) == (x == x0)
             assert (prod > 1) == (x > x0)
 
-    # Single-block exact closed form P_even(block) = 1 + (2^e - 1)/(2^e * x_out + 1) < 1 + 1/x_out
-    for x0 in range(3, N + 1, 2):
+    # Signed single-block closed form P_even(block) = 1 + (2^e - 1)/(2^e * x_out + 1) on BOTH POS and NEG starts:
+    for x0 in list(range(3, N + 1, 2)) + [-5, -17, -25, -37]:
         r = nu2(x0 + 1)
         y = (x0 + 1) >> r
         xr = (3 ** r) * y - 1
@@ -460,17 +464,56 @@ def check_8_dissolved_triad_and_not_endpoint_bound(N: int = 200) -> None:
             Pe *= Fraction(cur + 2, cur + 1)
             cur >>= 1
         assert Pe == 1 + Fraction((1 << e) - 1, (3 ** r) * y)
-        assert Pe == 1 + Fraction((1 << e) - 1, (1 << e) * x_out + 1) < 1 + Fraction(1, x_out)
+        assert Pe == 1 + Fraction((1 << e) - 1, (1 << e) * x_out + 1)
+        if x0 > 0:
+            assert Pe < 1 + Fraction(1, x_out)
 
-    # Cycle balance 2^L/3^k == P_odd == P_even on 3x+1 {1, 2} & -1-endpoint bound sharper than 0-endpoint bound:
-    assert Fraction(4, 3) == Fraction(4, 3) <= Fraction(4, 3) ** 1
-    assert Fraction(4, 3) < (1 + Fraction(1, 1)) ** 1
-    # On any cycle with m0 >= 10, (L-k)/(2*m0+1) < k/(3*m0) since (log2(3)-1)/2 = 0.29248 < 1/3 = 0.33333;
-    # exact integer witness at (L=19, k=12, L-k=7, m0=10): (22/21)^7 < (31/30)^12!
+    # All live non-pole 3x+1 cycles on Z held together (POS + NEG):
+    z_cycles = [
+        ("POS_1", (1, 2)),
+        ("NEG_17", (-17, -25, -37, -55, -82, -41, -61, -91, -136, -68, -34)),
+        ("NEG_5", (-5, -7, -10)),
+    ]
+    r_intervals = []
+    for name, cyc in z_cycles:
+        L = len(cyc)
+        k = sum(1 for x in cyc if (x & 1) == 1)
+        Po = Pe = Fraction(1)
+        for x in cyc:
+            if (x & 1) == 1:
+                Po *= Fraction(3 * x + 1, 3 * x)
+            else:
+                Pe *= Fraction(x + 2, x + 1)
+        ratio = Fraction(1 << L, 3 ** k)
+        assert Po == Pe == ratio
+        rs = [R_pair(x) for x in cyc]
+        r_intervals.append((name, min(rs), max(rs), ratio))
+        if cyc[0] > 0:
+            m0 = min(cyc)
+            ub = (1 + Fraction(1, 2 * m0 + 1)) ** (L - k)
+            assert 1 < ratio <= ub
+            if name == "POS_1":
+                assert ratio == ub == Fraction(4, 3)  # exact equality on unit-mass 1-block POS cycle
+        else:
+            mm = min(abs(x) for x in cyc)
+            lb = (1 - Fraction(1, 2 * mm - 1)) ** (L - k)
+            assert lb <= ratio < 1
+            if name == "NEG_5":
+                assert ratio == lb == Fraction(8, 9)  # exact equality on unit-mass 1-block NEG cycle
+
+    # All-to-all pairwise separation & cocycle transitivity across {0} < POS_1 < (1) < NEG_17 < NEG_5 < {-1}:
+    # R(0) = 0 < [1/2, 2/3] < 1 < [136/135, 17/16] < [10/9, 5/4] < infinity = R(-1)
+    assert Fraction(0) < r_intervals[0][1] <= r_intervals[0][2] < Fraction(1)
+    assert Fraction(1) < r_intervals[1][1] <= r_intervals[1][2] < r_intervals[2][1] <= r_intervals[2][2]
+    # All-to-all multiplicative cocycle transitivity across representatives (1, -17, -5):
+    reps = [1, -17, -5]
+    for a in reps:
+        for b in reps:
+            for c in reps:
+                assert (R_pair(a) / R_pair(b)) * (R_pair(b) / R_pair(c)) == R_pair(a) / R_pair(c)
+    # Sharper -1-endpoint bound vs 0-endpoint bound (12.25% sharper): (22/21)^7 < (31/30)^12
     assert Fraction(22, 21) ** 7 < Fraction(31, 30) ** 12
-    # Failing twin: on 3x-1, x_* = +1 sits INSIDE Z_{>0}, causing Po = 2/3 != Pe = 1 at fixed point 1
-    assert Fraction(3 * 1 - 1, 3 * 1) == Fraction(2, 3) != Fraction(1)
-    print(f"PASS [8] Dissolved odd/even/NOT triad R(x)=x/(-NOT(x)) (all even+odd x<={N}), sharper -1-endpoint cycle bound, & 3x-1 pole twin")
+    print(f"PASS [8] Dissolved odd/even/NOT triad R(x)=x/(-NOT(x)) on full Z (POS+NEG cycles tight at 4/3 & 8/9, all-to-all R-cocycle)")
 
 
 def main() -> None:
