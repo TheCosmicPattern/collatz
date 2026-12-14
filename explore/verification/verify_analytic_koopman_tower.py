@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """
 explore/verification/verify_analytic_koopman_tower.py
-Exact-integer / exact-Fraction verifier for our new Analytic Koopman & 3-Adic Dirichlet Conservation Tower
-(Pass 2026-11-23-R16-G, explore/own_architecture/):
+Exact-integer / exact-Fraction verifier for the Analytic Koopman & 3-Adic Dirichlet Conservation Tower:
 
   K0  EXACT UNIT-DISK ANALYTIC TRANSFER & KOOPMAN OPERATORS (Wiles-style translator, all 4 systems):
       For any finite cycle C of ax + q (a odd, gcd(q, a) = 1), its polynomial P_C(z) = sum_{n in C} z^n

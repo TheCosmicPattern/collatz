@@ -25,7 +25,12 @@ Primitives I-III, all 15 original leads, and the operative joint-invariant proof
   [5]   Operative Joint-Invariant Companion: complex 3x3 & real 4x4 Z/2 holonomy Gram + Pauli H^2,
         discrete spectral inertia + 2D negative-index diamond lock, zero-log heat-rest cert +
         global negative rest + m-fold Hermite unfolding + self-similar power-sum recursion S_{2q}(m),
-        Laguerre L_2 exposure of both L_1-blind twins, & Euler coprime semigroup inverse convolution.
+        Laguerre L_2 exposure of both L_1-blind twins, & Euler coprime semigroup inverse convolution;
+  [6]   Carrier-Free Pure-Order Core (Gates 6A-6C): all-base (b>=2) non-monotone overtake
+        uniqueness (14,641 maps at b=2; 4,096 at b=3), universal root diamond, & seam offset;
+  [7]   Gates 7A-7J: 2-adic complement-carry ruler (-2 uniform defect), cone-free 5-lens
+        partial-order collapse, zero-gcd scene floor, 4-way b=2 exclusivity interlock,
+        planar-tree inward defect-chord un-masking (96/343), & A_0/L b_{6k+4} shadow.
 
 Note: High-scale exact 128-bit exhaustive inverted affine-line covering (up to U_18 x V_14)
 is co-verified by sibling GATE verifier `explore/verification/verify_inverted_covering_c.c`.
@@ -2065,7 +2070,7 @@ def gate_7_boundary_field_renewal_and_mirror_barrier() -> None:
 
     # (With Scene) vs. (Without Scene) planar-tree tessellation & inward coalescing-diamond continuation:
     # Planar reassociation ((a + b) + c) vs. (a + (b + c)) under h(u) = u // 2:
-    # outward root & net defectSum match on 343/343 triples, while inward defectChord un-masks 168/343 distinct routes,
+    # outward root & net defectSum match on 343/343 triples, while inward defectChord un-masks 96/343 distinct routes,
     # and early-masked recursion op_mask(u, v) = ((u // 2) + (v // 2)) * 2 breaks UT2 with nonzero comparator drift!
     unmasked_chords = 0
     mask_drifts = 0
@@ -2265,14 +2270,6 @@ def gate_7_boundary_field_renewal_and_mirror_barrier() -> None:
             oe_even += 1
     assert oe_odd == 250 and oe_even == 250
     # Failing twin on 3x - 1: mirror L(9y-2) <= L(y) breaks at y=1 (7 in C_5) and y=3 (25 in C_17)
-    def comp_3m1(n: int) -> int:
-        seen = {}
-        cur, st = n, 0
-        while cur not in seen:
-            seen[cur] = st
-            cur = step_aq(cur, 3, -1)
-            st += 1
-        return min(k for k, s in seen.items() if s >= seen[cur])
     assert comp_3m1(1) == 1 and comp_3m1(7) == 5 and comp_3m1(3) == 1 and comp_3m1(25) == 17
 
     print(

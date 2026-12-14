@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-explore/verification/gate_3sys.py — Reusable Exact-Arithmetic Gate 1->2 Harness
+explore/verification/verify_three_system_falsifier.py — Reusable Exact-Arithmetic Three-System Falsification Harness
 (Three-System Filter + NOT/n't Plane Classifier + Exact Residual Context).
 
 Zero floating-point leaks. Standalone `python3 -I`.
@@ -13,7 +13,6 @@ Tests any candidate structural/differential predicate against:
 """
 from __future__ import annotations
 from dataclasses import dataclass
-from math import gcd
 from typing import Callable, List, Optional, Tuple
 
 
@@ -52,7 +51,7 @@ class CrossingCtx:
     z1_cuts: Tuple[int, ...]           # zero-carry interior cuts d: u < 2^d and v < 3^{k-k_d}
 
 
-def compute_word_invariants(r: Tuple[int, ...]) -> Tuple[int, int, int, int, int, int, int, int]:
+def compute_word_invariants(r: Tuple[int, ...]) -> Tuple[int, int, int, int, int, int, int, int, int, int]:
     m = len(r)
     k = sum(r)
     W = 1 << m

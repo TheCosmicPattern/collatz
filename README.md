@@ -6,6 +6,8 @@ The standard $3x + 1$ rule tests the parity remainder of $x / 2$, uses it once, 
 - Read flat on a single residue, $\neg x = -1 - x$ looks like a symmetric mirror onto $3x - 1$'s positive cycles (`-1, -5, -17`). Empowered with its 2-adic carry scene, clean negation $x \mapsto -x$ preserves `4096/4096` length-12 parity words while $V(x) = -1 - x$ preserves `0/4096` and deposits a **uniform `-2` complement-carry defect** across every odd step $(x, 2x + 1)$ — breaking the mirror cleanly at $n = 0$.
 - Stripping external numeral-base privilege down to pure strict order $`(\mathbb{Z}_{>0}, <)`$ across **all** radices $b \ge 2$ isolates $`T_b`$ uniquely among *all* division-by-$b$ maps $F(bk) = k$ ($`\mathrm{Inv}_F^\downarrow(x) = x`$ for $b \nmid x$; zero affine or monotonicity assumption, checked exhaustively across $`11^4 = 14{,}641`$ maps at $b = 2$ and $`4{,}096`$ maps at $b = 3$), while the 4-way multiplicity-of-exclusivity interlock uniquely selects $b = 2$ (dissolving `(4, 6, 16, 24)` into $`(b^2, b(b+1), b^4, b^3(b+1))`$).
 
+> **The 5-second picture.** Pair every integer $x$ with its bitwise complement $\neg x = -1 - x$ ($x + \neg x = -1$). Because one twin is *always* even, there is only **one move**: transfer half of the even twin across to the other. Starting at $(7, -8)$: move $-4 \to (11, -12) \to (17, -18) \to (26, -27) \to (13, -14) \to \dots \to (5, -6)$ at step $7$ (`1110100`: $W = 128, M = 81, \mu = 47, C = 73$, $73 = 128\cdot 5 - 81\cdot 7 = 47\cdot 7 - 128\cdot 2$). Because $73$ is a **gap** of the numerical semigroup $\langle 81, 47 \rangle$, $7$ must descend ($\Delta = 2 \ge 1$); by contrast, in $3x + 7$ on `1100` ($W = 16, M = 9, \mu = 7, C = 5$), $7C = 35 = 5 \cdot 7 \in \langle 9, 7 \rangle$ locks into the cycle $5 \mapsto 5$ ($\Delta = 0$).
+
 > **Status: draft working form.** Master manuscript: [`arxiv_submission/Collatz_Residual.tex`](arxiv_submission/Collatz_Residual.tex). Standing ledger: [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) · Errata: [`ERRATA.md`](ERRATA.md) · Outside objections: [`OUTSIDE_REPORTS.md`](OUTSIDE_REPORTS.md).
 
 ---
@@ -29,7 +31,7 @@ The standard $3x + 1$ rule tests the parity remainder of $x / 2$, uses it once, 
 ./verify_all.sh
 ```
 
-Runs all five stages end-to-end: (1) workspace manifest coverage (`tools/check_manifest.py`), (2) all `22` shipped Python and C verifiers (`0` skipped), (3) exact-integer paper companion (`manuscript/collatz_companion.py`), (4) arXiv `.tex` parity and vector figure checks, and (5) claim-typing, `THEOREM_DAG.json` dependencies, and live `tectonic` compile (`tools/sop_gate.py --latex`, `46/46` checks, `0` overfull boxes, `0` Type-3 fonts).
+Runs all five stages end-to-end: (1) workspace manifest coverage (`tools/check_manifest.py`), (2) all `22` shipped Python stdlib and C verifiers (`0` skipped, `0` third-party packages), (3) exact-integer paper companion (`manuscript/collatz_companion.py`), (4) arXiv `.tex` parity and vector figure checks (`0` tofu entities), and (5) claim-typing, `THEOREM_DAG.json` dependencies, and live `tectonic` compile of both `Collatz_Residual.tex` and `D2_Carrier_Bias_Order_Note.tex` (`tools/sop_gate.py --latex`, `48/48` checks, `0` overfull boxes, `0` Type-3 fonts).
 
 ---
 

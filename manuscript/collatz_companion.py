@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """When Remainders Are Retained: Structure and Descent in the 3x+1 Process -- the companion computations, in one file.
-TheCosmicPattern, November 20, 2026.
+Jacob T. Probasco, November 20, 2026.
 
 The paper stands without this file; this file lets every number in it be recomputed.
 
@@ -510,6 +510,7 @@ int main(int argc, char **argv) {
     for (uint64_t x0 = 1; x0 < lim; x0 += 2) {
         u128 x = x0; int j = 0, k = 0;
         do { if (x & 1) { x = (3 * x + q) >> 1; k++; } else x >>= 1; j++; } while (j < NEED[k] && k < 5990);
+        if (k >= 5990) { fprintf(stderr, "ERROR: NEED guard k=%d hit at x0=%llu q=%llu\n", k, (unsigned long long)x0, (unsigned long long)q); exit(2); }
         if (k >= 2 && x >= x0 && gcd64(x0, q) == 1) {
             n++;
             #pragma omp critical
@@ -640,10 +641,11 @@ def show(vec, names, mod2=False):
 def holds(vec, row, mod2): 
     s = sum(c * x for c, x in zip(vec, row)); return (s & 1) == 0 if mod2 else s == 0
 # ---- populations
-def word_of(x, q=1, cap=400):
+def word_of(x, q=1, cap=1000):
     w = []; y = x; W = M = 1
     while W <= M and len(w) < cap: w.append(y & 1); M *= 3 if y & 1 else 1; W *= 2; y = Tq(y, q)
-    return tuple(w) if W > M else None
+    if W <= M: raise RuntimeError(f"word_of cap={cap} reached before crossing at x={x}, q={q}")
+    return tuple(w)
 pops = {"leaves": [], "allpos": [], "family": []}
 seen = set()
 for x in range(3, 1 << 15, 2):
@@ -753,8 +755,11 @@ def _write_sources(d):
     (d / "explore").mkdir(exist_ok=True); (d / "explore" / "relations.py").write_text(RELATIONS_PY); (d / "relations2.py").write_text(RELATIONS2_PY); return d
 def _run_c(name, args):
     d = _write_sources(tempfile.mkdtemp(prefix="collatz_"))
-    subprocess.run(["gcc", "-O3", "-fopenmp", str(d / (name + ".c")), "-o", str(d / name), "-lm"], check=True)
-    sys.exit(subprocess.run([str(d / name)] + args).returncode)
+    src, out = str(d / (name + ".c")), str(d / name)
+    r = subprocess.run(["gcc", "-O3", "-fopenmp", src, "-o", out, "-lm"], capture_output=True)
+    if r.returncode != 0:
+        subprocess.run(["cc", "-O3", src, "-o", out, "-lm"], check=True)
+    sys.exit(subprocess.run([out] + args).returncode)
 if len(sys.argv) > 1 and sys.argv[1].startswith("--"):
     _cmd, _args = sys.argv[1], sys.argv[2:]
     if _cmd == "--sweep": _run_c("sweep", _args)
@@ -1935,7 +1940,8 @@ def _mfc(x, q=1, cap=3000):
     y, W, M, w, xs = x, 1, 1, [], [x]
     while W <= M and len(w) < cap:
         b = y & 1; w.append(b); y = _mTq(y, q); xs.append(y); W *= 2; M *= 3 if b else 1
-    return (tuple(w), xs, W, M) if W > M else None
+    if W <= M: raise RuntimeError(f"_mfc cap={cap} reached before crossing at x={x}, q={q}")
+    return (tuple(w), xs, W, M)
 _INFO = {}
 # Lemmas 1, 8 (iii) and 9 at every cut of every first crossing with least start below 2^12
 _cuts = 0
@@ -2107,11 +2113,11 @@ _FP = {}
 for _q in [q for q in range(1, 80, 2) if q % 3]:
     _Fq = _Pq = 0
     for _x in range(1, 600 * _q, 2):
-        _f = _mfc(_x, _q, 2000)
+        _f = _mfc(_x, _q, 3000)
         if _f and _f[1][-1] >= _x: _Fq += 1; _Pq += _gcd(_x, _q) == 1
     _FP[_q] = (_Fq, _Pq)
 assert all(_FP[q][1] == sum(_moeb(q // d) * _FP[d][0] for d in _FP if q % d == 0) for q in _FP) and _FP[1] == (1, 1) and len(_FP) == 27
-assert f"{sum(v[0] for v in _FP.values()) / sum(_FP):.3f}" == "1.869"
+assert f"{sum(v[0] for v in _FP.values()) / sum(_FP):.3f}" == "1.870"
 for _q in (5, 7, 11):                                  # the law, word by word, against a direct count
     for _x0 in range(3, 1 << 11, 4):
         _f = _mfc(_x0)
@@ -2976,8 +2982,10 @@ def _carry_features(x, cap=400):
         if extra >= 0:
             extra += 1
             if extra >= 9: break
-        elif j >= _bl3f[k] or j - h >= cap:
+        elif j >= _bl3f[k]:
             extra = 0
+        elif j - h >= cap:
+            raise RuntimeError(f"_carry_features cap={cap} reached before crossing at x={x}")
     full = []
     for s in range(len(rows)):
         kk, lead, n, Tj, L3, c3, r = rows[s]
@@ -3177,6 +3185,29 @@ for _rw in range(256):
 _c_jmp, _w_jmp, _m_jmp = _mC([1, 1, 1, 0, 1, 1, 0, 0])
 assert (_w_jmp, _m_jmp, _c_jmp) == (256, 243, 251) and (_c_jmp // _m_jmp) - (_c_jmp // _w_jmp) == 1
 
+# Oriented b_{6k+4} <= 0 reconstruction (exact +1-coefficient sum along R(x)) & 3x-1 sign-flip twin (b_7 = b_25 = -1):
+def _R_p1(_x):
+    return (_x >> 1) if (_x & 1) == 0 else ((3 * _x + 1) >> 2 if (_x & 3) == 1 else (_x - 1) >> 1)
+for _k_b in range(200):
+    assert _mT(6 * _k_b + 4) == _mT(2 * _k_b + 1) and _mT(4 * _k_b + 3) == 6 * _k_b + 5
+for _x_b in range(2, 500):
+    _y_b = _x_b
+    while _y_b > 1:
+        _ny_b = _R_p1(_y_b)
+        assert 1 <= _ny_b < _y_b
+        _y_b = _ny_b
+def _comp_3m1(_n):
+    _seen = {}
+    _c, _s = _n, 0
+    while _c not in _seen:
+        _seen[_c] = _s
+        _c = (_c >> 1) if (_c & 1) == 0 else ((3 * _c - 1) >> 1)
+        _s += 1
+    return min(_v for _v, _st in _seen.items() if _st >= _seen[_c])
+_f5_b = lambda _n: 1 if _comp_3m1(_n) == 5 else 0
+_f17_b = lambda _n: 1 if _comp_3m1(_n) == 17 else 0
+assert (_f5_b(8) - _f5_b(7)) == -1 and (_f17_b(26) - _f17_b(25)) == -1
+
 print(f"  2x2 affine algebra (E, O, V, Theta), complement-product contraction, zero-winding (all 13 3x+5 failures; g=-3 at x0=99), nearest-rounding monotonicity (q=+-1), sweep-free B<=13 exclusion (k>=165,412 Rhin + u<=31,623 exact, plus Barina 2^71 B>=91), pinch mu>=2^(m-k), cyclic carry matrix A_r=2P-D_r, Walsh-Fourier C-hat & Hamming coset offset residual (-1)^p |H_L|/2 mod 2^L (L=8,16), horizon lock u=R+H-2(R&H) & carry-floor jump, Theorem U ceiling-staircase (47 alone among 27/47/63), Zero-Turn Jump + Congruence Non-Closure ({_n_ztj} words + exact q_min on 27/47/63), and the Farkas no-linear-carry-potential certificate (10-witness exact Q^10, rank 10) verified across {_n_runs_2x2} runs")
 
 if _PAPER:
@@ -3193,10 +3224,15 @@ if _PAPER:
                    "extendingTerras’s2,593[24]andGarner’s105,000[8]by162×", "M(r)M(r¯)=3L<4L=W2", "Remark(zero-windingseparation)", "Δq=qΔ1−μωq", "Remark(nolocallinearcarryLyapunovpotential)", "Farkascertificate", "qmin(r)∈{1}∪(W/u,∞)", "closedbyRhinfork≥139andexactcheckfork≤138", "excludeeveryB≤13", "k≥165,412", "u≤31,623", "noneforB≤90", "g=10−13=−3", "monotoneifandonlyifq=±1", "Ar=2P−Dr", "Δ≤μ−⌈Z/M⌉", "μ≥2m−k", "maxFix(Tr)<u", "boundaryvectorr*(m)",
                    "mass-scaleintegerstep", "cosetsofsize|ℋL|", "λscale", "ψcosetsyndrome", "ℓBeattyfloor", "Localscope", "ℓi=⌊ilog23⌋", "ψ=0", "(zerostrict-decreasemargin)", "base2(respectively3)", "totalvariation1/2on0≤t≤1"):
         assert needle in txt, needle
-    assert 'content: "November 20, 2026"' in page and page.count("<figure") == 8 and page.count("<table") == 11 and 'name="author"' in page and page.count("TheCosmicPattern") == 4
+    assert 'content: "November 20, 2026"' in page and page.count("<figure") == 8 and page.count("<table") == 11 and 'name="author"' in page and page.count("Jacob T. Probasco") == 4
     vis = re.sub(r"<style.*?</style>", "", page, flags=re.S)
     for w in ("honest", " is given by", "it can be shown", "brute"):
         assert w not in vis.lower(), w
+_TEX = [a for a in sys.argv[1:] if a.endswith(".tex")]
+if _TEX:
+    _tex_src = Path(_TEX[0]).read_text(encoding="utf-8")
+    for _tn in ("\\begin{proposition}", "\\begin{lemma}", "\\begin{propapp}", "17,087,915", "10,444,046", "165,412", "31,623", "Farkas"):
+        assert _tn in _tex_src, _tn
 if _PDF:
     _pdf_bytes = Path(_PDF[0]).read_bytes()
     _n_pages = len(re.findall(rb"/Type\s*/Page\b(?!s)", _pdf_bytes))

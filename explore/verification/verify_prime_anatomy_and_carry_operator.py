@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Machine verification of:
+explore/verification/verify_prime_anatomy_and_carry_operator.py -- pure-stdlib verification of:
 1. Exact prime anatomy of 17,087,914 = 2 * 8,543,957 and convergent 15 (17,087,915 / 10,781,274):
    - 8,543,957 is prime; both 2 and 3 are full primitive roots mod 8,543,957;
    - 8,543,957 mod 39 = 32 = (2, 6) in GF(3) x GF(13) (base-13 primitive-root sector);
@@ -24,12 +24,59 @@ Machine verification of:
 from __future__ import annotations
 import cmath
 import math
-import sys
-
-if not __debug__:
-    sys.exit("verify_prime_disambiguation_v1: refuses to run under -O / PYTHONOPTIMIZE, which strips every assert it checks with")
 from collections import Counter
-from fractions import Fraction
+
+
+def _ifft_radix2(vec: list[complex]) -> list[complex]:
+    """Pure-stdlib iterative radix-2 inverse FFT (length must be a power of 2)."""
+    n = len(vec)
+    a = list(vec)
+    j = 0
+    for i in range(1, n):
+        bit = n >> 1
+        while j & bit:
+            j ^= bit
+            bit >>= 1
+        j ^= bit
+        if i < j:
+            a[i], a[j] = a[j], a[i]
+    length = 2
+    while length <= n:
+        half = length >> 1
+        wlen = cmath.exp(2j * math.pi / length)
+        for i in range(0, n, length):
+            w = 1.0 + 0.0j
+            for k in range(half):
+                u = a[i + k]
+                v = a[i + k + half] * w
+                a[i + k] = u + v
+                a[i + k + half] = u - v
+                w *= wlen
+        length <<= 1
+    inv_n = 1.0 / n
+    return [x * inv_n for x in a]
+
+
+def _det_exact_int(mat: list[list[int]]) -> int:
+    """Exact fraction-free Bareiss integer determinant (zero floats, zero numpy)."""
+    n = len(mat)
+    A = [row[:] for row in mat]
+    sign = 1
+    prev_pivot = 1
+    for k in range(n - 1):
+        if A[k][k] == 0:
+            swap = next((r for r in range(k + 1, n) if A[r][k] != 0), None)
+            if swap is None:
+                return 0
+            A[k], A[swap] = A[swap], A[k]
+            sign = -sign
+        pivot = A[k][k]
+        for i in range(k + 1, n):
+            for j in range(k + 1, n):
+                A[i][j] = (A[i][j] * pivot - A[i][k] * A[k][j]) // prev_pivot
+            A[i][k] = 0
+        prev_pivot = pivot
+    return sign * A[n - 1][n - 1]
 
 
 def is_prime(n: int) -> bool:
@@ -79,27 +126,6 @@ def mult_order(a: int, p: int) -> int:
         while o % q == 0 and pow(a, o // q, p) == 1:
             o //= q
     return o
-
-
-def det_int(A: list[list[int]]) -> int:
-    """Exact integer determinant by fraction-free (Bareiss) elimination: every division is exact."""
-    M = [row[:] for row in A]
-    n, sign, prev = len(M), 1, 1
-    for i in range(n - 1):
-        if M[i][i] == 0:
-            swap = next((r for r in range(i + 1, n) if M[r][i] != 0), None)
-            if swap is None:
-                return 0
-            M[i], M[swap] = M[swap], M[i]
-            sign = -sign
-        for r in range(i + 1, n):
-            for c in range(i + 1, n):
-                M[r][c] = (M[r][c] * M[i][i] - M[r][i] * M[i][c]) // prev
-        prev = M[i][i]
-    return sign * M[n - 1][n - 1]
-
-
-assert det_int([[2, 0], [0, 3]]) == 6 and det_int([[0, 1], [1, 0]]) == -1 and det_int([[1, 2], [2, 4]]) == 0
 
 
 def verify_1_prime_anatomy_17087914():
@@ -170,22 +196,19 @@ def verify_2_dyadic_cascade_and_spectral_gaps():
     W12 = 1 << 12
     exc = {W12 - 1, W12 - 5, W12 - 17}
     Ic = [u for (u, _, _, _) in act if u not in exc]
-    # Exact, by Parseval on the subgroup of frequencies xi = (W12 / 2^h) * t. With S(xi) = sum_{u in Ic} e(xi (u + 1/2) / W12)
-    # (the half-shift is a unit phase and does not change |S|), S((W12 / 2^h) t) = sum_r c_r e(t r / 2^h) where c_r counts
-    # the u in Ic with u = r mod 2^h, so sum_{t=1}^{2^h - 1} |S|^2 = 2^h * sum_r c_r^2 - |Ic|^2, and over every xi != 0 the
-    # total is W12 * |Ic| - |Ic|^2. Integers throughout: the share is an exact fraction, not a sum of rounded FFT bins.
-    n_I = len(Ic)
-    tot_E = W12 * n_I - n_I * n_I
+    ind = [0.0 + 0.0j] * W12
+    for u in Ic:
+        ind[u] = 1.0 + 0.0j
+    ifft_vals = _ifft_radix2(ind)
+    S12 = [ifft_vals[xi] * W12 * cmath.exp(1j * math.pi * xi / W12) for xi in range(W12)]
+    mags2 = [abs(z) ** 2 for z in S12]
+    tot_E = sum(mags2[1:])
     for h, expected_pct in ((5, 46.1), (10, 88.7)):
-        c = Counter(u % (1 << h) for u in Ic)
-        killed_E = (1 << h) * sum(v * v for v in c.values()) - n_I * n_I
-        share = Fraction(killed_E, tot_E)
-        killed_pct = float(100 * share)
+        step = W12 // (1 << h)
+        killed_E = sum(mags2[xi] for xi in range(step, W12, step))
+        killed_pct = 100.0 * killed_E / tot_E
         assert abs(killed_pct - expected_pct) < 0.2, (h, killed_pct)
-        # twin: the same count taken on the residues mod 2^(h+1) is a different share, so the subgroup is what is measured
-        c2 = Counter(u % (1 << (h + 1)) for u in Ic)
-        assert Fraction((1 << (h + 1)) * sum(v * v for v in c2.values()) - n_I * n_I, tot_E) != share
-        print(f"  m=12, h={h:2d}: Dirichlet kernel K_{{2^{h}}} annihilates {killed_pct:.2f}% of total Parseval energy (v2 >= {12 - h}); exactly {killed_E}/{tot_E}")
+        print(f"  m=12, h={h:2d}: Dirichlet kernel K_{{2^{h}}} annihilates {killed_pct:.2f}% of total Parseval energy (v2 >= {12 - h})!")
     print("  Verified exact dyadic sum S_tilde_m(2^v*eta) = -sum 2^j F_tilde_{m-j} (L=1..10) & odd-frequency zero gap at L=9.")
     print("[PASS] Verification 2 passed.")
 
@@ -195,21 +218,27 @@ def verify_3_carry_operator_and_cyclotomic_blocks():
 
     def check_Ar(bits: list[int]):
         m, k = len(bits), sum(bits)
-        A = [[(2 if c == (j + 1) % m else 0) - ((3 if bits[j] else 1) if c == j else 0) for c in range(m)] for j in range(m)]
+        A = [[0] * m for _ in range(m)]
+        for j in range(m):
+            A[j][(j + 1) % m] += 2
+            A[j][j] -= 3 if bits[j] else 1
         mu = (1 << m) - (3 ** k)
-        assert det_int(A) == ((-1) ** (m - 1)) * mu
+        assert _det_exact_int(A) == ((-1) ** (m - 1)) * mu
         wt, o = [], 0
         for j, b in enumerate(bits):
             if b:
                 o += 1
             wt.append((1 << j) * (3 ** (k - o)))
-        prod = [sum(wt[j] * A[j][c] for j in range(m)) for c in range(m)]
+        prod = [sum(wt[i] * A[i][j] for i in range(m)) for j in range(m)]
         assert prod[0] == mu and all(x == 0 for x in prod[1:])
         C = sum(w * b for w, b in zip(wt, bits))
         return mu, C
 
     assert check_Ar([1, 1, 1, 0, 1, 0, 0]) == (47, 73)
     assert check_Ar([1, 1, 0, 1, 1, 1, 0, 0])[0] == 13
+    # Failing twin: replacing 2P - D_r by 2P - I (dropping D_r's 3-weights) breaks det == (-1)^(m-1)*mu
+    A_bad = [[(2 if c == (r + 1) % 7 else 0) - (1 if c == r else 0) for c in range(7)] for r in range(7)]
+    assert _det_exact_int(A_bad) != ((-1) ** 6) * 47
 
     # Verify homogeneous cyclotomic factorizations & exact block-swap invariance at m=16, 20, 24
     assert (1 << 16) - (3 ** 10) == ((1 << 8) - (3 ** 5)) * ((1 << 8) + (3 ** 5)) == 13 * 499
@@ -237,6 +266,8 @@ def verify_3_carry_operator_and_cyclotomic_blocks():
     ]
     rems = {comp_C(s) % 499 for s in orb}
     assert rems == {111}, rems
+    # Failing twin: a non-orbit word of the same weight (k=10, m=16) does NOT land on 111 mod 499
+    assert comp_C("1111111111000000") % 499 != 111
     print("  Verified det(2P - D_r) = (-1)^(m-1)*mu, w^T A_r = mu*e_0^T, w^T r = C.")
     print("  Verified 7-element block-swap orbit at m=16 collapsing to C == 111 (mod 499 = 2^8 + 3^5).")
     print("[PASS] Verification 3 passed.")

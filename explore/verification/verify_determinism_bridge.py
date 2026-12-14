@@ -47,7 +47,6 @@ TYPE (Rule 2): DERIVED (algebraic identities on all stated domains; verified wit
 Run: python3 -B -I explore/verification/verify_determinism_bridge.py
 """
 from fractions import Fraction as F
-import math
 
 
 def v2(n):

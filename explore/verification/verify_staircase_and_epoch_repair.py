@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-explore/verification/verify_claude_identities.py — exact-integer checks of the identities derived in
-orientation/ORIENTATION_LEDGER.md §6 (the one shipped copy; it was first written as orientation/verify_identities.py).
+explore/verification/verify_staircase_and_epoch_repair.py — exact-integer checks of the controlled staircase (N2), epoch re-pairing (N3), one-modulus-per-length (F1), and 3-system (S) identities in
+docs/MASTER_QUILT.md §4 (shipped standalone copy; historical ledger archived in git tag pre-tier-abc-consolidation-2026-12-14).
 Standalone (no imports from the repo). Every assertion is falsifiable: each block also runs a negative control
 that must FAIL the identity when one ingredient is perturbed.
 

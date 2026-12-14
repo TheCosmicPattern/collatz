@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact-integer verifier for working/PRCT_SEKED_DIFFERENTIAL_CODIFICATION.md.
+"""Exact-integer verifier for docs/research/PRCT_SEKED_DIFFERENTIAL_CODIFICATION.md.
 
 Zero external dependencies (pure Python 3.9+ stdlib). Verifies:
   1. Egyptian Seked (1/7) & Rwy (2/3) Diophantine reciprocity & Bondi k = 7, 3/2;
@@ -13,7 +13,6 @@ Zero external dependencies (pure Python 3.9+ stdlib). Verifies:
 from __future__ import annotations
 
 from fractions import Fraction
-import math
 import sys
 
 sys.dont_write_bytecode = True
@@ -264,7 +263,7 @@ def verify_holonomy_gyrator_and_aoe() -> None:
 
     # AOE ceiling-step pinning on (3^k, 2^m) == (3^k)^-1 mod 2^m
     for k in range(1, 6):
-        m = int(math.floor(k * math.log2(3))) + 1
+        m = (3 ** k).bit_length()
         w_val, m_val = 1 << m, 3 ** k
 
         def c_step(a: int) -> int:

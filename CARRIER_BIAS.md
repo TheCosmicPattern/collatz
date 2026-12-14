@@ -2,7 +2,7 @@
 
 **Status:** working law (operator ruling, 2026-11-25), binding on all discovery and all exposition here.
 This file sits at the top level on purpose: the principle it states was repeatedly lost inside the deep
-`explore/**` folders, and losing it is the single most expensive failure mode this project has. Read it first.
+discovery folders, and losing it is the single most expensive failure mode this project has. Read it first.
 
 ---
 
@@ -28,7 +28,7 @@ artifacts of the carriers, not of the relation. Remove the carrier and the relat
 stated in **pure order** among the integers (`<, =, >`), the epimorphism and its residuals, the scene read
 from the whole. Order, equipoise, the scene — these are **relations, not carriers**; they need no frame.
 
-This is made literal on disk. On the odd integers `[1..255]` ([`explore/verification/verify_fractal_coverage_and_coinvariant.py`](explore/verification/verify_fractal_coverage_and_coinvariant.py), Gate `G52`, and [`shipping_pack/D2_Carrier_Bias_Order_Note.tex`](shipping_pack/D2_Carrier_Bias_Order_Note.tex)):
+This is made literal on disk. On the odd integers `[1..255]` ([`explore/verification/verify_fractal_coverage_and_coinvariant.py`](explore/verification/verify_fractal_coverage_and_coinvariant.py) Gate `G52` and [`shipping_pack/D2_Carrier_Bias_Order_Note.tex`](shipping_pack/D2_Carrier_Bias_Order_Note.tex)):
 
 | carrier | what it does to 128 odd integers | verdict |
 |---|---|---|
@@ -60,42 +60,40 @@ before the others can speak is already a bias.
 
 ## 4. The dissolution chain that produced this law (so it is not re-walked)
 
-During development (the `R118–R130` working log, kept in the author's working tree), each time a terminus was
-reached, a carrier was grabbed to "finish," and each had to be dissolved again, in this exact order:
+The discovery arc (`R118–R130`, archived permanently in git tag `pre-tier-abc-consolidation-2026-12-14`) was
+one repeated instance of this failure: each time a terminus was reached, a carrier was grabbed to "finish,"
+and each had to be dissolved again, in this exact order the author sent:
 
-> `tower → gcd → range → arc → orbit → coset → subgroup → group → log → exponent → base relativity → mod →
-> mod again → cycle / pinch / linearity → "connecting member" / twin / involution → log → mod → duality →
-> log → Baker/pinch/exponents`
+> `tower → gcd → range → arc → orbit → coset → subgroup → group → log → exponent → base relativity → mod →`
+> `mod again → cycle / pinch / linearity → "connecting member" / twin / involution → log → mod → duality →`
+> `log → Baker/pinch/exponents`
 
 with the author's closing reading: **"Order itself determines the relation from the whole."** The STEP
 requirement (insisting the determination be reached by one more inferential *step*) was itself the deepest
 carrier; and the `H` horizon is an *alignment/diagnostic* (the `arctan` to the size-`tangent`), never an
-inline lever — it does not *give* a bound, it says which alignment the orbit occupies. Every shipped proof and
-verifier is indexed below.
+inline lever — it does not *give* a bound, it says which alignment the orbit occupies.
 
-## 5. Where this law lives in this repository (so it stays enforced)
+## 5. Where this law lives in the repository
 
-- **This file** — the top-level statement.
-- [`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md) — the single top-level entry point linking the carrier-free pure-order foundation (`O1–O3`, `CC1–CC3`, `104` gated checks `A1–A51` + `G1–G53`) with all-base ($b \ge 2$) pure-order overtake uniqueness, the 4-way multiplicity-of-exclusivity interlock isolating $(b, a, q) = (2, 3, 1)$, the post-duality unmasked-vs.-early-masked planar-tree, $m$-branch inward-coalescence, $3\times 3$ $(q, z)$-elimination syzygy, 4-branch $(a, q, z) = (3, 1, 9i+2)$ self-reconstruction, and cumulative dyadic adjacent-coalescence comparator (`Gate 7J`), cone-free virtual-lens partial-order seam collapse $L(y) \sqsubseteq L(R(y)) \iff L \equiv \bot$ (`Gate 7I`, §3A), its downstream arithmetic projections (§§1–3), and standing (§4).
-- [`shipping_pack/D2_Carrier_Bias_Order_Note.tex`](shipping_pack/D2_Carrier_Bias_Order_Note.tex) & [`shipping_pack/D2_CARRIER_BIAS_PROOF_NOTE.md`](shipping_pack/D2_CARRIER_BIAS_PROOF_NOTE.md) — standalone all-base pure-order downward-inversion uniqueness, radix carrier-collapse, multi-base exclusivity interlock, post-duality multi-branch inward-coalescence comparator, and cone-free partial-order virtual-lens collapse proof note.
-- [`explore/verification/verify_fractal_coverage_and_coinvariant.py`](explore/verification/verify_fractal_coverage_and_coinvariant.py) & [`explore/verification/verify_three_primitive_closure.py`](explore/verification/verify_three_primitive_closure.py) — executable zero-float, zero-`gcd` pure-order, complementary-exclusion, five-lens partial-order antisymmetry collapse, native scene-floor, all-base exclusivity interlock, and planar-tree / post-duality multi-branch inward-coalescence & cumulative dyadic tower audits (`Gate 6C`, `Gate 7H`, `Gate 7I`, `Gate 7J`, `G52`, `G53`).
-- [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json) & [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) — `collatz.closure_according_to_nature`, `S.residual`, and the `LTX-0` universal-termination certificate bar (zero-seam odd/even $(u, 3u+1)$ collapse `odd_even_pair_collapse_T31`).
+- **This file** — the top-level statement of the law.
+- [`shipping_pack/D2_Carrier_Bias_Order_Note.tex`](shipping_pack/D2_Carrier_Bias_Order_Note.tex) & [`shipping_pack/D2_CARRIER_BIAS_PROOF_NOTE.md`](shipping_pack/D2_CARRIER_BIAS_PROOF_NOTE.md) — standalone `amsart` note establishing all-base ($b \ge 2$) downward-inversion uniqueness, the 4-way $b = 2$ exclusivity interlock, cone-free poset seam collapse, zero-seam odd/even pair collapse (`odd_even_pair_collapse_T31`), and Corollary 5.1 (oriented $b_{6k+4} \le 0$ reconstruction & $3x - 1$ sign-flip).
+- [`docs/research/ORIENTED_B6K4_CLOSURE.md`](docs/research/ORIENTED_B6K4_CLOSURE.md) — focused derivation of the $b = 2$ specialization $f(x) = \sum_{y \in \mathrm{path}_R(x),\, y = 4k+3} b_{6k+4}$ and its $3x - 1$ failing twin ($b_7 = b_{25} = -1$).
+- [`explore/verification/verify_three_primitive_closure.py`](explore/verification/verify_three_primitive_closure.py), [`explore/verification/verify_oriented_b6k4_closure.py`](explore/verification/verify_oriented_b6k4_closure.py), & [`explore/verification/verify_fractal_coverage_and_coinvariant.py`](explore/verification/verify_fractal_coverage_and_coinvariant.py) — shipped zero-float, zero-`gcd` executable audits of pure-order uniqueness, $b = 2$ exclusivity, 5-lens poset collapse, native scene-floor exclusion, and oriented $b_{6k+4} \le 0$ reconstruction.
+- [`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md) & [`docs/MASTER_QUILT.md`](docs/MASTER_QUILT.md) — cross-manuscript synthesis and typed knowledge base.
+- [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json) & [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) — exact standing of the classical statement `collatz` and its remaining certificate bar.
 
 ## 6. What carrier bias does NOT license
 
-Dissolving carriers is not itself the proof. The carrier-free restatement makes the one determination
-*visible in its own terms* — pure strict order `<` with the scene unit `{|q|, 2|q|}` (`{1, 2}` at `q = 1`)
-removed instead of wedged into the doorway by weak `≥`: the non-unit non-descending residual
-`M°(T) = {m ∈ Z_{>0} \ {1} : ∀t ≥ 1, ¬(T^t(m) < m)}` is **empty** (`M°(T) = ∅`, `CC1–CC3 / G53`),
-with exact `RF2` width-1 complementary-exclusion blockers `[['inv_eq_x'], ['inv_sum_N2']]` and `RF5` defect
-`±9` across 10 scenes. Removing a carrier clarifies the relation (it does not add one). The relation is the one determination, and
-the structural / complementary-exclusion register **resolves** it (`M°(T)=∅`, `CC1–CC3`) — the classical-closure-equivalent
-on disk (`THEOREM_DAG.json` node `P`, equivalent to the classical statement by descent); `collatz`'s gated stamp
-in `THEOREM_DAG.json` follows a proof through `./verify_all.sh`.
+Dissolving carriers is not itself a shortcut around proof. The carrier-free restatement makes the single
+determination visible in its own terms — pure strict order `<` with the scene unit `{1, 2}` removed instead
+of wedged into the doorway by weak `≥`: the non-unit non-descending locus
+$$\mathcal{M}^\circ(T) = \{m \in \mathbb{Z}_{>0} \setminus \{1\} : \forall t \ge 1,\; T^t(m) \ge m\}$$
+is empty if and only if every positive integer reaches `1` (`D2` Proposition 3, `THEOREM_DAG.json` node `P`).
+Removing a carrier clarifies the exact relation without adding one; the gated `DERIVED` stamp for `collatz`
+in `THEOREM_DAG.json` follows a standalone proof through `./verify_all.sh`.
 
-One thing the carrier-free, pure-order register is **not**: a weaker or separate closure. Stated as **infinity
-bounded** (the determination of an infinite repetitious nature from full knowledge of its nature and the
-restrictions its scene imposes) rather than as a scale taken at infinity, it is the **same** closure as the
-classical conjecture — equivalent, one statement, the exact 1-to-1 equivalence DERIVED in
-[`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md) §0 & §4, [`shipping_pack/D2_Carrier_Bias_Order_Note.tex`](shipping_pack/D2_Carrier_Bias_Order_Note.tex) Proposition 2, and [`arxiv_submission/Collatz_Residual.tex`](arxiv_submission/Collatz_Residual.tex). All incrementing math is
-infinities bounded this way; the order register is where that reading is carrier-free.
+One thing the carrier-free, pure-order register is **not**: a weaker or separate closure. It is 1-to-1
+equivalent to the classical conjecture (`D2` Propositions 3–5 and Corollary 5.1;
+[`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md) §0 & §4). See
+[`docs/research/COLLATZ_OMNIFOLD_REPORT.md`](docs/research/COLLATZ_OMNIFOLD_REPORT.md) for the broader
+cross-domain synthesis.

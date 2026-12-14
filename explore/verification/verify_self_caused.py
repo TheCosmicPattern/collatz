@@ -1,20 +1,27 @@
 #!/usr/bin/env python3
-"""Gate verifier (R43): a start that has not yet descended, bound by its own values.  Exact integers / rationals.
+"""Gate verifier (A20..A51): self-caused orbit bounds, carriers, and two-face identities.
+Exact integers and Fractions throughout (floats appear only in the four transcendental
+information-rate / Wald-drift identities A31, A38, A41, A43).
 
-Notation: T the compressed map, x_i the orbit of n0, k odd steps among the first j, rho_j = 3^k/2^j,
-S_j = C_j/3^k (so x_j = rho_j (n0 + S_j), A2/A12).
+Index of verification blocks (all executed sequentially by __main__):
+  main()   A20-A22  Product form on both faces, distinctness offset bound E(n0,k), 5x+1 tail minima
+  main2()  A23-A25  Finished/dissolved affine form, general-q bound E_q, minimal cycle breaches (3x+5)
+  main3()  A26-A30  Fair-game height mean ((a+1)/4)^L, first-power balance, mod-48 low odds, bit-exchange
+  main4()  A31-A34  KL rate D(theta|1/2)=D(theta|3/4), word matrix, law (K) typed-zero table, coalescence
+  main5()  A35-A37  Unit scale gaps |2^j-3^k|=1, stopped fair game = 1, 1110<->1101 letter-exchange
+  main6()  A38-A40  Wald drift identity at first crossing, cyclotomic gap factors, pre-crossing 1/5 mod 8
+  main7()  A41-A42  All-base (b=2..12) KL rate identity, cycles/gaps of base-3 symmetric map vs 3x+1
+  main8()  A43      Forward/backward curve F(s)=3^s/(2^(s+1)-1) and negative-face cycle product closure
+  main9()  A44      Both shift/start signs, rounding direction, negative-exit gate empty uniquely at q=1
+  main10() A45      2-to-1 surjection tower Z/2^m -> Z/2^(m-1), non-descent mod m, rank-free XOR chart
+  main11() A46      Uncrossed-word tree, stay/move children, negative balance points, barycentric average
+  main12() A47      Odd-letter offset C and complement Z (3^k-2^L=C-Z), cycle law (n+1)C=nZ
+  main13() A48      Single remainder stream 2^L T^L(n) = n + sum 2^j(2x_j+q) (no powers of 3)
+  main14() A49      Three carriers of one line (2^L, 3^k, |mu|), dictating tuples (k,Z)/(C,Z)/(L,k,C)
+  main15() A50      Start-eliminated (S), det(2P-D_w), 2-adic Phi(n) law, T+T^neg=2x, mod-9 even runs
+  main16() A51      Base-3/base-2 digit action, mod-6 even runs, d-step preimage count 4^d, 10->01 swap
 
-A20 (product form, both faces).   n0 + S_j = n0 * prod_{odd i<j} (1 + 1/(3 x_i));
-      x_j + 1 = rho_j (n0 + 1) * prod_{even i<j} (1 + 1/(x_i + 1));  hence
-      (1 + 1/x_j) * prod_odd (1 + 1/(3x_i)) = (1 + 1/n0) * prod_even (1 + 1/(x_i + 1))  at every time.
-A21 (offset bound by distinctness).  Up to the first descent the odd values x_i, i >= 1, are distinct, > n0 and
-      not 0 mod 3; the t-th smallest is >= n0 + 3t - 2.  So for every time j up to the first descent
-      (n0 + S_j)/n0 <= E(n0, k) = (1 + 1/(3 n0)) prod_{t=1}^{k-1} (1 + 1/(3(n0 + 3t - 2)))   [<= 1 + k/(3 n0), Prop. 8],
-      and the largest height among the first k odd steps is >= (n0 + 3k - 5)/(n0 E(n0, k)).
-A22 (set level; a FINITE-HORIZON MODEL, labelled as such).  If n never descends and is not on a cycle, the minimum of
-      its tail {T^j(n), j >= 1} lies in (n, (an+1)/2] and never descends.  Shown on 5x+1 (a = 5), start 7, where
-      such orbits are observed: every consecutive pair of future minima inside the horizon obeys it.
-Controls: E with the pigeonhole spacing 4 instead of 3 is violated; the product with 1/(3x) on the even steps fails.
+Run: python3 -B -I explore/verification/verify_self_caused.py
 """
 from fractions import Fraction as F
 
@@ -66,8 +73,6 @@ def main(NMAX=12001, HOR=3000):
           f"distinctness at {pairs} (start, time) pairs to the first descent, odd starts below {NMAX}, {trips} control trips; "
           f"A22 model 5x+1 from 7, horizon {HOR}: {len(mem)} future minima, each next one in (n, (5n+1)/2]")
 
-if __name__ == "__main__":
-    main()
 
 
 # ---- R44 additions (run by main2) ----
@@ -132,8 +137,6 @@ def main2():
           f"A24 offset bound E_q on 3x+5, 3x+7 with {fails} failures of (S) all inside 2^j/3^k <= E_q; "
           f"A25 the cycles of 3x+5 through 19, 187, 347 fail in every rotation and on no proper subword")
 
-if __name__ == "__main__":
-    main2()
 
 
 # ---- R45 additions ----
@@ -206,8 +209,6 @@ def main3():
           f"A28 residue-dependent product form with {len(mem)} tail minima; A29 {cnt} low odd values all in 6 classes mod 48 ({ctl} control trips); "
           f"A30 bit-exchanged word against NOT(start): r + 1 low bits")
 
-if __name__ == "__main__":
-    main3()
 
 
 # ---- R46 additions ----
@@ -274,8 +275,6 @@ def main4():
           "powers keep the balance point) and the reflected map with cycles at 0, 4, 16; A33 the table of law (K) with its four typed zeros; "
           "A34 coalescence identities")
 
-if __name__ == "__main__":
-    main4()
 
 
 # ---- R47 additions ----
@@ -336,8 +335,6 @@ def main5():
     print("PASS  verify_self_caused (R47): A35 unit-gap words are the cycles 1, -1, -5 (and -17 is the gap -139 word); "
           "A36 fair game stopped at the first crossing sums to 1 at every L <= 30; A37 starts 7 and 11 mod 16 by exchange of two letters")
 
-if __name__ == "__main__":
-    main5()
 
 
 # ---- R48 additions ----
@@ -377,8 +374,6 @@ def main6():
     print(f"PASS  verify_self_caused (R48): A38 mean log-height at the first crossing = drift * mean length ({El:.6f}, mean length {Et:.6f}); "
           "A39 gap of a repeated word factors into the cells; A40 the odd value before a first crossing is 1 or 5 mod 8")
 
-if __name__ == "__main__":
-    main6()
 
 
 # ---- R52 additions ----
@@ -411,8 +406,6 @@ def main7():
     assert cycles(T2, 2) == {-17: -139, -5: -1, -1: -1, 0: 1, 1: 1}
     print("PASS  verify_self_caused (R52): A41 the rate identity for bases 2..12; A42 cycles and gaps of the base-3 symmetric map and of 3x+1")
 
-if __name__ == "__main__":
-    main7()
 
 
 # ---- R57 addition ----
@@ -445,8 +438,6 @@ def main8():
     print("PASS  verify_self_caused (R57): A43 the per-odd-step curve F(s) with F(0) = F(1) = 1, the backward-tree curve as F(alpha - 1), "
           "one rate 0.079319 bits per odd step; negative-face product form closing over one period")
 
-if __name__ == "__main__":
-    main8()
 
 
 # ---- R59 addition ----
@@ -475,8 +466,6 @@ def main9():
     print("PASS  verify_self_caused (R59): A44 3x+q carries 3x+1 on multiples of q; shift sign = rounding direction; "
           "the exit from the negatives is empty exactly at q = 1; integer balance points of words to length 10")
 
-if __name__ == "__main__":
-    main9()
 
 
 # ---- R67 addition ----
@@ -520,8 +509,6 @@ def main10():
     print("PASS  verify_self_caused (R67): A45 the step as a two-to-one surjection down the tower of powers of 2, every fibre of j steps "
           "holding each word once; no descent to any Z/m (m <= 40); rank-free chart laws on integers of both signs")
 
-if __name__ == "__main__":
-    main10()
 
 
 def main11():
@@ -588,8 +575,6 @@ def main11():
           "floor words keep the odd child; n and n-2^b; uncrossed balance points negative and integral only at -1, -5, -17 (L <= 13); "
           "shadow identity; barycentric average on the uncrossed side; sign law on all words (L <= 10)")
 
-if __name__ == "__main__":
-    main11()
 
 
 def main12():
@@ -640,8 +625,6 @@ def main12():
           "2^L (T^L(n) - n) = (n+q)C - nZ on both signs and q in (1,-1,5,7); low parts complementary; sum C = sum Z = L 4^(L-1); "
           "cycle points (n+1)C = nZ; (S) as Z/C > 1 + 1/n at the first length with Z > C (odd n < 20001)")
 
-if __name__ == "__main__":
-    main12()
 
 
 def main13():
@@ -690,8 +673,6 @@ def main13():
           "the quotient; 2^L T^L(n) = n + sum over odd steps of 2^j (2 x_j + q) with no power of 3; pushed sum = -n below every cut; "
           "C + Z = P; at a period the pushed sum is (2^L - 1) n with the start carried above the cut (wording 'neither alone' and 'close exactly' withdrawn, see A49)")
 
-if __name__ == "__main__":
-    main13()
 
 
 def main14():
@@ -780,8 +761,6 @@ def main14():
           "value is C 2^-j mod 3^k (its NOT side for negative starts); (k, Z), (C, Z), (L, k, C) each dictate the word; "
           "C - Z odd on every word, x_L never 0, period sums differ by cycle point: no comparator is exact with the remainder kept")
 
-if __name__ == "__main__":
-    main14()
 
 
 def main15():
@@ -897,8 +876,6 @@ def main15():
           "det(2P - D_w) = +-gap; T^L(n) = 1 iff C = 2^L mod 3^k; v_2 falls by 1 and v_3 rises by the letter; pushed sums of n under T and "
           "NOT n under T^neg add to 1 - 2^L; (2n+1) Phi + n + 2D = 0; value mod 9 from the last two even runs")
 
-if __name__ == "__main__":
-    main15()
 
 
 def main16():
@@ -924,7 +901,6 @@ def main16():
             elif run is not None: run += 1
             x = Tq(x)
             if run is not None: assert x % 6 == want[(run % 2, x & 1)]
-    f = lambda x: x
     for d, m in ((1, 3), (2, 9), (3, 27)):
         img = Counter()
         for x in range(-9000, 9000):
@@ -953,4 +929,8 @@ def main16():
           "next letter); d-step preimage count fixed by y mod 3^d with total 4^d; swap 10 -> 01 raises C by 3^(odd after) 2^j; 3x+q lands on 2q mod 3")
 
 if __name__ == "__main__":
-    main16()
+    for _fn in (
+        main, main2, main3, main4, main5, main6, main7, main8,
+        main9, main10, main11, main12, main13, main14, main15, main16,
+    ):
+        _fn()

@@ -15,10 +15,10 @@ def _type3_count(pdf: Path) -> int:
     return sum(1 for r in out.splitlines()[2:] if "Type 3" in r)
 
 ROOT = Path(__file__).resolve().parent.parent
-HTML = ROOT / "manuscript" / "Collatz_Residual.html"
 TEX = ROOT / "arxiv_submission" / "Collatz_Residual.tex"
 ABS = ROOT / "arxiv_submission" / "ABSTRACT_ARXIV.txt"
 FIGDIR = ROOT / "arxiv_submission" / "figures"
+SVGDIR = ROOT / "manuscript" / "figures"
 ANC = ROOT / "arxiv_submission" / "anc" / "collatz_companion.py"
 
 fails: list[str] = []
@@ -42,7 +42,7 @@ def main() -> int:
 
     # 2. Structural counts
     check("documentclass amsart", r"\documentclass[11pt,reqno]{amsart}" in tex)
-    check("Author line TheCosmicPattern", r"\author{TheCosmicPattern}" in tex)
+    check("Author line Jacob T. Probasco", r"\author{Jacob T. Probasco}" in tex)
     check("MSC 2020 present", "11B83" in tex and "11A55" in tex)
     check("All 8 numbered equations \\label{eq:1..8}", all(f"\\label{{eq:{i}}}" in tex for i in range(1, 9)))
     n_prop = tex.count(r"\begin{proposition}")
@@ -102,6 +102,16 @@ def main() -> int:
     # 6. Ancillary companion present and byte-identical to current draft
     check("anc/collatz_companion.py byte-identical to manuscript",
           ANC.exists() and ANC.read_bytes() == (ROOT / "manuscript" / "collatz_companion.py").read_bytes())
+
+    # 7. Source SVGs free of tofu-risk Unicode subscript/superscript entities (ERRATA L99)
+    bad_entities = ("&#x209A;", "&#x1D63;", "&#x2C7C;", "&#x1D4F;", "&#x1D38;")
+    svg_hits = []
+    for svg in sorted(SVGDIR.glob("F*.svg")):
+        s = svg.read_text(encoding="utf-8")
+        found = [e for e in bad_entities if e in s]
+        if found:
+            svg_hits.append(f"{svg.name}:{found}")
+    check("All 8 source SVGs free of tofu-risk Unicode entities", not svg_hits, f"hits={svg_hits}")
 
     if fails:
         print(f"\nPARITY FAILED ({len(fails)} issue(s)): {fails}")

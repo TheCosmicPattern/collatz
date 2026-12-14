@@ -58,7 +58,7 @@
 <text x="278.8" y="80.4" text-anchor="end" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.5" font-weight="700" fill="#9e2a1c">17,087,915</text>
 <text x="44.0" y="92.9" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.6" fill="#1b4965">all starts &lt; 2&#x2074;&#x2070;</text>
 <text x="44.0" y="107.3" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.6" fill="#1b4965">cross by m &#x2264; 550</text>
-<text x="155.8" y="142.6" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.6" font-weight="700" fill="#9e2a1c">Proposition 8 ceiling k&#x22C5;3&#x1D4F;/3&#x03BC;</text>
+<text x="155.8" y="142.6" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.6" font-weight="700" fill="#9e2a1c">Proposition 8 ceiling k&#x22C5;3<tspan dy="-1.8" font-size="4.7">k</tspan><tspan dy="1.8">/3&#x03BC;</tspan></text>
 <text x="155.8" y="158.3" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.3" fill="#474c56">(failure must sit below red)</text>
 <text x="432.0" y="31" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="8.0" font-weight="700" fill="#14161a">(b) Falsification: all 13 failures of 3x + 5 (k &#x2265; 2)</text>
 <rect x="338.0" y="38.0" width="188.0" height="136.0" fill="#faf9f5" opacity="0.65"/>
