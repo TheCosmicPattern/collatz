@@ -1,20 +1,20 @@
 # Carrier Bias — Reading the Relation in Its Scene
 
-Every mathematical description is a relationship between an object and the way it is read. A **reading** brings certain distinctions into view and leaves others unresolved; a **carrier** is the representational frame chosen to hold that reading — a radix or digit sum, a modulus, a coset, a subgroup, an exponent, a logarithm, a single-orbit sweep, or a forced binary duality.
+Every mathematical description is a relationship between an object and the way it is read. A **reading** brings certain distinctions into view and leaves others unresolved.
 
-This note explains why fixed carriers manufacture false obstructions in the $3x + 1$ problem, when a carrier is mathematically dispensable, and what becomes visible once the map is read directly in its **scene**: the well-founded strict order $(\mathbb{Z}_{>0}, <, 1)$.
+This note states why **the scene itself is already the carrier** — and why false obstructions appear in $3x + 1$ only when we try to carry the relation manually through an external medium (a fixed radix, a modulus, a subgroup, or an accumulating tally in a descriptive script) instead of reading it directly in its **scene**: the well-founded strict order $(\mathbb{Z}_{>0}, <, 1)$.
 
 ---
 
-## 1. The Principle: When a Carrier Is Dispensable
+## 1. The Principle: The Scene Is Already the Carrier
 
-> **Carrier-Elimination Principle.** *A carrier is dispensable for a particular determination when that determination factors through the relation retained after removing it.*
+> **Scene-as-Carrier Principle.** *The scene itself carries the relation. Carrier distortion enters only when we try to perform the carry manually through an external medium — by encoding the scene's relations in a fixed frame or accumulating a tally through a descriptive script.*
 
-When a determination survives quotienting out the carrier, the carrier contributes nothing to the determination itself — it only adds its own representational geometry on top of the relation. Two different carriers chosen for the same relation then disagree in ways that are artifacts of the frames, not features of the underlying map.
+Because the scene already holds the relation, introducing an extra medium adds nothing to the determination — it only layers its own representational geometry on top. Two different manual mediums (say, binary vs. ternary digit sums, or a modulus vs. a step tally) then disagree in ways that are artifacts of the tallying medium, not features of $3x + 1$.
 
 Conversely, **no single reading is privileged without a proof of sufficiency.** When a reading is many-to-one, its unresolved fibers are not noise to be discarded; they are the exact residuals that tell us which complementary readings from the same **scene** are needed to distinguish what the first reading collapsed.
 
-Once conflicting carrier and topography biases are cleared away, the relation carries itself in:
+Leave the carry in the scene itself, and the relation carries itself in:
 
 1. **The strict order** $(<, =, >)$ on the domain, together with its well-founded floor ($u = 1$ on $\mathbb{Z}_{>0}$);
 2. **The epimorphism and its residuals** (what a reading maps together, and what remains uncaptured in each fiber);
