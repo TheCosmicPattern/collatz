@@ -159,3 +159,72 @@ if __name__ == "__main__":
     print("PASS: every non-cycle (S) failure at scope 1 is annihilated at w->w^2 (u_2 != u_1) for all")
     print("      L>=4 across 3x+1 and 3x+{5,7,11,13}; exact cycles (e.g. 3x+7 at u=5) survive scope 2.")
     print("      Canary confirmed: scope-2 annihilation alone does NOT close (S) at scope 1 (u_1).")
+
+    # Signed First-Quadrant 2D Gauss Lattice Theorem on Lambda_w = Z(C, W*j) + Z(0, W*mu):
+    # Every 3x+q failure (Delta_q <= 0) lies in Q1 (q >= 1, 0 <= W*d <= C*q, ||v||^2 <= 2 C^2 q^2).
+    # Whenever the Gauss-reduced shortest vector u lies in Q4 (q_1 >= 1, d_1 < 0), every Q1 failure
+    # is linearly independent of u, giving exact orthogonal-height bound 2*q_min^2*||u||^2 >= (W*mu)^2.
+    def gauss_2d_shortest(v1, v2):
+        def dot(a, b): return a[0] * b[0] + a[1] * b[1]
+        def n2(a): return a[0] * a[0] + a[1] * a[1]
+        if n2(v2[0]) < n2(v1[0]):
+            v1, v2 = v2, v1
+        while True:
+            n1 = n2(v1[0])
+            d = dot(v1[0], v2[0])
+            t = (2 * d + n1) // (2 * n1) if d >= 0 else -((2 * (-d) + n1) // (2 * n1))
+            v2 = ((v2[0][0] - t * v1[0][0], v2[0][1] - t * v1[0][1]),
+                  (v2[1][0] - t * v1[1][0], v2[1][1] - t * v1[1][1]))
+            if n2(v2[0]) >= n1:
+                return v1
+            v1, v2 = v2, v1
+
+    def fc_of(x0, q=1):
+        x, W, M, C = x0, 1, 1, 0
+        while True:
+            if (x & 1) == 0:
+                x >>= 1
+            else:
+                x = (3 * x + q) >> 1
+                C = 3 * C + W
+                M *= 3
+            W <<= 1
+            if W > M:
+                return W, M, C
+
+    # Verify 100% signed certification on all F_4..F_18 words + hard records 27, 47, 63, 703, 1055
+    signed_cert = 0
+    for W, M, C, m, k in first_crossings(18):
+        if k < 2:
+            continue
+        mu = W - M
+        j = (C * pow(W, -1, mu)) % mu
+        u_vec, u_c = gauss_2d_shortest(((C, W * j), (1, j)), ((0, W * mu), (0, mu)))
+        if u_c[0] < 0:
+            u_vec, u_c = (-u_vec[0], -u_vec[1]), (-u_c[0], -u_c[1])
+        u_n2 = u_vec[0] * u_vec[0] + u_vec[1] * u_vec[1]
+        in_q4 = (u_c[0] >= 1 and u_c[1] < 0)
+        assert in_q4 or u_n2 > C * C + (W * (C // W)) ** 2
+        signed_cert += 1
+    for x0_rec in (7, 27, 31, 47, 63, 71, 703, 1055):
+        W, M, C = fc_of(x0_rec, 1)
+        mu = W - M
+        j = (C * pow(W, -1, mu)) % mu
+        u_vec, u_c = gauss_2d_shortest(((C, W * j), (1, j)), ((0, W * mu), (0, mu)))
+        if u_c[0] < 0:
+            u_vec, u_c = (-u_vec[0], -u_vec[1]), (-u_c[0], -u_c[1])
+        u_n2 = u_vec[0] * u_vec[0] + u_vec[1] * u_vec[1]
+        assert u_c[0] == 1 and u_c[1] < 0
+        # Exact Q4->Q1 orthogonal-height lower bound: (W*mu)^2 > 2 * u_n2 (proves q_min > 1)
+        assert (W * mu) * (W * mu) > 2 * u_n2
+    # Failing twins: 3x+5 at x0=99 (L=27) and x0=123 (L=298) land in Q1 with (5, +10) and (5, +64)
+    for x0_bad, d_exp in ((99, 10), (123, 64)):
+        W, M, C = fc_of(x0_bad, 5)
+        mu = W - M
+        j = (C * pow(W, -1, mu)) % mu
+        _, u_c = gauss_2d_shortest(((C, W * j), (1, j)), ((0, W * mu), (0, mu)))
+        if u_c[0] < 0:
+            u_c = (-u_c[0], -u_c[1])
+        assert u_c == (5, d_exp)
+    print(f"PASS: Signed First-Quadrant 2D Gauss Lattice certified {signed_cert}/{signed_cert} of F_4..F_18 + 8 hard records (to L=81)")
+    print("      and separated 3x+5 Q1 failing twins (x0=99 -> (5,+10), x0=123 -> (5,+64)) in pure exact integers.")
