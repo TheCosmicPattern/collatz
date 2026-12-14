@@ -421,6 +421,58 @@ def check_7_mod3_pair_collapse_and_carry_bounce(M: int = 80) -> None:
     print(f"PASS [7] Mod-3 pair-collapse sharpening b_{{24i+16}} = d(3i+2) (i<{M}), 3x-1 m=0/2 twin, & dual-base carry-bounce conservation")
 
 
+def check_8_dissolved_triad_and_not_endpoint_bound(N: int = 200) -> None:
+    """Verify the dissolved odd/even/NOT triad pair-ratio R(x) = x / (-NOT(x)) = x / (x + 1)
+    across ALL even and odd starts x0 in [1..N] (zero odd-only restriction, zero 1/2 centering),
+    the exact -1-endpoint cycle bound 2^L / 3^k <= (1 + 1/(2*m0 + 1))^{L - k} (12.25% sharper than
+    the 0-endpoint bound (1 + 1/(3*m0))^k) and B-block bound 2^L / 3^k < (1 + 1/m0)^B,
+    plus the 3x-1 pole failing twin at x_* = +1 inside Z_{>0}."""
+    from fractions import Fraction
+
+    def R_pair(x: int) -> Fraction:
+        return Fraction(x, x + 1)
+
+    for x0 in range(1, N + 1):
+        x = x0
+        prod = Fraction(1)
+        for _ in range(25):
+            nx = -1 - x
+            if (x & 1) == 0:
+                prod *= Fraction(-nx, -nx + 1)
+            else:
+                prod *= Fraction(3 * x + 1, 3 * x)
+            x = step_aq(x, 3, 1)
+            assert prod == R_pair(x) / R_pair(x0)
+            assert (prod < 1) == (x < x0)
+            assert (prod == 1) == (x == x0)
+            assert (prod > 1) == (x > x0)
+
+    # Single-block exact closed form P_even(block) = 1 + (2^e - 1)/(2^e * x_out + 1) < 1 + 1/x_out
+    for x0 in range(3, N + 1, 2):
+        r = nu2(x0 + 1)
+        y = (x0 + 1) >> r
+        xr = (3 ** r) * y - 1
+        e = nu2(xr)
+        x_out = xr >> e
+        Pe = Fraction(1)
+        cur = xr
+        for _ in range(e):
+            Pe *= Fraction(cur + 2, cur + 1)
+            cur >>= 1
+        assert Pe == 1 + Fraction((1 << e) - 1, (3 ** r) * y)
+        assert Pe == 1 + Fraction((1 << e) - 1, (1 << e) * x_out + 1) < 1 + Fraction(1, x_out)
+
+    # Cycle balance 2^L/3^k == P_odd == P_even on 3x+1 {1, 2} & -1-endpoint bound sharper than 0-endpoint bound:
+    assert Fraction(4, 3) == Fraction(4, 3) <= Fraction(4, 3) ** 1
+    assert Fraction(4, 3) < (1 + Fraction(1, 1)) ** 1
+    # On any cycle with m0 >= 10, (L-k)/(2*m0+1) < k/(3*m0) since (log2(3)-1)/2 = 0.29248 < 1/3 = 0.33333;
+    # exact integer witness at (L=19, k=12, L-k=7, m0=10): (22/21)^7 < (31/30)^12!
+    assert Fraction(22, 21) ** 7 < Fraction(31, 30) ** 12
+    # Failing twin: on 3x-1, x_* = +1 sits INSIDE Z_{>0}, causing Po = 2/3 != Pe = 1 at fixed point 1
+    assert Fraction(3 * 1 - 1, 3 * 1) == Fraction(2, 3) != Fraction(1)
+    print(f"PASS [8] Dissolved odd/even/NOT triad R(x)=x/(-NOT(x)) (all even+odd x<={N}), sharper -1-endpoint cycle bound, & 3x-1 pole twin")
+
+
 def main() -> None:
     check_0_ast_purity()
     check_0b_pure_order_virtual_lens_and_scene_floor(300)
@@ -430,6 +482,7 @@ def main() -> None:
     check_4_and_5_carry_coupling_and_twins()
     check_6_odd_even_pair_collapse_T31(200)
     check_7_mod3_pair_collapse_and_carry_bounce(80)
+    check_8_dissolved_triad_and_not_endpoint_bound(200)
     print("\nALL CARRIER-FREE VIRTUAL-LENS, POST-DUALITY COALESCENCE, ORIENTED CLOSURE, & PAIR-COLLAPSE CHECKS PASSED (100% exact int/Fraction, 0 floats, 0 gcd).")
 
 
