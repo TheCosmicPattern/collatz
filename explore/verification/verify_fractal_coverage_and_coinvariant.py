@@ -2317,6 +2317,41 @@ def verify_G9_G10_G11():
             else: x >>= 1
             if (1 << t) >= 2 * (3 ** k): assert x < x0; break
             if t > h43: assert _Fr38(0) < _Fr38(x, 3 ** k) < _Fr38(3 * (1 << h43) + 2 * k, 3 * (1 << t))
+    # Exact term-by-term CRT identity 2^m a_i(m) - 3^i b_i(m) == 1, post-digit ceiling/floor conservation,
+    # and r_t-free EMA carry-imbalance reconstruction 2*(x0 mod 2^L) + 2^L*(2*N_L - k_L) == sum 2^t*(2*T_t - k_t):
+    for _i43 in range(1, 10):
+        _M43i = 3 ** _i43
+        for _m43 in range(1, 14):
+            _W43m = 1 << _m43
+            assert _W43m * pow(_W43m, -1, _M43i) - _M43i * ((-pow(_M43i, -1, _W43m)) % _W43m) == 1
+    _L43e = 36
+    _mod43e = 1 << (_L43e + 2)
+    _dm43e = [(-pow(3 ** _i, -1, _mod43e)) % _mod43e for _i in range(1, _L43e + 2)]
+    for _x0e in (7, 27, 47, 63, 703, -1, -5, -17):
+        _he = abs(_x0e).bit_length()
+        _xe, _Ne, _ote, _sumTmN, _ema = _x0e, 0, [], 0, 0
+        _Nhe = _khe = 0
+        for _te in range(_L43e):
+            _ke = len(_ote)
+            _Tte = sum((_dm43e[_i] >> (_te - _ote[_i])) & 1 for _i in range(_ke))
+            _bte = (_x0e >> _te) & 1
+            _rte = (_Tte + _Ne + _bte) & 1
+            assert _rte == (_xe & 1)
+            if _te == _he:
+                _Nhe, _khe = _Ne, _ke
+            if _te >= _he:
+                _sumTmN += (_Tte - _Ne)
+            _ema += (1 << _te) * (2 * _Tte - _ke)
+            _Ne = (_Tte + _rte + _Ne - _bte) >> 1
+            if _rte:
+                _ote.append(_te)
+            _xe = (3 * _xe + 1) >> 1 if (_xe & 1) else (_xe >> 1)
+        _kLe = len(_ote)
+        if _x0e > 0:
+            assert _sumTmN == (2 * _Ne - _kLe) - (2 * _Nhe - _khe)
+        else:
+            assert _sumTmN == (_L43e - _he) + (2 * _Ne - _kLe) - (2 * _Nhe - _khe)
+        assert 2 * (_x0e % (1 << _L43e)) + (1 << _L43e) * (2 * _Ne - _kLe) == _ema
 
     # G44 (D-G106, R66-G): A(R75-R81, ee6e755) (+) G(R62-R65) Zero-Float Fusion (F1-F5, ZERO floats):
     #   F1: Every odd block y_r = 2^{a_r}*o_r - 1 is ONE exact Ascent-Peak Commutator-Curvature cycle
