@@ -1,99 +1,90 @@
-# Carrier Bias — the first thing to read before working this repository
+# Carrier Bias — Reading the Relation in Its Scene
 
-**Status:** working law (operator ruling, 2026-11-25), binding on all discovery and all exposition here.
-This file sits at the top level on purpose: the principle it states was repeatedly lost inside the deep
-discovery folders, and losing it is the single most expensive failure mode this project has. Read it first.
+Every mathematical description is a relationship between an object and the way it is read. A **reading** brings certain distinctions into view and leaves others unresolved; a **carrier** is the representational frame chosen to hold that reading — a radix or digit sum, a modulus, a coset, a subgroup, an exponent, a logarithm, a single-orbit sweep, or a forced binary duality.
+
+This note explains why fixed carriers manufacture false obstructions in the $3x + 1$ problem, when a carrier is mathematically dispensable, and what becomes visible once the map is read directly in its **scene**: the well-founded strict order $(\mathbb{Z}_{>0}, <, 1)$.
 
 ---
 
-## 1. The law, in one sentence
+## 1. The Principle: When a Carrier Is Dispensable
 
-A **carrier** is any representation chosen to *hold* a relation — a modulus, a base, a group, a subgroup, a
-coset, an exponent, a logarithm, an orbit, an arc/interval, a range, a gcd / per-prime split, a tower, a
-step, a duality (POS/NEG, x/complement), a radix digit-sum. **Carriers are waste.** The relation carries
-itself once the conflicting carrier and topography biases are removed. Reaching for a carrier "to make
-progress" is **carrier bias**: it re-cleaves what was already dissolved and re-opens closed results.
+> **Carrier-Elimination Principle.** *A carrier is dispensable for a particular determination when that determination factors through the relation retained after removing it.*
 
-> Operator, verbatim (2026-11-25): *"Carrier bias. Get it codified on disk. ... the carrier is waste because
-> the relations carry themselves when you get their conflicting carrier and topography biases out of the way.
-> This was resolved earlier."*
+When a determination survives quotienting out the carrier, the carrier contributes nothing to the determination itself — it only adds its own representational geometry on top of the relation. Two different carriers chosen for the same relation then disagree in ways that are artifacts of the frames, not features of the underlying map.
 
-## 2. Why carriers are waste (the author's reason, not a slogan)
+Conversely, **no single reading is privileged without a proof of sufficiency.** When a reading is many-to-one, its unresolved fibers are not noise to be discarded; they are the exact residuals that tell us which complementary readings from the same **scene** are needed to distinguish what the first reading collapsed.
 
-The **epimorphism passes through** the carrier. Whatever determination you are after survives the quotient by
-the carrier; the residuals from the scene and the potentials from obscured offsets **remain regardless of the
-carrier**. So the carrier adds nothing to the determination — it only imposes its own representation/topography
-bias *on top of* the relation, and two carriers chosen for the same relation then disagree in ways that are
-artifacts of the carriers, not of the relation. Remove the carrier and the relation is still fully there,
-stated in **pure order** among the integers (`<, =, >`), the epimorphism and its residuals, the scene read
-from the whole. Order, equipoise, the scene — these are **relations, not carriers**; they need no frame.
+Once conflicting carrier and topography biases are cleared away, the relation carries itself in:
 
-This is made literal on disk. On the odd integers `[1..255]` ([`explore/verification/verify_fractal_coverage_and_coinvariant.py`](explore/verification/verify_fractal_coverage_and_coinvariant.py) Gate `G52` and [`shipping_pack/D2_Carrier_Bias_Order_Note.tex`](shipping_pack/D2_Carrier_Bias_Order_Note.tex)):
+1. **The strict order** $(<, =, >)$ on the domain, together with its well-founded floor ($u = 1$ on $\mathbb{Z}_{>0}$);
+2. **The epimorphism and its residuals** (what a reading maps together, and what remains uncaptured in each fiber);
+3. **The ambient scene** — all boundary conditions and coupled readings considered jointly, rather than in isolation.
 
-| carrier | what it does to 128 odd integers | verdict |
-|---|---|---|
-| `s_2` (binary digit-sum) | collapses `128 → 8` (120 collisions) | many-to-one: manufactures false carrier-fiber residuals |
-| `s_3` (ternary digit-sum) | collapses `128 → 5` (123 collisions) | many-to-one |
-| dual-base `(s_2, s_3)` | collapses `128 → 27` (101 collisions) | many-to-one |
-| `(d_2, d_3)` carry pair | collapses `128 → 40` (88 collisions) | many-to-one |
-| **pure order** `Inv↓`, `rank`, order-minimum locus | `128/128` distinct, `0` collisions | 1:1; isolates `3x+1` on `ℤ_{>0}` uniquely at depth `d = 1` |
+---
 
-Every radix carrier is many-to-one, so demanding a 1:1 determination *through a carrier* invents a residual
-that was never in the relation. The 1:1 determination exists only in the order statistics, with zero bases,
-zero mods, zero exponents, zero binary duality.
+## 2. Concrete Witness: Radix Collapse vs. Pure Order
 
-## 3. How to apply it (the operational rule)
+This distinction is directly measurable on the 128 odd integers in $[1, 255]$ ([`explore/verification/verify_fractal_coverage_and_coinvariant.py`](explore/verification/verify_fractal_coverage_and_coinvariant.py) `G52`; [`shipping_pack/D2_Carrier_Bias_Order_Note.tex`](shipping_pack/D2_Carrier_Bias_Order_Note.tex)):
 
-When a step needs a modulus / base / group / exponent / log / orbit / arc / range / gcd / tower / step /
-duality **to state itself**, STOP — carrier bias is re-entering. Restate the relation carrier-free:
+| Reading / Carrier | Image on the 128 odd integers in $[1, 255]$ | What the reading does |
+| :--- | :--- | :--- |
+| Binary digit-sum $s_2(x)$ | `128 → 8` (120 collisions) | Many-to-one: fabricates carrier-fiber residuals |
+| Ternary digit-sum $s_3(x)$ | `128 → 5` (123 collisions) | Many-to-one |
+| Joint dual-base $(s_2, s_3)$ | `128 → 27` (101 collisions) | Many-to-one |
+| Carry pair $(d_2, d_3)$ | `128 → 40` (88 collisions) | Many-to-one |
+| **Pure-order downward inversions** $\mathrm{Inv}_T^\downarrow(x)$ | **`128 / 128` distinct (`0` collisions)** | **1-to-1: uniquely characterizes $T$ among all maps with $F(2n) = n$** |
 
-- the pure order `<, =, >` among the integers;
-- the epimorphism and the residuals it leaves;
-- the scene read from the whole (equipoise of all readers at once, none privileged);
+Every radix digit-sum collapses many distinct integers into the same fiber. Asking a many-to-one carrier to settle a 1-to-1 question invents an obstruction that lives in the carrier, not in $T$.
 
-then verify the carrier was only a lens, never load-bearing. The determination lives in the relation; if it
-vanishes when the carrier is removed, it was the carrier's artifact and was never a determination.
+In pure strict order, define the downward inversion count of any map $F : \mathbb{Z}_{>0} \to \mathbb{Z}_{>0}$ by
+$$\mathrm{Inv}_F^\downarrow(x) \;=\; \#\{y > x : F(y) < F(x)\}.$$
+With **no** affine assumption and **no** monotonicity assumption on odd integers (`D2` Theorem 1(5), proved by well-ordering on the least undershooting odd image and exhaustively checked across $11^4 = 14{,}641$ maps at $b = 2$ and $4{,}096$ maps at $b = 3$):
+$$\bigl(\forall n \ge 1,\ F(2n) = n\bigr) \;\land\; \bigl(\forall \text{ odd } x \ge 1,\ \mathrm{Inv}_F^\downarrow(x) = x\bigr) \;\Longleftrightarrow\; F = T.$$
+The same characterization holds verbatim for every radix $b \ge 2$ ($F(bn) = n$ and $\mathrm{Inv}_F^\downarrow(x) = x$ for $b \nmid x \iff F = T_b$), dissolving the base-2 constants `(4, 6, 16, 24)` into the general family `(b^2, b(b+1), b^4, b^3(b+1))`.
 
-**Corollary (never a single reader).** Not only never *one* reader — never privilege a *carrier* at all. All
-readings arise from and mutually restrict one another within the same whole; a carrier that must be chosen
-before the others can speak is already a bias.
+---
 
-## 4. The dissolution chain that produced this law (so it is not re-walked)
+## 3. Why the Scene Matters: Symmetry vs. Boundary Conditions
 
-The discovery arc (`R118–R130`, archived permanently in git tag `pre-tier-abc-consolidation-2026-12-14`) was
-one repeated instance of this failure: each time a terminus was reached, a carrier was grabbed to "finish,"
-and each had to be dissolved again, in this exact order the author sent:
+A second form of carrier bias is **symmetry bias**: studying a local algebraic rule without its ambient scene.
 
-> `tower → gcd → range → arc → orbit → coset → subgroup → group → log → exponent → base relativity → mod →`
-> `mod again → cycle / pinch / linearity → "connecting member" / twin / involution → log → mod → duality →`
-> `log → Baker/pinch/exponents`
+- Read flat on a single residue, the complement involution $V(x) = -1 - x$ looks like a symmetric mirror between $3x + 1$ on $\mathbb{Z}_{>0}$ and $3x - 1$ (whose positive cycles $\{1\}, \{5, 7, 10\}, \{17, \dots\}$ mirror $\{-1\}, \{-5, \dots\}, \{-17, \dots\}$).
+- Read **with the scene** — keeping both the well-founded floor $u = 1$ of $(\mathbb{Z}_{>0}, <)$ and the 2-adic carry structure — that symmetry breaks cleanly at $n = 0$:
+  - Clean negation $x \mapsto -x$ preserves `4096/4096` length-12 parity words, whereas $V(x) = -1 - x$ preserves `0/4096` and deposits a **uniform `-2` complement-carry defect** across every odd step $(x, 2x + 1)$ (`Gate 7H`).
+  - Across all radices $b \ge 2$, four independent conditions (unit shift torque, $b^3(b+1)$ seam collapse, singleton negative fixed point $\mathrm{Fix}_{<0}(T_b) = \{-1\}$, and global linear balance $T_b + \overline{T}_b = \frac{b+2}{b}I$) hold **exclusively at $b = 2$** (`T_3` traps a 9-cycle at `7`; `T_4` traps a 14-cycle at `23`).
+  - Odd shifts $q \ge 3$ violate minimum-element alignment at the floor $u = 1 < q$; odd shifts $q \le -3$ exit $\mathbb{Z}_{>0}$ at $u = 1$; and $3x - 1$ breaks seam coalescence natively inside $\mathbb{Z}_{>0}$ at $5 \to 3$ ($\{5, 7, 10\} \cap \{1, 2, 3, 4\} = \varnothing$).
 
-with the author's closing reading: **"Order itself determines the relation from the whole."** The STEP
-requirement (insisting the determination be reached by one more inferential *step*) was itself the deepest
-carrier; and the `H` horizon is an *alignment/diagnostic* (the `arctan` to the size-`tangent`), never an
-inline lever — it does not *give* a bound, it says which alignment the orbit occupies.
+The lesson is not that coordinates, bases, or moduli may never be used; it is that **a coordinate proof is only trustworthy once we verify whether its conclusion survives removing the coordinate frame**, and whether the ambient scene's boundary conditions were kept or silently discarded.
 
-## 5. Where this law lives in the repository
+---
 
-- **This file** — the top-level statement of the law.
-- [`shipping_pack/D2_Carrier_Bias_Order_Note.tex`](shipping_pack/D2_Carrier_Bias_Order_Note.tex) & [`shipping_pack/D2_CARRIER_BIAS_PROOF_NOTE.md`](shipping_pack/D2_CARRIER_BIAS_PROOF_NOTE.md) — standalone `amsart` note establishing all-base ($b \ge 2$) downward-inversion uniqueness, the 4-way $b = 2$ exclusivity interlock, cone-free poset seam collapse, zero-seam odd/even pair collapse (`odd_even_pair_collapse_T31`), and Corollary 5.1 (oriented $b_{6k+4} \le 0$ reconstruction & $3x - 1$ sign-flip).
-- [`docs/research/ORIENTED_B6K4_CLOSURE.md`](docs/research/ORIENTED_B6K4_CLOSURE.md) — focused derivation of the $b = 2$ specialization $f(x) = \sum_{y \in \mathrm{path}_R(x),\, y = 4k+3} b_{6k+4}$ and its $3x - 1$ failing twin ($b_7 = b_{25} = -1$).
-- [`explore/verification/verify_three_primitive_closure.py`](explore/verification/verify_three_primitive_closure.py), [`explore/verification/verify_oriented_b6k4_closure.py`](explore/verification/verify_oriented_b6k4_closure.py), & [`explore/verification/verify_fractal_coverage_and_coinvariant.py`](explore/verification/verify_fractal_coverage_and_coinvariant.py) — shipped zero-float, zero-`gcd` executable audits of pure-order uniqueness, $b = 2$ exclusivity, 5-lens poset collapse, native scene-floor exclusion, and oriented $b_{6k+4} \le 0$ reconstruction.
-- [`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md) & [`docs/MASTER_QUILT.md`](docs/MASTER_QUILT.md) — cross-manuscript synthesis and typed knowledge base.
-- [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json) & [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) — exact standing of the classical statement `collatz` and its remaining certificate bar.
+## 4. The Pure-Order Equivalence (Not a Weaker Restatement)
 
-## 6. What carrier bias does NOT license
+Stripping away carriers does **not** weaken the classical Collatz conjecture. Removing the trivial unit cycle $\{1, 2\}$ leaves the non-unit non-descending locus
+$$\mathcal{M}^\circ(T) \;=\; \{m \in \mathbb{Z}_{>0} \setminus \{1\} : \forall t \ge 1,\; T^t(m) \ge m\}.$$
+By well-founded induction on $(\mathbb{Z}_{>0}, <)$ — with no iteration cap and no uniform stopping bound — four statements are **1-to-1 equivalent** (`D2` Propositions 3–5 and Corollary 5.1; Lean 4 `CollatzOrder.lean`):
 
-Dissolving carriers is not itself a shortcut around proof. The carrier-free restatement makes the single
-determination visible in its own terms — pure strict order `<` with the scene unit `{1, 2}` removed instead
-of wedged into the doorway by weak `≥`: the non-unit non-descending locus
-$$\mathcal{M}^\circ(T) = \{m \in \mathbb{Z}_{>0} \setminus \{1\} : \forall t \ge 1,\; T^t(m) \ge m\}$$
-is empty if and only if every positive integer reaches `1` (`D2` Proposition 3, `THEOREM_DAG.json` node `P`).
-Removing a carrier clarifies the exact relation without adding one; the gated `DERIVED` stamp for `collatz`
-in `THEOREM_DAG.json` follows a standalone proof through `./verify_all.sh`.
+1. **Classical convergence:** $\forall x \ge 1,\ \exists t \ge 0,\ T^t(x) = 1$;
+2. **Empty non-unit locus:** $\mathcal{M}^\circ(T) = \varnothing$;
+3. **Odd/even pair collapse:** $\forall y \ge 1,\ \exists s, t \ge 0,\ T^s(6y + 1) = T^t(y)$;
+4. **One-sided oriented boundary inequality:** for every normalized $T$-invariant $f : \mathbb{Z}_{>0} \to \{0, 1\}$ ($f(1) = 0$, $b_n := f(n+1) - f(n)$),
+   $$\bigl(\forall k \ge 0,\; b_{6k+4} \le 0\bigr) \;\Longleftrightarrow\; f \equiv 0$$
+   (which reverses sign on $3x - 1$ to $b_{6k+1} \ge 0$ and fails immediately at $b_7 = b_{25} = -1$).
 
-One thing the carrier-free, pure-order register is **not**: a weaker or separate closure. It is 1-to-1
-equivalent to the classical conjecture (`D2` Propositions 3–5 and Corollary 5.1;
-[`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md) §0 & §4). See
-[`docs/research/COLLATZ_OMNIFOLD_REPORT.md`](docs/research/COLLATZ_OMNIFOLD_REPORT.md) for the broader
-cross-domain synthesis.
+---
+
+## 5. How to Use This Diagnostic in Practice
+
+Whenever a proposed step in an argument requires a fixed modulus, base, subgroup, logarithm, range cap, or forced duality **in order to state itself**, apply two tests:
+
+1. **Factorization test:** Restate the claim in pure order $(<, =, >)$, residuals, and ambient scene boundaries. If the claim disappears when the carrier is removed, it was a carrier artifact.
+2. **Failing-twin test:** Check the claim across the companion scenes ($3x - 1$, $3x + q$ for $q \in \{5, 7, 11, 13\}$, $5x + 1$, and $T_b$ for $b \ge 3$). Any argument that passes identically on a scene with live counterexamples cannot close $3x + 1$.
+
+---
+
+## 6. Where This Principle Lives in the Repository
+
+- **Standalone `amsart` proof note:** [`shipping_pack/D2_Carrier_Bias_Order_Note.tex`](shipping_pack/D2_Carrier_Bias_Order_Note.tex) & [`shipping_pack/D2_CARRIER_BIAS_PROOF_NOTE.md`](shipping_pack/D2_CARRIER_BIAS_PROOF_NOTE.md) — full proofs of all-base ($b \ge 2$) downward-inversion uniqueness, the four-way $b = 2$ exclusivity theorem, cone-free poset seam collapse, odd/even pair collapse (`odd_even_pair_collapse_T31`), and Corollary 5.1 ($b_{6k+4} \le 0$ reconstruction and its $3x - 1$ sign-flip twin).
+- **10-second runnable demonstration:** [`examples/worked_run_7.py`](examples/worked_run_7.py) — reproduces the `128 → 8/5` vs. `128/128` carrier collapse and the `b_{6k+4}` / `3x - 1` witness in `< 0.1s`.
+- **Zero-float, zero-`gcd` verifiers:** [`explore/verification/verify_three_primitive_closure.py`](explore/verification/verify_three_primitive_closure.py), [`explore/verification/verify_oriented_b6k4_closure.py`](explore/verification/verify_oriented_b6k4_closure.py), and [`explore/verification/verify_fractal_coverage_and_coinvariant.py`](explore/verification/verify_fractal_coverage_and_coinvariant.py).
+- **Cross-manuscript synthesis & standing:** [`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md), [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md), and [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json).
