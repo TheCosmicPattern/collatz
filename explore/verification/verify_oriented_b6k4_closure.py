@@ -513,7 +513,18 @@ def check_8_dissolved_triad_and_not_endpoint_bound(N: int = 200) -> None:
                 assert (R_pair(a) / R_pair(b)) * (R_pair(b) / R_pair(c)) == R_pair(a) / R_pair(c)
     # Sharper -1-endpoint bound vs 0-endpoint bound (12.25% sharper): (22/21)^7 < (31/30)^12
     assert Fraction(22, 21) ** 7 < Fraction(31, 30) ** 12
-    print(f"PASS [8] Dissolved odd/even/NOT triad R(x)=x/(-NOT(x)) on full Z (POS+NEG cycles tight at 4/3 & 8/9, all-to-all R-cocycle)")
+    # Exact 2-line strict log-concavity of F(e, m) = (m + 1) / (m + 2^{-e}) (2 < 5/2) & exact Jensen B=1 equality
+    # across 3x+1 {1,2} (m=1, e=1 -> 4/3), 3x+5 {19,...} (m=19/5, e=2 -> 32/27), 3x+7 {5,...} (m=5/7, e=2 -> 16/9):
+    for m_lc in (Fraction(1), Fraction(19, 5), Fraction(5, 7), Fraction(47)):
+        for e_lc in range(1, 12):
+            f_m = (m_lc + 1) / (m_lc + Fraction(1, 1 << (e_lc - 1)))
+            f_0 = (m_lc + 1) / (m_lc + Fraction(1, 1 << e_lc))
+            f_p = (m_lc + 1) / (m_lc + Fraction(1, 1 << (e_lc + 1)))
+            assert f_p * f_m < f_0 * f_0
+    assert (Fraction(1) + 1) / (Fraction(1) + Fraction(1, 2)) == Fraction(4, 3)
+    assert (Fraction(19, 5) + 1) / (Fraction(19, 5) + Fraction(1, 4)) == Fraction(32, 27)
+    assert (Fraction(5, 7) + 1) / (Fraction(5, 7) + Fraction(1, 4)) == Fraction(16, 9)
+    print(f"PASS [8] Dissolved odd/even/NOT triad R(x)=x/(-NOT(x)) on full Z (POS+NEG tight at 4/3 & 8/9, Jensen B-block log-concave bound)")
 
 
 def main() -> None:
