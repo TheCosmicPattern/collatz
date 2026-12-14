@@ -2241,6 +2241,40 @@ def gate_7_boundary_field_renewal_and_mirror_barrier() -> None:
         a6_d = 2 * d6[0] + d6[1] - d6[2] - 2 * d6[3] - d6[4] + d6[5]
         assert a2_d + a3_d + a6_d == 6 * (p6[1] - p6[0])
 
+    # Zero-seam odd/even (u, 3u+1) collapse (Lean 4 odd_even_pair_collapse_T31):
+    # Every even 2m >= 2 (m+1 = 2^r * t, t odd) lands at step r+2 on (u, 3u+1) with u >= 1:
+    # odd u merges in 1 step (T(u) = T(3u+1)); even u = 2y lands on (y, 9y+2) = (T(2y), T(6y+1)).
+    oe_odd = oe_even = 0
+    for m_oe in range(1, 501):
+        v_oe = m_oe + 1
+        r_oe = 0
+        while v_oe % 2 == 0:
+            v_oe //= 2
+            r_oe += 1
+        u_oe, w_oe = 2 * m_oe, 2 * m_oe + 1
+        for _ in range(r_oe + 2):
+            u_oe = step_aq(u_oe, 3, 1)
+            w_oe = step_aq(w_oe, 3, 1)
+        assert u_oe >= 1 and w_oe == 3 * u_oe + 1
+        if u_oe % 2 == 1:
+            assert step_aq(u_oe, 3, 1) == step_aq(w_oe, 3, 1)
+            oe_odd += 1
+        else:
+            y_oe = u_oe // 2
+            assert step_aq(u_oe, 3, 1) == y_oe and step_aq(w_oe, 3, 1) == 9 * y_oe + 2
+            oe_even += 1
+    assert oe_odd == 250 and oe_even == 250
+    # Failing twin on 3x - 1: mirror L(9y-2) <= L(y) breaks at y=1 (7 in C_5) and y=3 (25 in C_17)
+    def comp_3m1(n: int) -> int:
+        seen = {}
+        cur, st = n, 0
+        while cur not in seen:
+            seen[cur] = st
+            cur = step_aq(cur, 3, -1)
+            st += 1
+        return min(k for k, s in seen.items() if s >= seen[cur])
+    assert comp_3m1(1) == 1 and comp_3m1(7) == 5 and comp_3m1(3) == 1 and comp_3m1(25) == 17
+
     print(
         f"PASS [7] All-base overtake uniqueness, multi-base exclusivity, post-duality m-branch coalescence & k<=10 dyadic tower "
         f"(certs={cert_cnt}, b3_uniq=1/4096, diamonds={diamond_steps}, m6+4branch=1/196, dyadic={len(dyadic_seen)}, chords={unmasked_chords}/343)"
