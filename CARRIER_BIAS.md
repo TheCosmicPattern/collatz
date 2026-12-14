@@ -54,22 +54,37 @@ A second form of carrier bias is **symmetry bias**: studying a local algebraic r
   - Across all radices $b \ge 2$, four independent conditions (unit shift torque, $b^3(b+1)$ seam collapse, singleton negative fixed point $\mathrm{Fix}_{<0}(T_b) = \{-1\}$, and global linear balance $T_b + \overline{T}_b = \frac{b+2}{b}I$) hold **exclusively at $b = 2$** (`T_3` traps a 9-cycle at `7`; `T_4` traps a 14-cycle at `23`).
   - Odd shifts $q \ge 3$ violate minimum-element alignment at the floor $u = 1 < q$; odd shifts $q \le -3$ exit $\mathbb{Z}_{>0}$ at $u = 1$; and $3x - 1$ breaks seam coalescence natively inside $\mathbb{Z}_{>0}$ at $5 \to 3$ ($\{5, 7, 10\} \cap \{1, 2, 3, 4\} = \varnothing$).
 
-The lesson is not that coordinates, bases, or moduli may never be used; it is that **a coordinate proof is only trustworthy once we verify whether its conclusion survives removing the coordinate frame**, and whether the ambient scene's boundary conditions were kept or silently discarded.
+The lesson is not that coordinates, bases, or moduli may never be used; it is that **a coordinate proof is only trustworthy once we quantify the scene that enables it** and verify whether its conclusion survives removing the coordinate frame and keeping the ambient boundary conditions intact.
+
+### Why No Finite Modulus Can Be a Target-Complete Reader (Discontinuity Corollary)
+
+By the finite joint-chart density theorem ([`Collatz_Residual.tex`](arxiv_submission/Collatz_Residual.tex), Appendix C: because $2$ generates $(\mathbb{Z}/3^{k+h}\mathbb{Z})^\times$, every positive coalescence class meets every cylinder mod $2^L 3^h$ infinitely often), **any nonconstant $T$-invariant binary labeling $f : \mathbb{Z}_{>0} \to \{0, 1\}$ is discontinuous everywhere in the finite-congruence topology on $\mathbb{Z}_{>0}$**: every open congruence cylinder contains members of both labels, so neither label has an open neighborhood. This proves directly why no finite-modulus carrier can decide component membership — not because modular arithmetic is "wrong," but because its topology is blind to the target.
 
 ---
 
-## 4. The Pure-Order Equivalence (Not a Weaker Restatement)
+## 4. The Pure-Order & Universal-Quotient Equivalence (Not a Weaker Restatement)
 
-Stripping away carriers does **not** weaken the classical Collatz conjecture. Removing the trivial unit cycle $\{1, 2\}$ leaves the non-unit non-descending locus
+Stripping away fixed carriers does **not** weaken the classical Collatz conjecture. Removing the trivial unit cycle $\{1, 2\}$ leaves the non-unit non-descending locus
 $$\mathcal{M}^\circ(T) \;=\; \{m \in \mathbb{Z}_{>0} \setminus \{1\} : \forall t \ge 1,\; T^t(m) \ge m\}.$$
-By well-founded induction on $(\mathbb{Z}_{>0}, <)$ — with no iteration cap and no uniform stopping bound — four statements are **1-to-1 equivalent** (`D2` Propositions 3–5 and Corollary 5.1; Lean 4 `CollatzOrder.lean`):
+Equivalently, let $A_0$ be the free abelian group of zero-sum formal vertex combinations on $\mathbb{Z}_{>0}$ (basis $e_j = v_{j+1} - v_j$) and $L = \langle v_m - v_{T(m)} \rangle$; then $A_0 / L$ is canonically the **torsion-free abelian group on the non-unit connected components of $T$**, independent of any chosen basis or coordinate system. By well-founded induction on $(\mathbb{Z}_{>0}, <)$ — with no iteration cap and no uniform stopping bound — five statements are **1-to-1 equivalent** (`D2` Propositions 3–5 and Corollary 5.1; `Collatz_Residual.tex` App. C; Lean 4 `CollatzOrder.lean`):
 
 1. **Classical convergence:** $\forall x \ge 1,\ \exists t \ge 0,\ T^t(x) = 1$;
 2. **Empty non-unit locus:** $\mathcal{M}^\circ(T) = \varnothing$;
-3. **Odd/even pair collapse:** $\forall y \ge 1,\ \exists s, t \ge 0,\ T^s(6y + 1) = T^t(y)$;
-4. **One-sided oriented boundary inequality:** for every normalized $T$-invariant $f : \mathbb{Z}_{>0} \to \{0, 1\}$ ($f(1) = 0$, $b_n := f(n+1) - f(n)$),
+3. **Trivial universal quotient:** $A_0 / L = 0$;
+4. **Odd/even pair collapse:** $\forall y \ge 1,\ \exists s, t \ge 0,\ T^s(6y + 1) = T^t(y)$;
+5. **One-sided oriented boundary inequality:** for every normalized $T$-invariant $f : \mathbb{Z}_{>0} \to \{0, 1\}$ ($f(1) = 0$, $b_n := f(n+1) - f(n)$),
    $$\bigl(\forall k \ge 0,\; b_{6k+4} \le 0\bigr) \;\Longleftrightarrow\; f \equiv 0$$
    (which reverses sign on $3x - 1$ to $b_{6k+1} \ge 0$ and fails immediately at $b_7 = b_{25} = -1$).
+
+### Scene–Reading–Target–Offset Map (Explicit Interface)
+
+| Admissible Scene | Reading / Carrier | Target | What the Reading Preserves / Obscures | Failing Twin |
+| :--- | :--- | :--- | :--- | :--- |
+| $(\mathbb{Z}_{>0}, <, 1)$ | Radix digit sums $s_2, s_3$ | Odd-integer identity | Collapses `128 → 8 / 5` (many-to-one) | `Inv_down(odd x) = x` (`128/128`) |
+| $(\mathbb{Z}_{>0}, <, 1)$ | Finite congruences mod $2^L 3^h$ | Component labeling $f$ | Everywhere-discontinuous (dense charts) | `f_5, f_{17}` on $3x - 1$ |
+| $(\mathbb{Z}_{>0}, <, 1)$ vs. $T_b$ | Downward inversions + 4-way $b=2$ laws | Rule & radix isolation | Uniquely isolates $T_b$ ($\forall b \ge 2$) and $b = 2$ | $T_3$ cycles at `7`; $T_4$ at `23` |
+| $(\mathbb{Z}_{>0}, <, 1)$ vs. $-\mathbb{Z}$ | Complement $V(x) = -1 - x$ + carry | Sign & boundary separation | Uniform `-2` carry defect on $(x, 2x+1)$ + floor $u = 1$ | $3x - 1$ fails at $b_7 = b_{25} = -1$ |
+| All solutions of `(B2)` on $\mathbb{Z}_{>0}$ | Polarity covector + carry coupling | Universal termination ($A_0/L = 0$) | Exact load-bearing checkpoint: lifting state-level sign/carry separation to every solution $b$ of `(B2)` | Tracked `UNRESOLVED` in `THEOREM_DAG.json` (`LTX-0`) |
 
 ---
 
