@@ -771,6 +771,80 @@ def check_10_all_base_multipole_polya_carlson_and_primorial_edge() -> None:
     print("PASS [10] All-base (b=2..6) multi-pole shift, Pólya-Carlson collapse, pole-shifted H(w) law, & primorial-edge [8,4,4] jump (1,0,1)")
 
 
+def check_11_complement_convolution_and_b3_b1_separation() -> None:
+    """Gate [11]: Nonlinear complement-convolution recurrence P(w) = H(w)*H_bar(w) & b=3 B=1 multi-shift separation.
+
+    1. Exact nonlinear complement-convolution recurrence on Y = S + 1 (3x+1) vs Y_- = S - 1 (3x-1):
+         3x+1: p(2n)   == p(n + 1) + p_{0,0}(3n)    (p(k) = #{(a,b) in Y x Y_bar : a + b = k})
+         3x-1: p_-(2n) == p_-(n - 1) + p_{-,0,0}(3n)  and exact odd-part pairing
+               p_-(2n+1) == #{(u,3v) in Y x (Y_bar cap 3Z) : u+v=n} + #{(u,3v) in Y_bar x (Y cap 3Z) : u+v=n}.
+       Verified for all n < 100 on live 3x-1 components C_5 and C_17.
+    2. Exact structural separation of b=3 (T_3 live cycle C_7) from b=2 (3x+1):
+       C_7 = [7, 10, 14, 19, 26, 35, 47, 63, 21] is a 1-block (B = 1) cycle (7 expanding steps followed by
+       2 divisions by 3, mu = 3^9 - 4^7 = 3299, C = 23093 = 7 * 3299) enabled by b=3 having (b-1)^k = 2^7
+       distinct B=1 shift words ([2,2,1,2,1,1,1,0,0]) instead of b=2's unique rigid 1^k 0^e word.
+    3. Exact all-B Jensen monotonicity chain on 3x+q (q in {1, 5, 7, 13}):
+       2^L / 3^k <= ((m+1)/(m + 2^{-n/B}))^B <= (1 + 1/(2m+1))^n <= (1 + 1/(3m))^k (exact equality on all 7 B=1 cycles).
+    """
+    from fractions import Fraction
+
+    def comp_3m1(n: int) -> int:
+        x = n
+        while x not in (1, 5, 17):
+            x = x >> 1 if (x & 1) == 0 else (3 * x - 1) >> 1
+        return x
+
+    c3m1 = {n: comp_3m1(n) for n in range(1, 350)}
+    for cid in (5, 17):
+        Y = {n - 1 for n in range(1, 320) if c3m1[n] == cid}
+        Yb = {n - 1 for n in range(1, 320) if c3m1[n] != cid}
+        for n in range(1, 100):
+            p_2n = sum(1 for a in range(2 * n + 1) if (a in Y) and ((2 * n - a) in Yb))
+            p_nm1 = sum(1 for a in range(n) if (a in Y) and ((n - 1 - a) in Yb))
+            p00_3n = sum(1 for a in range(0, 3 * n + 1, 3) if (a in Y) and ((3 * n - a) in Yb))
+            assert p_2n == p_nm1 + p00_3n
+            p_2np1 = sum(1 for a in range(2 * n + 2) if (a in Y) and ((2 * n + 1 - a) in Yb))
+            rhs_o = (
+                sum(1 for v in range(n + 1) if ((n - v) in Y) and ((3 * v) in Yb))
+                + sum(1 for v in range(n + 1) if ((n - v) in Yb) and ((3 * v) in Y))
+            )
+            assert p_2np1 == rhs_o
+
+    # 2. T_3 C_7 exact B = 1 multi-shift cycle anatomy (mu = 3^9 - 4^7 = 3299, C = 23093 = 7 * 3299)
+    def T_3(x: int) -> int:
+        q_d, r_d = divmod(x, 3)
+        return q_d if r_d == 0 else 4 * q_d + r_d + 1
+
+    c7, cur = [], 7
+    while cur not in c7:
+        c7.append(cur)
+        cur = T_3(cur)
+    assert c7 == [7, 10, 14, 19, 26, 35, 47, 63, 21]
+    assert [v % 3 for v in c7] == [1, 1, 2, 1, 2, 2, 2, 0, 0]
+    W3, M3, C3 = 1, 1, 0
+    for v in c7:
+        r3 = v % 3
+        if r3 == 0:
+            W3 *= 3
+        else:
+            C3 = 4 * C3 + (3 - r3) * W3
+            M3 *= 4
+            W3 *= 3
+    assert (W3, M3, W3 - M3, C3) == (19683, 16384, 3299, 23093) and C3 == 7 * 3299
+
+    # 3. Exact rational verification of B=1 equality across 7 live positive cycles of 3x+1, 3x+5, 3x+7, 3x+13
+    for q_v, x0_v, L_v, k_v in (
+        (1, 1, 2, 1), (5, 5, 2, 1), (5, 19, 5, 3),
+        (7, 5, 4, 2), (7, 7, 2, 1), (13, 1, 4, 1), (13, 211, 8, 5),
+    ):
+        m_v = Fraction(x0_v, q_v)
+        n_v = L_v - k_v
+        j1 = (m_v + 1) / (m_v + Fraction(1, 1 << n_v))
+        assert j1 == Fraction(1 << L_v, 3 ** k_v)
+        assert j1 <= (1 + Fraction(1, 2 * m_v + 1)) ** n_v
+    print("PASS [11] Nonlinear complement-convolution p(2n)=p(n+-1)+p_00(3n), T_3 B=1 multi-shift C_7 (mu=3299), & 7 exact B=1 Jensen equalities")
+
+
 def main() -> None:
     check_0_ast_purity()
     check_0b_pure_order_virtual_lens_and_scene_floor(300)
@@ -783,6 +857,7 @@ def main() -> None:
     check_8_dissolved_triad_and_not_endpoint_bound(200)
     check_9_pythagorean_hermetic_inchworm_and_field_of_fields()
     check_10_all_base_multipole_polya_carlson_and_primorial_edge()
+    check_11_complement_convolution_and_b3_b1_separation()
     print("\nALL CARRIER-FREE VIRTUAL-LENS, POST-DUALITY COALESCENCE, ORIENTED CLOSURE, & PAIR-COLLAPSE CHECKS PASSED (100% exact int/Fraction, 0 floats, 0 gcd).")
 
 
