@@ -1,5 +1,24 @@
 # When Remainders Are Retained: Structure and Descent in the $3x+1$ Process
 
+[![Verify](https://github.com/TheCosmicPattern/collatz/actions/workflows/verify.yml/badge.svg)](https://github.com/TheCosmicPattern/collatz/actions/workflows/verify.yml)
+[![Compiled PDFs & Theorem DAG](https://img.shields.io/badge/PDFs_%26_Theorem_DAG-live-1d4ed8)](https://thecosmicpattern.github.io/collatz/)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
+[![Zero Dependencies](https://img.shields.io/badge/Python-stdlib_only_+_C-0f766e)](verify_all.sh)
+
+**In plain terms:** This repository proves a self-contained exact-arithmetic structure for the shortcut Collatz map $T(2n) = n$, $T(2n+1) = 3n+2$ by retaining the parity remainder at every step instead of discarding it, and tests every boundary against explicit failing twins ($3x - 1$, $3x + q$, $5x + 1$, $-\mathbb{Z}$, and all radices $b \ge 2$). **The classical Collatz conjecture itself remains open** — our CI gate (`LTX-0`) automatically fails if the manuscript ever claims more than what is proved in [`THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json).
+
+**Read the compiled PDFs & live Theorem DAG (no LaTeX install needed):** **[https://thecosmicpattern.github.io/collatz/](https://thecosmicpattern.github.io/collatz/)**
+
+```bash
+git clone https://github.com/TheCosmicPattern/collatz.git && cd collatz
+python3 -B -I examples/worked_run_7.py   # 10-second tour (<0.1s, zero dependencies)
+./verify_all.sh                          # full 5-stage gate: manifest, 22 verifiers, companion, LaTeX
+```
+
+<p align="center">
+  <img src="manuscript/figures/F1_seam_cascade.svg" alt="Dual-face seam cascade: pairing x with its bitwise complement -1-x turns every 3x+1 step into halving whichever twin is even" width="88%">
+</p>
+
 A single reading of a mathematical object brings some distinctions into view and leaves others unresolved; those unresolved residuals are often the exact evidence through which a complementary reading — taken within the same **scene** — makes the structure determinate. This repository applies that **Relational Distinction** lens to the shortcut Collatz map $T(2n) = n$, $T(2n+1) = 3n+2$ on the well-founded scene $(\mathbb{Z}_{>0}, <, 1)$:
 
 - **Pure-order equivalence (no iteration cap, no uniform bound):** Removing the trivial cycle $\{1, 2\}$ leaves the non-unit non-descending locus $`\mathcal{M}^\circ(T) = \{m > 1 : \forall t \ge 1,\ T^t(m) \ge m\}`$. By well-founded induction on $`(\mathbb{Z}_{>0}, <)`$, $`\mathcal{M}^\circ(T) = \varnothing`$ is 1-to-1 equivalent to classical convergence ($`\forall x \ge 1,\ \exists t,\ T^t(x) = 1`$), to the odd/even pair collapse ($`\forall y \ge 1,\ \exists s, t,\ T^s(6y+1) = T^t(y)`$), and to the one-sided oriented boundary inequality $`b_{6k+4} \le 0`$ for all $k \ge 0$.
