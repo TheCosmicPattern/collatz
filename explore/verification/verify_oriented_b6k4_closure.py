@@ -910,6 +910,113 @@ def check_12_unified_Z2_attractor_repeller_tiling() -> None:
     print("PASS [12] Unified Z_{(2)} attractor-repeller tiling (142/142 c_w < u_w; 3x+1=3/4, 3x+7=1/16, 3x+5=1/16, 3x+13=7/256; sum mu=0)")
 
 
+def check_13_vinculum_v_vertex_and_reptend_coboundary() -> None:
+    """Gate [13]: Vinculum V-Vertex Floor-Quotient, (mu, W) NOT-Gap Duality, & (2,3) Reptend Coboundary.
+
+    1. Vinculum V-vertex floor-quotient & matched-post-radix identity across all 2,540 words
+       (L = 2..8, q in {-1, 1, 5, 7, 13}; 2,020 contracting mu > 0 + 520 expanding mu < 0):
+         (mu * u_w) % W == (q * C_w) % W   (all signed mu and q),
+         Delta_w = u_w - v_w == floor(mu * u_w / W) - floor(q * C_w / W) = V(W, mu; u_w) - V(W, 1; q * C_w),
+         v_w == floor(M * u_w / W) + floor(q * C_w / W) + (1 if (q * C_w) % W != 0 else 0)  (q > 0).
+    2. Exact over / dv=0 apex / under trichotomy + direct (7, 10) <-> 142857 lock:
+         3x+1 (u=7, w=1110100):  V_u = 2, V_C = 0 -> Delta = +2 (over);
+         3x+7 (u=5, w=1100):     c_w = 5/7 = 0.overline(714285), V_u = 2, V_C = 2 -> Delta = 0 (dv=0 apex);
+         3x+5 (u=103, w=11011010): V_u = 5, V_C = 6 -> Delta = -1 (under).
+    3. Numeral-Atlas (m, B) attained vs. omitted NOT-gap duality:
+         (7, 10) attains 7 digits {0,1,2,4,5,7,8} (sum 27) and omits 10 - 7 = 3 NOT gaps {3, 6, 9};
+         every contracting Collatz word (mu, W) attains mu values of V(W, mu; u) and omits exactly
+         W - mu = 3^k = M NOT gaps on u in [0, W - 1].
+    4. Exact non-uniform-base (2, 3) cyclic carry-coboundary lift (paralleling nines_complement.py eq. 6-7):
+         2 * x_{j+1} - (1 + 2 * w_j) * x_j == q * w_j  <==>  x_j == q * C_{sigma^j(w)} / mu_w
+       verified with zero remainder at every phase j across live cycles of 3x+1, 3x-1, 3x+5, 3x+7, 3x+13.
+    """
+    # 1. Vinculum V-vertex floor-quotient & matched-post-radix across L = 2..8, q in {-1, 1, 5, 7, 13}
+    n_att = n_rep = 0
+    for L in range(2, 9):
+        W = 1 << L
+        for q_v in (-1, 1, 5, 7, 13):
+            for u in range(W):
+                x, M, C = u, 1, 0
+                for step in range(L):
+                    if x & 1:
+                        C = 3 * C + (1 << step)
+                        M *= 3
+                        x = (3 * x + q_v) >> 1
+                    else:
+                        x >>= 1
+                v = x
+                assert M * u + q_v * C == W * v
+                mu = W - M
+                if mu > 0:
+                    n_att += 1
+                else:
+                    n_rep += 1
+                assert (mu * u) % W == (q_v * C) % W
+                vu = (mu * u) // W
+                vc = (q_v * C) // W
+                assert u - v == vu - vc
+                if q_v > 0:
+                    carry_bit = 1 if (q_v * C) % W != 0 else 0
+                    assert v == (M * u) // W + vc + carry_bit
+    assert n_att == 2020 and n_rep == 520 and n_att + n_rep == 2540
+
+    # 2. Exact over / dv=0 apex / under trichotomy + (7, 10) 142857 lock on w=1100
+    def word_params(q_v: int, u: int, L: int) -> tuple[int, int, int, int, int]:
+        x, M, C = u, 1, 0
+        for step in range(L):
+            if x & 1:
+                C = 3 * C + (1 << step)
+                M *= 3
+                x = (3 * x + q_v) >> 1
+            else:
+                x >>= 1
+        W = 1 << L
+        mu = W - M
+        return (mu * u) // W, (q_v * C) // W, u - x, mu, C
+
+    vu1, vc1, d1, mu1, c1 = word_params(1, 7, 7)
+    assert (vu1, vc1, d1, mu1, c1) == (2, 0, 2, 47, 73)
+    vu7, vc7, d7, mu7, c7 = word_params(7, 5, 4)
+    assert (vu7, vc7, d7, mu7, c7) == (2, 2, 0, 7, 5)
+    # Direct (7, 10) <-> 142857 decimal reptend of c_w = 5/7
+    assert (5 * 999999) // 7 == 714285 and (1 * 999999) // 7 == 142857
+    vu5, vc5, d5, mu5, _ = word_params(5, 103, 8)
+    assert (vu5, vc5, d5, mu5) == (5, 6, -1, 13)
+
+    # 3. Numeral-Atlas (m, B) attained vs. omitted NOT-gap duality: (7, 10) & Collatz (mu, W)
+    att_7_10 = {(10 * n) // 7 for n in range(7)}
+    not_7_10 = set(range(10)) - att_7_10
+    assert att_7_10 == {0, 1, 2, 4, 5, 7, 8} and sum(att_7_10) == 27 and not_7_10 == {3, 6, 9}
+    for L, k in ((2, 1), (4, 2), (5, 3), (7, 4), (8, 5)):
+        W, M = 1 << L, 3 ** k
+        mu = W - M
+        att = {(W * r) // mu for r in range(mu)}
+        assert len(att) == mu and len(set(range(W)) - att) == M
+
+    # 4. Exact non-uniform-base (2, 3) cyclic carry-coboundary lift across live cycles
+    for q_v, x0_v in ((1, 1), (-1, 5), (-1, 17), (5, 19), (7, 5), (13, 1)):
+        cyc, cur = [], x0_v
+        while cur not in cyc:
+            cyc.append(cur)
+            cur = cur >> 1 if (cur & 1) == 0 else (3 * cur + q_v) >> 1
+        Lc = len(cyc)
+        Wc = 1 << Lc
+        w_bits = [v & 1 for v in cyc]
+        Mc = 3 ** sum(w_bits)
+        muc = Wc - Mc
+        for j in range(Lc):
+            xj, xnext = cyc[j], cyc[(j + 1) % Lc]
+            assert 2 * xnext - (1 + 2 * w_bits[j]) * xj == q_v * w_bits[j]
+            # Exact cyclic carry lift C_{sigma^j(w)}
+            Cj = 0
+            for r in range(Lc):
+                if w_bits[(j + r) % Lc]:
+                    Cj = 3 * Cj + (1 << r)
+            quot, rem = divmod(q_v * Cj, muc)
+            assert rem == 0 and quot == xj
+    print("PASS [13] Vinculum V-vertex floor-quotient (2540 words: 2020 att + 520 rep), over/dv=0/under trichotomy, (mu,W) 3^k NOT-gaps, & (2,3) reptend coboundary")
+
+
 def main() -> None:
     check_0_ast_purity()
     check_0b_pure_order_virtual_lens_and_scene_floor(300)
@@ -924,6 +1031,7 @@ def main() -> None:
     check_10_all_base_multipole_polya_carlson_and_primorial_edge()
     check_11_complement_convolution_and_b3_b1_separation()
     check_12_unified_Z2_attractor_repeller_tiling()
+    check_13_vinculum_v_vertex_and_reptend_coboundary()
     print("\nALL CARRIER-FREE VIRTUAL-LENS, POST-DUALITY COALESCENCE, ORIENTED CLOSURE, & PAIR-COLLAPSE CHECKS PASSED (100% exact int/Fraction, 0 floats, 0 gcd).")
 
 
