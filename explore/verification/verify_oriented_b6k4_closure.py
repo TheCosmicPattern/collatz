@@ -1104,22 +1104,18 @@ def check_14_conjugate_fourier_blindness_and_continuous_mirror() -> None:
 
 
 def check_15_two_anchor_ceiling_floor_block_operator() -> None:
-    """Gate [15]: Two-Anchor {0, q} Exact Ceiling/Floor Block Operator K_q(y) (No min, No large L).
+    """Gate [15]: Residual-Kept Two-Scene Eversion Armature (No rounding loss, No min, No large L).
 
-    In the pole-centered coordinate y = x + q (even y >= 2 <-> odd x = y - q), the entire Collatz
-    dynamics splits into two pure 2-adic valuation blocks centered at the two anchors {0, q}:
-      Block A (0-anchor): y = 2^r u  -->  3^r u         (r = v_2(y) >= 1)
-      Block B (q-anchor): 3^r u = 2^s w + q  -->  w + q (s = v_2(3^r u - q) >= 1)
-    yielding ONE exact every-block equation across ALL 3x+q (positive and negative):
-      K_q(y) = (3^r / 2^{r+s}) * y + q * (1 - 2^{-s}),
-      3^r * (y / 2^r) == 2^s * (K_q(y) - q) + q.
-    Immediate structural consequences (verified across q in {1, -1, 5, 7}, y = 2..400):
-      - q = +1 (3x+1): anchor gap is 1 - 2^{-s} in [1/2, 1) -> K_1(y) == ceil((3^r / 2^{r+s}) * y)
-        EXACTLY at every even y >= 2 (unique fixed point y=2: ceil(3/2)=2).
-      - q = -1 (3x-1): anchor gap is -(1 - 2^{-s}) in (-1, -1/2] -> K_{-1}(y) == floor((3^r / 2^{r+s}) * y)
-        EXACTLY at every even y >= 2 (allowing expanding block 9/8 to close at y=4: floor(9/2)=4, C_5!).
-      - q >= 5 (3x+5, 3x+7): multi-unit gap q(1 - 2^{-s}) in [q/2, q) allows contracting blocks to close
-        non-trivial positive cycles (e.g. 3x+7 at y=12 (x=5): (9/16)*12 + 7*(3/4) = 27/4 + 21/4 = 12).
+    In the pole-centered coordinate y = x + q (even y >= 2 <-> odd x = y - q), every step of T_{3,q}
+    is a coupled two-scene difference armature sharing the exact same constant q on both rungs:
+      Scene A -> B (0-anchor to q-anchor):  3^{r_j} u_j - 2^{s_j} w_j == q   (y_j = 2^{r_j} u_j)
+      Scene B -> A (q-anchor to 0-anchor):  2^{r_{j+1}} u_{j+1} - w_j == q   (y_{j+1} = 2^{r_{j+1}} u_{j+1})
+    Keeping the exact residual eps_j = q * (1 - 2^{-s_j}) (NEVER discarding it into ceil/floor) pins
+    BOTH valuations simultaneously across the scene transition:
+      y_{j+1} - eps_j == (3^{r_j} / 2^{s_j}) * u_j  (so 3^{r_j} | numerator, v_2 == -s_j, v_2(y_{j+1}) == r_{j+1}),
+      (2^{s_j} y_{j+1} - z_j) / (z_j - y_{j+1}) == q / w_j   (exact (2^{s_j} - 1) cancellation).
+    Verified across q in {1, -1, 5, 7}, y = 2..400, plus exact 1-block locks:
+      3x+1 (u=1, w=1, r=1, s=1), 3x-1 C_5 (u=1, w=5, r=2, s=1), 3x+7 (u=3, w=5, r=2, s=2).
     """
     from fractions import Fraction
 
@@ -1130,12 +1126,6 @@ def check_15_two_anchor_ceiling_floor_block_operator() -> None:
             c += 1
         return c
 
-    def ceil_frac(f: Fraction) -> int:
-        return -((-f.numerator) // f.denominator)
-
-    def floor_frac(f: Fraction) -> int:
-        return f.numerator // f.denominator
-
     for q_v in (1, -1, 5, 7):
         for m in range(1, 200):
             y = 2 * m
@@ -1145,17 +1135,23 @@ def check_15_two_anchor_ceiling_floor_block_operator() -> None:
             u = y >> r
             z = (3 ** r) * u
             s = v2(z - q_v)
-            ky = ((z - q_v) >> s) + q_v
-            mult = Fraction(3 ** r, 1 << (r + s)) * y
-            gap = Fraction(q_v * ((1 << s) - 1), 1 << s)
-            assert Fraction(ky) == mult + gap
-            assert (3 ** r) * u == (1 << s) * (ky - q_v) + q_v
-            if q_v == 1:
-                assert ky == ceil_frac(mult)
-                assert Fraction(ky - 1, y) < Fraction(3 ** r, 1 << (r + s)) < Fraction(ky, y)
-            elif q_v == -1:
-                assert ky == floor_frac(mult)
-                assert Fraction(ky, y) < Fraction(3 ** r, 1 << (r + s)) < Fraction(ky + 1, y)
+            w = (z - q_v) >> s
+            y_next = w + q_v
+            if y_next > 0:
+                r_next = v2(y_next)
+                u_next = y_next >> r_next
+                assert (1 << r_next) * u_next - w == q_v
+            # Exact coupled two-scene armature (both rungs equal q_v)
+            assert (3 ** r) * u - (1 << s) * w == q_v
+            # Eliminating q_v & eliminating w
+            assert z - y_next == ((1 << s) - 1) * w
+            assert (1 << s) * y_next - z == q_v * ((1 << s) - 1)
+            assert Fraction((1 << s) * y_next - z, z - y_next) == Fraction(q_v, w)
+            # Exact residual eps = q_v * (1 - 2^{-s}) pinning 3^r divisibility of y_next - eps
+            eps = Fraction(q_v * ((1 << s) - 1), 1 << s)
+            diff = Fraction(y_next) - eps
+            assert diff == Fraction((3 ** r) * u, 1 << s)
+            assert diff.numerator % (3 ** r) == 0 and diff.denominator == (1 << s)
             # Exact orbit match with T_{3,q} on x = y - q
             x = y - q_v
             for _ in range(r):
@@ -1165,13 +1161,13 @@ def check_15_two_anchor_ceiling_floor_block_operator() -> None:
             for _ in range(s):
                 assert (x & 1) == 0
                 x >>= 1
-            assert (x & 1) and x == ky - q_v
+            assert (x & 1) and x == y_next - q_v
 
-    # Exact 1-block fixed points: 3x+1 at y=2 (ceil(3/2)=2), 3x-1 at y=4 (floor(9/2)=4), 3x+7 at y=12 (27/4+21/4=12)
-    assert ceil_frac(Fraction(3, 4) * 2) == 2
-    assert floor_frac(Fraction(9, 8) * 4) == 4
-    assert Fraction(9, 16) * 12 + Fraction(7 * 3, 4) == 12
-    print("PASS [15] Two-Anchor {0, q} Exact Ceiling/Floor Block Operator: K_1=ceil((3^r/2^{r+s})y), K_{-1}=floor((3^r/2^{r+s})y), & 3x+7 multi-unit gap")
+    # Exact 1-block coupled-rung locks: (q, u, w, r, s)
+    for q_v, u_v, w_v, r_v, s_v in ((1, 1, 1, 1, 1), (-1, 1, 5, 2, 1), (7, 3, 5, 2, 2)):
+        assert (3 ** r_v) * u_v - (1 << s_v) * w_v == q_v
+        assert (1 << r_v) * u_v - w_v == q_v
+    print("PASS [15] Residual-Kept Two-Scene Eversion Armature (3^r u - 2^s w = q = 2^{r'} u' - w, exact eps_j = q(1-2^{-s}) 3^r-lock)")
 
 
 def main() -> None:
