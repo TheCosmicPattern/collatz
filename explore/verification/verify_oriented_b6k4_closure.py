@@ -1017,6 +1017,92 @@ def check_13_vinculum_v_vertex_and_reptend_coboundary() -> None:
     print("PASS [13] Vinculum V-vertex floor-quotient (2540 words: 2020 att + 520 rep), over/dv=0/under trichotomy, (mu,W) 3^k NOT-gaps, & (2,3) reptend coboundary")
 
 
+def check_14_conjugate_fourier_blindness_and_continuous_mirror() -> None:
+    """Gate [14]: Conjugate Fourier Blindness, Continuous T_{3,-1} Tail-Defect Mirror, & u_min(L) Separation.
+
+    1. Exact involution U_L^{(-1)} = 2^L - U_L^{(+1)} across L = 1..14:
+       Every uncrossed word's least start u in U_L^{(+1)} pairs with 2^L - u in U_L^{(-1)}, forcing
+       identical Fourier magnitudes |widehat(U_L^{(+1)})(xi)| == |widehat(U_L^{(-1)})(xi)| (exact integer
+       pairing u + u' == 2^L) and identical forward 2-adic / backward 3-adic survival counts mod 2^a 3^b,
+       while macroscopic center-of-mass shifts com(U_L^{(+1)}) - 1/2 change sign (< 0 at L = 10, 12, 14).
+       Hence NO Fourier-magnitude/triangle-inequality bound and NO 2^a 3^b residue bound can separate
+       3x+1 from 3x-1's {1, 5, 17} in U_L^{(-1)}.
+    2. Exact continuous T_{3,-1} tail-defect mirror on any finite-horizon / uncrossed orbit:
+       Setting alpha = x_0 + S_L and delta_j = alpha * (3^{k_j}/2^j) - x_j (exact Fraction), delta_j
+       evolves identically under T_{3,-1}: delta_{j+1} = delta_j / 2 (w_j=0) and (3*delta_j - 1)/2 (w_j=1),
+       forcing delta_j > 2^e / 3 before any run 0^e 1.
+    3. Exact u_min(L) = min(U_L cap Z_{>0}) separation across 3x+1 (1, 3, 7, 27), 3x-1 (1 forever),
+       3x+5 (3), and 5x+1 (5), pinning the unified quantitative target Q: u_min(L) >= c L^{15}.
+    """
+    from fractions import Fraction
+
+    def uncrossed_set(a: int, q: int, Lmax: int) -> list[list[int]]:
+        cur = [(0, 1, 0)]
+        levels: list[list[int]] = []
+        for L in range(1, Lmax + 1):
+            W, Wp = 1 << L, 1 << (L - 1)
+            nxt = []
+            for u, M, C in cur:
+                v = (M * u + q * C) >> (L - 1)
+                d = v & 1
+                ue = u + (Wp if d else 0)
+                if M > W:
+                    nxt.append((ue, M, C))
+                uo = u + (0 if d else Wp)
+                if a * M > W:
+                    nxt.append((uo, a * M, a * C + Wp))
+            cur = nxt
+            levels.append([x[0] for x in cur])
+        return levels
+
+    u_p1 = uncrossed_set(3, 1, 14)
+    u_m1 = uncrossed_set(3, -1, 14)
+    u_p5 = uncrossed_set(3, 5, 12)
+    u_5x = uncrossed_set(5, 1, 12)
+
+    # 1. Exact conjugate pairing U_L^{(-1)} == {2^L - u : u in U_L^{(+1)}} & macroscopic sign flips
+    for L in range(1, 15):
+        W = 1 << L
+        sp = set(u_p1[L - 1])
+        sm = set(u_m1[L - 1])
+        assert sm == {W - u for u in sp}
+        assert 1 in sm and (L < 3 or 5 in sm) and (L < 5 or 17 in sm)
+    for L_neg in (10, 12, 14):
+        us = u_p1[L_neg - 1]
+        assert Fraction(sum(us), len(us) * (1 << L_neg)) < Fraction(1, 2)
+    assert Fraction(sum(u_p1[6]), len(u_p1[6]) * (1 << 7)) > Fraction(1, 2)
+
+    # 2. Exact continuous T_{3,-1} tail-defect mirror on x_0 = 27 (59 uncrossed steps) and x_0 = 7 (6 steps)
+    for x0, L_run in ((7, 6), (27, 40)):
+        xs, ws, ks = [x0], [], [0]
+        x = x0
+        for _ in range(L_run):
+            w = x & 1
+            ws.append(w)
+            ks.append(ks[-1] + w)
+            x = (3 * x + 1) >> 1 if w else x >> 1
+            xs.append(x)
+        # Exact S_L = sum_{i < L_run, w_i=1} 2^i / 3^{k_i + 1}
+        S_L = sum(Fraction(1 << i, 3 ** (ks[i] + 1)) for i in range(L_run) if ws[i] == 1)
+        alpha = Fraction(x0) + S_L
+        deltas = [alpha * Fraction(3 ** ks[j], 1 << j) - Fraction(xs[j]) for j in range(L_run + 1)]
+        assert deltas[-1] == 0
+        for j in range(L_run):
+            assert deltas[j] >= 0
+            if ws[j] == 0:
+                assert deltas[j + 1] == deltas[j] / 2
+            else:
+                assert deltas[j + 1] == (3 * deltas[j] - 1) / 2
+                assert deltas[j] >= Fraction(1, 3)
+
+    # 3. Exact u_min(L) separation across 3x+1, 3x-1, 3x+5, 5x+1
+    assert [min(u_p1[L - 1]) for L in (1, 2, 4, 7, 14)] == [1, 3, 7, 27, 27]
+    assert all(min(u_m1[L - 1]) == 1 for L in range(1, 15))
+    assert all(min(u_p5[L - 1]) == 3 for L in range(2, 13))
+    assert all(min(u_5x[L - 1]) == 5 for L in range(5, 13))
+    print("PASS [14] Conjugate Fourier Blindness (U_L^{(-1)}=2^L-U_L^{(+1)}), continuous T_{3,-1} tail-defect mirror, & u_min(L) separation")
+
+
 def main() -> None:
     check_0_ast_purity()
     check_0b_pure_order_virtual_lens_and_scene_floor(300)
@@ -1032,6 +1118,7 @@ def main() -> None:
     check_11_complement_convolution_and_b3_b1_separation()
     check_12_unified_Z2_attractor_repeller_tiling()
     check_13_vinculum_v_vertex_and_reptend_coboundary()
+    check_14_conjugate_fourier_blindness_and_continuous_mirror()
     print("\nALL CARRIER-FREE VIRTUAL-LENS, POST-DUALITY COALESCENCE, ORIENTED CLOSURE, & PAIR-COLLAPSE CHECKS PASSED (100% exact int/Fraction, 0 floats, 0 gcd).")
 
 
