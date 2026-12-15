@@ -1103,6 +1103,77 @@ def check_14_conjugate_fourier_blindness_and_continuous_mirror() -> None:
     print("PASS [14] Conjugate Fourier Blindness (U_L^{(-1)}=2^L-U_L^{(+1)}), continuous T_{3,-1} tail-defect mirror, & u_min(L) separation")
 
 
+def check_15_two_anchor_ceiling_floor_block_operator() -> None:
+    """Gate [15]: Two-Anchor {0, q} Exact Ceiling/Floor Block Operator K_q(y) (No min, No large L).
+
+    In the pole-centered coordinate y = x + q (even y >= 2 <-> odd x = y - q), the entire Collatz
+    dynamics splits into two pure 2-adic valuation blocks centered at the two anchors {0, q}:
+      Block A (0-anchor): y = 2^r u  -->  3^r u         (r = v_2(y) >= 1)
+      Block B (q-anchor): 3^r u = 2^s w + q  -->  w + q (s = v_2(3^r u - q) >= 1)
+    yielding ONE exact every-block equation across ALL 3x+q (positive and negative):
+      K_q(y) = (3^r / 2^{r+s}) * y + q * (1 - 2^{-s}),
+      3^r * (y / 2^r) == 2^s * (K_q(y) - q) + q.
+    Immediate structural consequences (verified across q in {1, -1, 5, 7}, y = 2..400):
+      - q = +1 (3x+1): anchor gap is 1 - 2^{-s} in [1/2, 1) -> K_1(y) == ceil((3^r / 2^{r+s}) * y)
+        EXACTLY at every even y >= 2 (unique fixed point y=2: ceil(3/2)=2).
+      - q = -1 (3x-1): anchor gap is -(1 - 2^{-s}) in (-1, -1/2] -> K_{-1}(y) == floor((3^r / 2^{r+s}) * y)
+        EXACTLY at every even y >= 2 (allowing expanding block 9/8 to close at y=4: floor(9/2)=4, C_5!).
+      - q >= 5 (3x+5, 3x+7): multi-unit gap q(1 - 2^{-s}) in [q/2, q) allows contracting blocks to close
+        non-trivial positive cycles (e.g. 3x+7 at y=12 (x=5): (9/16)*12 + 7*(3/4) = 27/4 + 21/4 = 12).
+    """
+    from fractions import Fraction
+
+    def v2(n: int) -> int:
+        c = 0
+        while (n & 1) == 0:
+            n >>= 1
+            c += 1
+        return c
+
+    def ceil_frac(f: Fraction) -> int:
+        return -((-f.numerator) // f.denominator)
+
+    def floor_frac(f: Fraction) -> int:
+        return f.numerator // f.denominator
+
+    for q_v in (1, -1, 5, 7):
+        for m in range(1, 200):
+            y = 2 * m
+            if y - q_v <= 0:
+                continue
+            r = v2(y)
+            u = y >> r
+            z = (3 ** r) * u
+            s = v2(z - q_v)
+            ky = ((z - q_v) >> s) + q_v
+            mult = Fraction(3 ** r, 1 << (r + s)) * y
+            gap = Fraction(q_v * ((1 << s) - 1), 1 << s)
+            assert Fraction(ky) == mult + gap
+            assert (3 ** r) * u == (1 << s) * (ky - q_v) + q_v
+            if q_v == 1:
+                assert ky == ceil_frac(mult)
+                assert Fraction(ky - 1, y) < Fraction(3 ** r, 1 << (r + s)) < Fraction(ky, y)
+            elif q_v == -1:
+                assert ky == floor_frac(mult)
+                assert Fraction(ky, y) < Fraction(3 ** r, 1 << (r + s)) < Fraction(ky + 1, y)
+            # Exact orbit match with T_{3,q} on x = y - q
+            x = y - q_v
+            for _ in range(r):
+                assert x & 1
+                x = (3 * x + q_v) >> 1
+            assert (x & 1) == 0
+            for _ in range(s):
+                assert (x & 1) == 0
+                x >>= 1
+            assert (x & 1) and x == ky - q_v
+
+    # Exact 1-block fixed points: 3x+1 at y=2 (ceil(3/2)=2), 3x-1 at y=4 (floor(9/2)=4), 3x+7 at y=12 (27/4+21/4=12)
+    assert ceil_frac(Fraction(3, 4) * 2) == 2
+    assert floor_frac(Fraction(9, 8) * 4) == 4
+    assert Fraction(9, 16) * 12 + Fraction(7 * 3, 4) == 12
+    print("PASS [15] Two-Anchor {0, q} Exact Ceiling/Floor Block Operator: K_1=ceil((3^r/2^{r+s})y), K_{-1}=floor((3^r/2^{r+s})y), & 3x+7 multi-unit gap")
+
+
 def main() -> None:
     check_0_ast_purity()
     check_0b_pure_order_virtual_lens_and_scene_floor(300)
@@ -1119,6 +1190,7 @@ def main() -> None:
     check_12_unified_Z2_attractor_repeller_tiling()
     check_13_vinculum_v_vertex_and_reptend_coboundary()
     check_14_conjugate_fourier_blindness_and_continuous_mirror()
+    check_15_two_anchor_ceiling_floor_block_operator()
     print("\nALL CARRIER-FREE VIRTUAL-LENS, POST-DUALITY COALESCENCE, ORIENTED CLOSURE, & PAIR-COLLAPSE CHECKS PASSED (100% exact int/Fraction, 0 floats, 0 gcd).")
 
 
