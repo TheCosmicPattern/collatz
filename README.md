@@ -1,11 +1,13 @@
 # When Remainders Are Retained: Structure and Descent in the $3x+1$ Process
 
+**Pair an integer with `−1−x`, and the shortcut Collatz rule becomes one operation: transfer half of the even member to the other.** Starting from `(7, −8)`, the pair reaches `(5, −6)` after seven steps; retaining the carries certifies the descent `7 → 5` exactly. The same retained structure distinguishes this run from a `3x + 7` cycle and exposes the uniform `−2` defect hidden by treating bitwise complement as a symmetry.
+
+Run [`examples/worked_run_7.py`](examples/worked_run_7.py) below for the pair transfer and its semigroup witness. The paper develops the all-base order characterization and the exact convergence equivalences beyond this example. **The classical Collatz conjecture remains open**: the worked descent and structural equivalences do not discharge universal termination. The `LTX-0` gate checks that standing against [`THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json).
+
 [![Verify](https://github.com/TheCosmicPattern/collatz/actions/workflows/verify.yml/badge.svg)](https://github.com/TheCosmicPattern/collatz/actions/workflows/verify.yml)
 [![Compiled PDFs & Theorem DAG](https://img.shields.io/badge/PDFs_%26_Theorem_DAG-live-1d4ed8)](https://thecosmicpattern.github.io/collatz/)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/Python-stdlib_only_+_C-0f766e)](verify_all.sh)
-
-**In plain terms:** This repository proves a self-contained exact-arithmetic structure for the shortcut Collatz map $T(2n) = n$, $T(2n+1) = 3n+2$ by retaining the parity remainder at every step instead of discarding it, and tests every boundary against explicit failing twins ($3x - 1$, $3x + q$, $5x + 1$, $-\mathbb{Z}$, and all radices $b \ge 2$). **The classical Collatz conjecture itself remains open** — our CI gate (`LTX-0`) automatically fails if the manuscript ever claims more than what is proved in [`THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json).
 
 **Read the compiled PDFs & live Theorem DAG (no LaTeX install needed):** **[https://thecosmicpattern.github.io/collatz/](https://thecosmicpattern.github.io/collatz/)**
 
