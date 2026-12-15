@@ -845,6 +845,71 @@ def check_11_complement_convolution_and_b3_b1_separation() -> None:
     print("PASS [11] Nonlinear complement-convolution p(2n)=p(n+-1)+p_00(3n), T_3 B=1 multi-shift C_7 (mu=3299), & 7 exact B=1 Jensen equalities")
 
 
+def check_12_unified_Z2_attractor_repeller_tiling() -> None:
+    """Gate [12]: All 3x+q systems & 3x-1 unified as ONE single map T : Z_{(2)} -> Z_{(2)}.
+
+    Instead of separate rival worlds, every odd-denominator rational x/q in Z_{(2)} evolves under
+    one map T(x/q) = x/(2q) (x even) or (3x+q)/(2q) (x odd):
+      - Every contracting first-crossing word w in F_m has periodic attractor c_w = C_w / mu_w in Z_{(2)}
+        owned by the 3x+q system q = denom(c_w), pulling every x_0 in c_w + 2^m Z with x_0 > c_w
+        strictly downward: T^m(x_0) - c_w = (3^k / 2^m) * (x_0 - c_w).
+      - Through L = 14, all 142 first-crossing attractors have c_w < u_w (for u_w >= 2) and tile
+        95.52% of Z_2 jointly: 3x+1 (3/4), 3x+7 (1/16), 3x+5 (1/16), 3x+13 (7/256), 3x+47 (3/128), ...
+      - Expanding words (mu_w < 0, incl. 3x-1's -1, -5, -17) act as repellers in the same space
+        with exact global balance sum_{att} mu_w + sum_{rep} mu_w == 0 at every L = 1..8.
+    """
+    from fractions import Fraction
+
+    act = [(0, 0, 1, 0, 0)]
+    by_q: dict[int, Fraction] = {}
+    tot_mass = Fraction(0)
+    n_att = 0
+    for L in range(1, 15):
+        W_prev = 1 << (L - 1)
+        W_cur = 1 << L
+        nxt = []
+        for u, v, M, k, C in act:
+            d = v & 1
+            ue, ve = u + (W_prev if d else 0), (v + (M if d else 0)) >> 1
+            if M > W_cur:
+                nxt.append((ue, ve, M, k, C))
+            else:
+                mu = W_cur - M
+                c_w = Fraction(C, mu)
+                q_sys = c_w.denominator
+                by_q[q_sys] = by_q.get(q_sys, Fraction(0)) + Fraction(1, W_cur)
+                tot_mass += Fraction(1, W_cur)
+                n_att += 1
+                assert ue < 2 or c_w < ue
+                # Exact affine attraction law on Z_{(2)}: T^L(ue) - c_w == (M/W_cur)*(ue - c_w)
+                assert Fraction(ve) - c_w == Fraction(M, W_cur) * (Fraction(ue) - c_w)
+            uo, vo = u + (0 if d else W_prev), (3 * (v + (0 if d else M)) + 1) >> 1
+            nxt.append((uo, vo, 3 * M, k + 1, 3 * C + W_prev))
+        act = nxt
+    assert n_att == 142 and tot_mass == Fraction(15650, 16384)
+    assert by_q[1] == Fraction(3, 4) and by_q[7] == Fraction(1, 16) and by_q[5] == Fraction(1, 16)
+    assert by_q[13] == Fraction(7, 256) and by_q[47] == Fraction(3, 128)
+    # Exact attractor-repeller mass conservation sum_{att} mu_w + sum_{rep} mu_w == 0 (L = 1..8)
+    for L in range(1, 9):
+        W = 1 << L
+        s_att = s_rep = 0
+        for u in range(W):
+            x, k = u, 0
+            for _ in range(L):
+                if x & 1:
+                    k += 1
+                    x = (3 * x + 1) >> 1
+                else:
+                    x >>= 1
+            mu = W - (3 ** k)
+            if mu > 0:
+                s_att += mu
+            else:
+                s_rep += mu
+        assert s_att + s_rep == 0
+    print("PASS [12] Unified Z_{(2)} attractor-repeller tiling (142/142 c_w < u_w; 3x+1=3/4, 3x+7=1/16, 3x+5=1/16, 3x+13=7/256; sum mu=0)")
+
+
 def main() -> None:
     check_0_ast_purity()
     check_0b_pure_order_virtual_lens_and_scene_floor(300)
@@ -858,6 +923,7 @@ def main() -> None:
     check_9_pythagorean_hermetic_inchworm_and_field_of_fields()
     check_10_all_base_multipole_polya_carlson_and_primorial_edge()
     check_11_complement_convolution_and_b3_b1_separation()
+    check_12_unified_Z2_attractor_repeller_tiling()
     print("\nALL CARRIER-FREE VIRTUAL-LENS, POST-DUALITY COALESCENCE, ORIENTED CLOSURE, & PAIR-COLLAPSE CHECKS PASSED (100% exact int/Fraction, 0 floats, 0 gcd).")
 
 
