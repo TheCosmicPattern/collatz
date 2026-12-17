@@ -186,9 +186,9 @@ def sop_latex():
         logtxt = read(log) + r.stderr
         check("LTX-4", r.returncode == 0 and os.path.exists(pdf), f"amsart .tex compiles cleanly (tectonic rc={r.returncode})")
         if os.path.exists(pdf):
-            overfull = [float(x) for x in re.findall(r"Overfull \\hbox \(([0-9.]+)pt", logtxt)]
+            overfull = [float(x) for x in re.findall(r"Overfull \\[hv]box \(([0-9.]+)pt", logtxt)]
             big = [x for x in overfull if x > 1.0]
-            check("LTX-4", not big, f"0 overfull hbox > 1pt ({len(overfull)} total overfull, worst {max(overfull) if overfull else 0}pt)")
+            check("LTX-4", not big, f"Horizontal and vertical overflow limit 1pt (worst {max(overfull,default=0)}pt)")
             check("LTX-4", not re.search(r"undefined (?:reference|citation)|LaTeX Warning: (?:Reference|Citation)", logtxt, re.I),
                   "0 undefined references or citations")
             t3 = 0
@@ -213,10 +213,10 @@ def sop_latex():
             check("LTX-4", r_d2.returncode == 0 and os.path.exists(d2_pdf) and not re.search(r"undefined (?:reference|citation)", d2_log, re.I),
                   "shipping_pack/D2_Carrier_Bias_Order_Note.tex compiles cleanly via tectonic (0 undefined refs)")
             if os.path.exists(d2_pdf):
-                d2_overfull = [float(x) for x in re.findall(r"Overfull \\hbox \(([0-9.]+)pt", d2_log)]
+                d2_overfull = [float(x) for x in re.findall(r"Overfull \\[hv]box \(([0-9.]+)pt", d2_log)]
                 d2_big = [x for x in d2_overfull if x > 1.0]
                 check("LTX-4", not d2_big,
-                      f"D2 note has 0 overfull hbox > 1pt ({len(d2_overfull)} total overfull, worst {max(d2_overfull) if d2_overfull else 0}pt)")
+                      f"D2 horizontal and vertical overflow limit 1pt (worst {max(d2_overfull,default=0)}pt)")
 
 
 def main():

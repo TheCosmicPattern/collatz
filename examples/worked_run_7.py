@@ -17,20 +17,58 @@ def T(x: int, q: int = 1) -> int:
     return (3 * x + q) // 2 if x & 1 else x // 2
 
 
+def crossings(u: int, v: int, m: int) -> tuple[int, ...]:
+    """Signed change in quotient at every offset, including silent boundaries."""
+    if type(m) is not int or m < 1:
+        raise ValueError("positive integer width required")
+    return tuple((v-t)//m - (u-t)//m for t in range(m))
+
+
+def starts_for_transfers(transfers):
+    """All integer witnesses for a nonempty consecutive transfer record."""
+    h, *rest = transfers
+    possible = []
+    for start in (2*h, ~(2*h)):
+        x = T(start)
+        for k in rest:
+            if x-T(x) != k:
+                break
+            x = T(x)
+        else:
+            possible.append(start)
+    return tuple(possible)
+
+
 def demo_complement_transfer() -> None:
-    """1. One move: transfer half of whichever of (x, ~x = -1 - x) is even."""
+    """Figure 1. Follow the same integer steps through every offset modulo 8."""
     x = 7
     bits: list[int] = []
-    print("1. Complement half-transfer from (7, -8):")
-    for step in range(7):
+    print("1. Signed changes and all boundary counts at offsets 0 through 7")
+    totals = (0,)*8
+    for step in range(1,13):
         neg = -1 - x
         h = (neg // 2) if (x & 1) else (x // 2)
         bits.append(x & 1)
         x_next = x - h
         assert x_next == T(x) and (-1 - x_next) == neg + h
-        print(f"   step {step + 1}: ({x:>2}, {neg:>3})  transfer h = {h:>+3}  ->  ({x_next:>2}, {-1 - x_next:>3})  bit={bits[-1]}")
+        counts = crossings(x,x_next,8)
+        totals = tuple(a+b for a,b in zip(totals,counts))
+        assert sum(counts) == -h and totals == crossings(7,x_next,8)
+        assert (x^x_next)&1 == h&1
+        print(f"   {step:2}  ({x:>2}, {neg:>3}) -> ({x_next:>2}, {~x_next:>3})"
+              f"  parity={bits[-1]}->{x_next%2}  h={h:+3}  dx={-h:+3}  NOT h={~h:+3}  {counts}")
+        if step == 7:
+            assert bits == [1,1,1,0,1,0,0] and x_next == 5
+            assert totals == (0,0,0,0,0,0,-1,-1)
+            print("       first drop below 7, cumulative crossings", totals)
         x = x_next
-    assert bits == [1, 1, 1, 0, 1, 0, 0] and x == 5
+    assert x == 2 and T(x) == 1
+    assert tuple(n-1 for n in crossings(10,5,8)) == crossings(26,13,8)
+    assert (~T(7),T(~7)) == (-12,-4)
+    print("   26 to 13 crosses each boundary class once more to the left than 10 to 5.")
+    print("   -6 to -3 has those same phases and rises instead.")
+    for record in ((5,-3),(-3,1),(5,-3,1),(5,-3,4),(0,0,0)):
+        print(f"   Transfers {record} allow starts {starts_for_transfers(record)}")
 
 
 def in_semigroup(target: int, a: int, b: int) -> bool:

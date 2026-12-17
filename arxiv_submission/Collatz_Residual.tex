@@ -64,14 +64,95 @@ Here $h$ is half of whichever of $x$ and $\neg x$ is even: each step transfers t
 
 The kept bit $r$ therefore reads odd versus even at two scales simultaneously. Within a single step, it selects whether $x$ or its complement $\neg x$ is even and halved: an even step halves the distance to $0$, while an odd step multiplies the distance to $-1$ by $3/2$ (${x}^{'}+1=3(x+1)/2$). Across $L$ steps, keeping the remainders produces a binary \emph{parity vector} (a \emph{run}) whose odd/even tally sets the run-scale mass $\mu ={2}^{L}-{3}^{k}$ ($\mu <0$ when odd-heavy and expanding, $\mu >0$ when even-heavy and contracting); the run traced by a specific start ${x}_{0}$ is its \emph{record}.
 
-For example, starting at ${x}_{0}=7$, the orbit runs $7, 11, 17, 26, 13, 20, 10, 5, 8, 4, 2, 1$, stamping the kept record \texttt{11101001000} down the $-1/2$ symmetry axis (Figure 1) and first dropping below $7$ at step $7$ (landing on $5$). The fixed points of $T$ are $0$ and $-1=\neg 0$. Because $j$ consecutive odd steps satisfy $\neg {x}_{j}=(3/2{)}^{j}\,\neg {x}_{0}$, requiring ${2}^{j}$ to divide $\neg {x}_{0}$, no integer other than $-1$ climbs forever without halving.
+Starting at $7$, the orbit runs $7,11,17,26,13,20,10,5,8,4,2,1$ with record \texttt{11101001000}. Figure~\ref{fig1} includes the next step $1\to2$. The first drop below $7$ occurs at step $7$. The fixed points are $0$ and $-1=\neg 0$. Indeed $h=0$ precisely there. A string of $j$ odd steps requires $2^j\mid\neg x_0$, since $\neg x_j=(3/2)^j\neg x_0$. Thus only $-1$ can have an infinite all-odd record.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.68\textwidth,height=0.76\textheight,keepaspectratio]{figures/F1_seam_cascade.pdf}
-\caption{Vertical parity-flip cascade for ${x}_{0}=7$ ($7\to 1$). The pair $x$ and $\neg x=-1-x$ mirrors across $-1/2$ under the involution $V$; each step halves whichever member is even (filled dot), pours that half across to its complement, and stamps the kept parity bit down the spine (\texttt{1110100$\cdot$1000}). The gold band marks step $7$, where the trajectory first drops below $7$ (landing on $5$).}
+\includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figures/F1_seam_cascade.pdf}
+\caption{The signed transfer and all eight offsets. Gold marks the first drop below $7$. Compare rows 4 and 7. The same change of residues can include an additional negative turn. The complement column follows $\neg T(x)$, whereas $T(\neg 7)=-4$.}
 \label{fig1}
 \end{figure}
+
+\paragraph{Which transfers can coexist?}
+Write $H(x)=x-T(x)$ and $r(x)=x\bmod 2$. Arithmetic negation
+$-h$ preserves parity, whereas $\neg h=-1-h$ reverses it.
+In particular $\neg(-1)=0$ on the moving step $1\to2$.
+For any $h$ the complete set of starts with $H(x)=h$ consists of
+$2h$ and $\neg(2h)$. Their arrivals are $h$ and $\neg(3h)$.
+Since $H(\neg x)=H(x)$, the next transfer is $H(h)$ or $H(3h)$.
+Subtracting gives $H(3h)-H(h)=(-1)^h h$, by division into even
+and odd $h$. Hence along a run, with $h_j=H(x_j)$ and $r_j=r(x_j)$,
+\[
+ h_{j+1}=H(h_j)+r_j(-1)^{h_j}h_j,\qquad
+ r_{j+1}=r_j\oplus r(h_j).
+\]
+For $h_j\ne0$ the first equality recovers $r_j$ and hence $x_j$.
+For $h_j=0$ every later transfer vanishes. Both fixed states remain
+possible unless other evidence, such as the earlier steps, selects one.
+For example $h=5$ admits $10$ and $-11$. The next transfer $-8$
+occurs from $-11$ but is excluded at $10$. The transfer $-7$ occurs
+elsewhere in Figure~\ref{fig1} but is impossible after $5$.
+
+There is a further condition across \emph{all} steps. In a proposed
+finite list of transfers, every adjacent continuation may be possible
+in isolation. They coexist precisely when the equations above hold
+with a common bit at every shared place. Necessity follows from (1).
+Conversely set $x_j=2h_j$ for bit zero and $x_j=\neg(2h_j)$
+otherwise. The predicted arrival has the prescribed next transfer
+and bit, which specify exactly that next integer. This proves
+sufficiency. For example $5,-3$ occurs from $10$ and $-3,1$
+from $-6$. Yet $5,-3,1$ is impossible. The middle state would
+have to be both $5$ and $-6$. The actual continuation from $10$
+has transfers $5,-3,4$.
+
+In fact checking every contiguous triple suffices for lists of
+length at least three. Overlapping triples agree on the state at
+the overlap whenever its first transfer is nonzero, by the inverse
+above. When it is zero every remaining transfer must vanish by
+local admissibility, and the incoming fixed state extends throughout.
+This proves the bound and the preceding example proves sharpness.
+
+\paragraph{Which crossings cancel?}
+For any integers $u,v$, every positive width $m$ and every offset $t$ modulo $m$, put
+\[
+ B_{m,t}(u,v)=\left\lfloor\frac{v-t}{m}\right\rfloor-
+              \left\lfloor\frac{u-t}{m}\right\rfloor .
+\]
+This is the signed count of boundaries $t+km$ between the two values, excluding the smaller and including the larger. These levels need not be iterates. For a step of (1), $v-u=-h$ and
+\[
+ \sum_{t\bmod m} B_{m,t}(u,v)=-h,\qquad
+ B_{m,-t}(\neg u,\neg v)=-B_{m,t}(u,v).
+\]
+Each crossed level occurs once. Complement reverses the step and sends the boundary between $n-1$ and $n$ to the boundary at $-n$. Ordinary negation sends it to $1-n$ instead. The changes cancel at corresponding boundaries even when neither vanishes. The exclusive OR of the crossing parities equals the parity of $h$, precisely the change of the input bit. Thus $h=-4$ preserves odd parity despite a change of $+4$.
+
+Write $v-u=qm+s$ with $0\le s<m$, including negative displacements. Exactly $s$ consecutive offsets starting at $u+1$ have count $q+1$ and all others have count $q$. Subtracting $q$ complete turns proves this. The counts differ by at most one, the least possible spread at this sum. When $s>0$ the arc of larger counts recovers $u\bmod m$ as well. When $s=0$ all $m$ placements agree on the counts. This freedom concerns translations of an integer displacement. Equation~(1) can restrict the starts.
+
+Every refinement obeys $B_{m,t}=\sum_{i=0}^{a-1} B_{am,t+im}$ for $a\ge1$ by partitioning the same levels. Any finite set of widths has a common refinement at its least common multiple. Counts also add across consecutive steps by cancellation of the common floor. These additions commute. Through step 7 the totals are $-1$ at offsets 6 and 7 and zero elsewhere. At offset 0 there were three positive crossings, two negative, one positive and two negative. The zero total conceals this activity.
+
+For a start $u$ the sum through step $L$ at offset $u\bmod m$ is $\lfloor(x_L-u)/m\rfloor$. At any width its negativity is equivalent to a drop below $u$, even if some other columns show zero. The same test applies from any occurrence with its own value as reference. Excluding a positive non-unit start for which these sums stay nonnegative at every length is still the descent problem.
+
+The adjacent differences obey
+\[
+ B_{m,t}-B_{m,t+1}=[v\equiv t\bmod m]-[u\equiv t\bmod m].
+\]
+Indeed each floor drops by one at its own residue. This holds also
+after summing over any finite collection of steps with multiplicities.
+At each residue only the excess of arrivals over departures remains.
+All counts with this same excess differ by a constant across offsets,
+since their successive differences agree. The total displacement fixes
+the constant. Thus even complete local balance allows a common signed
+turn. In contrast, a closed integer walk has zero total displacement
+as well, so its net count vanishes at every offset. Neither condition
+removes the individual crossings.
+
+\paragraph{Phase and scale.}
+For a drawing, place step $j$ at $(\cos(2\pi x_j/m),\sin(2\pi x_j/m),j)$.
+Unrolling the cylinder gives the inset in Figure~\ref{fig1}. Its winding uses the actual change in $x$, with increasing residues drawn to the right. A helix joining successive heights is an interpolation. The integers specify neither a physical rotation nor a speed.
+On the circle of width $m$ the angular change is $2\pi(v-u)/m$ modulo $2\pi$. Retaining its lift distinguishes the signed turns in Figure~\ref{fig1}. A separate angle describes the ratio of run scales $W=2^L$, $M=3^k$. Put $a=\tfrac12\log(W/M)$ and
+\[
+ \theta=2\arctan\frac{W-M}{W+M}=2\arctan(\tanh a).
+\]
+The double-angle identities give $\sin\theta=\tanh(2a)$, $\cos\theta=1/\cosh(2a)$ and $\tan\theta=\sinh(2a)$. On $(-\pi/2,\pi/2)$ the angle retains the ratio. Exchanging scales reverses the sine while preserving the cosine. Under concatenation $a$ adds. These are the same scale comparisons in different coordinates. The ordering of the steps also enters the offset in (2).
 
 \section{From Single Steps to Runs: Matrix Algebra and the Dual-Face Lever}\label{sec2}
 
@@ -130,6 +211,27 @@ For one step the pairs are $(0, 0)$ and $(1, 2)$. Suppose (4) holds for $r$ and 
 So a run of steps is a step. Call the integers $u+Wq$ the \emph{class} of $r$, $u$ its least start and $v$ the arrival of $u$. With $s$ a single step, (5) is the classical inverse of Terras \cite{ref24} and Everett \cite{ref7}, here on all of $\mathbb{Z}$: the carry $\eta$ is the next binary digit ${b}_{j}$ of the start, and it satisfies ${b}_{j}\oplus {r}_{j}\oplus {\delta }_{j}= 0$, where ${\delta }_{j}$ is the parity of the residue $v$ after $j$ steps: the carry equation modulo $2$.
 
 \textbf{A run as a two-face \emph{lever}.} Read (3) as odd/even masses: an even step at place $j$ puts mass ${2}^{j}{3}^{k-o(j)}$ on $0$ (total $Z$), and an odd step at place ${d}_{i}$ puts mass $-{2}^{{d}_{i}}{3}^{k-1-i}$ on $-1$ (total $-C$). The run-scale mass is $\mu =Z-C=W-M$ and the moment about $0$ is $C$. For any nonempty run ($L\ge 1$, so $\mu \ne 0$), (2) gives $R(C, \mu {)}^{\top }=W(C, \mu {)}^{\top }$, setting the running \emph{barycenter} $c=C/\mu$ of $R$, while applying $V$ maps $(C, \mu {)}^{\top }\mapsto (-Z, \mu {)}^{\top }$, giving the flipped run $VRV$'s barycenter $\overline{c}=-Z/\mu$. Forced by $VRV$, the two form a situational \emph{complement pair} $c+\overline{c}=(C-Z)/\mu =-1$ on every run, sliding along prefixes as the record grows (Lemma 6). Then (2) reads ${x}_{L}-c=(M/W)({x}_{0}-c)$ and $\neg {x}_{L}-\overline{c}= (M/W)(\neg {x}_{0}-\overline{c})$: \emph{a run is a dilation of ratio $M/W>0$ about its running barycenter $c$, paired via $V$ with $VRV$ dilating about $\overline{c}$} (Figure 2), preserving the side of $c$ identically across contracting and ascending runs alike while the neutral edge $M/W=1$ (${3}^{k}={2}^{L}$) is never attained for $L\ge 1$.
+
+\paragraph{When all the phases agree.}
+Compare any two integer starts with the same nonempty record. By (4)
+their differences at departure and arrival are $Wn,Mn$ for one integer $n$.
+At any width $m\ge1$ both phases agree between runs exactly when
+$m\mid n$, since $\gcd(W,M)=1$. Write $n=mz$. At step $j$ the
+difference is $mz\,2^{L-j}3^{o(j)}$, where $o(j)$ counts odd steps
+among the first $j$. This follows by multiplying the initial difference
+by the prefix ratio. Thus the phases agree throughout. Substitution
+in the two floors gives, at \emph{every} offset,
+\[
+ B_{m,t}(x_0+Wmz,x_L+Mmz)-B_{m,t}(x_0,x_L)=-\mu z .
+\]
+Consequently one signed count together with the record and phases
+distinguishes all these starts. With no count the integer $z$ is free.
+Modulo $2^a$ the difference of counts retains exactly $z$ modulo $2^a$,
+since $\mu$ is odd. Several widths require their least common multiple
+to divide $n$. Agreement at unbounded widths forces $n=0$.
+For instance $-6\to-3$, $10\to5$ and $26\to13$ are all even
+steps from residue $2$ to $5$ modulo $8$. Their displacements are
+$+3,-5,-13$. Even the direction can change at unchanged phase and scale.
 
 \begin{proposition}[the lever]\label{thm2}
 % \uses{thm1}
@@ -406,6 +508,7 @@ Exact rational linear-programming duality (Farkas certificate) and integer nulls
 \label{fig8}
 \end{figure}
 
+\clearpage
 \appendix
 
 \section{Summary of Results, Worked Example, and Exact-Integer Verification}\label{appA}
@@ -417,7 +520,7 @@ Exact rational linear-programming duality (Farkas certificate) and integer nulls
 \toprule
 Statement & Standing \\
 \midrule
-Props. 1--11, C.1--C.3; Lemmas 1--9 (App. B--C) & proved, every length \\
+Props. 1--11, C.1--C.3; Lemmas 1--9 (App. B--C) & proved on their stated domains \\
 every start but the least of a first-crossing class lands below itself; the least does when ${x}_{0}\ge k{m}^{13.3}/3$ & proved, every length \\
 $\sigma =\tau$ for ${x}_{0}\ge {k}^{2}+k/2$ when $m/k$ is not a convergent of ${\log }_{2}3$ & proved (Proposition 8) \\
 every ${x}_{0}\le -2$ stands nearer $0$ at each prefix of positive mass & proved (Proposition 2) \\
@@ -433,7 +536,7 @@ Two-fold square settling ($1\le q\le \lfloor 3W/k\rfloor$; all odd $a\ge 3$), $2
 
 At a first crossing $\sigma =\tau$ is one statement in several forms: $\Delta >0$, that is $C<\mu u$, that is $c<u$; on the complement face $Z<\mu (u+1)$ or $uZ+\neg u\cdot C>0$; and in ratio $P<{2}^{m}/{3}^{k}$, with $P=\prod (1+1/3{x}_{j})$ over the odd steps. Each is implied by $(a+2){k}^{2}\le 2{x}_{0}$.
 
-\textbf{One run in full.} The start $7$ to its first crossing, $m=7$, $k=4$.
+\textbf{One run in full.} The start $7$ to its first crossing, $m=7$, $k=4$. The last bit entry is blank because this prefix has ended. At $5$ the next bit is $1$ and the orbit continues to $8$ in Figure~\ref{fig1}.
 
 \begin{center}\small
 \begin{tabular}{lrrrrrrr}
