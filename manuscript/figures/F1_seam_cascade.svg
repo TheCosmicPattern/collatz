@@ -1,136 +1,450 @@
-<svg viewBox="0 0 225 458" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block; background:#ffffff;">
-<defs><marker id="f1-acc" viewBox="0 0 8 8" refX="6.2" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0.5,1 L7,4 L0.5,7 z" fill="#9e2a1c"/></marker><marker id="f1-blu" viewBox="0 0 8 8" refX="6.2" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0.5,1 L7,4 L0.5,7 z" fill="#1b4965"/></marker><marker id="f1-ink" viewBox="0 0 8 8" refX="6.2" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0.5,1 L7,4 L0.5,7 z" fill="#14161a"/></marker><marker id="f1-ink-rev" viewBox="0 0 8 8" refX="1.8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M7.5,1 L1,4 L7.5,7 z" fill="#14161a"/></marker></defs>
-<text x="112.5" y="14" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="9.0" font-weight="700" fill="#14161a">Vertical parity-flip cascade: 7 &#x2192; 1</text>
-<text x="112.5" y="25" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.8" font-style="italic" fill="#474c56">pair (x, &#xAC;x) mirrored across &#x2212;&#xBD; via V: x &#x21A6; &#xAC;x = &#x2212;1 &#x2212; x</text>
-<line x1="10" y1="30" x2="215" y2="30" stroke="#d4d1c9" stroke-width="0.6"/>
-<text x="20" y="42" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.1" font-weight="700" fill="#9e2a1c">&#x2190; &#xAC;x (complement)</text>
-<text x="211" y="42" text-anchor="end" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="7.1" font-weight="700" fill="#1b4965">x &#x2192;</text>
-<polygon points="114.0,49.0 67.7,49.0 60.5,82.5 51.7,116.1 41.0,149.6 57.3,183.2 47.9,216.7 62.1,250.3 72.0,283.8 65.7,317.4 74.5,350.9 80.5,384.5 84.4,418.0 114.0,418.0" fill="#faeae7" opacity="0.55"/>
-<polygon points="114.0,49.0 160.3,49.0 167.5,82.5 176.3,116.1 187.0,149.6 170.7,183.2 180.1,216.7 165.9,250.3 156.0,283.8 162.3,317.4 153.5,350.9 147.5,384.5 143.6,418.0 114.0,418.0" fill="#e7f0f6" opacity="0.55"/>
-<rect x="21" y="275.3" width="196" height="17.0" rx="2.8" fill="#fdf5df" stroke="#9c6b10" stroke-width="0.95" stroke-dasharray="3,2"/>
-<line x1="114.0" y1="36" x2="114.0" y2="426.0" stroke="#14161a" stroke-width="0.95" stroke-dasharray="3.5,2.5"/>
-<polyline points="67.7,49.0 60.5,82.5 51.7,116.1 41.0,149.6 57.3,183.2 47.9,216.7 62.1,250.3 72.0,283.8 65.7,317.4 74.5,350.9 80.5,384.5 84.4,418.0" fill="none" stroke="#9e2a1c" stroke-width="1.25"/>
-<polyline points="160.3,49.0 167.5,82.5 176.3,116.1 187.0,149.6 170.7,183.2 180.1,216.7 165.9,250.3 156.0,283.8 162.3,317.4 153.5,350.9 147.5,384.5 143.6,418.0" fill="none" stroke="#1b4965" stroke-width="1.25"/>
-<text x="21" y="271.3" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.4" font-weight="700" fill="#9c6b10">first drop</text>
-<text x="217" y="271.3" text-anchor="end" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.4" font-weight="700" fill="#9c6b10">lands on 5 &lt; 7</text>
-<path d="M72.7,51.0 Q96.0,61.8 140.0,67.8" fill="none" stroke="#9e2a1c" stroke-width="1.05" marker-end="url(#f1-acc)"/>
-<text x="144.0" y="67.8" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.9" font-weight="700" fill="#9e2a1c">+4</text>
-<rect x="106.5" y="58.3" width="15" height="15" rx="2.6" fill="#faeae7" stroke="#9e2a1c" stroke-width="0.9"/>
-<text x="114.0" y="66.1" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8.6" font-weight="700" fill="#9e2a1c">1</text>
-<path d="M65.5,84.5 Q96.0,95.3 140.0,101.3" fill="none" stroke="#9e2a1c" stroke-width="1.05" marker-end="url(#f1-acc)"/>
-<text x="144.0" y="101.3" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.9" font-weight="700" fill="#9e2a1c">+6</text>
-<rect x="106.5" y="91.8" width="15" height="15" rx="2.6" fill="#faeae7" stroke="#9e2a1c" stroke-width="0.9"/>
-<text x="114.0" y="99.6" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8.6" font-weight="700" fill="#9e2a1c">1</text>
-<path d="M56.7,118.1 Q96.0,128.9 140.0,134.9" fill="none" stroke="#9e2a1c" stroke-width="1.05" marker-end="url(#f1-acc)"/>
-<text x="144.0" y="134.9" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.9" font-weight="700" fill="#9e2a1c">+9</text>
-<rect x="106.5" y="125.4" width="15" height="15" rx="2.6" fill="#faeae7" stroke="#9e2a1c" stroke-width="0.9"/>
-<text x="114.0" y="133.2" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8.6" font-weight="700" fill="#9e2a1c">1</text>
-<path d="M182.0,151.6 Q132.0,162.4 88.0,168.4" fill="none" stroke="#1b4965" stroke-width="1.05" marker-end="url(#f1-blu)"/>
-<text x="84.0" y="168.4" text-anchor="end" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.9" font-weight="700" fill="#1b4965">&#x2212;13</text>
-<rect x="106.5" y="158.9" width="15" height="15" rx="2.6" fill="#e7f0f6" stroke="#1b4965" stroke-width="0.9"/>
-<text x="114.0" y="166.7" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8.6" font-weight="700" fill="#1b4965">0</text>
-<path d="M62.3,185.2 Q96.0,196.0 140.0,202.0" fill="none" stroke="#9e2a1c" stroke-width="1.05" marker-end="url(#f1-acc)"/>
-<text x="144.0" y="202.0" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.9" font-weight="700" fill="#9e2a1c">+7</text>
-<rect x="106.5" y="192.5" width="15" height="15" rx="2.6" fill="#faeae7" stroke="#9e2a1c" stroke-width="0.9"/>
-<text x="114.0" y="200.3" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8.6" font-weight="700" fill="#9e2a1c">1</text>
-<path d="M175.1,218.7 Q132.0,229.5 88.0,235.5" fill="none" stroke="#1b4965" stroke-width="1.05" marker-end="url(#f1-blu)"/>
-<text x="84.0" y="235.5" text-anchor="end" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.9" font-weight="700" fill="#1b4965">&#x2212;10</text>
-<rect x="106.5" y="226.0" width="15" height="15" rx="2.6" fill="#e7f0f6" stroke="#1b4965" stroke-width="0.9"/>
-<text x="114.0" y="233.8" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8.6" font-weight="700" fill="#1b4965">0</text>
-<path d="M160.9,252.3 Q132.0,263.0 88.0,269.0" fill="none" stroke="#1b4965" stroke-width="1.05" marker-end="url(#f1-blu)"/>
-<text x="84.0" y="269.0" text-anchor="end" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.9" font-weight="700" fill="#1b4965">&#x2212;5</text>
-<rect x="106.5" y="259.5" width="15" height="15" rx="2.6" fill="#e7f0f6" stroke="#1b4965" stroke-width="0.9"/>
-<text x="114.0" y="267.3" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8.6" font-weight="700" fill="#1b4965">0</text>
-<path d="M77.0,285.8 Q96.0,296.6 140.0,302.6" fill="none" stroke="#9e2a1c" stroke-width="1.05" marker-end="url(#f1-acc)"/>
-<text x="144.0" y="302.6" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.9" font-weight="700" fill="#9e2a1c">+3</text>
-<rect x="106.5" y="293.1" width="15" height="15" rx="2.6" fill="#faeae7" stroke="#9e2a1c" stroke-width="0.9"/>
-<text x="114.0" y="300.9" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8.6" font-weight="700" fill="#9e2a1c">1</text>
-<path d="M157.3,319.4 Q132.0,330.1 88.0,336.1" fill="none" stroke="#1b4965" stroke-width="1.05" marker-end="url(#f1-blu)"/>
-<text x="84.0" y="336.1" text-anchor="end" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.9" font-weight="700" fill="#1b4965">&#x2212;4</text>
-<rect x="106.5" y="326.6" width="15" height="15" rx="2.6" fill="#e7f0f6" stroke="#1b4965" stroke-width="0.9"/>
-<text x="114.0" y="334.4" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8.6" font-weight="700" fill="#1b4965">0</text>
-<path d="M148.5,352.9 Q132.0,363.7 96.0,369.7" fill="none" stroke="#1b4965" stroke-width="1.05" marker-end="url(#f1-blu)"/>
-<text x="91.0" y="369.7" text-anchor="end" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.9" font-weight="700" fill="#1b4965" stroke="#faf9f5" stroke-width="2.6" paint-order="stroke" stroke-linejoin="round">&#x2212;2</text>
-<rect x="106.5" y="360.2" width="15" height="15" rx="2.6" fill="#e7f0f6" stroke="#1b4965" stroke-width="0.9"/>
-<text x="114.0" y="368.0" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8.6" font-weight="700" fill="#1b4965">0</text>
-<path d="M142.5,386.5 Q132.0,397.2 97.5,403.2" fill="none" stroke="#1b4965" stroke-width="1.05" marker-end="url(#f1-blu)"/>
-<text x="92.5" y="403.2" text-anchor="end" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.9" font-weight="700" fill="#1b4965" stroke="#faf9f5" stroke-width="2.6" paint-order="stroke" stroke-linejoin="round">&#x2212;1</text>
-<rect x="106.5" y="393.7" width="15" height="15" rx="2.6" fill="#e7f0f6" stroke="#1b4965" stroke-width="0.9"/>
-<text x="114.0" y="401.5" text-anchor="middle" dominant-baseline="central" font-family="SF Mono, Menlo, Consolas, monospace" font-size="8.6" font-weight="700" fill="#1b4965">0</text>
-<line x1="71.7" y1="49.0" x2="156.3" y2="49.0" stroke="#d4d1c9" stroke-width="0.5" stroke-dasharray="1.4,1.6"/>
-<text x="6" y="49.0" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.4" fill="#767c88">j=0</text>
-<circle cx="67.7" cy="49.0" r="3.6" fill="#9e2a1c" stroke="#9e2a1c" stroke-width="1.15"/>
-<text x="61.7" y="49.0" text-anchor="end" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="8.0" font-weight="700" fill="#14161a">&#x2212;8</text>
-<circle cx="160.3" cy="49.0" r="3.6" fill="#ffffff" stroke="#1b4965" stroke-width="1.15"/>
-<text x="166.3" y="49.0" text-anchor="start" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="8.0" font-weight="700" fill="#14161a">7</text>
-<line x1="64.5" y1="82.5" x2="163.5" y2="82.5" stroke="#d4d1c9" stroke-width="0.5" stroke-dasharray="1.4,1.6"/>
-<text x="6" y="82.5" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.4" fill="#767c88">j=1</text>
-<circle cx="60.5" cy="82.5" r="3.6" fill="#9e2a1c" stroke="#9e2a1c" stroke-width="1.15"/>
-<text x="54.5" y="82.5" text-anchor="end" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="8.0" font-weight="700" fill="#14161a">&#x2212;12</text>
-<circle cx="167.5" cy="82.5" r="3.6" fill="#ffffff" stroke="#1b4965" stroke-width="1.15"/>
-<text x="173.5" y="82.5" text-anchor="start" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="8.0" font-weight="700" fill="#14161a">11</text>
-<line x1="55.7" y1="116.1" x2="172.3" y2="116.1" stroke="#d4d1c9" stroke-width="0.5" stroke-dasharray="1.4,1.6"/>
-<text x="6" y="116.1" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.4" fill="#767c88">j=2</text>
-<circle cx="51.7" cy="116.1" r="3.6" fill="#9e2a1c" stroke="#9e2a1c" stroke-width="1.15"/>
-<text x="45.7" y="116.1" text-anchor="end" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="8.0" font-weight="700" fill="#14161a">&#x2212;18</text>
-<circle cx="176.3" cy="116.1" r="3.6" fill="#ffffff" stroke="#1b4965" stroke-width="1.15"/>
-<text x="182.3" y="116.1" text-anchor="start" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="8.0" font-weight="700" fill="#14161a">17</text>
-<line x1="45.0" y1="149.6" x2="183.0" y2="149.6" stroke="#d4d1c9" stroke-width="0.5" stroke-dasharray="1.4,1.6"/>
-<text x="6" y="149.6" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.4" fill="#767c88">j=3</text>
-<circle cx="41.0" cy="149.6" r="3.6" fill="#ffffff" stroke="#9e2a1c" stroke-width="1.15"/>
-<text x="35.0" y="149.6" text-anchor="end" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="8.0" font-weight="700" fill="#14161a">&#x2212;27</text>
-<circle cx="187.0" cy="149.6" r="3.6" fill="#1b4965" stroke="#1b4965" stroke-width="1.15"/>
-<text x="193.0" y="149.6" text-anchor="start" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="8.0" font-weight="700" fill="#14161a">26</text>
-<line x1="61.3" y1="183.2" x2="166.7" y2="183.2" stroke="#d4d1c9" stroke-width="0.5" stroke-dasharray="1.4,1.6"/>
-<text x="6" y="183.2" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.4" fill="#767c88">j=4</text>
-<circle cx="57.3" cy="183.2" r="3.6" fill="#9e2a1c" stroke="#9e2a1c" stroke-width="1.15"/>
-<text x="51.3" y="183.2" text-anchor="end" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="8.0" font-weight="700" fill="#14161a">&#x2212;14</text>
-<circle cx="170.7" cy="183.2" r="3.6" fill="#ffffff" stroke="#1b4965" stroke-width="1.15"/>
-<text x="176.7" y="183.2" text-anchor="start" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="8.0" font-weight="700" fill="#14161a">13</text>
-<line x1="51.9" y1="216.7" x2="176.1" y2="216.7" stroke="#d4d1c9" stroke-width="0.5" stroke-dasharray="1.4,1.6"/>
-<text x="6" y="216.7" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.4" fill="#767c88">j=5</text>
-<circle cx="47.9" cy="216.7" r="3.6" fill="#ffffff" stroke="#9e2a1c" stroke-width="1.15"/>
-<text x="41.9" y="216.7" text-anchor="end" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="8.0" font-weight="700" fill="#14161a">&#x2212;21</text>
-<circle cx="180.1" cy="216.7" r="3.6" fill="#1b4965" stroke="#1b4965" stroke-width="1.15"/>
-<text x="186.1" y="216.7" text-anchor="start" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="8.0" font-weight="700" fill="#14161a">20</text>
-<line x1="66.1" y1="250.3" x2="161.9" y2="250.3" stroke="#d4d1c9" stroke-width="0.5" stroke-dasharray="1.4,1.6"/>
-<text x="6" y="250.3" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.4" fill="#767c88">j=6</text>
-<circle cx="62.1" cy="250.3" r="3.6" fill="#ffffff" stroke="#9e2a1c" stroke-width="1.15"/>
-<text x="56.1" y="250.3" text-anchor="end" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="8.0" font-weight="700" fill="#14161a">&#x2212;11</text>
-<circle cx="165.9" cy="250.3" r="3.6" fill="#1b4965" stroke="#1b4965" stroke-width="1.15"/>
-<text x="171.9" y="250.3" text-anchor="start" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="8.0" font-weight="700" fill="#14161a">10</text>
-<line x1="76.0" y1="283.8" x2="152.0" y2="283.8" stroke="#d4d1c9" stroke-width="0.5" stroke-dasharray="1.4,1.6"/>
-<text x="6" y="283.8" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.4" fill="#767c88">j=7</text>
-<circle cx="72.0" cy="283.8" r="3.6" fill="#9e2a1c" stroke="#9e2a1c" stroke-width="1.15"/>
-<text x="66.0" y="283.8" text-anchor="end" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="8.0" font-weight="700" fill="#14161a">&#x2212;6</text>
-<circle cx="156.0" cy="283.8" r="3.6" fill="#ffffff" stroke="#1b4965" stroke-width="1.15"/>
-<text x="162.0" y="283.8" text-anchor="start" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="8.0" font-weight="700" fill="#14161a">5</text>
-<line x1="69.7" y1="317.4" x2="158.3" y2="317.4" stroke="#d4d1c9" stroke-width="0.5" stroke-dasharray="1.4,1.6"/>
-<text x="6" y="317.4" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.4" fill="#767c88">j=8</text>
-<circle cx="65.7" cy="317.4" r="3.6" fill="#ffffff" stroke="#9e2a1c" stroke-width="1.15"/>
-<text x="59.7" y="317.4" text-anchor="end" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="8.0" font-weight="700" fill="#14161a">&#x2212;9</text>
-<circle cx="162.3" cy="317.4" r="3.6" fill="#1b4965" stroke="#1b4965" stroke-width="1.15"/>
-<text x="168.3" y="317.4" text-anchor="start" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="8.0" font-weight="700" fill="#14161a">8</text>
-<line x1="78.5" y1="350.9" x2="149.5" y2="350.9" stroke="#d4d1c9" stroke-width="0.5" stroke-dasharray="1.4,1.6"/>
-<text x="6" y="350.9" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.4" fill="#767c88">j=9</text>
-<circle cx="74.5" cy="350.9" r="3.6" fill="#ffffff" stroke="#9e2a1c" stroke-width="1.15"/>
-<text x="68.5" y="350.9" text-anchor="end" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="8.0" font-weight="700" fill="#14161a">&#x2212;5</text>
-<circle cx="153.5" cy="350.9" r="3.6" fill="#1b4965" stroke="#1b4965" stroke-width="1.15"/>
-<text x="159.5" y="350.9" text-anchor="start" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="8.0" font-weight="700" fill="#14161a">4</text>
-<line x1="84.5" y1="384.5" x2="143.5" y2="384.5" stroke="#d4d1c9" stroke-width="0.5" stroke-dasharray="1.4,1.6"/>
-<text x="6" y="384.5" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.4" fill="#767c88">j=10</text>
-<circle cx="80.5" cy="384.5" r="3.6" fill="#ffffff" stroke="#9e2a1c" stroke-width="1.15"/>
-<text x="74.5" y="384.5" text-anchor="end" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="8.0" font-weight="700" fill="#14161a">&#x2212;3</text>
-<circle cx="147.5" cy="384.5" r="3.6" fill="#1b4965" stroke="#1b4965" stroke-width="1.15"/>
-<text x="153.5" y="384.5" text-anchor="start" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="8.0" font-weight="700" fill="#14161a">2</text>
-<line x1="88.4" y1="418.0" x2="139.6" y2="418.0" stroke="#d4d1c9" stroke-width="0.5" stroke-dasharray="1.4,1.6"/>
-<text x="6" y="418.0" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.4" fill="#767c88">j=11</text>
-<circle cx="84.4" cy="418.0" r="3.6" fill="#9e2a1c" stroke="#9e2a1c" stroke-width="1.15"/>
-<text x="78.4" y="418.0" text-anchor="end" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="8.0" font-weight="700" fill="#14161a">&#x2212;2</text>
-<circle cx="143.6" cy="418.0" r="3.6" fill="#ffffff" stroke="#1b4965" stroke-width="1.15"/>
-<text x="149.6" y="418.0" text-anchor="start" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="8.0" font-weight="700" fill="#14161a">1</text>
-<rect x="8" y="427" width="209" height="25" rx="2.5" fill="#faf9f5" stroke="#d4d1c9" stroke-width="0.6"/>
-<circle cx="19" cy="436.5" r="2.9" fill="#1b4965"/><text x="25" y="436.5" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.6" fill="#14161a">even (halved)</text>
-<circle cx="90" cy="436.5" r="2.9" fill="#fff" stroke="#1b4965" stroke-width="1"/><text x="96" y="436.5" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.6" fill="#14161a">odd (waits)</text>
-<text x="112.5" y="447.0" text-anchor="middle" dominant-baseline="central" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.5" fill="#474c56">kept record: <tspan font-family="SF Mono, Menlo, Consolas, monospace" font-size="6.8" font-weight="700" fill="#14161a">1110100&#xB7;1000</tspan></text>
+<svg viewBox="0 0 1000 1130" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block; background:#ffffff;">
+<title>The steps from 7 and their signed crossings at every offset modulo eight</title>
+<desc>Each row gives the integer and its bitwise complement, their changes, and the eight signed crossing counts whose sum is the change in x. The first descent below seven lands at five. The last two steps cancel at every offset.</desc>
+<rect width="1000" height="1130" fill="white"/>
+<text x="19" y="37" text-anchor="start" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="32" font-weight="700" fill="#142f42">How 7 falls to 5, then rises to 8</text>
+<text x="980" y="35" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#474c56">3x + 1    /    SHORTCUT MAP</text>
+<text x="20" y="70" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#142f42">Half the even value is h. The change in x is −h. The change in NOT x is h.</text>
+<text x="20" y="98" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#474c56">NOT n = −1 − n. An odd h switches parity. Its negative has the same parity. Its NOT has the other.</text>
+<rect x="18" y="119" width="964" height="2" rx="0" fill="#142f42"/>
+<text x="20" y="150" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#142f42">ONE STEP   /   E = EVEN, O = ODD</text>
+<text x="580" y="150" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#142f42">SIGNED CROSSINGS AT OFFSET  t</text>
+<text x="38" y="182" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#474c56">Step</text>
+<text x="116" y="182" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#474c56">x</text>
+<text x="247" y="182" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#474c56">NOT x</text>
+<text x="354" y="182" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#474c56">Parity of x</text>
+<text x="434" y="182" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#474c56">h</text>
+<text x="488" y="182" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#474c56">−h</text>
+<text x="547" y="182" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#474c56">NOT h</text>
+<text x="604" y="182" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#474c56">0</text>
+<text x="653" y="182" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#474c56">1</text>
+<text x="702" y="182" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#474c56">2</text>
+<text x="751" y="182" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#474c56">3</text>
+<text x="800" y="182" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#474c56">4</text>
+<text x="849" y="182" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#474c56">5</text>
+<text x="898" y="182" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#474c56">6</text>
+<text x="947" y="182" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#474c56">7</text>
+<g id="step-1">
+<text x="38" y="217" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#474c56">1</text>
+<text x="102" y="218" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">7</text>
+<text x="116" y="217" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#474c56">→</text>
+<text x="130" y="218" text-anchor="start" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">11</text>
+<text x="233" y="218" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">−8</text>
+<text x="247" y="217" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#474c56">→</text>
+<text x="261" y="218" text-anchor="start" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">−12</text>
+<text x="354" y="218" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#142f42">O → O</text>
+<text x="434" y="218" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#993d25">−4</text>
+<text x="488" y="218" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#086452">+4</text>
+<text x="547" y="218" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#086452">+3</text>
+<rect x="581" y="195" width="46" height="32" rx="3" fill="#cbece2"/>
+<text x="604" y="217" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#086452">+1</text>
+<rect x="630" y="195" width="46" height="32" rx="3" fill="#cbece2"/>
+<text x="653" y="217" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#086452">+1</text>
+<rect x="679" y="195" width="46" height="32" rx="3" fill="#cbece2"/>
+<text x="702" y="217" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#086452">+1</text>
+<rect x="728" y="195" width="46" height="32" rx="3" fill="#cbece2"/>
+<text x="751" y="217" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#086452">+1</text>
+<rect x="777" y="195" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="800" y="217" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="826" y="195" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="849" y="217" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="875" y="195" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="898" y="217" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="924" y="195" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="947" y="217" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+</g>
+<g id="step-2">
+<rect x="17" y="230" width="965" height="36" rx="0" fill="#f4f6f7"/>
+<text x="38" y="254" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#474c56">2</text>
+<text x="102" y="255" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">11</text>
+<text x="116" y="254" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#474c56">→</text>
+<text x="130" y="255" text-anchor="start" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">17</text>
+<text x="233" y="255" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">−12</text>
+<text x="247" y="254" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#474c56">→</text>
+<text x="261" y="255" text-anchor="start" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">−18</text>
+<text x="354" y="255" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#142f42">O → O</text>
+<text x="434" y="255" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#993d25">−6</text>
+<text x="488" y="255" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#086452">+6</text>
+<text x="547" y="255" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#086452">+5</text>
+<rect x="581" y="232" width="46" height="32" rx="3" fill="#cbece2"/>
+<text x="604" y="254" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#086452">+1</text>
+<rect x="630" y="232" width="46" height="32" rx="3" fill="#cbece2"/>
+<text x="653" y="254" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#086452">+1</text>
+<rect x="679" y="232" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="702" y="254" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="728" y="232" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="751" y="254" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="777" y="232" width="46" height="32" rx="3" fill="#cbece2"/>
+<text x="800" y="254" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#086452">+1</text>
+<rect x="826" y="232" width="46" height="32" rx="3" fill="#cbece2"/>
+<text x="849" y="254" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#086452">+1</text>
+<rect x="875" y="232" width="46" height="32" rx="3" fill="#cbece2"/>
+<text x="898" y="254" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#086452">+1</text>
+<rect x="924" y="232" width="46" height="32" rx="3" fill="#cbece2"/>
+<text x="947" y="254" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#086452">+1</text>
+</g>
+<g id="step-3">
+<text x="38" y="291" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#474c56">3</text>
+<text x="102" y="292" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">17</text>
+<text x="116" y="291" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#474c56">→</text>
+<text x="130" y="292" text-anchor="start" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">26</text>
+<text x="233" y="292" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">−18</text>
+<text x="247" y="291" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#474c56">→</text>
+<text x="261" y="292" text-anchor="start" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">−27</text>
+<text x="354" y="292" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#142f42">O → E</text>
+<text x="434" y="292" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#993d25">−9</text>
+<text x="488" y="292" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#086452">+9</text>
+<text x="547" y="292" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#086452">+8</text>
+<rect x="581" y="269" width="46" height="32" rx="3" fill="#cbece2"/>
+<text x="604" y="291" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#086452">+1</text>
+<rect x="630" y="269" width="46" height="32" rx="3" fill="#cbece2"/>
+<text x="653" y="291" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#086452">+1</text>
+<rect x="679" y="269" width="46" height="32" rx="3" fill="#086452"/>
+<text x="702" y="291" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="white">+2</text>
+<rect x="728" y="269" width="46" height="32" rx="3" fill="#cbece2"/>
+<text x="751" y="291" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#086452">+1</text>
+<rect x="777" y="269" width="46" height="32" rx="3" fill="#cbece2"/>
+<text x="800" y="291" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#086452">+1</text>
+<rect x="826" y="269" width="46" height="32" rx="3" fill="#cbece2"/>
+<text x="849" y="291" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#086452">+1</text>
+<rect x="875" y="269" width="46" height="32" rx="3" fill="#cbece2"/>
+<text x="898" y="291" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#086452">+1</text>
+<rect x="924" y="269" width="46" height="32" rx="3" fill="#cbece2"/>
+<text x="947" y="291" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#086452">+1</text>
+</g>
+<g id="step-4">
+<rect x="17" y="304" width="965" height="36" rx="0" fill="#f4f6f7"/>
+<text x="38" y="328" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#474c56">4</text>
+<text x="102" y="329" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">26</text>
+<text x="116" y="328" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#474c56">→</text>
+<text x="130" y="329" text-anchor="start" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">13</text>
+<text x="233" y="329" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">−27</text>
+<text x="247" y="328" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#474c56">→</text>
+<text x="261" y="329" text-anchor="start" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">−14</text>
+<text x="354" y="329" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#142f42">E → O</text>
+<text x="434" y="329" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#086452">+13</text>
+<text x="488" y="329" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#993d25">−13</text>
+<text x="547" y="329" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#993d25">−14</text>
+<rect x="581" y="306" width="46" height="32" rx="3" fill="#993d25"/>
+<text x="604" y="328" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="white">−2</text>
+<rect x="630" y="306" width="46" height="32" rx="3" fill="#993d25"/>
+<text x="653" y="328" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="white">−2</text>
+<rect x="679" y="306" width="46" height="32" rx="3" fill="#993d25"/>
+<text x="702" y="328" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="white">−2</text>
+<rect x="728" y="306" width="46" height="32" rx="3" fill="#f8d8cb"/>
+<text x="751" y="328" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#993d25">−1</text>
+<rect x="777" y="306" width="46" height="32" rx="3" fill="#f8d8cb"/>
+<text x="800" y="328" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#993d25">−1</text>
+<rect x="826" y="306" width="46" height="32" rx="3" fill="#f8d8cb"/>
+<text x="849" y="328" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#993d25">−1</text>
+<rect x="875" y="306" width="46" height="32" rx="3" fill="#993d25"/>
+<text x="898" y="328" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="white">−2</text>
+<rect x="924" y="306" width="46" height="32" rx="3" fill="#993d25"/>
+<text x="947" y="328" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="white">−2</text>
+</g>
+<g id="step-5">
+<text x="38" y="365" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#474c56">5</text>
+<text x="102" y="366" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">13</text>
+<text x="116" y="365" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#474c56">→</text>
+<text x="130" y="366" text-anchor="start" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">20</text>
+<text x="233" y="366" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">−14</text>
+<text x="247" y="365" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#474c56">→</text>
+<text x="261" y="366" text-anchor="start" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">−21</text>
+<text x="354" y="366" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#142f42">O → E</text>
+<text x="434" y="366" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#993d25">−7</text>
+<text x="488" y="366" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#086452">+7</text>
+<text x="547" y="366" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#086452">+6</text>
+<rect x="581" y="343" width="46" height="32" rx="3" fill="#cbece2"/>
+<text x="604" y="365" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#086452">+1</text>
+<rect x="630" y="343" width="46" height="32" rx="3" fill="#cbece2"/>
+<text x="653" y="365" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#086452">+1</text>
+<rect x="679" y="343" width="46" height="32" rx="3" fill="#cbece2"/>
+<text x="702" y="365" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#086452">+1</text>
+<rect x="728" y="343" width="46" height="32" rx="3" fill="#cbece2"/>
+<text x="751" y="365" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#086452">+1</text>
+<rect x="777" y="343" width="46" height="32" rx="3" fill="#cbece2"/>
+<text x="800" y="365" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#086452">+1</text>
+<rect x="826" y="343" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="849" y="365" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="875" y="343" width="46" height="32" rx="3" fill="#cbece2"/>
+<text x="898" y="365" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#086452">+1</text>
+<rect x="924" y="343" width="46" height="32" rx="3" fill="#cbece2"/>
+<text x="947" y="365" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#086452">+1</text>
+</g>
+<g id="step-6">
+<rect x="17" y="378" width="965" height="36" rx="0" fill="#f4f6f7"/>
+<text x="38" y="402" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#474c56">6</text>
+<text x="102" y="403" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">20</text>
+<text x="116" y="402" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#474c56">→</text>
+<text x="130" y="403" text-anchor="start" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">10</text>
+<text x="233" y="403" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">−21</text>
+<text x="247" y="402" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#474c56">→</text>
+<text x="261" y="403" text-anchor="start" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">−11</text>
+<text x="354" y="403" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#142f42">E → E</text>
+<text x="434" y="403" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#086452">+10</text>
+<text x="488" y="403" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#993d25">−10</text>
+<text x="547" y="403" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#993d25">−11</text>
+<rect x="581" y="380" width="46" height="32" rx="3" fill="#f8d8cb"/>
+<text x="604" y="402" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#993d25">−1</text>
+<rect x="630" y="380" width="46" height="32" rx="3" fill="#f8d8cb"/>
+<text x="653" y="402" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#993d25">−1</text>
+<rect x="679" y="380" width="46" height="32" rx="3" fill="#f8d8cb"/>
+<text x="702" y="402" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#993d25">−1</text>
+<rect x="728" y="380" width="46" height="32" rx="3" fill="#993d25"/>
+<text x="751" y="402" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="white">−2</text>
+<rect x="777" y="380" width="46" height="32" rx="3" fill="#993d25"/>
+<text x="800" y="402" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="white">−2</text>
+<rect x="826" y="380" width="46" height="32" rx="3" fill="#f8d8cb"/>
+<text x="849" y="402" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#993d25">−1</text>
+<rect x="875" y="380" width="46" height="32" rx="3" fill="#f8d8cb"/>
+<text x="898" y="402" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#993d25">−1</text>
+<rect x="924" y="380" width="46" height="32" rx="3" fill="#f8d8cb"/>
+<text x="947" y="402" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#993d25">−1</text>
+</g>
+<g id="step-7">
+<rect x="17" y="415" width="965" height="36" rx="3" fill="#fff0bc"/>
+<rect x="17" y="415" width="5" height="36" rx="0" fill="#9c6b10"/>
+<text x="38" y="439" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#9c6b10">7</text>
+<text x="102" y="440" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">10</text>
+<text x="116" y="439" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#474c56">→</text>
+<text x="130" y="440" text-anchor="start" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">5</text>
+<text x="233" y="440" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">−11</text>
+<text x="247" y="439" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#474c56">→</text>
+<text x="261" y="440" text-anchor="start" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">−6</text>
+<text x="354" y="440" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#142f42">E → O</text>
+<text x="434" y="440" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#086452">+5</text>
+<text x="488" y="440" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#993d25">−5</text>
+<text x="547" y="440" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#993d25">−6</text>
+<rect x="581" y="417" width="46" height="32" rx="3" fill="#f8d8cb"/>
+<text x="604" y="439" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#993d25">−1</text>
+<rect x="630" y="417" width="46" height="32" rx="3" fill="#f8d8cb"/>
+<text x="653" y="439" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#993d25">−1</text>
+<rect x="679" y="417" width="46" height="32" rx="3" fill="#f8d8cb"/>
+<text x="702" y="439" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#993d25">−1</text>
+<rect x="728" y="417" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="751" y="439" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="777" y="417" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="800" y="439" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="826" y="417" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="849" y="439" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="875" y="417" width="46" height="32" rx="3" fill="#f8d8cb"/>
+<text x="898" y="439" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#993d25">−1</text>
+<rect x="924" y="417" width="46" height="32" rx="3" fill="#f8d8cb"/>
+<text x="947" y="439" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#993d25">−1</text>
+</g>
+<g id="step-8">
+<rect x="17" y="452" width="965" height="36" rx="0" fill="#f4f6f7"/>
+<text x="38" y="476" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#474c56">8</text>
+<text x="102" y="477" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">5</text>
+<text x="116" y="476" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#474c56">→</text>
+<text x="130" y="477" text-anchor="start" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">8</text>
+<text x="233" y="477" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">−6</text>
+<text x="247" y="476" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#474c56">→</text>
+<text x="261" y="477" text-anchor="start" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">−9</text>
+<text x="354" y="477" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#142f42">O → E</text>
+<text x="434" y="477" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#993d25">−3</text>
+<text x="488" y="477" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#086452">+3</text>
+<text x="547" y="477" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#086452">+2</text>
+<rect x="581" y="454" width="46" height="32" rx="3" fill="#cbece2"/>
+<text x="604" y="476" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#086452">+1</text>
+<rect x="630" y="454" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="653" y="476" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="679" y="454" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="702" y="476" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="728" y="454" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="751" y="476" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="777" y="454" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="800" y="476" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="826" y="454" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="849" y="476" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="875" y="454" width="46" height="32" rx="3" fill="#cbece2"/>
+<text x="898" y="476" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#086452">+1</text>
+<rect x="924" y="454" width="46" height="32" rx="3" fill="#cbece2"/>
+<text x="947" y="476" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#086452">+1</text>
+</g>
+<g id="step-9">
+<text x="38" y="513" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#474c56">9</text>
+<text x="102" y="514" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">8</text>
+<text x="116" y="513" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#474c56">→</text>
+<text x="130" y="514" text-anchor="start" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">4</text>
+<text x="233" y="514" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">−9</text>
+<text x="247" y="513" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#474c56">→</text>
+<text x="261" y="514" text-anchor="start" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">−5</text>
+<text x="354" y="514" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#142f42">E → E</text>
+<text x="434" y="514" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#086452">+4</text>
+<text x="488" y="514" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#993d25">−4</text>
+<text x="547" y="514" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#993d25">−5</text>
+<rect x="581" y="491" width="46" height="32" rx="3" fill="#f8d8cb"/>
+<text x="604" y="513" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#993d25">−1</text>
+<rect x="630" y="491" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="653" y="513" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="679" y="491" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="702" y="513" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="728" y="491" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="751" y="513" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="777" y="491" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="800" y="513" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="826" y="491" width="46" height="32" rx="3" fill="#f8d8cb"/>
+<text x="849" y="513" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#993d25">−1</text>
+<rect x="875" y="491" width="46" height="32" rx="3" fill="#f8d8cb"/>
+<text x="898" y="513" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#993d25">−1</text>
+<rect x="924" y="491" width="46" height="32" rx="3" fill="#f8d8cb"/>
+<text x="947" y="513" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#993d25">−1</text>
+</g>
+<g id="step-10">
+<rect x="17" y="526" width="965" height="36" rx="0" fill="#f4f6f7"/>
+<text x="38" y="550" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#474c56">10</text>
+<text x="102" y="551" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">4</text>
+<text x="116" y="550" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#474c56">→</text>
+<text x="130" y="551" text-anchor="start" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">2</text>
+<text x="233" y="551" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">−5</text>
+<text x="247" y="550" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#474c56">→</text>
+<text x="261" y="551" text-anchor="start" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">−3</text>
+<text x="354" y="551" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#142f42">E → E</text>
+<text x="434" y="551" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#086452">+2</text>
+<text x="488" y="551" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#993d25">−2</text>
+<text x="547" y="551" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#993d25">−3</text>
+<rect x="581" y="528" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="604" y="550" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="630" y="528" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="653" y="550" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="679" y="528" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="702" y="550" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="728" y="528" width="46" height="32" rx="3" fill="#f8d8cb"/>
+<text x="751" y="550" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#993d25">−1</text>
+<rect x="777" y="528" width="46" height="32" rx="3" fill="#f8d8cb"/>
+<text x="800" y="550" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#993d25">−1</text>
+<rect x="826" y="528" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="849" y="550" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="875" y="528" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="898" y="550" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="924" y="528" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="947" y="550" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+</g>
+<g id="step-11">
+<text x="38" y="587" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#474c56">11</text>
+<text x="102" y="588" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">2</text>
+<text x="116" y="587" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#474c56">→</text>
+<text x="130" y="588" text-anchor="start" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">1</text>
+<text x="233" y="588" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">−3</text>
+<text x="247" y="587" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#474c56">→</text>
+<text x="261" y="588" text-anchor="start" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">−2</text>
+<text x="354" y="588" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#142f42">E → O</text>
+<text x="434" y="588" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#086452">+1</text>
+<text x="488" y="588" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#993d25">−1</text>
+<text x="547" y="588" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#993d25">−2</text>
+<rect x="581" y="565" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="604" y="587" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="630" y="565" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="653" y="587" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="679" y="565" width="46" height="32" rx="3" fill="#f8d8cb"/>
+<text x="702" y="587" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#993d25">−1</text>
+<rect x="728" y="565" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="751" y="587" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="777" y="565" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="800" y="587" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="826" y="565" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="849" y="587" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="875" y="565" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="898" y="587" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="924" y="565" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="947" y="587" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+</g>
+<g id="step-12">
+<rect x="17" y="600" width="965" height="36" rx="0" fill="#f4f6f7"/>
+<text x="38" y="624" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#474c56">12</text>
+<text x="102" y="625" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">1</text>
+<text x="116" y="624" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#474c56">→</text>
+<text x="130" y="625" text-anchor="start" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">2</text>
+<text x="233" y="625" text-anchor="end" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">−2</text>
+<text x="247" y="624" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#474c56">→</text>
+<text x="261" y="625" text-anchor="start" font-family="SF Mono, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#142f42">−3</text>
+<text x="354" y="625" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#142f42">O → E</text>
+<text x="434" y="625" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#993d25">−1</text>
+<text x="488" y="625" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#086452">+1</text>
+<text x="547" y="625" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#474c56">0</text>
+<rect x="581" y="602" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="604" y="624" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="630" y="602" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="653" y="624" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="679" y="602" width="46" height="32" rx="3" fill="#cbece2"/>
+<text x="702" y="624" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#086452">+1</text>
+<rect x="728" y="602" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="751" y="624" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="777" y="602" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="800" y="624" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="826" y="602" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="849" y="624" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="875" y="602" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="898" y="624" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+<rect x="924" y="602" width="46" height="32" rx="3" fill="#edf0f2"/>
+<text x="947" y="624" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="18" font-weight="400" fill="#53616c">0</text>
+</g>
+<rect x="18" y="642" width="964" height="2" rx="0" fill="#142f42"/>
+<text x="20" y="674" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#142f42">Each cell counts boundaries t + 8k crossed by x. Include the higher value and exclude the lower.</text>
+<text x="20" y="703" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#142f42">A fall counts negatively. The row sums to −h. At offset −t, the change for NOT x has opposite sign.</text>
+<rect x="18" y="725" width="964" height="215" rx="6" fill="#f3f6f8"/>
+<text x="35" y="756" text-anchor="start" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="26" font-weight="700" fill="#142f42">Same residues, different winding</text>
+<text x="962" y="756" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#474c56">All go from 2 to 5 modulo 8. Each turn spans 8 units.</text>
+<text x="35" y="790" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#474c56">Unrolled phase</text>
+<text x="240" y="790" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#474c56">5</text>
+<rect x="239" y="800" width="2" height="123" rx="0" fill="#c8d3db"/>
+<text x="284" y="790" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#474c56">6</text>
+<rect x="283" y="800" width="2" height="123" rx="0" fill="#c8d3db"/>
+<text x="328" y="790" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#474c56">7</text>
+<rect x="327" y="800" width="2" height="123" rx="0" fill="#c8d3db"/>
+<text x="372" y="790" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#474c56">0</text>
+<rect x="371" y="800" width="2" height="123" rx="0" fill="#c8d3db"/>
+<text x="416" y="790" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#474c56">1</text>
+<rect x="415" y="800" width="2" height="123" rx="0" fill="#c8d3db"/>
+<text x="460" y="790" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#474c56">2</text>
+<rect x="459" y="800" width="2" height="123" rx="0" fill="#c8d3db"/>
+<text x="504" y="790" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#474c56">3</text>
+<rect x="503" y="800" width="2" height="123" rx="0" fill="#c8d3db"/>
+<text x="548" y="790" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#474c56">4</text>
+<rect x="547" y="800" width="2" height="123" rx="0" fill="#c8d3db"/>
+<text x="592" y="790" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#474c56">5</text>
+<rect x="591" y="800" width="2" height="123" rx="0" fill="#c8d3db"/>
+<text x="636" y="790" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#474c56">6</text>
+<rect x="635" y="800" width="2" height="123" rx="0" fill="#c8d3db"/>
+<text x="680" y="790" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#474c56">7</text>
+<rect x="679" y="800" width="2" height="123" rx="0" fill="#c8d3db"/>
+<text x="724" y="790" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#474c56">0</text>
+<rect x="723" y="800" width="2" height="123" rx="0" fill="#c8d3db"/>
+<text x="768" y="790" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#474c56">1</text>
+<rect x="767" y="800" width="2" height="123" rx="0" fill="#c8d3db"/>
+<text x="812" y="790" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#474c56">2</text>
+<rect x="811" y="800" width="2" height="123" rx="0" fill="#142f42"/>
+<text x="856" y="790" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#474c56">3</text>
+<rect x="855" y="800" width="2" height="123" rx="0" fill="#c8d3db"/>
+<text x="900" y="790" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#474c56">4</text>
+<rect x="899" y="800" width="2" height="123" rx="0" fill="#c8d3db"/>
+<text x="944" y="790" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#474c56">5</text>
+<rect x="943" y="800" width="2" height="123" rx="0" fill="#c8d3db"/>
+<text x="36" y="833" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#142f42">Step 4</text>
+<text x="125" y="833" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#142f42">26 → 13</text>
+<rect x="246" y="825" width="560" height="4" rx="0" fill="#993d25"/>
+<path d="M240 827 l14 -8 v16 z" fill="#993d25"/>
+<text x="526" y="819" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#993d25">−13</text>
+<circle cx="812" cy="827" r="6" fill="#142f42"/>
+<text x="36" y="875" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#142f42">Step 7</text>
+<text x="125" y="875" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#142f42">10 → 5</text>
+<rect x="598" y="867" width="208" height="4" rx="0" fill="#993d25"/>
+<path d="M592 869 l14 -8 v16 z" fill="#993d25"/>
+<text x="702" y="861" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#993d25">−5</text>
+<circle cx="812" cy="869" r="6" fill="#142f42"/>
+<text x="36" y="917" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#142f42">Also</text>
+<text x="125" y="917" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#142f42">−6 → −3</text>
+<rect x="818" y="909" width="120" height="4" rx="0" fill="#086452"/>
+<path d="M944 911 l-14 -8 v16 z" fill="#086452"/>
+<text x="878" y="903" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#086452">+3</text>
+<circle cx="812" cy="911" r="6" fill="#142f42"/>
+<text x="20" y="975" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#142f42">Return</text>
+<text x="150" y="975" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#142f42">2 → 1 → 2 cancels in every column. Offset 2 records −1, then +1.</text>
+<text x="20" y="1014" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#142f42">Fixed</text>
+<text x="150" y="1014" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#142f42">At 0 and −1, h stays 0. The parity stays even at 0 and odd at −1.</text>
+<text x="20" y="1053" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#142f42">Next step</text>
+<text x="150" y="1053" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#142f42">The same h = +5 occurs at 10 and −11. The next h is −3 at 5 and −8 at −16.</text>
+<text x="20" y="1092" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#142f42">Exclusion</text>
+<text x="150" y="1092" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#142f42">Both −3 and −8 occur. The rules exclude every other next h after +5.</text>
 </svg>

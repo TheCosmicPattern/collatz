@@ -9,7 +9,7 @@ from exact integer / 80-digit Decimal arithmetic. Every SVG uses unique marker I
 so all 8 figures embed safely inline in a single HTML5 / Print PDF document.
 
 Outputs inside manuscript/figures/:
-  - F1_seam_cascade.svg              (§1, Native Vertical 225x520: 7 -> 1 mirrored across -1/2)
+  - F1_seam_cascade.svg              (§1, 1000x1130: signed transfers and eight boundary offsets)
   - F2_lever_balance.svg             (§2, Compact Margin 296x188: prefix 1110 lever & dual barycenter)
   - F3_equipoise_semigroup.svg       (§3, Margin 320x326: <9,7> gaps vs 3x+7 + start-7 3-ruler lock)
   - F4_hamming_cosets.svg            (§4, Margin 320x376: L=4 all 8 H_4 cosets + L=8 lock)
@@ -87,94 +87,100 @@ def arrow_defs(pfx: str) -> str:
 
 
 # =============================================================================
-# F1: NATIVE VERTICAL SEAM CASCADE — START 7 -> 1 (225 x 520)
+# F1: changing signs and all boundary placements on the same integer steps.
 # =============================================================================
 
 def make_f1() -> str:
-    w, h = 225, 458
-    xs, rs = orbit(7, 11)
-    nxs = [-1 - x for x in xs]
-    assert xs == [7, 11, 17, 26, 13, 20, 10, 5, 8, 4, 2, 1]
-    assert rs == [1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0]
+    xs, bits = orbit(7, 12)  # include the return from 1 to 2
+    first = next(i for i, x in enumerate(xs) if x < xs[0])
+    m = 8
+    navy, up, down = "#142f42", "#086452", "#993d25"
+    pale, warm = "#cbece2", "#f8d8cb"
+    sans = 'font-family="Helvetica, Arial, sans-serif"'
+    b = ['<title>The steps from 7 and their signed crossings at every offset modulo eight</title>',
+         '<desc>Each row gives the integer and its bitwise complement, their changes, '
+         'and the eight signed crossing counts whose sum is the change in x. '
+         'The first descent below seven lands at five. The last two steps cancel at every offset.</desc>',
+         '<rect width="1000" height="1130" fill="white"/>']
 
-    xc = 114.0
-    y_top, y_bot = 49.0, 418.0
-    dy = (y_bot - y_top) / 11.0
+    def label(x, y, value, size=18, color=navy, weight=400, anchor="middle", font=sans):
+        b.append(f'<text x="{x}" y="{y}" text-anchor="{anchor}" {font} font-size="{size}" '
+                 f'font-weight="{weight}" fill="{color}">{value}</text>')
 
-    def dx_mag(val: int) -> float:
-        d = abs(val + 0.5)
-        return 16.0 + 57.0 * (math.sqrt(d) / math.sqrt(26.5))
+    def rect(x,y,w,h,fill,r=0):
+        b.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}"/>')
 
-    b = []
-    b.append(f'<text x="{w/2}" y="14" text-anchor="middle" {SERIF} font-size="9.0" font-weight="700" fill="{INK}">Vertical parity-flip cascade: 7 &#x2192; 1</text>')
-    b.append(f'<text x="{w/2}" y="25" text-anchor="middle" {SERIF} font-size="6.8" font-style="italic" fill="{INK2}">pair (x, &#xAC;x) mirrored across &#x2212;&#xBD; via V: x &#x21A6; &#xAC;x = &#x2212;1 &#x2212; x</text>')
-    b.append(f'<line x1="10" y1="30" x2="{w-10}" y2="30" stroke="{RULE}" stroke-width="0.6"/>')
+    def signed(n):
+        return f"{n:+d}".replace("-", "−") if n else "0"
 
-    b.append(f'<text x="20" y="42" {SERIF} font-size="7.1" font-weight="700" fill="{ACC}">&#x2190; &#xAC;x (complement)</text>')
-    b.append(f'<text x="{w-14}" y="42" text-anchor="end" {SERIF} font-size="7.1" font-weight="700" fill="{BLU}">x &#x2192;</text>')
+    def state(n):
+        return str(n).replace("-", "−")
 
-    left_pts = [(xc - dx_mag(nxs[i]), y_top + i * dy) for i in range(12)]
-    right_pts = [(xc + dx_mag(xs[i]), y_top + i * dy) for i in range(12)]
-
-    l_poly = [(xc, y_top)] + left_pts + [(xc, y_bot)]
-    r_poly = [(xc, y_top)] + right_pts + [(xc, y_bot)]
-    b.append(f'<polygon points="{" ".join(f"{x:.1f},{y:.1f}" for x,y in l_poly)}" fill="{ACC_SOFT}" opacity="0.55"/>')
-    b.append(f'<polygon points="{" ".join(f"{x:.1f},{y:.1f}" for x,y in r_poly)}" fill="{BLU_SOFT}" opacity="0.55"/>')
-
-    y_fc = y_top + 7 * dy
-    b.append(f'<rect x="21" y="{y_fc-8.5:.1f}" width="{w-29}" height="17.0" rx="2.8" fill="{GOLD_SOFT}" stroke="{GOLD}" stroke-width="0.95" stroke-dasharray="3,2"/>')
-
-    b.append(f'<line x1="{xc}" y1="36" x2="{xc}" y2="{y_bot+8}" stroke="{INK}" stroke-width="0.95" stroke-dasharray="3.5,2.5"/>')
-    b.append(f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x,y in left_pts)}" fill="none" stroke="{ACC}" stroke-width="1.25"/>')
-    b.append(f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x,y in right_pts)}" fill="none" stroke="{BLU}" stroke-width="1.25"/>')
-    b.append(f'<text x="21" y="{y_fc-12.5:.1f}" {SERIF} font-size="6.4" font-weight="700" fill="{GOLD}">first drop</text>')
-    b.append(f'<text x="{w-8}" y="{y_fc-12.5:.1f}" text-anchor="end" {SERIF} font-size="6.4" font-weight="700" fill="{GOLD}">lands on 5 &lt; 7</text>')
-
-    for i in range(11):
-        y_mid = y_top + (i + 0.5) * dy
-        r = rs[i]
-        lx, ly = left_pts[i]
-        rx, ry = right_pts[i]
-        half_v = (-nxs[i] // 2) if r == 1 else (xs[i] // 2)
-        if r == 1:
-            b.append(f'<path d="M{lx+5:.1f},{ly+2:.1f} Q{xc-18:.1f},{y_mid-4:.1f} {xc+26:.1f},{y_mid+2:.1f}" fill="none" stroke="{ACC}" stroke-width="1.05" marker-end="url(#f1-acc)"/>')
-            b.append(f'<text x="{xc+30:.1f}" y="{y_mid+2.0:.1f}" dominant-baseline="central" {SERIF} font-size="6.9" font-weight="700" fill="{ACC}">+{half_v}</text>')
-        else:
-            # At j=9,10 the crimson curve approaches the spine, so shorten the arrow and add a clean halo
-            # to keep the −2 and −1 transfer labels strictly clear of the crimson polyline.
-            lx_mid = 0.5 * (left_pts[i][0] + left_pts[i + 1][0])
-            if lx_mid > xc - 42.0:
-                end_x = xc - 18.0 if i == 9 else xc - 16.5
-                lbl_x = end_x - 5.0   # S6: nudge the -2/-1 transfer labels a touch further left of the blue diagonal
-                b.append(f'<path d="M{rx-5:.1f},{ry+2:.1f} Q{xc+18:.1f},{y_mid-4:.1f} {end_x:.1f},{y_mid+2:.1f}" fill="none" stroke="{BLU}" stroke-width="1.05" marker-end="url(#f1-blu)"/>')
-                b.append(f'<text x="{lbl_x:.1f}" y="{y_mid+2.0:.1f}" text-anchor="end" dominant-baseline="central" {SERIF} font-size="6.9" font-weight="700" fill="{BLU}" stroke="#faf9f5" stroke-width="2.6" paint-order="stroke" stroke-linejoin="round">&#x2212;{half_v}</text>')
-            else:
-                b.append(f'<path d="M{rx-5:.1f},{ry+2:.1f} Q{xc+18:.1f},{y_mid-4:.1f} {xc-26:.1f},{y_mid+2:.1f}" fill="none" stroke="{BLU}" stroke-width="1.05" marker-end="url(#f1-blu)"/>')
-                b.append(f'<text x="{xc-30:.1f}" y="{y_mid+2.0:.1f}" text-anchor="end" dominant-baseline="central" {SERIF} font-size="6.9" font-weight="700" fill="{BLU}">&#x2212;{half_v}</text>')
-
-        pfill = ACC_SOFT if r == 1 else BLU_SOFT
-        pcol = ACC if r == 1 else BLU
-        b.append(f'<rect x="{xc-7.5:.1f}" y="{y_mid-7.5:.1f}" width="15" height="15" rx="2.6" fill="{pfill}" stroke="{pcol}" stroke-width="0.9"/>')
-        b.append(f'<text x="{xc:.1f}" y="{y_mid+0.3:.1f}" text-anchor="middle" dominant-baseline="central" {MONO} font-size="8.6" font-weight="700" fill="{pcol}">{r}</text>')
-
-    for i in range(12):
-        lx, ly = left_pts[i]
-        rx, ry = right_pts[i]
-        b.append(f'<line x1="{lx+4:.1f}" y1="{ly:.1f}" x2="{rx-4:.1f}" y2="{ry:.1f}" stroke="{RULE}" stroke-width="0.5" stroke-dasharray="1.4,1.6"/>')
-        b.append(f'<text x="6" y="{ly:.1f}" dominant-baseline="central" {SERIF} font-size="6.4" fill="{MUTED}">j={i}</text>')
-        even_l = (nxs[i] % 2 == 0)
-        b.append(f'<circle cx="{lx:.1f}" cy="{ly:.1f}" r="3.6" fill="{ACC if even_l else "#ffffff"}" stroke="{ACC}" stroke-width="1.15"/>')
-        b.append(f'<text x="{lx-6.0:.1f}" y="{ly:.1f}" text-anchor="end" dominant-baseline="central" {SERIF} font-size="8.0" font-weight="700" fill="{INK}">&#x2212;{abs(nxs[i])}</text>')
-        even_r = (xs[i] % 2 == 0)
-        b.append(f'<circle cx="{rx:.1f}" cy="{ry:.1f}" r="3.6" fill="{BLU if even_r else "#ffffff"}" stroke="{BLU}" stroke-width="1.15"/>')
-        b.append(f'<text x="{rx+6.0:.1f}" y="{ry:.1f}" text-anchor="start" dominant-baseline="central" {SERIF} font-size="8.0" font-weight="700" fill="{INK}">{xs[i]}</text>')
-
-    b.append(f'<rect x="8" y="{h-31}" width="{w-16}" height="25" rx="2.5" fill="{WASH}" stroke="{RULE}" stroke-width="0.6"/>')
-    b.append(f'<circle cx="19" cy="{h-21.5}" r="2.9" fill="{BLU}"/><text x="25" y="{h-21.5}" dominant-baseline="central" {SERIF} font-size="6.6" fill="{INK}">even (halved)</text>')
-    b.append(f'<circle cx="90" cy="{h-21.5}" r="2.9" fill="#fff" stroke="{BLU}" stroke-width="1"/><text x="96" y="{h-21.5}" dominant-baseline="central" {SERIF} font-size="6.6" fill="{INK}">odd (waits)</text>')
-    b.append(f'<text x="{w/2}" y="{h-11.0}" text-anchor="middle" dominant-baseline="central" {SERIF} font-size="6.5" fill="{INK2}">kept record: <tspan {MONO} font-size="6.8" font-weight="700" fill="{INK}">1110100&#xB7;1000</tspan></text>')
-
-    return wrap_svg(w, h, "\n".join(b), arrow_defs("f1"))
+    label(19,37,"How 7 falls to 5, then rises to 8",32,navy,700,"start",SERIF)
+    label(980,35,"3x + 1    /    SHORTCUT MAP",15,INK2,700,"end")
+    label(20,70,"Half the even value is h. The change in x is −h. The change in NOT x is h.",21,navy,400,"start")
+    label(20,98,"NOT n = −1 − n. An odd h switches parity. Its negative has the same parity. Its NOT has the other.",19,INK2,400,"start")
+    rect(18,119,964,2,navy)
+    label(20,150,"ONE STEP   /   E = EVEN, O = ODD",16,navy,700,"start")
+    label(580,150,"SIGNED CROSSINGS AT OFFSET  t",16,navy,700,"start")
+    for x, title in ((38,"Step"),(116,"x"),(247,"NOT x"),(354,"Parity of x"),(434,"h"),(488,"−h"),(547,"NOT h")):
+        label(x,182,title,17,INK2,700)
+    for t in range(m):
+        label(604+49*t,182,t,18,INK2,700)
+    for j,(u,v,r) in enumerate(zip(xs,xs[1:],bits),1):
+        h = (~u if r else u)//2
+        y = 211+(j-1)*37
+        b.append(f'<g id="step-{j}">')
+        if j == first:
+            rect(17,y-18,965,36,"#fff0bc",3)
+            rect(17,y-18,5,36,GOLD)
+        elif j%2 == 0:
+            rect(17,y-18,965,36,"#f4f6f7")
+        label(38,y+6,j,17,GOLD if j==first else INK2,700 if j==first else 400)
+        for x,a,c in ((116,u,v),(247,~u,~v)):
+            label(x-14,y+7,state(a),20,navy,700,"end",MONO)
+            label(x,y+6,"→",18,INK2)
+            label(x+14,y+7,state(c),20,navy,700,"start",MONO)
+        label(354,y+7,"EO"[r]+" → "+"EO"[v%2],18,navy,700 if h%2 else 400,"middle",MONO)
+        for x,n in ((434,h),(488,-h),(547,~h)):
+            label(x,y+7,signed(n),19,up if n>0 else down if n<0 else INK2,700,"middle",MONO)
+        for t in range(m):
+            n = (v-t)//m - (u-t)//m
+            x = 604+49*t
+            fill = {0:"#edf0f2",1:pale,2:up,-1:warm,-2:down}[n]
+            rect(x-23,y-16,46,32,fill,3)
+            color = "white" if abs(n)>1 else up if n>0 else down if n<0 else "#53616c"
+            label(x,y+6,signed(n),18,color,700 if n else 400,"middle",MONO)
+        b.append('</g>')
+    rect(18,642,964,2,navy)
+    label(20,674,"Each cell counts boundaries t + 8k crossed by x. Include the higher value and exclude the lower.",20,navy,400,"start")
+    label(20,703,"A fall counts negatively. The row sums to −h. At offset −t, the change for NOT x has opposite sign.",20,navy,400,"start")
+    rect(18,725,964,215,"#f3f6f8",6)
+    label(35,756,"Same residues, different winding",26,navy,700,"start",SERIF)
+    label(962,756,"All go from 2 to 5 modulo 8. Each turn spans 8 units.",18,INK2,400,"end")
+    label(35,790,"Unrolled phase",17,INK2,400,"start")
+    for i in range(-13,4):
+        x = 812+44*i
+        label(x,790,(i+2)%8,17,INK2,700,"middle",MONO)
+        rect(x-1,800,2,123,navy if not i else "#c8d3db")
+    for name,y,u in (("Step 4",827,xs[3]),("Step 7",869,xs[6]),("Also",911,-6)):
+        v = T_map(u)
+        label(36,y+6,name,18,navy,700,"start")
+        label(125,y+6,f"{state(u)} → {state(v)}",19,navy,700,"start")
+        x = 812+44*(v-u)
+        color = up if v>u else down
+        rect(min(x,812)+6,y-2,abs(x-812)-12,4,color)
+        b.append(f'<path d="M{x} {y} l{14 if x<812 else -14} -8 v16 z" fill="{color}"/>')
+        label((x+812)//2,y-8,signed(v-u),17,color,700)
+        b.append(f'<circle cx="812" cy="{y}" r="6" fill="{navy}"/>')
+    for y,title,body in (
+        (975,"Return","2 → 1 → 2 cancels in every column. Offset 2 records −1, then +1."),
+        (1014,"Fixed","At 0 and −1, h stays 0. The parity stays even at 0 and odd at −1."),
+        (1053,"Next step","The same h = +5 occurs at 10 and −11. The next h is −3 at 5 and −8 at −16."),
+        (1092,"Exclusion","Both −3 and −8 occur. The rules exclude every other next h after +5.")):
+        label(20,y,title,20,navy,700,"start")
+        label(150,y,body,20,navy,400,"start")
+    return wrap_svg(1000,1130,"\n".join(b))
 
 
 # =============================================================================

@@ -23,11 +23,15 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install TeX for the live compile stage
+      - name: Install the same compiler used by Pages
+        uses: wtfjoke/setup-tectonic@v3
+      - name: Require the compiler and PDF inspection tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            texlive-latex-base texlive-latex-recommended texlive-science
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          command -v tectonic
+          command -v pdftotext
+          command -v pdffonts
 
       - name: ./verify_all.sh
         run: ./verify_all.sh

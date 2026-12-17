@@ -2,6 +2,8 @@
 """Automated HTML <-> amsart LaTeX 1:1 parity & arXiv readiness verifier (Session S6)."""
 from __future__ import annotations
 import re
+import runpy
+import xml.etree.ElementTree as ET
 import shutil
 import subprocess
 import sys
@@ -30,6 +32,29 @@ def check(label: str, ok: bool, detail: str = "") -> None:
     else:
         print(f"FAIL  {label}" + (f" -- {detail}" if detail else ""))
         fails.append(label)
+
+
+def incorrect_steps(root):
+    """Reconstruct the printed rows from the rule and individual levels."""
+    groups = [g for g in root.findall("{*}g") if g.get("id","").startswith("step-")]
+    if len(groups) != 12:
+        return ["row count"]
+    bad = []
+    x = 7
+    for j,g in enumerate(groups,1):
+        v = (3*x+1)//2 if x%2 else x//2
+        levels = [0]*8
+        for n in range(min(x,v)+1,max(x,v)+1):
+            levels[n%8] += 1 if v>x else -1
+        expected = [str(j),str(x),"→",str(v),str(~x),"→",str(~v),
+                    "EO"[x%2]+" → "+"EO"[v%2]]
+        expected.extend(f"{z:+d}" if z else "0" for z in (x-v,v-x,~(x-v),*levels))
+        nodes = sorted(g.findall("{*}text"),key=lambda t:float(t.attrib["x"]))
+        values = [t.text.replace("−","-") for t in nodes]
+        if g.get("id") != f"step-{j}" or values != expected:
+            bad.append(j)
+        x = v
+    return bad
 
 
 def main() -> int:
@@ -112,6 +137,22 @@ def main() -> int:
         if found:
             svg_hits.append(f"{svg.name}:{found}")
     check("All 8 source SVGs free of tofu-risk Unicode entities", not svg_hits, f"hits={svg_hits}")
+
+    svg = (SVGDIR/"F1_seam_cascade.svg").read_text(encoding="utf8")
+    check("F1 matches its generator",
+          runpy.run_path(str(SVGDIR/"gen_v22_figs.py"))["make_f1"]() == svg)
+    root = ET.fromstring(svg)
+    errors = incorrect_steps(root)
+    check("F1 twelve signed transfers and 96 addressed counts", errors == [], str(errors))
+    first = root.find("{*}g[@id='step-1']")
+    if first is not None and len(first.findall("{*}text")) == 19:
+        cells = first.findall("{*}text")[-8:]
+        cells[0].text, cells[4].text = cells[4].text, cells[0].text
+        check("F1 catches misplaced crossing at equal sum", incorrect_steps(root) == [1])
+        root.remove(first)
+        check("F1 detects omitted step", incorrect_steps(root) == ["row count"])
+    else:
+        check("F1 first row available for challenges", False)
 
     if fails:
         print(f"\nPARITY FAILED ({len(fails)} issue(s)): {fails}")
