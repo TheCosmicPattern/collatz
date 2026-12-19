@@ -1,5 +1,7 @@
 # Contributing
 
+Report a [proof gap](https://github.com/TheCosmicPattern/collatz/issues/new?template=proof-gap.yml), [counterexample](https://github.com/TheCosmicPattern/collatz/issues/new?template=counterexample.yml) or [verifier failure](https://github.com/TheCosmicPattern/collatz/issues/new?template=verifier-bug.yml). A specific reason to doubt a step is enough. [See work across the workshop](https://github.com/users/TheCosmicPattern/projects/2/views/2).
+
 ## What this repository claims, so you know what to attack
 
 This paper proves that two statements together imply the Collatz conjecture —
@@ -58,7 +60,7 @@ companion, the `.tex` structure, and the `.tex` claim typing with dependencies
 plus a live compile. Legacy v26b HTML replay files are preserved in git tag
 `pre-tier-abc-consolidation-2026-12-14`.
 
-The gate must be **green before** a change is proposed and green after it.
+Run the check on the base revision and again with your change. For a broken base, link the [failed run](https://github.com/TheCosmicPattern/collatz/actions/workflows/verify.yml) and show how the proposed repair changes that outcome. Check the hosted result before merging. Local runs can skip compilation when Tectonic is missing.
 
 ## Rules for a change
 
@@ -69,10 +71,11 @@ The gate must be **green before** a change is proposed and green after it.
    `2^40`. Say the bound; never let it stand for the universal statement.
 3. **One meaning per symbol.** Symbols in the manuscript are deliberately
    detangled so each single letter carries one meaning. Keep it that way.
-4. **Type every claim.** A new statement goes into
-   `docs/MASTER_QUILT.md` with its type tag and into
-   `docs/governance/THEOREM_DAG.json` with its dependencies. The gate checks
-   that the three agree.
+4. **Type every claim.** Compare the hypotheses in the proof with its
+   `% \uses{…}` declaration and the dependencies in the
+   [theorem graph](docs/governance/THEOREM_DAG.json). Agreement of the lists
+   can still miss a hypothesis omitted from both. [See the correction to
+   Proposition C.3](https://github.com/TheCosmicPattern/collatz/pull/4).
 5. **The manuscript is the master.** `arxiv_submission/Collatz_Residual.tex` is
    edited directly (alongside standalone note `shipping_pack/D2_Carrier_Bias_Order_Note.tex`);
    compiled PDFs are rebuilt on demand via `tectonic` and are not committed sources.

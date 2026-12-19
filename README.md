@@ -88,10 +88,12 @@ with situational complement barycenters $c = C / \mu$, $\bar{c} = -Z / \mu$ sati
 
 ## 4. Workspace Manifest — Where Every File Sits
 
-Slots: `U1..U8` are updated in that order when a statement changes (each only if it changed); `GATE` is run by `./verify_all.sh`; `REF` is read when its topic comes up; `LEGACY` is the frozen v26b HTML render. `tools/check_manifest.py` (gate stage 1) fails if any file has no row or any row has no file, so this table cannot drift from the tree.
+[Report a discrepancy](OUTSIDE_REPORTS.md) · [Contribute a repair](CONTRIBUTING.md) · [Check the latest revision](https://github.com/TheCosmicPattern/collatz/actions/workflows/verify.yml)
+
+Run `python3 -B tools/check_manifest.py --list` for the current file list. The first matching pattern assigns each file its roles. The check catches uncovered files and unused rows. Review the role descriptions when the work changes.
 
 <details>
-<summary><strong>Expand full Workspace Manifest (34 tracked file patterns — verified by gate stage 1)</strong></summary>
+<summary><strong>File responsibilities and checks</strong></summary>
 
 <!-- manifest:begin -->
 | Pattern | Slot | Role | Updated when | Checked by |
