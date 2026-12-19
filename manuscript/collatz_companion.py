@@ -1053,7 +1053,7 @@ for L in range(1, 21):
             W2, M2 = 2 * W, M * 3 ** r
             if M2 > W2:
                 stack.append((W2, M2, j + 1))
-    assert cnt * 16 ** L < 15 ** L * 4 ** L or True
+    assert cnt * cnt * 16 ** L < 15 ** L * 4 ** L          # (cnt/2^L)^2 < (15/16)^L, squared to stay in integers
     assert F(cnt, 2 ** L) ** 2 < F(15, 16) ** L
 assert 48 < 49
 for x0 in range(3, 4000):
