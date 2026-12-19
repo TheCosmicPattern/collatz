@@ -38,7 +38,7 @@ Every local representation (`s_2`, `s_3`, mod $2^L$, mod $3^k$, semigroups, cose
 
 | Generalized Relational Law (Carrier-Free) | Local Carrier / Contact Decimation | Exact Scope & What That Carrier Exposes / Omits |
 |---|---|---|
-| Pure strict order `Inv_down(odd x) = x`, `rank = 2x - 1`, `∑ Inv_down = N²` (`verify_fractal_coverage_and_coinvariant.py`, `O1–O3`, `CC1–CC3`) | Digit sums `s_2, s_3` / `d_2, d_3` | Uniquely separates `3x+1` (`M° = ∅`) for all $x \ge 1$ with zero range cap; radix carriers collapse `128 → 5..40` and manufacture false residuals |
+| Pure strict order `Inv_down(odd x) = x`, `rank = 2x - 1`, `∑ Inv_down = N²` (`verify_fractal_coverage_and_coinvariant.py`, `O1–O3`, `CC1–CC3`) | Digit sums `s_2, s_3` / `d_2, d_3` | Uniquely characterizes the rule `3x+1` for all $x \ge 1$ with zero range cap; emptiness of its non-unit non-descending locus is a separate assertion; radix carriers collapse `128 → 5..40` and manufacture false residuals |
 | Undirected step `2x' - x = r(2x + 1)`, pushed sum `2^L x_L = x_0 + ∑ 2^j(2x_j + 1)` (Sec. 1) & box law `x_L = 1 ⟺ 2^L - C = 3^k x_0` (Sec. 2) | Dual $2$-adic / $3$-adic residues ($u \bmod 2^L$, $v \bmod 3^k$) | Eliminates logarithms & powers of $3$ from step transport and reaching-$1$ condition ($C \equiv 2^L \pmod{3^k}$ for $0 \le x_0 < 2^L$) |
 | Two-face line `μx - qC = μ(x+q) - qZ = WΔ` & wave envelope `(2Δ - μ)² < μ² ⟺ 0 < Δ < μ` (Sec. 3, Lemma 8) | Numerical semigroups `⟨W,M⟩, ⟨M,μ⟩` & extended Hamming `[8,4,4] = RM(1,3)` | Unifies cycles (`2Δ - μ = ±μ`, all 8 shelf cycle-bytes in `ker H_8` for $q \mid 255$) and strict failures (`> μ²`); single-modulus congruences cannot decide `(S)` |
 | `3V(x) + q = V(3x + q) + 2(q - 1)`, `T + T̄_1 = 2I`, `γ + γ_- = Γ`, `2 ∤ μ, 3 ∤ μ ⟹ d ∈ {1} ∪ [5, ∞)` (Sec. 7) | Rational cycles `T_q(v) = q T_1(v/q)` & zero-winding `ω_1 ≡ 0` | Isolates `q = 1` as the unique $V$-equivariant, zero-winding member; all nontrivial positive `T_1` rational cycles sit at $d \ge 5$ (`19/5, 283/13`), negatives at `{-1,-5,-17} = -(3x-1)` |
@@ -117,7 +117,7 @@ Reading $T$ in its ambient scene — removing base-2 privilege ($b \ge 2$), modu
 3. **All-Base ($b \ge 2$) Overtake Uniqueness & Four-Way $b = 2$ Exclusivity (`DERIVED`, `Gate 7J`, Lean 4):**
    - For **every** radix $b \ge 2$, define $T_b(bm) = m$ and $T_b(bm + r) = (b+1)m + r + 1$ ($1 \le r < b$). Every $b \ge 2$ obeys $1 + (b - 1)(b + 1) = b^2$ (null word-lever sum $\sum_{w \in \{0..b-1\}^L} (b^L - (b+1)^{k(w)}) = 0$), unrestricted all-map overtake uniqueness
      $$\bigl(\forall\, x \ge 1,\ b \nmid x \implies \operatorname{Inv}_F^\downarrow(x) = x\bigr) \;\Longleftrightarrow\; F = T_b$$
-     among all maps $F : \mathbb{Z}_{>0} \to \mathbb{Z}_{>0}$ with $F(bk) = k$ (exhaustively checked across $14{,}641$ maps at $b = 2$ and $4{,}096$ at $b = 3$), universal root diamond $T_b^3(b^2 w + b - 1) = T_b(w)$ ($w = bk + b - 1$), top-residue descent $T_b^2(b^2 m + b - 1) = (b+1)m + 1 < b^2 m + b - 1$, and universal seam offset
+     among all maps $F : \mathbb{Z}_{>0} \to \mathbb{Z}_{>0}$ with $F(bk) = k$ (exhaustively checked across $14{,}641$ maps at $b = 2$ and $4{,}096$ at $b = 3$), universal root diamond $T_b^3(b^2 w + b - 1) = T_b(w)$ ($w = bk + b - 1$), top-residue descent $T_b^2(b^2 m + b - 1) = (b+1)m + 1 \le b^2 m + b - 1$ (strict except $b=2,m=0$), and universal seam offset
      $$T_b\bigl(b((b+1)m + r + 1)\bigr) = T_b(bm + r), \qquad T_b(b^2 m + br + b - 1) - b\,T_b(bm + r) = r \qquad (1 \le r < b),$$
      dissolving `(4, 6, 16, 24)` as the $b = 2, r = 1$ specialization of `(b^2, b(b+1), b^4, b^3(b+1))`.
    - Comparing across all $b \ge 2$ isolates $b = 2$ by four independent equivalences:
@@ -135,6 +135,29 @@ Reading $T$ in its ambient scene — removing base-2 privilege ($b \ge 2$), modu
    - *Oriented $b_{6k+4} \le 0$ reconstruction & cumulative dyadic tower:* Specializing to $b = 2$ along $R(2m) = m$, $R(4k + 1) = 3k + 1$, $R(4k + 3) = 2k + 1$ onto binary differences $b_n := f(n + 1) - f(n)$ in $A_0 / L$ yields $f(x) = \sum_{y \in \mathrm{path}_R(x),\, y = 4k+3} b_{6k+4}$, $b_{24i+4} = 0$, $b_{6k+4} = b_{6T(k)+4}$ (odd $k$), the infinite dyadic adjacent-coalescence tower $x_{k,i} = 2^k t_{k,i} - 2$ (separated by $3^{k-1} t_{k,i} > 0$ at horizon $k+1$ and merging at horizon $k+2$ to $(3^k t_{k,i} - 1)/4$), depth-7 syzygy $b_{6(64m+18)+4} = -b_{6(9m+2)+4}$, and $(\forall i \ge 0,\; b_{24i+16} \le 0) \iff (\forall k \ge 0,\; b_{6k+4} \le 0) \iff A_0 / L = 0$ (reversing on $3x - 1$ to $b_{6k+1} \ge 0$, broken at $b_7 = b_{25} = b_{37} = b_{55} = -1$).
 
 ---
+
+### A finite ordinary-integer trajectory count from the complete prefix scene
+
+For T=T_(3,1), fix a time L≥1 and an ordinary-integer ceiling B≥1. Each residue u modulo W=2^L determines the entire L-letter parity word, by the affine word equation and the invertibility of its odd multiplier modulo W. At prefix j retain the exact multiplier M_j=3^k_j, carry C_j, and μ_j=2^j−M_j. The same start n realizes all of these relations, not independently chosen starts at different prefixes.
+
+If μ_j>0, no strict descent from n at that prefix means n≤floor(C_j/μ_j). When μ_j<0 no positive start descends at that prefix. Therefore define h_w as the minimum of those integer caps (infinity for the empty set). Write a_w for the least positive representative of u (W when u=0). The exact number of ordinary starts 1≤n≤B that have **not gone below their own starting value by time L** is
+
+    S(B,L) = Σ_w max(0, 1 + floor((min(B,h_w)−a_w)/W)).
+
+This gives a direct return from the attained word relations to the native ordinary-integer counts. No independence of prefix events, equidistribution of finite intervals, or 2-adic-to-integer extrapolation is used.
+
+A quantitative bound follows from the same complete prefix code. Let U_L count words with no slope-crossing prefix. Then k_L>3L/5 because 3^3<2^5. Among all 2^L words assign equal weight only for this *finite count*. The binomial expansion of Σ (3/2)^k gives
+
+    U_L/2^L ≤ (5/4)^L (3/2)^(−3L/5),
+    (U_L/2^L)^5 ≤ (3125/3456)^L.
+
+For all crossing words, C_j≤3^j−2^j by the recurrence C_(j+1)=3C_j+2^j on an odd step, C_(j+1)=C_j otherwise. Thus h_w<3^L whenever finite. The ordinary starts belonging to all crossing words and still not descended are contained in [1,3^L]; their count is at most 3^L. So
+
+    S(B,L) ≤ 3^L + ceil(B/2^L) U_L.
+
+Choose L by 3^(2L)≤B<3^(2(L+1)), with B≥9. The first term is at most √B, and the second divided by B tends to zero at an explicit polynomial rate from the rational exponential bound. This proves a quantitative almost-all first descent statement in **ordinary integers**, not just convergence of dyadic prefix measure. It concerns first descent, not coalescence to 1, and the estimate leaves an exceptional set. This elementary kind of density result has classical precedent; priority is not asserted. The [exact replay](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/tools/check_relational_returns.py) compares S directly against actual iterates, including n=1 and zero residues, through L=10.
+
+The useful twin is the [all-start reduction-track theorem](https://github.com/TheCosmicPattern/prismatic-lens/blob/main/NOTE_reduction_tracks.md#all-starting-values-classify-the-basins-not-just-the-orbit-of-1): there a native decreasing excess follows after each division, so every positive start eventually enters its exact modular orbit cycle. Here no such return for every remaining start follows from the slope count. A rule characterization and an almost-all descent result are two different actions; neither is the all-start trajectory proof.
 
 ## §4. Standing — Scene Determination vs. Mechanical Certificate Bar
 
