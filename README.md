@@ -39,6 +39,8 @@ Compare the columns through step 7. Offset 0 records four crossings in each dire
 
 ---
 
+**Workshop connection.** A transfer rule on a finite stretch becomes input for the next admissible stretch; a finite descent certificate is not a universal orbit bound. Compare the [trajectory-return theorem](https://github.com/TheCosmicPattern/navier-stokes/blob/main/docs/analysis/trajectory_return.md), which proves a uniform bound where an explicit residual budget closes and preserves the distinct coverage obligation for arbitrary initial data. [Shared atlas](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#when-the-missing-relation-becomes-the-next-calculation).
+
 ## 1. Start at the Right Hub
 
 | What you want to inspect | Open this hub |
