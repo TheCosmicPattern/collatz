@@ -91,7 +91,7 @@ with situational complement barycenters $c = C / \mu$, $\bar{c} = -Z / \mu$ sati
 Slots: `U1..U8` are updated in that order when a statement changes (each only if it changed); `GATE` is run by `./verify_all.sh`; `REF` is read when its topic comes up; `LEGACY` is the frozen v26b HTML render. `tools/check_manifest.py` (gate stage 1) fails if any file has no row or any row has no file, so this table cannot drift from the tree.
 
 <details>
-<summary><strong>Expand full Workspace Manifest (33 tracked file patterns — verified by gate stage 1)</strong></summary>
+<summary><strong>Expand full Workspace Manifest (34 tracked file patterns — verified by gate stage 1)</strong></summary>
 
 <!-- manifest:begin -->
 | Pattern | Slot | Role | Updated when | Checked by |
@@ -119,6 +119,7 @@ Slots: `U1..U8` are updated in that order when a statement changes (each only if
 | `manuscript/Collatz_Residual.*` | LEGACY | frozen v26b HTML render of the same text | never | — |
 | `LICENSE` | REF | Apache-2.0, with the Section 3 patent grant | never | gate stage 1 |
 | `NOTICE` | REF | copyright, the defensive prior-art disclosure, and the standing of the mathematics in one place | the standing of a statement changes | gate stage 1 |
+| `AGENTS.md` | REF | how an agent works here: the shared inquiry protocol, the local starting distinction, and where a finding returns | the collaboration protocol changes | gate stage 1 |
 | `CONTRIBUTING.md` | REF | what this repository claims, so a reader knows what to attack; the highest-value contributions in order | the gate or the claim set changes | gate stage 1 |
 | `CODE_OF_CONDUCT.md` | REF | participation terms | never | gate stage 1 |
 | `AI_USE.md` | REF | what AI tooling was used, what it was not, and the written constraints it ran under, which predate the results | the constraints change | gate stage 1 |
