@@ -1,4 +1,6 @@
-# When Remainders Are Retained: Structure and Descent in the $3x+1$ Process
+# Collatz — exact trajectory reconstruction and descent
+
+Research on the 3x+1 problem through signed transfers, retained carries, and order. Prove which finite runs are compatible, build exact descent witnesses, and distinguish reconstructing a trajectory from proving universal termination.
 
 **Can the transfers 5, −3, 1 occur together?** The first stretch occurs at 10. The last stretch occurs at −6. Their shared transfer −3 belongs to different integers. At 10 the actual sequence is 5, −3, **4**. The [proof in §1](arxiv_submission/Collatz_Residual.tex) shows exactly how much overlap suffices for a list of any length.
 
@@ -38,8 +40,6 @@ Compare the columns through step 7. Offset 0 records four crossings in each dire
 > **Master manuscript:** [`arxiv_submission/Collatz_Residual.tex`](arxiv_submission/Collatz_Residual.tex) · **Standalone order note:** [`shipping_pack/D2_Carrier_Bias_Order_Note.tex`](shipping_pack/D2_Carrier_Bias_Order_Note.tex) · **Standing:** [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) · **Errata:** [`ERRATA.md`](ERRATA.md) · **Objections:** [`OUTSIDE_REPORTS.md`](OUTSIDE_REPORTS.md).
 
 ---
-
-**Workshop connection.** A transfer rule on a finite stretch becomes input for the next admissible stretch; a finite descent certificate is not a universal orbit bound. Compare the [trajectory-return theorem](https://github.com/TheCosmicPattern/navier-stokes/blob/main/docs/analysis/trajectory_return.md), which proves a uniform bound where an explicit residual budget closes and preserves the distinct coverage obligation for arbitrary initial data. [Shared atlas](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#when-the-missing-relation-becomes-the-next-calculation).
 
 ## 1. Start at the Right Hub
 
@@ -136,3 +136,5 @@ Slots: `U1..U8` are updated in that order when a statement changes (each only if
 ---
 
 *Part of [`TheCosmicPattern`](https://github.com/TheCosmicPattern) — formalized in Lean 4 inside [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) (`CollatzOrder.lean`), sharing minimal-packing axioms with [`axioms`](https://github.com/TheCosmicPattern/axioms) (`axioms/discrete_incidence.md`), and shipping byte-identical `D2` TeX with [`notes`](https://github.com/TheCosmicPattern/notes). Citation: [`CITATION.cff`](CITATION.cff) · License: [Apache-2.0](LICENSE) + [`NOTICE`](NOTICE).*
+
+[Explore connected scenes](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#where-did-the-missing-contribution-go) · [Workshop map](https://github.com/TheCosmicPattern/TheCosmicPattern).
