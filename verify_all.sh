@@ -6,7 +6,7 @@
 # Stages, in order:
 #   1. tools/check_manifest.py        every file in the workspace has one row in the README manifest
 #   2. explore/verification/*         every shipped verifier runs and exits 0 (new files join automatically)
-#   3. manuscript/collatz_companion.py   the paper's exact-integer verifier (mathematics only)
+#   3. manuscript/collatz_companion.py   exact integers and the shipped HTML paper
 #   4. tools/check_tex_parity.py      .tex structure, constants, citations; anc/ companion is a byte copy
 #   5. tools/sop_gate.py --latex      LTX-0 claim typing against THEOREM_DAG.json `open` (S, H1, collatz);
 #                                     LTX-1 statements and % \uses{} deps; LTX-2 figures; LTX-3 abstract;
@@ -49,7 +49,7 @@ done
 echo "   $ran verifier(s) passed, $skipped skipped"
 
 echo "== 3/$N  paper companion, exact integers (manuscript/collatz_companion.py) =="
-python3 -B manuscript/collatz_companion.py
+python3 -B -I manuscript/collatz_companion.py manuscript/Collatz_Residual.html
 
 echo "== 4/$N  .tex structure and ancillary copy (tools/check_tex_parity.py) =="
 python3 -B tools/check_tex_parity.py
