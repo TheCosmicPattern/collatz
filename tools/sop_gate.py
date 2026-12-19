@@ -12,6 +12,7 @@ Usage:
 Exit 0 iff every CHECK passes. INFO lines never fail the gate (used when tectonic
 or pdftotext is unavailable). Wired as Stage 5/5 of ./verify_all.sh.
 """
+import graphlib
 import json
 import os
 import re
@@ -78,6 +79,48 @@ def _fig_t3_raster(pdf):
     return t3, raster
 
 
+def dependency_errors(tex, nodes):
+    """Check the manuscript's declaration syntax and the declared graph."""
+    if not nodes or not any(row.get("deps") for row in nodes.values()):
+        return ["missing theorem dependencies"]
+    errors = []
+    graph = {}
+    declarations = {}
+    for match in re.finditer(r"(?m)^[ \t]*%[ \t]*\\uses\b(.*)$", tex):
+        previous = tex[:match.start()].rstrip().split("\n")[-1].split("%", 1)[0]
+        label = re.search(r"\\label\{([^{}]+)\}\s*$", previous)
+        entry = re.fullmatch(r"\{([^{}]+)\}\s*", match.group(1))
+        if not label or label[1] not in nodes or not entry:
+            errors.append(f"unattached or malformed declaration: {match[0]}")
+            continue
+        name = label[1]
+        if name in declarations:
+            errors.append(f"{name}: multiple declarations")
+        declarations[name] = [v.strip() for v in entry[1].split(",")]
+    for name, node in nodes.items():
+        if tex.count("\\label{" + name + "}") != 1:
+            errors.append(f"{name}: expected one label")
+        expected = node["deps"]
+        actual = declarations.get(name, [])
+        if len(set(expected)) != len(expected) or len(set(actual)) != len(actual):
+            errors.append(f"{name}: repeated dependency")
+        if set(actual) != set(expected):
+            errors.append(f"{name}: manuscript {actual}, graph {expected}")
+        unknown = set(expected).difference(nodes)
+        if unknown:
+            errors.append(f"{name}: unknown dependencies {sorted(unknown)}")
+        graph[name] = expected
+    try:
+        graphlib.TopologicalSorter(graph).prepare()
+    except graphlib.CycleError as exc:
+        errors.append(f"dependency cycle: {exc.args[1]}")
+    # The last inference of C.3 identifies x_i, u_b and v_a at simultaneous
+    # zero carry. PR #4 repaired the same omission on both sides of the check.
+    if "law9" not in graph.get("propC3", ()):
+        errors.append("propC3: zero-carry argument requires law9")
+    return errors
+
+
 def sop_latex():
     tex = read(TEX)
     check("LTX-1", bool(tex), f"arXiv .tex present ({TEX})")
@@ -133,10 +176,10 @@ def sop_latex():
     # LTX-1b: Lean-Blueprint `% \uses{...}` annotations on every dependent theorem
     try:
         dag = json.loads(read(DAG))
-        dep_nodes = [n for n, r in dag.get("nodes", {}).items() if r.get("deps")]
-        miss = [n for n in dep_nodes if f"\\label{{{n}}}\n% \\uses{{" not in tex]
-        check("LTX-1", dep_nodes and not miss,
-              f"Lean-Blueprint % \\uses on all {len(dep_nodes)} dependent theorems (missing {miss[:5]})")
+        nodes = dag["nodes"]
+        errors = dependency_errors(tex, nodes)
+        check("LTX-1", not errors,
+              f"Manuscript dependencies and acyclicity across {len(nodes)} nodes: {errors or 'OK'}")
     except Exception as e:
         check("LTX-1", False, f"could not verify \\uses annotations: {e}")
 

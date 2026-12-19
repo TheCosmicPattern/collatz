@@ -6,19 +6,19 @@ The manifest is the table in README.md between `<!-- manifest:begin -->` and `<!
     | `pattern` | SLOT | role | updated when | checked by |
 
 A pattern is matched with fnmatch against the repo-relative path; `*` also crosses `/`. The FIRST matching
-row places a file. Slots are the steps of `.agents/rules/collatz_operating_contract.md` section 5:
+row places a file. The published roles and update conditions are in README.md:
 
     BOOT-1..4   read at session start, in that order
     U1..U8      updated at session end, in that order, when the pass changed them
     GATE        run by ./verify_all.sh (Check step 1)
     LAB         written during the work; a result leaves the lab only through U1
     REF         read when its topic comes up; not part of the per-session order
-    LEGACY      the frozen v26b HTML render and its tooling; exercised only by ./verify_all.sh --html
+    LEGACY      historical HTML retained for comparison
     FROZEN      history; read-only
     QUARANTINE  kept until the operator signs off on deletion
 
 FAILS when: a file (tracked, or untracked and not git-ignored) matches no row; a row matches no file;
-a row carries an unknown slot; a BOOT or U step of the contract has no file; a BOOT file is missing.
+a row carries an empty or unknown slot; a REQUIRED role has no file; a BOOT file is missing.
 
 Run:  python3 -B tools/check_manifest.py        (--list prints every file with its slot)
 """
@@ -61,6 +61,8 @@ def main() -> int:
     rows, files = manifest_rows(), workspace_files()
     fails, hits, placed = [], Counter(), {}
     for pat, slots, _ in rows:
+        if not slots:
+            fails.append(f"row `{pat}` has no slot")
         for s in slots:
             if not SLOT.match(s):
                 fails.append(f"row `{pat}` has unknown slot {s!r}")

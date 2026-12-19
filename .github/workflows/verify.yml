@@ -93,10 +93,57 @@ jobs:
           python-version: "3.12"
       - name: Manifest places every file
         run: python3 -B tools/check_manifest.py
+      - name: Reject an unassigned file and a row with no role
+        run: |
+          python3 -B - <<'PY'
+          from tools import check_manifest as gate
+          from contextlib import redirect_stdout
+          from io import StringIO
+          from unittest.mock import patch
+
+          rows = gate.manifest_rows()
+          for change, reason in [
+              (None, "no manifest row places AGENTS.md"),
+              ([], "row `AGENTS.md` has no slot"),
+          ]:
+              trial = [r for r in rows if r[0] != "AGENTS.md"]
+              if change is not None:
+                  trial.append(("AGENTS.md", change, "instructions"))
+              output = StringIO()
+              with patch.object(gate, "manifest_rows", return_value=trial), redirect_stdout(output):
+                  result = gate.main()
+              if result != 1 or reason not in output.getvalue():
+                  raise SystemExit("Missed manifest fault: " + reason)
+              print("Rejected:", reason)
+          PY
       - name: .tex structure parity
         run: python3 -B tools/check_tex_parity.py
       - name: Claim typing and dependency acyclicity
         run: python3 -B tools/sop_gate.py --latex
+      - name: Challenge the proof dependencies at Proposition C.3
+        run: |
+          python3 -B - <<'PY'
+          import json
+          from tools.sop_gate import DAG, TEX, dependency_errors, read
+          tex = read(TEX)
+          nodes = json.loads(read(DAG))["nodes"]
+          deps = nodes["propC3"]["deps"]
+          prefix = "\\label{propC3}\n% \\uses{"
+          start = tex.index(prefix) + len(prefix)
+          end = tex.index("}", start)
+          def with_deps(values):
+              return tex[:start] + ",".join(values) + tex[end:]
+
+          if dependency_errors(with_deps(reversed(deps)), nodes):
+              raise SystemExit("Reordering changed the verdict")
+          omitted = [d for d in deps if d != "law9"]
+          if not dependency_errors(with_deps(omitted + ["law8"]), nodes):
+              raise SystemExit("A different lemma passed at equal count")
+          nodes["propC3"]["deps"] = omitted
+          if dependency_errors(with_deps(omitted), nodes) != ["propC3: zero-carry argument requires law9"]:
+              raise SystemExit("The shared omission was not identified")
+          print("Reordering accepted, substitution and shared omission rejected")
+          PY
       - name: (S) and H1 are still recorded open
         run: |
           python3 - <<'PY'
