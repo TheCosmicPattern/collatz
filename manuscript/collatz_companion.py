@@ -3224,7 +3224,7 @@ if _PAPER:
                    "extendingTerras’s2,593[24]andGarner’s105,000[8]by162×", "M(r)M(r¯)=3L<4L=W2", "Remark(zero-windingseparation)", "Δq=qΔ1−μωq", "Remark(nolocallinearcarryLyapunovpotential)", "Farkascertificate", "qmin(r)∈{1}∪(W/u,∞)", "closedbyRhinfork≥139andexactcheckfork≤138", "excludeeveryB≤13", "k≥165,412", "u≤31,623", "noneforB≤90", "g=10−13=−3", "monotoneifandonlyifq=±1", "Ar=2P−Dr", "Δ≤μ−⌈Z/M⌉", "μ≥2m−k", "maxFix(Tr)<u", "boundaryvectorr*(m)",
                    "mass-scaleintegerstep", "cosetsofsize|ℋL|", "λscale", "ψcosetsyndrome", "ℓBeattyfloor", "Localscope", "ℓi=⌊ilog23⌋", "ψ=0", "(zerostrict-decreasemargin)", "base2(respectively3)", "totalvariation1/2on0≤t≤1"):
         assert needle in txt, needle
-    assert 'content: "November 20, 2026"' in page and page.count("<figure") == 8 and page.count("<table") == 11 and 'name="author"' in page and page.count("Jacob T. Probasco") == 4
+    assert 'content: "November 20, 2026"' in page and page.count("<figure") == 8 and page.count("<table") == 11 and 'name="author"' in page and sum(page.count(a) for a in ("Jacob T. Probasco", "TheCosmicPattern")) == 4
     vis = re.sub(r"<style.*?</style>", "", page, flags=re.S)
     for w in ("honest", " is given by", "it can be shown", "brute"):
         assert w not in vis.lower(), w
