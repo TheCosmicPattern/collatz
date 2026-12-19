@@ -159,6 +159,26 @@ Choose L by 3^(2L)≤B<3^(2(L+1)), with B≥9. The first term is at most √B, a
 
 The useful twin is the [all-start reduction-track theorem](https://github.com/TheCosmicPattern/prismatic-lens/blob/main/NOTE_reduction_tracks.md#all-starting-values-classify-the-basins-not-just-the-orbit-of-1): there a native decreasing excess follows after each division, so every positive start eventually enters its exact modular orbit cycle. Here no such return for every remaining start follows from the slope count. A rule characterization and an almost-all descent result are two different actions; neither is the all-start trajectory proof.
 
+### Which finite parity reports can belong to one odd offset?
+
+The run relation $2^L v=3^k u+qC_w$ has a different use when the very same positive odd $q$ is unknown across several observed starts. For a prescribed word $w=(e_0,\ldots,e_{L-1})$, with $e_j=1$ on odd steps and zero on even steps, set
+
+$C_w=\sum_{j:e_j=1}2^j3^{\,\sum_{i>j}e_i}.$
+
+The word occurs at the given positive integer $u$ exactly when $3^k u+qC_w=0\bmod 2^L$. Necessity follows from the run equation. For sufficiency, its reduction modulo two gives the required first parity (q is odd). With that step computed, dividing by two gives the same divisibility condition for the suffix; induction gives every step of the word, not just the terminal integrality. If terminal parity $b$ is also read, the equivalent stronger condition is
+
+$qC_w\equiv 2^L b-3^k u\pmod{2^{L+1}}.$
+
+The integer trajectory stays positive for positive odd q. If the terminal parity is unread, keep the former modulus; it is not an even terminal parity.
+
+All such reports, of arbitrary finite lengths and at arbitrary supplied starts, imply simultaneous linear congruences in the SAME q. Include $q\equiv1\bmod2$. For an equation $qC\equiv D\bmod2^h$, put $t=\min(h,\nu_2(C))$ with $t=h$ at $C=0$. If $2^t\nmid D$, no offset realizes the report. If $t=h$ and divisibility holds, this equation places no further condition on q. Otherwise division by $2^t$ and inversion of the remaining odd coefficient gives exactly one class modulo $2^{h-t}$. When C comes from a nonempty odd support in a word, its valuation equals the index of its first odd step, since every later term has higher valuation.
+
+These classes have nested moduli. They coexist exactly when each agrees with the strongest class modulo its own modulus; absent stronger observations, no particular q is selected. The intersection is one residue class modulo the largest resulting power of two, or empty. All positive odd q in that class realize the entire supplied word collection; q=1 belongs precisely when every native equation permits it. Any interval of q admits the exact ordinary count of the members of the class. Unknown parity positions in a finite report can be completed in all jointly admitted ways, retaining the union of their classes rather than conflating their marginal permissions.
+
+For example, start 1 with an odd step and even terminal value requires $q=1\bmod4$. Start 3 with the same two parity observations requires $q=3\bmod4$. Each is realizable alone, with positive q, but not with the same q. Removing the second terminal observation leaves the first class intact. At $q=1$ the actual terminal values are 2 and 5, so the rejected report is not a missing count or a zero trajectory.
+
+Compare the [exact-versus-modular carry scene](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/NUM_11_REPTEND_CARRY_AND_RADIX_DILATION_DOSSIER.md#which-carries-can-be-recovered-from-a-closed-sequence): there the unscaled seam quotient must exist in the integers before its parity is read; here endpoint divisibility is sufficient for an entire native branch word because the step law enforces each earlier parity. This is an unconditional finite common-offset characterization, not an arbitrary-time descent theorem or a proof that every $T_{3,1}$ orbit converges.
+
 ## §4. Standing — Scene Determination vs. Mechanical Certificate Bar
 
 Keeping the scene $(\mathbb{Z}_{>0}, <, 1)$ intact makes two distinct standards simultaneously clear — neither weakens or substitutes for the other:
