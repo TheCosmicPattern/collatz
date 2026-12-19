@@ -88,6 +88,29 @@ Equivalently, let $A_0$ be the free abelian group of zero-sum formal vertex comb
 
 ---
 
+### The changing-width return is an exact trajectory relation
+
+For an integer trajectory $x_{j+1}=F_j(x_j)$ choose **any** positive widths $m_j$ at successive steps (not necessarily constant or increasing), and write $x_j=r_j+m_jq_j$, $0\le r_j<m_j$. Then the observed transfer and its retained offset obey
+
+$x_{j+1}-x_j=(r_{j+1}-r_j)+(m_{j+1}q_{j+1}-m_jq_j).$
+
+Summation telescopes exactly to $x_n-x_0$, with no restriction on the number or sequence of widths. For the Collatz path $7\to11\to17$, choose widths $4,6,3$: the residues are $3,5,2$ and retained offsets $4,6,15$. The visible difference is $-1$ over both steps, while the native difference is $+10$; the changing offset contributes $+11$. This is a real trajectory, not an arbitrary set of residues. Exact reconstruction requires the admissible initial state and equation or the offset; retaining the difference does not prove universal descent. See the [continuous changing-coordinate twin](https://github.com/TheCosmicPattern/navier-stokes/blob/main/docs/analysis/trajectory_return.md#the-changing-coordinate-participates-in-the-chiral-return), where dropping a weight derivative would likewise break the signed conservation law. The algebra is elementary; its use is to check the return when the scene itself changes. An exact replay (positive starts 1–199, three accelerated-by-one-step updates and all four successive widths from 1–5) passed 124,375 comparisons:
+
+```python
+from itertools import product
+for x in range(1, 200):
+    xs = [x]
+    for _ in range(3):
+        n = xs[-1]; xs.append((3*n+1)//2 if n%2 else n//2)
+    for ms in product(range(1,6), repeat=4):
+        rs = [n % m for n,m in zip(xs,ms)]
+        os = [n-r for n,r in zip(xs,rs)]
+        if sum(rs[j+1]-rs[j]+os[j+1]-os[j] for j in range(3)) != xs[-1]-x:
+            raise RuntimeError((xs,ms))
+```
+
+
+
 ## 5. How to Use This Diagnostic in Practice
 
 Whenever a proposed step in an argument requires a fixed modulus, base, subgroup, logarithm, range cap, or forced duality **in order to state itself**, apply two tests:
