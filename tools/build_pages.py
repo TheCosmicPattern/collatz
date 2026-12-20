@@ -168,12 +168,12 @@ def build_html(dag: dict, manuscript: str | None = None) -> str:
   </div>
   <div class="card">
     <div><a href="https://github.com/TheCosmicPattern/collatz">Source Repository &amp; Verifiers</a></div>
-    <p>22 standalone Python stdlib &amp; 128-bit C verifiers, exact-integer companion, Lean 4 mirror, and issue forms for counterexamples.</p>
+    <p>The repository includes the paper’s exact-integer companion, 22 Python and C verifiers, and issue forms for reporting a counterexample or a failed check.</p>
   </div>
 </div>
 
 <h2>Verify Locally in One Command</h2>
-<pre>python3 -B -I examples/worked_run_7.py   # 10-second tour (&lt;0.1s)
+<pre>python3 -B -I examples/worked_run_7.py   # follow the orbit of 7 and check all four examples
 ./verify_all.sh                          # full 5-stage gate (manifest, 22 verifiers, companion, LaTeX)</pre>
 
 <h2>Theorem Dependency Graph (Auto-Generated)</h2>

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-examples/worked_run_7.py -- 10-second runnable tour of the four core mechanisms.
+Follow the orbit of 7 and check four exact integer calculations.
 
-Zero dependencies, exact integer arithmetic, runs in <0.1s:
+All four use the Python standard library:
   1. Complement half-transfer: (7, -8) -> (5, -6) in 7 steps (record 1110100).
   2. Three-ruler semigroup gap: C = 73 not in <81, 47> (descends) vs. 3x+7 cycle 35 in <9, 7>.
   3. Pure-order downward inversions vs. radix digit-sum collapse on odd integers [1..255].
