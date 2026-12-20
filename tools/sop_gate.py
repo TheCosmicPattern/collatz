@@ -71,6 +71,16 @@ def without_tex_comments(tex):
     return re.sub(r"\\[^\n]|%[^\n]*", lambda m: "" if m[0].startswith("%") else m[0], tex)
 
 
+def rendered_headings(text):
+    """Numbered theorem headings and figure captions in this paper's layout."""
+    headings = set()
+    for line in text.splitlines():
+        match = re.match(r"(Proposition (?:C\.)?\d+|Lemma \d+)[ \t]+\(|(Figure \d+)\.[ \t]+", line.lstrip())
+        if match:
+            headings.add(match[1] or match[2])
+    return headings
+
+
 def dependency_errors(tex, nodes):
     """Check the manuscript's declaration syntax and the declared graph."""
     if not nodes or not any(row.get("deps") for row in nodes.values()):
@@ -272,11 +282,11 @@ def sop_latex():
                   and rows[0].startswith("name ") and all("Type 3" not in row for row in rows[2:]),
                   "Font inventory of compiled paper succeeds and contains no Type 3 font")
             if shutil.which("pdftotext"):
-                pt = subprocess.run(["pdftotext", "-layout", pdf, "-"], capture_output=True, text=True).stdout
-                norm = re.sub(r"\s+", " ", pt)
+                pt = subprocess.run(["pdftotext", "-layout", pdf, "-"], capture_output=True, text=True, check=True)
+                headings = rendered_headings(pt.stdout)
                 names = ([f"Proposition {i}" for i in range(1, 12)] + [f"Lemma {i}" for i in range(1, 10)] +
                          [f"Proposition C.{i}" for i in range(1, 4)] + [f"Figure {i}" for i in range(1, 9)])
-                missing = [n for n in names if n not in norm]
+                missing = [name for name in names if name not in headings]
                 check("LTX-4", not missing, f".tex<->PDF sync: all 11 Props + 9 Lemmas + 3 C-props + 8 Figures render (missing {missing[:5]})")
             else:
                 info("LTX-4", "pdftotext unavailable -- .tex<->PDF name sync skipped")

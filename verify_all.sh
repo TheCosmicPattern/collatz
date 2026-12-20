@@ -59,4 +59,13 @@ echo "== 5/$N  .tex claim typing, dependencies, compile (tools/sop_gate.py --lat
 python3 -B tools/sop_gate.py --latex
 
 echo
-echo "ALL VERIFIERS PASSED."
+if (( skipped > 0 )) || ! command -v tectonic >/dev/null || ! command -v pdftotext >/dev/null; then
+  echo "Partial verification: $ran standalone verifiers passed, $skipped skipped."
+  if ! command -v tectonic >/dev/null; then
+    echo "The TeX compilation and rendered-name checks were skipped."
+  elif ! command -v pdftotext >/dev/null; then
+    echo "The rendered-name check was skipped."
+  fi
+else
+  echo "ALL VERIFIERS PASSED."
+fi

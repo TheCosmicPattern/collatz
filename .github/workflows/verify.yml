@@ -93,6 +93,36 @@ jobs:
           python-version: "3.12"
       - name: Manifest places every file
         run: python3 -B tools/check_manifest.py
+      - name: Check unassigned filenames and a missing tracked verifier
+        run: |
+          python3 -B - <<'PY'
+          from pathlib import Path
+          from subprocess import run
+          from tempfile import TemporaryDirectory
+
+          def expect_failure(message):
+              check = run(["python3", "-B", "tools/check_manifest.py"], capture_output=True, text=True)
+              if check.returncode != 1 or message not in check.stdout:
+                  raise SystemExit(f"Missing diagnostic {message!r}: {check.stdout} {check.stderr}")
+
+          with TemporaryDirectory(dir=".") as scratch:
+              for name in ["résultat.md", "two\nlines.md"]:
+                  path = Path(scratch, name)
+                  path.touch()
+                  expect_failure(f"no manifest row places {path}")
+                  path.unlink()
+
+          path = Path("explore/verification/sieve_B32.c")
+          with TemporaryDirectory() as scratch:
+              saved = Path(scratch, path.name)
+              from shutil import copy2
+              copy2(path, saved)
+              try:
+                  path.unlink()
+                  expect_failure(f"listed path is missing or is not a file: {str(path)!r}")
+              finally:
+                  copy2(saved, path)
+          PY
       - name: Reject an unassigned file and a row with no role
         run: |
           python3 -B - <<'PY'
@@ -125,6 +155,11 @@ jobs:
           from pathlib import Path
           from tempfile import TemporaryDirectory
           from tools.build_arxiv_figs import _font_report
+          from tools.sop_gate import rendered_headings
+
+          excerpt = "Proposition 10 (three points). By Proposition 1 and Lemma 2).\n   Figure 8. Carry tower."
+          if rendered_headings(excerpt) != {"Proposition 10", "Figure 8"}:
+              raise SystemExit("A cross-reference or a longer number stood in for a missing heading")
 
           with TemporaryDirectory() as temp:
               figure = Path(temp) / "figure.pdf"

@@ -25,6 +25,7 @@ Run:  python3 -B tools/check_manifest.py        (--list prints every file with i
 from __future__ import annotations
 
 import fnmatch
+import os
 import re
 import subprocess
 import sys
@@ -51,10 +52,10 @@ def manifest_rows():
 
 
 def workspace_files():
-    out = subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], cwd=ROOT, capture_output=True, text=True)
+    out = subprocess.run(["git", "ls-files", "-coz", "--exclude-standard"], cwd=ROOT, capture_output=True)
     if out.returncode != 0:
-        sys.exit("FAIL  git ls-files failed: " + out.stderr.strip())
-    return sorted(f for f in out.stdout.splitlines() if f and not f.startswith(".claude/") and (ROOT / f).is_file())
+        sys.exit("FAIL  git ls-files failed: " + os.fsdecode(out.stderr).strip())
+    return sorted(os.fsdecode(name) for name in out.stdout.split(b"\0") if name and not name.startswith(b".claude/"))
 
 
 def main() -> int:
@@ -67,6 +68,8 @@ def main() -> int:
             if not SLOT.match(s):
                 fails.append(f"row `{pat}` has unknown slot {s!r}")
     for f in files:
+        if not (ROOT / f).is_file():
+            fails.append(f"listed path is missing or is not a file: {f!r}")
         for i, (pat, slots, _) in enumerate(rows):
             if fnmatch.fnmatchcase(f, pat):
                 hits[i] += 1
