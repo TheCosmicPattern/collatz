@@ -7,21 +7,20 @@ body:
     id: command
     attributes:
       label: Exact Command Run
-      placeholder: "e.g., ./verify_all.sh or python3 -B -I explore/verification/..."
+      description: Include the command, arguments and any input needed to repeat the run.
+      placeholder: "e.g., python3 -B -I examples/worked_run_7.py"
     validations:
       required: true
   - type: input
     id: env
     attributes:
-      label: OS, Python Version, and C Compiler
-      placeholder: "e.g., macOS 15, Python 3.12.7, clang 16"
-    validations:
-      required: true
+      label: Revision and environment
+      description: A commit, tag or Actions run link identifies the code. For a local run, include the OS and relevant tool versions.
   - type: textarea
     id: output
     attributes:
-      label: Observed Output / Defect
-      description: Paste the traceback, mismatched constant, or tautological assertion.
+      label: Expected and observed results
+      description: Include the relevant output. For a check that passed incorrectly, describe the input and which result should have changed.
       render: text
     validations:
       required: true
