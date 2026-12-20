@@ -76,14 +76,16 @@ def main() -> int:
     inspected = subprocess.run([sys.executable, "-B", str(ROOT / "tools/build_arxiv_figs.py"), "--check"])
     check("Eight named figure PDFs inspected for Type 3 fonts and raster images", inspected.returncode == 0)
     check("All 12 tables present (\\begin{tabular})", n_tbl == 12, f"count={n_tbl}")
-    check("Exact 24 bibliography entries \\bibitem{ref1..24}", all(f"\\bibitem{{ref{i}}}" in tex for i in range(1, 25)))
+    expected_refs = {f"ref{i}" for i in range(1, 25)}
+    entries = re.findall(r"\\bibitem\{([^}]+)\}", tex)
+    check("Exactly one bibliography entry for each key ref1..ref24",
+          len(entries) == len(expected_refs) and set(entries) == expected_refs)
 
     # 3. Citation resolution
     cited = set()
     for m in re.finditer(r"\\cite\{([^}]+)\}", tex):
         for k in m.group(1).split(","):
             cited.add(k.strip())
-    expected_refs = {f"ref{i}" for i in range(1, 25)}
     check("Exact citation bijection ref1..ref24", cited == expected_refs, f"missing={sorted(expected_refs - cited)}, extra={sorted(cited - expected_refs)}")
 
     # 4. Balanced environments & no leftover HTML/MathML
