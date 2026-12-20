@@ -32,7 +32,6 @@ DAG = P("docs", "governance", "THEOREM_DAG.json")
 TEX = P("arxiv_submission", "Collatz_Residual.tex")
 D2_TEX = P("shipping_pack", "D2_Carrier_Bias_Order_Note.tex")
 ABS = P("arxiv_submission", "ABSTRACT_ARXIV.txt")
-TEX_FIGDIR = P("arxiv_submission", "figures")
 
 _results = []  # (sop, level, ok, msg)
 
@@ -65,18 +64,6 @@ _POLISH_SIGS = [
     ("Prop 7 gcd/Legendre",       r"Reducing $L/k={L}_{0}/{k}_{0}$ to lowest terms"),
     ("Prop C.3 P-elimination",    r"${x}_{0}<{S}_{w}({3}^{k}/\mu +1)$"),
 ]
-
-
-def _fig_t3_raster(pdf):
-    t3 = 0
-    if shutil.which("pdffonts"):
-        out = subprocess.run(["pdffonts", pdf], capture_output=True, text=True).stdout
-        t3 = sum(1 for r in out.splitlines()[2:] if "Type 3" in r)
-    try:
-        raster = len(re.findall(rb"/Subtype\s*/Image", open(pdf, "rb").read()))
-    except Exception:
-        raster = -1
-    return t3, raster
 
 
 def dependency_errors(tex, nodes):
@@ -204,13 +191,8 @@ def sop_latex():
         check("LTX-1", needle in tex, f"result present in .tex: {tag}")
 
     # LTX-2: every figure PDF is pure vector (0 Type-3, 0 raster)
-    for i in range(1, 9):
-        matches = [f for f in os.listdir(TEX_FIGDIR) if f.startswith(f"F{i}_") and f.endswith(".pdf")] if os.path.isdir(TEX_FIGDIR) else []
-        if not matches:
-            check("LTX-2", False, f"figure F{i} PDF present")
-            continue
-        t3, raster = _fig_t3_raster(os.path.join(TEX_FIGDIR, matches[0]))
-        check("LTX-2", t3 == 0 and raster == 0, f"figure {matches[0]}: 0 Type-3, 0 raster (got {t3} Type-3, {raster} raster)")
+    inspection = subprocess.run([sys.executable, "-B", P("tools", "build_arxiv_figs.py"), "--check"])
+    check("LTX-2", inspection.returncode == 0, "Eight named figures inspected for Type 3 fonts and raster images")
 
     # LTX-3: arXiv abstract cap + citation-free
     ab = read(ABS).strip()
@@ -234,11 +216,11 @@ def sop_latex():
             check("LTX-4", not big, f"Horizontal and vertical overflow limit 1pt (worst {max(overfull,default=0)}pt)")
             check("LTX-4", not re.search(r"undefined (?:reference|citation)|LaTeX Warning: (?:Reference|Citation)", logtxt, re.I),
                   "0 undefined references or citations")
-            t3 = 0
-            if shutil.which("pdffonts"):
-                out = subprocess.run(["pdffonts", pdf], capture_output=True, text=True).stdout
-                t3 = sum(1 for rr in out.splitlines()[2:] if "Type 3" in rr)
-            check("LTX-4", t3 == 0, f"compiled arXiv PDF has 0 Type-3 fonts (got {t3})")
+            fonts = subprocess.run(["pdffonts", pdf], capture_output=True, text=True)
+            rows = fonts.stdout.splitlines()
+            check("LTX-4", fonts.returncode == 0 and len(rows) >= 2
+                  and rows[0].startswith("name ") and all("Type 3" not in row for row in rows[2:]),
+                  "Font inventory of compiled paper succeeds and contains no Type 3 font")
             if shutil.which("pdftotext"):
                 pt = subprocess.run(["pdftotext", "-layout", pdf, "-"], capture_output=True, text=True).stdout
                 norm = re.sub(r"\s+", " ", pt)

@@ -4,22 +4,14 @@ from __future__ import annotations
 import re
 import runpy
 import xml.etree.ElementTree as ET
-import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 
-def _type3_count(pdf: Path) -> int:
-    if not shutil.which("pdffonts"):
-        return 0  # tool absent: do not block (sop_gate --latex enforces 0 Type-3 where pdffonts exists)
-    out = subprocess.run(["pdffonts", str(pdf)], capture_output=True, text=True).stdout
-    return sum(1 for r in out.splitlines()[2:] if "Type 3" in r)
-
 ROOT = Path(__file__).resolve().parent.parent
 TEX = ROOT / "arxiv_submission" / "Collatz_Residual.tex"
 ABS = ROOT / "arxiv_submission" / "ABSTRACT_ARXIV.txt"
-FIGDIR = ROOT / "arxiv_submission" / "figures"
 SVGDIR = ROOT / "manuscript" / "figures"
 ANC = ROOT / "arxiv_submission" / "anc" / "collatz_companion.py"
 
@@ -81,12 +73,8 @@ def main() -> int:
     check("All 9 Lemmas (\\begin{lemma})", n_lem == 9, f"count={n_lem}")
     check("Main Structural Theorem + Corollary present", r"\begin{theorem*}" in tex and r"\begin{corollary*}" in tex)
     check("All 8 vector figures referenced", tex.count(r"\begin{figure}") == 8 and all(f"F{i}_" in tex for i in range(1, 9)))
-    fig_pdfs = [next(FIGDIR.glob(f"F{i}_*.pdf"), None) for i in range(1, 9)]
-    check("All 8 pure-vector PDF figures present on disk (0 raster /Image)",
-          all(p is not None and len(re.findall(rb"/Subtype\s*/Image", p.read_bytes())) == 0 for p in fig_pdfs))
-    check("All 8 figure PDFs are 0 Type-3 fonts (never Chrome print-to-PDF)",
-          all(p is not None and _type3_count(p) == 0 for p in fig_pdfs),
-          "regenerate via tools/build_arxiv_figs.py (rsvg-convert + gs -dNoOutputFonts)")
+    inspected = subprocess.run([sys.executable, "-B", str(ROOT / "tools/build_arxiv_figs.py"), "--check"])
+    check("Eight named figure PDFs inspected for Type 3 fonts and raster images", inspected.returncode == 0)
     check("All 12 tables present (\\begin{tabular})", n_tbl == 12, f"count={n_tbl}")
     check("Exact 24 bibliography entries \\bibitem{ref1..24}", all(f"\\bibitem{{ref{i}}}" in tex for i in range(1, 25)))
 

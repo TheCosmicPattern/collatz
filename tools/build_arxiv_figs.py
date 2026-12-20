@@ -9,11 +9,12 @@ This replaces the forbidden headless-Chrome / Skia print-to-PDF route (which emb
 Type-3 subset fonts across the eight figures).  rsvg-convert alone still leaves a few Type-3
 glyphs; the ghostscript -dNoOutputFonts pass outlines every glyph, guaranteeing 0 Type-3.
 
-Requires: rsvg-convert (librsvg) and gs (ghostscript) on PATH.
+Building uses rsvg-convert and Ghostscript. Inspection uses Poppler's
+pdffonts and pdfimages on both generated and previously published PDFs.
 --check verifies the on-disk PDFs are 0-Type-3 / 0-raster without rewriting them.
 """
 from __future__ import annotations
-import argparse, re, shutil, subprocess, sys, tempfile
+import argparse, subprocess, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -26,16 +27,19 @@ FIGS = [
 ]
 
 
-def _font_report(pdf: Path):
-    """(total_fonts, type3_count) via pdffonts; raster /Image count via raw scan."""
-    t3 = total = 0
-    if shutil.which("pdffonts"):
-        out = subprocess.run(["pdffonts", str(pdf)], capture_output=True, text=True).stdout
-        rows = out.splitlines()[2:]
-        total = len([r for r in rows if r.strip()])
-        t3 = sum(1 for r in rows if "Type 3" in r)
-    raster = len(re.findall(rb"/Subtype\s*/Image", pdf.read_bytes()))
-    return total, t3, raster
+def _table(command: list[str], first_column: str) -> list[str]:
+    result = subprocess.run(command, check=True, stdout=subprocess.PIPE, text=True)
+    lines = result.stdout.splitlines()
+    if (len(lines) < 2 or lines[0].split()[:1] != [first_column]
+            or set("".join(lines[1].split())) != {"-"}):
+        raise ValueError(f"{command[0]} returned an unrecognized table for {command[-1]}")
+    return [line for line in lines[2:] if line.strip()]
+
+
+def _font_report(pdf: Path) -> tuple[int, int, int]:
+    fonts = _table(["pdffonts", str(pdf)], "name")
+    images = _table(["pdfimages", "-list", str(pdf)], "page")
+    return len(fonts), sum("Type 3" in row for row in fonts), len(images)
 
 
 def build_one(stem: str) -> tuple[int, int, int]:
@@ -60,15 +64,11 @@ def main() -> int:
     bad = []
     for stem in FIGS:
         pdf = OUT_DIR / f"{stem}.pdf"
-        if a.check:
-            if not pdf.exists():
-                bad.append(f"{stem}: MISSING"); continue
-            total, t3, raster = _font_report(pdf)
-        else:
-            if not shutil.which("rsvg-convert") or not shutil.which("gs"):
-                print("ERROR: rsvg-convert and gs are required to build figures "
-                      "(brew install librsvg ghostscript)."); return 2
-            total, t3, raster = build_one(stem)
+        try:
+            total, t3, raster = _font_report(pdf) if a.check else build_one(stem)
+        except (OSError, subprocess.CalledProcessError, ValueError) as error:
+            bad.append(f"{stem}: {error}")
+            continue
         status = "OK" if (t3 == 0 and raster == 0) else "FAIL"
         if status == "FAIL":
             bad.append(f"{stem}: {t3} Type-3, {raster} raster")
