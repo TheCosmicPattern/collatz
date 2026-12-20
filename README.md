@@ -92,49 +92,8 @@ with situational complement barycenters $c = C / \mu$, $\bar{c} = -Z / \mu$ sati
 
 Run `python3 -B tools/check_manifest.py --list` for the current file list. The first matching pattern assigns each file its roles. The check catches uncovered files and unused rows. Review the role descriptions when the work changes.
 
-<details>
-<summary><strong>File responsibilities and checks</strong></summary>
+[File responsibilities and update conditions](CONTRIBUTING.md#workspace-manifest) live with the contribution procedure, where the checker reads them.
 
-<!-- manifest:begin -->
-| Pattern | Slot | Role | Updated when | Checked by |
-|---|---|---|---|---|
-| `explore/verification/*` | U1 GATE | shipped standalone verifiers: assertions plus a control that can fail | a cited number or identity is produced | gate stage 2 runs every file |
-| `arxiv_submission/Collatz_Residual.tex` | U2 | the manuscript master; `DERIVED` statements only | a statement is proved or corrected | gate stages 4-5; Check 2: read the diff |
-| `docs/governance/THEOREM_DAG.json` | U3 | theorem dependencies and, under the key `open`, the statements whose standard-verifier certificate is pending: (S), H1, collatz | any `.tex` theorem or its deps change | gate stage 5 (LTX-0, LTX-1); Check 3 |
-| `manuscript/collatz_companion.py` | U4 GATE | the paper's exact-integer verifier (master copy) | a `.tex` statement gains or changes a computed claim | gate stage 3 |
-| `arxiv_submission/anc/*` | U4 | arXiv ancillary: byte copy of the companion + run instructions | copy after every companion edit | gate stage 4 (byte identity) |
-| `arxiv_submission/ABSTRACT_ARXIV.txt` | U4 | arXiv metadata abstract (1,920-char cap) | the abstract changes | gate stages 4-5 |
-| `arxiv_submission/figures/*` | U4 | the 8 vector figure PDFs the `.tex` includes | rebuilt by `tools/build_arxiv_figs.py` when a source SVG changes | gate stages 4-5 (0 Type-3, 0 raster) |
-| `manuscript/figures/*` | U4 | figure sources: `gen_v22_figs.py` and its `F1..F8.svg` | a figure changes | rebuilt PDFs pass gate stage 5 |
-| `README.md` | U8 | this manifest and the standing paragraph | a file is added, moved or removed | gate stage 1 |
-| `CARRIER_BIAS.md` | REF | the carrier-bias working law, stated upfront at the top level; read first | the author rules on the law | read before any discovery pass |
-| `COLLATZ_COMBINED_CLOSURE.md` | REF | top-level single entry point for the unified structural/classical combined closure (`O1–O3`, `CC1–CC3`, `E1–E33`, `104` gated checks, `AXIOMS` + `RH` imports) | the combined closure updates | read alongside `CARRIER_BIAS.md` |
-| `verify_all.sh` | GATE | the one gate | a gate stage is added | Check 1 |
-| `tools/check_manifest.py` | GATE | gate stage 1 | the slot vocabulary changes | runs itself |
-| `tools/check_tex_parity.py` | GATE | gate stage 4 | the `.tex` structure counts change | gate |
-| `tools/sop_gate.py` | GATE | gate stage 5 (`--latex`); legacy SOP-1..7 without the flag | a new invariant is worth locking | gate |
-| `tools/build_arxiv_figs.py` | U4 | SVG to pure-vector PDF | never, unless the figure pipeline changes | its output passes gate stage 5 |
-| `tools/build_pages.py` | REF | generates the static GitHub Pages landing page and inline SVG theorem DAG from `THEOREM_DAG.json` | a Pages layout or DAG visual changes | `.github/workflows/pages.yml` |
-| `examples/*` | REF | 10-second runnable tour (`worked_run_7.py`) of complement transfer, semigroup gap, carrier collapse, and oriented `b_{6k+4} <= 0` | a headline worked example changes | `python3 -B -I examples/worked_run_7.py` |
-| `CITATION.cff` | REF | citation metadata | a release | — |
-| `.gitignore` | REF | ignores compiled PDFs and LaTeX intermediates | a new generated file type appears | gate stage 1 sees what is not ignored |
-| `manuscript/Collatz_Residual.*` | LEGACY | frozen v26b HTML render of the same text | never | — |
-| `LICENSE` | REF | Apache-2.0, with the Section 3 patent grant | never | gate stage 1 |
-| `NOTICE` | REF | copyright, the defensive prior-art disclosure, and the standing of the mathematics in one place | the standing of a statement changes | gate stage 1 |
-| `AGENTS.md` | REF | how an agent works here: the shared inquiry protocol, the local starting distinction, and where a finding returns | the collaboration protocol changes | gate stage 1 |
-| `CONTRIBUTING.md` | REF | what this repository claims, so a reader knows what to attack; the highest-value contributions in order | the gate or the claim set changes | gate stage 1 |
-| `CODE_OF_CONDUCT.md` | REF | participation terms | never | gate stage 1 |
-| `AI_USE.md` | REF | what AI tooling was used, what it was not, and the written constraints it ran under, which predate the results | the constraints change | gate stage 1 |
-| `SECURITY.md` | REF | execution and threat model, and where to send a defect | a script gains a dependency | gate stage 1 |
-| `.github/workflows/*` | GATE | the same gate on every push and pull request: `./verify_all.sh`, the companion on Python 3.9 and 3.12, the claim-typing invariant, and auto-built GitHub Pages PDFs + theorem DAG | a gate stage is added | runs itself |
-| `.github/ISSUE_TEMPLATE/*` | REF | structured issue forms for counterexamples, proof gaps, and verifier bugs | the reporting schema changes | gate stage 1 |
-| `shipping_pack/*` | REF | outward-facing drafts: the standalone note and its brief, prepared for an external reader and quarantined from the working documents | a unit is prepared for submission | the note's own verifiers in U1 |
-| `ERRATA.md` | REF | this repository's own defect record: what is wrong, how it is known, and what the fix is — kept after a defect is fixed rather than deleted, so the record of having been wrong survives the correction. Generated from the release liability ledger, not hand-written | a liability is filed, fixed or retyped | `RELEASE/bin/make_draft_release.py --check`; gate stage 1 |
-| `OPEN_STATEMENTS.md` | REF | every unit this repository carries with the footing word that appears in its own statement line, and what holds any blocked unit. Generated from the release footing ledger | a unit's footing or status changes | `RELEASE/bin/make_draft_release.py --check`; gate stage 1 |
-| `OUTSIDE_REPORTS.md` | REF | the declared channel for an outside objection, so one need not arrive as a pull request; states what this repository claims, so a reader knows what to attack | the claim or the reporting route changes | gate stage 1 |
-<!-- manifest:end -->
-
-</details>
 
 ---
 
