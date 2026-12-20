@@ -514,7 +514,7 @@ Exact rational linear-programming duality (Farkas certificate) and integer nulls
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.68\textwidth,height=0.76\textheight,keepaspectratio]{figures/F8_vertical_carry_tower.pdf}
-\caption{Proposition 11 binary carry tower comparing ${x}_{0}=+27$ and ${x}_{0}=-5$ ($27\equiv -5\,(\mathrm{mod}\,{2}^{5})$). Columns $j=0..4$ match identically (${T}_{j}$ earlier odd-contribution bits plus carry ${N}_{j}$, next carry ${N}^{'}={N}_{j+1}$); at the gold fault $j=5$ (${T}_{5}+{N}_{5}=3$), ${b}_{5}=0$ rounds up to $2$ while ${b}_{5}=1$ rounds down to $1$, locking $-5$ into its $3$-cycle.}
+\caption{Proposition 11 at starts $27$ and $-5$. Their first five binary columns agree since $27\equiv-5\pmod{32}$. At $j=5$ both have $T_j+N_j=3$. The start bit is $0$ for $27$ and $1$ for $-5$, so the next carries are $2$ and $1$. The cycle $-5,-7,-10,-5$ has repeating parity word \texttt{110} from $-5$. Each full period multiplies $3^k/2^m$ by $9/8$, and both proper nonempty prefixes have ratio above one. From $-7$ the same cycle starts \texttt{10}, with ratio $3/4$ at step two.}
 \label{fig8}
 \end{figure}
 

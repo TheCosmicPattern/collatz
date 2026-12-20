@@ -992,8 +992,12 @@ def make_f8() -> str:
 
     b.append(f'<rect x="126" y="{y_ft}" width="96" height="34" rx="2.5" fill="{ACC_SOFT}" stroke="{ACC}" stroke-width="0.75"/>')
     b.append(f'<text x="174" y="{y_ft+11}" text-anchor="middle" {SERIF} font-size="6.8" font-weight="700" fill="{ACC}">&#x2212;5: floor carry</text>')
-    b.append(f'<text x="174" y="{y_ft+20}" text-anchor="middle" {SERIF} font-size="6.1" fill="{INK2}">locks into 3-cycle</text>')
-    b.append(f'<text x="174" y="{y_ft+29}" text-anchor="middle" {SERIF} font-size="6.1" fill="{INK2}">101 101&#x2026; (never crosses)</text>')
+    cycle, bits = orbit(-5, 3)
+    assert cycle[-1] == cycle[0] and bits == [row["r"] for row in trm5[:3]]
+    path = " &#x2192; ".join(str(x).replace("-", "&#x2212;") for x in cycle)
+    period = "".join(map(str, bits))
+    b.append(f'<text x="174" y="{y_ft+20}" text-anchor="middle" {SERIF} font-size="6.1" fill="{INK2}">{path}</text>')
+    b.append(f'<text x="174" y="{y_ft+29}" text-anchor="middle" {SERIF} font-size="6.1" fill="{INK2}">{period} {period}&#x2026; (never crosses)</text>')
 
     return wrap_svg(w, h, "\n".join(b), arrow_defs("f8"))
 

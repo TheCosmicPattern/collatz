@@ -54,6 +54,23 @@ def incorrect_steps(root):
     return bad
 
 
+def check_cycle_figure(svg):
+    """Read the drawn cycle in the order of the displayed start at -5."""
+    start = -5
+    x = start
+    states = [x]
+    bits = []
+    for _ in range(3):
+        bits.append(x % 2)
+        x = (3 * x + 1) // 2 if x % 2 else x // 2
+        states.append(x)
+    word = "".join(map(str, bits))
+    labels = ["".join(node.itertext()) for node in ET.fromstring(svg).findall("{*}text")]
+    path = " → ".join(str(x).replace("-", "−") for x in states)
+    return (x == start and all(3 ** sum(bits[:m]) > 2 ** m for m in (1, 2, 3))
+            and labels.count(path) == 1 and labels.count(f"{word} {word}… (never crosses)") == 1)
+
+
 def main() -> int:
     source = TEX.read_text(encoding="utf-8")
     tex = without_tex_comments(source)
@@ -149,6 +166,16 @@ def main() -> int:
         check("F1 detects omitted step", incorrect_steps(root) == ["row count"])
     else:
         check("F1 first row available for challenges", False)
+
+    f8 = (SVGDIR / "F8_vertical_carry_tower.svg").read_text(encoding="utf-8")
+    check("F8: the displayed start fixes the cyclic word", check_cycle_figure(f8))
+    check("F8 rejects the word starting one step later",
+          not check_cycle_figure(f8.replace("110 110", "101 101")))
+    paper = ROOT / "manuscript" / "Collatz_Residual.html"
+    if paper.is_file():
+        figures = re.findall(r'<figure\b[^>]*\bid="fig8"[^>]*>\s*(<svg\b.*?</svg>)',
+                             paper.read_text(encoding="utf-8"), re.S)
+        check("F8: HTML drawing follows the same start", len(figures) == 1 and check_cycle_figure(figures[0]))
 
     if fails:
         print(f"\nPARITY FAILED ({len(fails)} issue(s)): {fails}")
