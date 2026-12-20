@@ -18,9 +18,9 @@ import json
 from pathlib import Path
 
 if __package__:
-    from .sop_gate import dependency_errors
+    from .sop_gate import dependency_errors, registered_routes, supported_open_claims
 else:
-    from sop_gate import dependency_errors
+    from sop_gate import dependency_errors, registered_routes, supported_open_claims
 
 ROOT = Path(__file__).resolve().parent.parent
 DAG_PATH = ROOT / "docs" / "governance" / "THEOREM_DAG.json"
@@ -100,7 +100,10 @@ def _render_dag_svg(dag: dict) -> str:
     )
 
 
-def build_html(dag: dict) -> str:
+def build_html(dag: dict, manuscript: str | None = None) -> str:
+    routes_by_claim = registered_routes(dag["open"])
+    if manuscript is not None:
+        supported_open_claims(dag["open"], routes_by_claim, manuscript)
     svg = _render_dag_svg(dag)
     n_proved = len(dag.get("nodes", {}))
     def claim_link(key: str) -> str:
@@ -117,11 +120,9 @@ def build_html(dag: dict) -> str:
             f'<br>{hypotheses}</td><td>{deps or "None listed"}</td></tr>'
         )
     open_rows = []
-    for k, v in dag.get("open", {}).items():
-        if not isinstance(v, dict):
-            continue
-        routes = v.get("routes") or ([v["deps"]] if v.get("deps") else [])
-        alternatives = [" and ".join(claim_link(dep) for dep in route) for route in routes if route]
+    for k, routes in routes_by_claim.items():
+        v = dag["open"][k]
+        alternatives = [" and ".join(claim_link(dep) for dep in route) for route in routes]
         open_rows.append(
             f'<tr id="claim-{html.escape(k)}"><th scope="row"><code>{html.escape(k)}</code></th>'
             f"<td><span class='badge open'>{html.escape(str(v.get('status', 'UNRESOLVED')))}</span></td>"
@@ -203,8 +204,12 @@ def main() -> int:
     if errors:
         ap.exit(1, "\n".join(errors) + "\n")
     out = Path(args.outdir)
+    try:
+        page = build_html(dag, manuscript)
+    except ValueError as exc:
+        ap.exit(1, str(exc) + "\n")
     out.mkdir(parents=True, exist_ok=True)
-    (out / "index.html").write_text(build_html(dag), encoding="utf-8")
+    (out / "index.html").write_text(page, encoding="utf-8")
     print(f"Built {out / 'index.html'} ({len(dag['nodes'])} statements with checked manuscript dependencies)")
     return 0
 
