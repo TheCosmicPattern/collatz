@@ -602,6 +602,9 @@ def make_f6() -> str:
     p7 = path_pts(rs7)
     pm9 = path_pts(rsm9)
     pm1 = path_pts(rsm1)
+    assert next((L, k) for L, k in p7 if 2**L > 3**k) == (7, 4)
+    assert next((L, k) for L, k in pm9 if 2**L > 3**k) == (5, 3)
+    assert xsm9[5] == -7 and p7[7] == pm9[7]
 
     x0, x1 = 40.0, 348.0
     y0, y1 = 170.0, 28.0
@@ -614,7 +617,7 @@ def make_f6() -> str:
         return y0 - (k / Kmax) * (y0 - y1)
 
     b = []
-    b.append(f'<text x="10" y="14" {SERIF} font-size="9.2" font-weight="700" fill="{INK}">The lattice plane across 2<tspan dy="-2.2" font-size="6.4">L</tspan><tspan dy="2.2"> = 3</tspan><tspan dy="-2.2" font-size="6.4">k</tspan><tspan dy="2.2"> : shared congruence, divergence, and the closing step (Propositions 1, 4, 9)</tspan></text>')
+    b.append(f'<text x="10" y="14" {SERIF} font-size="9.2" font-weight="700" fill="{INK}">When does each path first cross the line? (Propositions 1, 4 and 9)</text>')
     b.append(f'<line x1="10" y1="19" x2="{w-10}" y2="19" stroke="{RULE}" stroke-width="0.6"/>')
 
     k_edge = Lmax / l23
@@ -659,7 +662,10 @@ def make_f6() -> str:
     b.append(f'<circle cx="{sx(6):.1f}" cy="{sy(4):.1f}" r="2.6" fill="#ffffff" stroke="{INK}" stroke-width="1.1"/>')
     b.append(f'<circle cx="{sx(7):.1f}" cy="{sy(4):.1f}" r="4.0" fill="#ffffff" stroke="{BLU}" stroke-width="1.6"/>')
     b.append(f'<circle cx="{sx(7):.1f}" cy="{sy(4):.1f}" r="1.8" fill="{BLU}"/>')
-    b.append(f'<text x="{sx(7.15):.1f}" y="{sy(3.15):.1f}" {SERIF} font-size="7.1" font-weight="700" fill="{BLU}">first crossing (7, 4)</text>')
+    b.append(f'<circle cx="{sx(5):.1f}" cy="{sy(3):.1f}" r="2.6" fill="#ffffff" stroke="{ACC}" stroke-width="1.3"/>')
+    b.append(f'<line x1="{sx(5):.1f}" y1="{sy(3)+3:.1f}" x2="{sx(4.65):.1f}" y2="{sy(1.95):.1f}" stroke="{ACC}" stroke-width="0.65"/>')
+    b.append(f'<text x="{sx(4.65):.1f}" y="{sy(1.62):.1f}" text-anchor="middle" {SERIF} font-size="6.8" font-weight="700" fill="{ACC}">from &#x2212;9: first crossing (5, 3)</text>')
+    b.append(f'<text x="{sx(7.15):.1f}" y="{sy(3.15):.1f}" {SERIF} font-size="7.1" font-weight="700" fill="{BLU}">from 7: first crossing (7, 4)</text>')
     b.append(f'<text x="{sx(7.15):.1f}" y="{sy(2.50):.1f}" {SERIF} font-size="6.4" fill="{INK2}">x&#x2087; = 5 &lt; 7 (&#x0394; = 2)</text>')
     b.append(f'<line x1="{sx(7):.1f}" y1="{sy(4)+4.2:.1f}" x2="{sx(7.2):.1f}" y2="{sy(3.38):.1f}" stroke="{BLU}" stroke-width="0.65"/>')
 
