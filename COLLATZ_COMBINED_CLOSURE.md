@@ -210,6 +210,18 @@ It follows that **every finite collection of distinct contractive primitive cycl
 
 If $q=1$ is stipulated, a word is admitted precisely when $d_w=1$, which is a stronger relation than contraction or compatibility at some offset. In particular the one-odd family then admits only length two. The result does not rule out ordinary Collatz cycles with several odd occurrences or settle nonperiodic trajectories. It shows exactly how finite multiplicities of cycle structures can change with a common offset without changing the parity-word law itself. Compare the [positive integer basins of the add-and-reduce scene](https://github.com/TheCosmicPattern/prismatic-lens/blob/main/NOTE_reduction_tracks.md#all-starting-values-classify-the-basins-not-just-the-orbit-of-1), where an independently attained contraction controls every initial value.
 
+### What does the changing common divisor discern throughout an orbit?
+
+For any positive odd offset $q$ and actual iterate $u_t$, let $k_t$ count odd occurrences in the prefix ending just before $u_t$. The established finite word law gives
+$$\gcd(u_t,q)=\gcd(3^{k_t}u_0,q),$$
+because the factor $2^t$ is invertible modulo $q$ and the remaining term is a multiple of $q$. This holds for every prefix, regardless of how its odd occurrences are arranged. In particular the common divisor can increase only by factors of 3 and never decrease. A positive orbit has infinitely many odd steps (otherwise repeated halving would cease to be integral and positive), so after at most $\nu_3(q)$ odd steps the entire 3-power in $q$ divides the state. Thereafter the common divisor remains exactly
+$$g_\infty=3^{\nu_3(q)}\gcd(u_0,q/3^{\nu_3(q)}).$$
+Thus even without knowing the rest of the parity word, every trajectory eventually belongs to a scale of the actual offset with $\gcd(u_t/g_\infty,q/g_\infty)=1$ and $3\nmid q/g_\infty$. Division by this common odd factor respects every subsequent branch, since $T_{3,q}(gu)=gT_{3,q/g}(u)$.
+
+On a cycle the divisor must be constant, and consequently its entire 3-power must already be present. Every positive cycle at offset $q$ is **uniquely a scaled primitive cycle** at some divisor $d\mid q$ with $3\nmid d$: here primitive means that its states are coprime to $d$, and the scale is $q/d$. Conversely every such primitive cycle at $d$ yields a cycle at $q$. The attained word denominator $d_w$ is precisely that primitive offset: at $q=d_w$ the starting state is the reduced numerator of $C_w/D_w$, coprime to $d_w$, and $3\nmid d_w$ because $D_w=2^{|w|}-3^{k_w}$. At all other admitted offsets the whole cycle is scaled by $q/d_w$.
+
+For example at offset 15 the cyclic words $(1,0)$ and $(1,0,0)$ have primitive offsets 1 and 5; their respective cycles are $(15,30)$ and $(3,12,6)$. The state 1 at $q=15$ gives $1,9,21,39,\ldots$, and its common divisor has already attained 3 after the first odd step; the actual later state need not be cyclic. The statement classifies the divisibility relation for all positive trajectories, not their boundedness or eventual cycles. At ordinary offset 1 this divisor relation is constant from the outset and cannot substitute for the missing descent argument. In the [add-and-reduce scene](https://github.com/TheCosmicPattern/prismatic-lens/blob/main/NOTE_reduction_tracks.md#all-starting-values-classify-the-basins-not-just-the-orbit-of-1), the conserved residue relative to the increment participates in a different actual contraction.
+
 ## §4. Standing — Scene Determination vs. Mechanical Certificate Bar
 
 Keeping the scene $(\mathbb{Z}_{>0}, <, 1)$ intact makes two distinct standards simultaneously clear — neither weakens or substitutes for the other:
