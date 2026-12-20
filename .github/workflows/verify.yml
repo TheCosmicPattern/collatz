@@ -164,6 +164,28 @@ jobs:
               raise SystemExit("The shared omission was not identified")
           print("Reordering accepted, substitution and shared omission rejected")
           PY
+      - name: Render the published dependency diagram and challenge a missing edge
+        run: |
+          scratch=$(mktemp -d)
+          trap 'rm -rf "$scratch"' EXIT
+          mkdir -p "$scratch/tools" "$scratch/docs/governance" "$scratch/arxiv_submission"
+          cp tools/{build_pages,sop_gate}.py "$scratch/tools/"
+          cp docs/governance/THEOREM_DAG.json "$scratch/docs/governance/"
+          cp arxiv_submission/Collatz_Residual.tex "$scratch/arxiv_submission/"
+          cd "$scratch"
+          python3 -B tools/build_pages.py --outdir valid
+          test -s valid/index.html
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          source = Path("docs/governance/THEOREM_DAG.json")
+          dag = json.loads(source.read_text())
+          dag["nodes"]["propC3"]["deps"].remove("law9")
+          source.write_text(json.dumps(dag))
+          PY
+          if python3 -B tools/build_pages.py --outdir invalid 2>error.log; then exit 1; fi
+          grep -F 'propC3: zero-carry argument requires law9' error.log
+          test ! -e invalid/index.html
       - name: (S) and H1 are still recorded open
         run: |
           python3 - <<'PY'
