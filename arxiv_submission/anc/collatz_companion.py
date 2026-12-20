@@ -805,12 +805,46 @@ for x in range(-3000, 3001):
 assert 3 == 2 - (-1) and 1 == -(-1) and [x for x in range(-50, 51) if T(x) == x] == [-1, 0]
 
 # Theorem 1: one form, both faces, every scale; glue
-def pair(vec):
+def pair(vec, q=1):
+    """Canonical start and actual arrival for this parity word and any odd q."""
+    if q % 2 == 0:
+        raise ValueError("q must be odd")
     u = v = 0; W = M = 1
-    for j, r in enumerate(vec):
+    for r in vec:
         b = (r + v) % 2
         u += b * W; v = T(v + b * M); W *= 2; M *= 3 ** r
-    return u, v, W, M
+    lift, uq = divmod(q * u, W)
+    return uq, q * v - lift * M, W, M
+
+
+def parameter_cell(x, vec):
+    """Odd shifts q giving exactly vec from x: (residue, modulus), or None."""
+    u, _, W, _ = pair(vec)
+    if u == 0:
+        return (1, 2) if x % W == 0 else None
+    g = u & -u
+    if x % g:
+        return None
+    m = W // g
+    r = (x // g) * pow(u // g, -1, m) % m
+    return (r, m) if r % 2 else None
+
+
+def common_parameter_cell(observations):
+    """Simultaneous attainable odd q for all supplied (start, word) records."""
+    r, m = 1, 2
+    for x, vec in observations:
+        cell = parameter_cell(x, vec)
+        if cell is None:
+            return None
+        s, n = cell
+        if n % m == 0:
+            if s % m != r:
+                return None
+            r, m = s, n
+        elif r % n != s:
+            return None
+    return r, m
 P = {}
 for L in range(1, 11):
     us = set()
@@ -1252,10 +1286,7 @@ assert [T(x) for x in (7, 11, 17, 26)] == [11, 17, 26, 13] and [T(x) for x in (-
 # a run is a dilation: ratio M/W about the center c = C/(W-M); c >= 0 if W > M, c <= -1 if M > W; joins combine centers
 from fractions import Fraction as _Fr
 def _wmc(vec):
-    W, M, C = 1, 1, 0
-    for b in vec:
-        W, M, C = 2 * W, (3 * M if b else M), (3 * C + W if b else C)   # x -> (3x+1)/2 or x/2
-    return W, M, C
+    return _wmcz(vec)[:3]
 import itertools as _it
 for L in range(1, 11):
     for vec in _it.product((0, 1), repeat=L):
@@ -1736,11 +1767,6 @@ for _L in range(1, 27):
     _act = _nxt
 assert (_tot, _e0, _rg, _both, _minD) == (190067, 63230, 160350, 53322, 3)
 # Law 1 at every cut, Law 2 for every admissible move, lengths to 13
-def _uv(_w):
-    _u = _v = 0; _W = _M = 1
-    for _r in _w:
-        _b = _r ^ (_v & 1); _u += _b * _W; _v = T(_v + _b * _M); _W *= 2; _M *= 3 if _r else 1
-    return _u, _v, _W, _M
 def _isfc(_w):
     _k = 0
     for _j, _r in enumerate(_w):
@@ -1750,11 +1776,11 @@ def _isfc(_w):
 for _Lw in range(4, 14):
     _F = [_w for _w in __import__("itertools").product((0, 1), repeat=_Lw) if _isfc(_w)]; _Fs = set(_F)
     for _w in _F:
-        _u, _v, _W, _M = _uv(_w); _mu = _W - _M; _kk = sum(_w)
+        _u, _v, _W, _M = pair(_w); _mu = _W - _M; _kk = sum(_w)
         for _cut in range(1, _Lw):
-            _ua, _va, _Wa, _Ma = _uv(_w[:_cut]); _ub, _vb, _Wb, _Mb = _uv(_w[_cut:])
+            _ua, _va, _Wa, _Ma = pair(_w[:_cut]); _ub, _vb, _Wb, _Mb = pair(_w[_cut:])
             assert _u == _ua + _Wa * (_u // _Wa) and _v == _vb + _Mb * (_v // _Mb) and _va + _Ma * (_u // _Wa) == _ub + _Wb * (_v // _Mb)
-        _us, _vs, _Ws, _Ms = _uv(_w[1:]); _xi = (3 * _u + 1) >> _Lw
+        _us, _vs, _Ws, _Ms = pair(_w[1:]); _xi = (3 * _u + 1) >> _Lw
         if _w == (1,) * _kk + (0,) * (_Lw - _kk): assert _u - _v >= 1
         assert 3 * (_u - _v) == 3 * (_us - _vs) - (_us + 1) + _xi * _mu
         _odd = [_j for _j, _r in enumerate(_w) if _r]
@@ -1762,7 +1788,7 @@ for _Lw in range(4, 14):
             if _j + 1 < _Lw and _w[_j + 1] == 0:
                 _w2 = _w[:_j] + (0, 1) + _w[_j + 2:]
                 if _w2 in _Fs:
-                    _u2, _v2, _, _ = _uv(_w2); _md = 1 << (_Lw - _j); _t3 = 3 ** (_i + 1)
+                    _u2, _v2, _, _ = pair(_w2); _md = 1 << (_Lw - _j); _t3 = 3 ** (_i + 1)
                     _g = (-pow(_t3, -1, _md)) % _md; _bb = (1 + _t3 * _g) // _md
                     assert 1 <= _g < _md and 1 <= _bb < _t3 and _md * _bb - _t3 * _g == 1
                     _nu = (_u + (1 << _j) * _g) // _W
@@ -1842,7 +1868,7 @@ def _runm(_w):
 for _Lw in range(1, 12):
     _totm = _scm(0, _I3)
     for _w in __import__("itertools").product((0, 1), repeat=_Lw):
-        _R = _runm(_w); _u, _v, _W, _M = _uv(_w); _C = _W * _v - _M * _u; _g = (_C, _C + _W - _M, _W - _M)
+        _R = _runm(_w); _u, _v, _W, _M = pair(_w); _C = _W * _v - _M * _u; _g = (_C, _C + _W - _M, _W - _M)
         assert _R == _ad(_scm(_M, _I3), _out(_g)) and _mv(_R, _g) == tuple(_W * _t for _t in _g)
         assert _g == tuple(_C * _gO[_i] + _g[1] * _gE[_i] for _i in range(3))
         for _q in (-2, 0, 3):
@@ -1858,7 +1884,7 @@ for _wa in __import__("itertools").product((0, 1), repeat=3):
 # Law 7: fall and rise of rho; the pairings; every vector of length <= 11, starts of both signs
 for _Lw in range(1, 12):
     for _w in __import__("itertools").product((0, 1), repeat=_Lw):
-        _u, _v, _W, _M = _uv(_w); _C = _W * _v - _M * _u; _Z = _C + _W - _M
+        _u, _v, _W, _M = pair(_w); _C = _W * _v - _M * _u; _Z = _C + _W - _M
         _rho = _Fq(1); _fall = _rise = _Fq(0)
         for _r in _w:
             if _r: _fall += _rho / 3; _rho *= _Fq(2, 3)
@@ -1927,11 +1953,34 @@ from math import gcd as _gcd
 from decimal import Decimal as _Dec, getcontext as _gctx
 def _mT(x): return (3 * x + 1) // 2 if x & 1 else x // 2
 def _mTq(x, q): return (3 * x + q) // 2 if x & 1 else x // 2
-def _mpair(w):
-    u = v = 0; W = M = 1
-    for r in w:
-        b = r ^ (v & 1); u += b * W; v = _mT(v + b * M); W *= 2; M *= 3 if r else 1
-    return u, v, W, M
+# Verify the unknown-shift cell against actual signed trajectories, not just
+# the affine equation used to derive it. The separate brute _uvE above and
+# offset recurrence below remain independent checks of the canonical word.
+def _actual_shift_word(x, q, length):
+    w = []
+    for _ in range(length):
+        w.append(x & 1)
+        x = _mTq(x, q)
+    return tuple(w), x
+
+for _Lq in range(1, 8):
+    _Wq = 1 << _Lq
+    for _wq in product((0, 1), repeat=_Lq):
+        for _qq in (-13, -5, -1, 1, 3, 5, 13):
+            _uq, _vq, _, _Mq = pair(_wq, _qq)
+            for _tq in (-2, 0, 3):
+                _xq = _uq + _tq * _Wq
+                assert _actual_shift_word(_xq, _qq, _Lq) == (_wq, _vq + _tq * _Mq)
+        for _xq in (-7, -1, 0, 1, 2, 9):
+            _cellq = parameter_cell(_xq, _wq)
+            _actualq = {q for q in range(1, _Wq, 2) if _actual_shift_word(_xq, q, _Lq)[0] == _wq}
+            _predq = {q for q in range(1, _Wq, 2) if _cellq and q % _cellq[1] == _cellq[0]}
+            assert _actualq == _predq
+_obsq = [(x, _actual_shift_word(x, 5, length)[0]) for x, length in ((8, 5), (-3, 4), (7, 6))]
+assert common_parameter_cell(_obsq) == (5, 64) == common_parameter_cell(reversed(_obsq))
+assert common_parameter_cell([]) == (1, 2)
+assert common_parameter_cell([(0, (0, 0, 0)), (1, (1, 0)), (1, (1, 1))]) is None
+
 def _mC(w):
     C = 0; W = M = 1
     for r in w: C = C * (3 if r else 1) + r * W; W *= 2; M *= 3 if r else 1
@@ -1953,7 +2002,7 @@ for _x in range(3, 1 << 12, 4):
     _ki = 0; _prev = None; _sg = []
     for _i in range(1, _m):
         _ki += _w[_i - 1]; _a, _b = _w[:_i], _w[_i:]
-        _ua, _va, _Wa, _Ma = _mpair(_a); _ub, _vb, _Wb, _Mb = _mpair(_b); _Ca = _mC(_a)[0]; _Cb = _mC(_b)[0]
+        _ua, _va, _Wa, _Ma = pair(_a); _ub, _vb, _Wb, _Mb = pair(_b); _Ca = _mC(_a)[0]; _Cb = _mC(_b)[0]
         _eta, _xi = _x >> _i, _z // _Mb; _J = _va - _ub; _D0 = _ua - _vb
         assert (_x, _z) == (_ua + _Wa * _eta, _vb + _Mb * _xi) and _xs[_i] == _va + _Ma * _eta == _ub + _Wb * _xi
         assert _D - _D0 == _Wa * _eta - _Mb * _xi and _J == _Wb * _xi - _Ma * _eta and _Wa * _Wb - _Ma * _Mb == _mu
@@ -1998,7 +2047,7 @@ for _m in range(4, 301):
 assert 2 ** 219 >= 220 ** 27                                # 2 (3^k m^-13.3)^2 >= 2^m from m = 220, by Rhin's measure
 # Law 8 (i), (ii): closure for each sign of mass, and the factorization of vectors with every suffix of positive mass
 def _settled(w):
-    u, v, W, M = _mpair(w); mu = W - M
+    u, v, W, M = pair(w); mu = W - M
     return (0 <= u - v < mu) if mu > 0 else (mu <= u - v < 0)
 _vs = [w for L in range(1, 7) for w in product((0, 1), repeat=L)]
 for _a in _vs:
@@ -2035,7 +2084,7 @@ def _ds(n, b):
     return s
 for _L in range(1, 13):
     for _w in product((0, 1), repeat=_L):
-        _u, _v, _W, _M = _mpair(_w); _k = sum(_w); _mu = _W - _M; _i = 0; _es = []; _fs = []
+        _u, _v, _W, _M = pair(_w); _k = sum(_w); _mu = _W - _M; _i = 0; _es = []; _fs = []
         for _j, _r in enumerate(_w):
             if not _r: continue
             _i += 1; _d = _L - _j; _t = pow(2, -_d, 3 ** _i)
@@ -2186,7 +2235,7 @@ _ev = {}; _kinds = {}
 for _n in (8, 12, 16, 18):
     _c = 0
     for _wi in range(1 << _n):
-        _w = [(_wi >> _t) & 1 for _t in range(_n)]; _u, _v, _W, _M = _mpair(_w); _mu = _W - _M; _d = _u - _v
+        _w = [(_wi >> _t) & 1 for _t in range(_n)]; _u, _v, _W, _M = pair(_w); _mu = _W - _M; _d = _u - _v
         if not ((0 <= _d <= _mu) or (_mu <= _d <= 0)):
             _c += 1; _kinds.setdefault((_n, sum(_w)), 0); _kinds[(_n, sum(_w))] += 1
             assert any(2 ** _t > 3 ** sum(_w[:_t]) for _t in range(1, _n))          # none has every proper prefix of negative mass
@@ -2227,7 +2276,7 @@ assert (_sl[1][1], _sl[2][1]) == (47, 3)
 # ---- Law 2 as one start of the class; Lemmas 7, 8, 10 and 11 as stated; the two ends of a failure (Appendix C)
 from math import log2 as _lg2, ceil as _ceil
 def _vd(_w):
-    _m = len(_w); _k = sum(_w); _C, _W, _M = _mC(_w); _u, _v, _W2, _M2 = _mpair(_w)
+    _m = len(_w); _k = sum(_w); _C, _W, _M = _mC(_w); _u, _v, _W2, _M2 = pair(_w)
     assert (_W, _M) == (_W2, _M2) and _W * _v - _M * _u == _C
     return _m, _k, _W, _M, _W - _M, _C, _C + _W - _M, _u, _v
 _n44 = 0
@@ -2303,7 +2352,7 @@ for _q in (1, 5, 7, 11, 13, 79):                        # the arrival below 3^k,
     _esc = 0
     for _m in range(2, 11):
         for _w in product((0, 1), repeat=_m):
-            _u = _mpair(_w)[0]; _x = (_q * _u) % (1 << _m); _Q = 1 << _m; _out = False
+            _u = pair(_w)[0]; _x = (_q * _u) % (1 << _m); _Q = 1 << _m; _out = False
             for _b in _w:
                 assert (_x & 1) == _b; _x = _mTq(_x, _q); _Q = _Q // 2 * (3 if _b else 1); _out = _out or not (0 <= _x < _Q)
             assert _out == (not 0 <= _x < 3 ** sum(_w)); _esc += _out
@@ -2327,7 +2376,7 @@ for _x0 in range(3, 1 << 14, 4):                         # where both carries ar
         _ki += _w[_i - 1]
         _zero = (_x0 >> _i) == 0 and _v // 3 ** (_k - _ki) == 0
         assert _zero == (_i >= _h and _k - _ki >= _g)
-        if _h <= _i <= _k - _g: assert _zero and _f[1][_i] == _mpair(_w[_i:])[0] == _mpair(_w[:_i])[1]
+        if _h <= _i <= _k - _g: assert _zero and _f[1][_i] == pair(_w[_i:])[0] == pair(_w[:_i])[1]
 
 # ---- Appendix C: the line as a rotation; the starts that set a record; where the first clause of (S) can fail
 def _fa(_i): return (3 ** _i).bit_length() - 1              # floor(i log_2 3)
@@ -2634,7 +2683,7 @@ for _x0 in range(3, 1 << 11, 4):
         assert (_q != 1) or (_hs < _lo and _ha == _hs)                             # q = 1: no integer in either interval
         _n49 += 1
 assert _n49 > 1000
-assert _mpair((1, 0)) == (1, 1, 4, 3) and _mpair((1, 1, 0, 0)) == (3, 2, 16, 9)    # the vector 10: [0, 1/4); the vector 1100: [1/7, 3/16)
+assert pair((1, 0)) == (1, 1, 4, 3) and pair((1, 1, 0, 0)) == (3, 2, 16, 9)    # the vector 10: [0, 1/4); the vector 1100: [1/7, 3/16)
 for _q in range(7, 30001, 2):                                                      # a fraction in lowest terms of every denominator q >= 7 prime to 6
     if _q % 3: assert any(_gcd(_p, _q) == 1 for _p in range(-(-_q // 7), (3 * _q - 1) // 16 + 1))
 assert not any(7 * _p >= 5 and 16 * _p < 15 for _p in range(6))                    # and none of denominator 5
@@ -2652,7 +2701,7 @@ for _j in range(486):
     _G49, _S49 = _G2, _S2; _U49[_j + 1] = F(sum(_G49.values()), 2 << _j)
 assert _Nf[26] == 108950 and _BW[2] == F(1, 4) and f"{float(sum(_BW.values())):.4f}" == "1.8137" and sum(_v for _m, _v in _BW.items() if _m > 300) < 1e-5
 assert f"{float(_BW[485]) * 1e8:.1f}" == "1.5"
-_f = _mfc(171, 5); _w = _f[0]; _u, _v, _W, _M = _mpair(_w); _D = _u - _v; _mu = _W - _M
+_f = _mfc(171, 5); _w = _f[0]; _u, _v, _W, _M = pair(_w); _D = _u - _v; _mu = _W - _M
 assert (len(_w), sum(_w), _f[1][-1]) == (485, 306, 347) and [5 * _u - _p * _W for _p in range(-((-5 * _D) // _mu), (5 * _u) // _W + 1)] == [171] and (5 * _u - 171) // _W == 2
 assert all(_U49[_m] < F(15, 16) ** (_m // 2) for _m in range(2, 487))
 for _h in range(6, 17):                                                            # while m <= h the starts are whole classes
