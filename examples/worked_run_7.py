@@ -71,6 +71,26 @@ def demo_complement_transfer() -> None:
         print(f"   Transfers {record} allow starts {starts_for_transfers(record)}")
 
 
+def demo_four_step_record() -> None:
+    """Figure 2. Compare changing the integer start with complementing a run."""
+    for start, expected in ((7, 13), (-9, -14), (23, 40)):
+        x = start
+        record = []
+        for _ in range(4):
+            record.append(x % 2)
+            x = T(x)
+        assert record == [1, 1, 1, 0] and x == expected
+        assert 16 * x == 27 * start + 19
+
+    direct = flipped = ~7
+    for _ in range(4):
+        direct = T(direct)
+        flipped = ~T(~flipped)
+    assert (direct, flipped) == (-1, -14)
+    print("   Figure 2: 7 reaches 13 and -9 reaches -14 with the same record 1110.")
+    print("   From -8 the complemented rule reaches -14. The original rule reaches -1.")
+
+
 def in_semigroup(target: int, a: int, b: int) -> bool:
     return any((target - i * a) % b == 0 for i in range(target // a + 1))
 
@@ -135,6 +155,7 @@ def demo_oriented_b6k4() -> None:
 
 if __name__ == "__main__":
     demo_complement_transfer()
+    demo_four_step_record()
     demo_semigroup_gap()
     demo_carrier_bias()
     demo_oriented_b6k4()
