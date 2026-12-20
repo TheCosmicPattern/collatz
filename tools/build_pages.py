@@ -17,6 +17,11 @@ import html
 import json
 from pathlib import Path
 
+if __package__:
+    from .sop_gate import dependency_errors
+else:
+    from sop_gate import dependency_errors
+
 ROOT = Path(__file__).resolve().parent.parent
 DAG_PATH = ROOT / "docs" / "governance" / "THEOREM_DAG.json"
 
@@ -193,10 +198,14 @@ def main() -> int:
     ap.add_argument("--outdir", default="_site", help="output directory for static site")
     args = ap.parse_args()
     dag = json.loads(DAG_PATH.read_text(encoding="utf-8"))
+    manuscript = (ROOT / "arxiv_submission" / "Collatz_Residual.tex").read_text(encoding="utf-8")
+    errors = dependency_errors(manuscript, dag["nodes"])
+    if errors:
+        ap.exit(1, "\n".join(errors) + "\n")
     out = Path(args.outdir)
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(build_html(dag), encoding="utf-8")
-    print(f"PASS  built {out / 'index.html'} ({len(dag.get('nodes', {}))} proved nodes)")
+    print(f"Built {out / 'index.html'} ({len(dag['nodes'])} statements with checked manuscript dependencies)")
     return 0
 
 
