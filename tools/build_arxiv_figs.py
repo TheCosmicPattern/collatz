@@ -47,13 +47,19 @@ def build_one(stem: str) -> tuple[int, int, int]:
     if not svg.exists():
         raise FileNotFoundError(svg)
     out = OUT_DIR / f"{stem}.pdf"
-    with tempfile.TemporaryDirectory() as td:
+    with tempfile.TemporaryDirectory(dir=OUT_DIR) as td:
         mid = Path(td) / "mid.pdf"
+        candidate = Path(td) / out.name
         subprocess.run(["rsvg-convert", "-f", "pdf", "-o", str(mid), str(svg)], check=True)
-        subprocess.run(["gs", "-q", "-o", str(out), "-dNoOutputFonts", "-sDEVICE=pdfwrite",
+        subprocess.run(["gs", "-q", "-o", str(candidate), "-dNoOutputFonts", "-sDEVICE=pdfwrite",
                         "-dCompatibilityLevel=1.5", str(mid)], check=True,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    return _font_report(out)
+        report = _font_report(candidate)
+        _, type3, raster = report
+        if type3 or raster:
+            raise ValueError(f"{type3} Type-3 fonts, {raster} raster images")
+        candidate.replace(out)
+        return report
 
 
 def main() -> int:
