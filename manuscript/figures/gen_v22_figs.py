@@ -788,7 +788,7 @@ def make_f7() -> str:
 
     bx0, bx1 = 338.0, 526.0
     by0, by1 = 174.0, 38.0
-    b.append(f'<text x="{(bx0+bx1)/2}" y="31" text-anchor="middle" {SERIF} font-size="8.0" font-weight="700" fill="{INK}">(b) Falsification: all 13 failures of 3x + 5 (k &#x2265; 2)</text>')
+    b.append(f'<text x="{(bx0+bx1)/2}" y="31" text-anchor="middle" {SERIF} font-size="8.0" font-weight="700" fill="{INK}">(b) 3x + 5: 13 failing starts coprime to 5 (k &#x2265; 2)</text>')
 
     fails_q5 = []
     for x in range(1, 500, 2):
@@ -825,7 +825,15 @@ def make_f7() -> str:
                             all_desc = False
                     fails_q5.append((x, m, y, all_desc))
                 break
-    assert len(fails_q5) == 13 and sum(1 for f in fails_q5 if f[3]) == 7
+    # Starts and arrivals from the full census: collatz_companion.py --family 5 32.
+    # The short trajectories above supply the coordinates and the tail classification.
+    assert [(x, m, y) for x, m, y, _ in fails_q5] == [
+        (3, 35, 19), (7, 24, 19), (11, 16, 19), (19, 5, 19),
+        (23, 5, 23), (71, 8, 73), (99, 27, 109), (103, 8, 104),
+        (123, 298, 187), (171, 485, 347), (187, 27, 187),
+        (259, 214, 347), (347, 27, 347),
+    ]
+    assert [x for x, _, _, descends in fails_q5 if descends] == [19, 23, 71, 99, 103, 187, 347]
 
     def sx_b(m: float) -> float:
         return bx0 + (math.log10(m / 3.5) / math.log10(750.0 / 3.5)) * (bx1 - bx0)

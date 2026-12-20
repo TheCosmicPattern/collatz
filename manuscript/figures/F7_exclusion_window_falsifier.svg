@@ -60,7 +60,7 @@
 <text x="44.0" y="107.3" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.6" fill="#1b4965">cross by m &#x2264; 550</text>
 <text x="155.8" y="142.6" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.6" font-weight="700" fill="#9e2a1c">Proposition 8 ceiling k&#x22C5;3<tspan dy="-1.8" font-size="4.7">k</tspan><tspan dy="1.8">/3&#x03BC;</tspan></text>
 <text x="155.8" y="158.3" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.3" fill="#474c56">(failure must sit below red)</text>
-<text x="432.0" y="31" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="8.0" font-weight="700" fill="#14161a">(b) Falsification: all 13 failures of 3x + 5 (k &#x2265; 2)</text>
+<text x="432.0" y="31" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="8.0" font-weight="700" fill="#14161a">(b) 3x + 5: 13 failing starts coprime to 5 (k &#x2265; 2)</text>
 <rect x="338.0" y="38.0" width="188.0" height="136.0" fill="#faf9f5" opacity="0.65"/>
 <line x1="350.5" y1="174.0" x2="350.5" y2="38.0" stroke="#d4d1c9" stroke-width="0.45"/>
 <text x="350.5" y="184.5" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.4" fill="#474c56">5</text>
