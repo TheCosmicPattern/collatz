@@ -215,6 +215,6 @@
 <text x="58" y="508.0" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.1" fill="#474c56">m = 59 (27 &#x21A6; 23)</text>
 <rect x="126" y="479.0" width="96" height="34" rx="2.5" fill="#faeae7" stroke="#9e2a1c" stroke-width="0.75"/>
 <text x="174" y="490.0" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.8" font-weight="700" fill="#9e2a1c">&#x2212;5: floor carry</text>
-<text x="174" y="499.0" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.1" fill="#474c56">locks into 3-cycle</text>
-<text x="174" y="508.0" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.1" fill="#474c56">101 101&#x2026; (never crosses)</text>
+<text x="174" y="499.0" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.1" fill="#474c56">&#x2212;5 &#x2192; &#x2212;7 &#x2192; &#x2212;10 &#x2192; &#x2212;5</text>
+<text x="174" y="508.0" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.1" fill="#474c56">110 110&#x2026; (never crosses)</text>
 </svg>
