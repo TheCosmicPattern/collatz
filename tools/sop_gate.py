@@ -108,6 +108,61 @@ def dependency_errors(tex, nodes):
     return errors
 
 
+def registered_routes(open_entries):
+    """Return the alternatives for each named claim, retaining all prerequisites in each."""
+    routes = {}
+    for name, entry in open_entries.items():
+        if not isinstance(entry, dict):
+            if name.startswith("_"):
+                continue
+            raise ValueError(f"{name}: expected an open claim record")
+        alternatives = entry.get("routes", [])
+        if not isinstance(alternatives, list):
+            raise ValueError(f"{name}: routes must be a list of prerequisite lists")
+        if not alternatives and entry.get("deps"):
+            alternatives = [entry["deps"]]
+        for route in alternatives:
+            if not isinstance(route, list) or any(not isinstance(dep, str) or not dep for dep in route):
+                raise ValueError(f"{name}: expected a list of claim names for each route")
+        routes[name] = [route for route in alternatives if route]
+    for name, alternatives in routes.items():
+        for route in alternatives:
+            missing = set(route).difference(routes)
+            if missing:
+                raise ValueError(f"{name}: unknown open-route prerequisites {sorted(missing)}")
+    return routes
+
+
+def supported_open_claims(entries, routes, tex):
+    """Check the registry's evidence for DERIVED labels, including alternative routes."""
+    if "collatz" not in routes:
+        raise ValueError("missing collatz entry in open-claim registry")
+    valid = set()
+    derived = set()
+    for name in routes:
+        entry = entries[name]
+        if entry.get("status") == "UNRESOLVED":
+            continue
+        if entry.get("status") != "DERIVED":
+            raise ValueError(f"{name}: expected UNRESOLVED or DERIVED")
+        derived.add(name)
+        label, verifier = entry.get("label"), entry.get("verifier")
+        if not isinstance(verifier, str) or not label or f"\\label{{{label}}}" not in tex:
+            continue
+        path = os.path.realpath(P(verifier))
+        if os.path.commonpath([os.path.realpath(ROOT), path]) == os.path.realpath(ROOT) and os.path.isfile(path):
+            valid.add(name)
+    while True:
+        new = {name for name in derived - valid
+               if any(valid.issuperset(route) for route in routes[name])}
+        if not new:
+            break
+        valid.update(new)
+    if derived != valid:
+        raise ValueError(f"unsupported DERIVED entries: {sorted(derived - valid)}")
+    return valid
+
+
 def sop_latex():
     tex = read(TEX)
     check("LTX-1", bool(tex), f"arXiv .tex present ({TEX})")
@@ -123,40 +178,18 @@ def sop_latex():
         "the conjecture is now proved", "closes collatz",
     ]
     try:
-        opn = {k: v for k, v in json.loads(read(DAG)).get("open", {}).items() if isinstance(v, dict)}
-        check("LTX-0", "collatz" in opn, f"THEOREM_DAG.json `open` carries `collatz` ({sorted(opn)})")
-        bad_status = [k for k, v in opn.items() if v.get("status") not in ("UNRESOLVED", "DERIVED")]
-        check("LTX-0", not bad_status, f"every open entry is typed UNRESOLVED or DERIVED (bad: {bad_status})")
-
-        def routes_of(v):
-            return [r for r in (v.get("routes") or ([v["deps"]] if v.get("deps") else [])) if r]
-
-        dangling = sorted({d for v in opn.values() for r in routes_of(v) for d in r if d not in opn})
-        check("LTX-0", not dangling, f"every route names existing open entries (dangling: {dangling})")
-
-        def direct(v):
-            lab, ver = v.get("label"), v.get("verifier")
-            return bool(lab) and f"\\label{{{lab}}}" in tex and bool(ver) and os.path.exists(P(*str(ver).split("/")))
-
-        valid, grew = set(), True
-        while grew:
-            grew = False
-            for k, v in opn.items():
-                if k in valid or v.get("status") != "DERIVED":
-                    continue
-                if direct(v) or any(all(d in valid for d in r) for r in routes_of(v)):
-                    valid.add(k)
-                    grew = True
-        unsupported = sorted(k for k, v in opn.items() if v.get("status") == "DERIVED" and k not in valid)
-        check("LTX-0", not unsupported,
-              f"every DERIVED entry has a .tex label + shipped verifier or DERIVED route (unsupported: {unsupported})")
+        raw_open = json.loads(read(DAG))["open"]
+        routes = registered_routes(raw_open)
+        opn = {key: raw_open[key] for key in routes}
+        valid = supported_open_claims(opn, routes, tex)
+        check("LTX-0", True, f"open registry: {len(opn)} named entries, {len(valid)} supported DERIVED labels")
         closed = "collatz" in valid
         hit = [b for b in banned if b in low]
         check("LTX-0", closed or not hit, f".tex claims the conjecture only when `collatz` is validly DERIVED (phrases: {hit})")
         check("LTX-0", closed or "implies the conjecture" in tex,
               ".tex Standing table states (S) 'implies the conjecture' while `collatz` is UNRESOLVED")
         info("LTX-0", "open statements: " + ", ".join(f"{k}={v.get('status')}" for k, v in opn.items())
-             + " | routes to collatz: " + str(routes_of(opn.get("collatz", {}))))
+             + " | routes to collatz: " + str(routes.get("collatz", [])))
     except Exception as e:
         check("LTX-0", False, f"could not read the open statements from THEOREM_DAG.json: {e}")
 
