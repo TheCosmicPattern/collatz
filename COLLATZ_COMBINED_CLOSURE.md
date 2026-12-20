@@ -150,16 +150,22 @@ If μ_j>0, no strict descent from n at that prefix means n≤floor(C_j/μ_j). Wh
 
 This gives a direct return from the attained word relations to the native ordinary-integer counts. No independence of prefix events, equidistribution of finite intervals, or 2-adic-to-integer extrapolation is used.
 
-A quantitative bound follows from the same complete prefix code. Let U_L count words with no slope-crossing prefix. Then k_L>3L/5 because 3^3<2^5. Among all 2^L words assign equal weight only for this *finite count*. The binomial expansion of Σ (3/2)^k gives
+**A first substantial slope crossing turns the exponential failure ceiling into a linear one.** Retain any positive odd offset $q$ in the actual law $T_{3,q}$. For a prefix of length $j$ with $k_j$ odd occurrences write $R_j=2^j/3^{k_j}$; the run equation gives
+$$R_j T^j_{3,q}(n)=n+\frac q3\sum_{i<j:e_i=1}R_i.$$
+This follows by division by $3^{k_j}$, or directly by appending a step. At the first prefix with $R_j\ge\rho>1$, every summand satisfies $R_i<\rho$. If $k_j>0$ and the trajectory has not descended below $n$, then
+$$(\rho-1)n\le (R_j-1)n\le\frac q3\sum_{i<j:e_i=1}R_i<\frac{q\rho k_j}3.$$
+If $k_j=0$, repeated halving has already descended. Thus a first crossing of $\rho=2$ by time $L$ guarantees descent for every start $n\ge 2qL/3$. The carry belongs to the entire prior prefix; replacing its sum with a single final ratio would not prove this inequality.
 
-    U_L/2^L ≤ (5/4)^L (3/2)^(−3L/5),
-    (U_L/2^L)^5 ≤ (3125/3456)^L.
+For ordinary Collatz let $V_L$ count the words with no such crossing by time $L$. Parity words of length $L$ correspond bijectively to residues modulo $2^L$. All of these remaining words satisfy $2^{L-1}<3^{k_L}$, hence $k_L>3(L-1)/5$ since $3^3<2^5$. The finite binomial count with weights $(3/2)^k$ gives
+$$\frac{V_L}{2^L}\le (5/4)^L(3/2)^{-3(L-1)/5},\qquad
+\left(\frac{V_L}{2^L}\right)^5\le(3/2)^3(3125/3456)^L.$$
+Consequently the exact ordinary-integer count above obeys
+$$S(B,L)\le\left\lfloor\frac{2L}3\right\rfloor+\left\lceil\frac B{2^L}\right\rceil V_L.$$
+Choose $2^L\le B<2^{L+1}$ with $L\ge1$. The exceptional proportion is bounded by $2L/(3B)+2(3/2)^{3/5}(3125/3456)^{L/5}$. No huge initial interval of size $3^L$ needs to be discarded. This gives an explicit ordinary-integer first-descent estimate, using only attained prefix relations. The same proof works at every fixed positive odd $q$ with $2qL/3$ in the first term. The finite [ceiling verifier](explore/verification/verify_exact_ceiling.py) tests the stronger crossing condition on positive offsets as well as the previous first crossing of one.
 
-For all crossing words, C_j≤3^j−2^j by the recurrence C_(j+1)=3C_j+2^j on an odd step, C_(j+1)=C_j otherwise. Thus h_w<3^L whenever finite. The ordinary starts belonging to all crossing words and still not descended are contained in [1,3^L]; their count is at most 3^L. So
-
-    S(B,L) ≤ 3^L + ceil(B/2^L) U_L.
-
-Choose L by 3^(2L)≤B<3^(2(L+1)), with B≥9. The first term is at most √B, and the second divided by B tends to zero at an explicit polynomial rate from the rational exponential bound. This proves a quantitative almost-all first descent statement in **ordinary integers**, not just convergence of dyadic prefix measure. It concerns first descent, not coalescence to 1, and the estimate leaves an exceptional set. This elementary kind of density result has classical precedent; priority is not asserted. The [exact replay](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/tools/check_relational_returns.py) compares S directly against actual iterates, including n=1 and zero residues, through L=10.
+For a trajectory that has not descended, the exact sum also gives $R_j\le 1+\frac q{3n}\sum_{i<j:e_i=1}R_i$ for every prefix. By induction on the odd occurrences this yields
+$$2^j\le(3+q/n)^{k_j}.$$
+The induction uses that before the $(h+1)$-st odd occurrence its ratio is at most $(1+q/(3n))^h$, and the sum of that geometric bound through $k_j$ occurrences is $(1+q/(3n))^{k_j}-1$ after multiplication by $q/(3n)$. This constraint belongs to *every* prefix of an actual non-descending run, not just its last reported parity. It still does not force any particular positive integer to cross or rule out arbitrarily long residence above its start. The density result has classical precedent; priority is not asserted.
 
 The useful twin is the [all-start reduction-track theorem](https://github.com/TheCosmicPattern/prismatic-lens/blob/main/NOTE_reduction_tracks.md#all-starting-values-classify-the-basins-not-just-the-orbit-of-1): there a native decreasing excess follows after each division, so every positive start eventually enters its exact modular orbit cycle. Here no such return for every remaining start follows from the slope count. A rule characterization and an almost-all descent result are two different actions; neither is the all-start trajectory proof.
 
