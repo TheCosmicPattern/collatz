@@ -3,7 +3,7 @@
 tools/build_pages.py -- Generate a static GitHub Pages landing page + live SVG theorem DAG.
 
 Reads docs/governance/THEOREM_DAG.json and emits <outdir>/index.html with:
-  - Inline pure-SVG dependency graph (color-coded: Proved in LaTeX vs. Open Target)
+  - Inline SVG of manuscript dependencies and a table of registered proof routes
   - Direct PDF links (Collatz_Residual.pdf & D2_Carrier_Bias_Order_Note.pdf)
   - Explicit epistemic status table and 1-command verification snippet
 
@@ -39,9 +39,7 @@ def _compute_layers(nodes: dict[str, dict]) -> dict[str, int]:
 
 def _render_dag_svg(dag: dict) -> str:
     nodes = dag.get("nodes", {})
-    opn = {k: v for k, v in dag.get("open", {}).items() if isinstance(v, dict)}
     layers = _compute_layers(nodes)
-    max_layer = max(layers.values(), default=0)
 
     by_layer: dict[int, list[str]] = {}
     for k, lv in layers.items():
@@ -49,17 +47,11 @@ def _render_dag_svg(dag: dict) -> str:
     for lv in by_layer:
         by_layer[lv].sort()
 
-    # Place open sub-targets in one column and final 'collatz' in the rightmost column
-    sub_open = [k for k in ("S", "H1", "Q", "P", "K") if k in opn]
-    by_layer[max_layer + 1] = sub_open
-    if "collatz" in opn:
-        by_layer[max_layer + 2] = ["collatz"]
-
     col_w, row_h = 155, 52
     pad_x, pad_y = 24, 28
     box_w, box_h = 118, 34
-    max_rows = max(len(v) for v in by_layer.values())
-    n_cols = max(by_layer) + 1
+    max_rows = max((len(v) for v in by_layer.values()), default=0)
+    n_cols = max(by_layer, default=0) + 1
     width = pad_x * 2 + n_cols * col_w
     height = pad_y * 2 + max_rows * row_h
 
@@ -82,30 +74,16 @@ def _render_dag_svg(dag: dict) -> str:
                     f'x2="{x2}" y2="{y2 + box_h // 2}" '
                     f'stroke="#94a3b8" stroke-width="1.2" opacity="0.7"/>'
                 )
-    if "collatz" in pos:
-        cx, cy = pos["collatz"]
-        for r_key in sub_open:
-            rx, ry = pos[r_key]
-            edges.append(
-                f'<line x1="{rx + box_w}" y1="{ry + box_h // 2}" '
-                f'x2="{cx}" y2="{cy + box_h // 2}" '
-                f'stroke="#d97706" stroke-width="1.3" stroke-dasharray="4,3" opacity="0.8"/>'
-            )
-
     boxes: list[str] = []
     for k, (x, y) in pos.items():
-        is_open = k in opn
-        fill = "#fef3c7" if is_open else "#dcfce7"
-        stroke = "#d97706" if is_open else "#15803d"
-        fg = "#92400e" if is_open else "#14532d"
-        title = opn[k].get("statement", k) if is_open else nodes[k].get("name", k)
+        title = nodes[k].get("name", k)
         boxes.append(
             f'<g><title>{html.escape(title)}</title>'
             f'<rect x="{x}" y="{y}" width="{box_w}" height="{box_h}" rx="6" '
-            f'fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>'
+            f'fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>'
             f'<text x="{x + box_w // 2}" y="{y + 21}" text-anchor="middle" '
             f'font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" '
-            f'font-weight="600" fill="{fg}">{html.escape(k)}</text></g>'
+            f'font-weight="600" fill="#14532d">{html.escape(k)}</text></g>'
         )
 
     return (
@@ -120,14 +98,30 @@ def _render_dag_svg(dag: dict) -> str:
 def build_html(dag: dict) -> str:
     svg = _render_dag_svg(dag)
     n_proved = len(dag.get("nodes", {}))
+    def claim_link(key: str) -> str:
+        name = html.escape(key, quote=True)
+        return f'<a href="#claim-{name}"><code>{name}</code></a>'
+
+    result_rows = []
+    for key, claim in dag["nodes"].items():
+        deps = ", ".join(claim_link(dep) for dep in claim["deps"])
+        hypotheses = "; ".join(html.escape(hyp) for hyp in claim["hyp"])
+        result_rows.append(
+            f'<tr id="claim-{html.escape(key)}"><th scope="row">{html.escape(key)}</th>'
+            f'<td>{html.escape(claim["name"])}</td><td>{html.escape(claim["domain"])}'
+            f'<br>{hypotheses}</td><td>{deps or "None listed"}</td></tr>'
+        )
     open_rows = []
     for k, v in dag.get("open", {}).items():
         if not isinstance(v, dict):
             continue
+        routes = v.get("routes") or ([v["deps"]] if v.get("deps") else [])
+        alternatives = [" and ".join(claim_link(dep) for dep in route) for route in routes if route]
         open_rows.append(
-            f"<tr><td><code>{html.escape(k)}</code></td>"
+            f'<tr id="claim-{html.escape(k)}"><th scope="row"><code>{html.escape(k)}</code></th>'
             f"<td><span class='badge open'>{html.escape(str(v.get('status', 'UNRESOLVED')))}</span></td>"
-            f"<td>{html.escape(str(v.get('statement', '')))}</td></tr>"
+            f"<td>{html.escape(str(v.get('statement', '')))}</td>"
+            f"<td>{' <strong>or</strong> '.join(alternatives) or 'None listed'}</td></tr>"
         )
     return f"""<!doctype html>
 <html lang="en">
@@ -177,12 +171,16 @@ def build_html(dag: dict) -> str:
 ./verify_all.sh                          # full 5-stage gate (manifest, 22 verifiers, companion, LaTeX)</pre>
 
 <h2>Theorem Dependency Graph (Auto-Generated)</h2>
-<p>Green nodes are proved unconditionally in <code>Collatz_Residual.tex</code> (hover any node for its statement). Amber nodes are tracked open targets in <code>THEOREM_DAG.json</code>.</p>
+<p>Each line connects a cited result to the result that uses it. The table gives the domain and hypotheses for each claim. In particular, Proposition C.1 assumes a density bound to infer S. Establishing that bound remains a separate obligation.</p>
 {svg}
+<details><summary>Read the claims, hypotheses and dependencies</summary>
+<table><thead><tr><th>Claim</th><th>Statement name</th><th>Domain and hypotheses</th><th>Uses</th></tr></thead>
+<tbody>{"".join(result_rows)}</tbody></table></details>
 
 <h2>Open Targets (<code>THEOREM_DAG.json</code>)</h2>
+<p>Each alternative in the last column is one registered route. All claims joined by “and” must hold together for that route to work.</p>
 <table>
-  <thead><tr><th>Node</th><th>Status</th><th>Statement</th></tr></thead>
+  <thead><tr><th>Claim</th><th>Status</th><th>Statement</th><th>Routes</th></tr></thead>
   <tbody>{"".join(open_rows)}</tbody>
 </table>
 </body>
