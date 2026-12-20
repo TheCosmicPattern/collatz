@@ -15,7 +15,8 @@
 #
 # Legacy v26b HTML replay files are preserved in git tag `pre-tier-abc-consolidation-2026-12-14`.
 # Exits non-zero on the first failure. Standard library only; cc is used for *.c verifiers when present;
-# pdftotext/pdffonts and tectonic are used when present.
+# The figure checks require Poppler's pdffonts and pdfimages.
+# The manuscript checks use pdftotext and tectonic when available.
 set -euo pipefail
 cd "$(dirname "$0")"
 
