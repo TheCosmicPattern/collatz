@@ -3274,6 +3274,20 @@ if _PAPER:
                    "mass-scaleintegerstep", "cosetsofsize|ℋL|", "λscale", "ψcosetsyndrome", "ℓBeattyfloor", "Localscope", "ℓi=⌊ilog23⌋", "ψ=0", "(zerostrict-decreasemargin)", "base2(respectively3)", "totalvariation1/2on0≤t≤1"):
         assert needle in txt, needle
     assert 'content: "November 20, 2026"' in page and page.count("<figure") == 8 and page.count("<table") == 11
+    # Figure 3 names the start, first lower arrival and their displacement.
+    start = 7
+    arrival = start
+    for step in range(7):
+        arrival = (3 * arrival + 1) // 2 if arrival % 2 else arrival // 2
+        assert (arrival < start) == (step == 6)
+    figure = re.findall(r'<figure\b[^>]*\bid="fig3"[^>]*>(.*?)</figure>', page, re.S)
+    assert len(figure) == 1, "expected one Figure 3"
+    drawings = re.findall(r'<svg\b[^>]*>(.*?)</svg>', figure[0], re.S)
+    assert len(drawings) == 1, "expected one drawing inside Figure 3"
+    labels = [html.unescape(re.sub(r"<[^>]+>", "", label))
+              for label in re.findall(r"<text\b[^>]*>(.*?)</text>", drawings[0], re.S)]
+    expected = f"rulers W=128, M=81, μ=47 leave C=73 unmade at depths u={start}, v={arrival}, Δ={start-arrival}"
+    assert labels.count(expected) == 1, "Figure 3 must label the start, arrival and descent together"
     # The print footer and the on-screen byline belong to the same edition.
     authors = re.findall(r'<meta name="author" content="([^"]+)">', page)
     assert len(authors) == 1 and authors[0] in ("Jacob T. Probasco", "TheCosmicPattern"), "author metadata"
