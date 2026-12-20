@@ -51,6 +51,57 @@ def main():
         if p * ((1 << j) - 3 ** k) <= Cmax(k):
             undecided.append(p); assert x < p
     assert undecided == [27, 47, 63], undecided
+    # Substantial crossing: use the actual carry accumulated before the first ratio >= 2.
+    checked = 0
+    for q in (1, 3, 5):
+        for n in range(1, 257):
+            x, k, M, C, crossed, descended = n, 0, 1, 0, False, False
+            for j in range(1, 11):
+                if x & 1:
+                    k += 1
+                    M *= 3
+                    C = 3*C + (1 << (j-1))
+                    x = (3*x + q)//2
+                else:
+                    x //= 2
+                W = 1 << j
+                assert W*x == M*n + q*C
+                descended |= x < n
+                if not crossed and W >= 2*M:
+                    crossed = True
+                    assert k == 0 or 3*C < 2*k*M
+                    if 3*n >= 2*q*k:
+                        assert x < n
+                if not descended:
+                    assert W*n**k <= (3*n+q)**k
+                checked += 1
+    # Count the complete word scene, not separately chosen prefix starts.
+    for L in range(1, 11):
+        W = 1 << L
+        V = 0
+        for word in range(W):
+            M = 1
+            for j in range(1, L+1):
+                if word >> (j-1) & 1:
+                    M *= 3
+                if 1 << j >= 2*M:
+                    break
+            else:
+                V += 1
+        assert 8 * V**5 * 3456**L <= 27 * W**5 * 3125**L
+        for q in (1, 3, 5):
+            B = 2*W+7
+            surviving = 0
+            for n in range(1, B+1):
+                x = n
+                for _ in range(L):
+                    x = (3*x+q)//2 if x & 1 else x//2
+                    if x < n:
+                        break
+                else:
+                    surviving += 1
+            assert surviving <= (2*q*L)//3 + ((B+W-1)//W)*V
+    print(f"PASS substantial-crossing ceiling and every-prefix constraint ({checked} exact prefixes)")
     # A5: periodic words with 3^k > 2^L
     for n in (1, 5, 17):
         x = -n; C = 0; k = 0; L = 0
