@@ -179,6 +179,17 @@ For example, start 1 with an odd step and even terminal value requires $q=1\bmod
 
 Compare the [exact-versus-modular carry scene](https://github.com/TheCosmicPattern/dossiers/blob/main/NUMERALS/NUM_11_REPTEND_CARRY_AND_RADIX_DILATION_DOSSIER.md#which-carries-can-be-recovered-from-a-closed-sequence): there the unscaled seam quotient must exist in the integers before its parity is read; here endpoint divisibility is sufficient for an entire native branch word because the step law enforces each earlier parity. This is an unconditional finite common-offset characterization, not an arbitrary-time descent theorem or a proof that every $T_{3,1}$ orbit converges.
 
+### Exact terminal traces change what the parity reports discern
+
+Keep the same offset $q$ across all supplied starts and finite words. The former congruence conditions establish exactly the allowed word configurations, with terminal values $v_i=(3^{k_i}u_i+C_{w_i}q)/2^{L_i}$. For any additional weighted terminal trace $N_j=\sum_i w_{ji}v_i$ (weights integral or rational), define
+
+$$S_j=\sum_i\frac{w_{ji}3^{k_i}u_i}{2^{L_i}},\qquad
+B_j=\sum_i\frac{w_{ji}C_{w_i}}{2^{L_i}}.$$
+
+The whole augmented report consists of the previously attained parity conditions and **all** equations $N_j=S_j+B_jq$. If some $B_j\ne0$ they determine a candidate $q$; it must satisfy every other equation, all parity constraints and the actual allowed offsets. If all $B_j=0$, the exact traces require $N_j=S_j$ and then exclude no further offsets. Proof is direct substitution, with the previous parity induction supplying sufficiency. If a trace reads only a division remainder, retain $S_j+B_jq=p_j+h_jk_j$ and the admissibility of its quotient instead.
+
+For starts 1, 3 and 5 observed to take an odd step, the terminals are $(3+q)/2,(9+q)/2,(15+q)/2$. The middle terminal is the mean of the outer two for every positive odd $q$, whereas their joint total is $(27+3q)/2$. At $q=1$ the terminals are $2,5,8$. A total of 18 selects $q=3$ and terminals $3,6,9$, retaining the same mean relation; a total of 17 selects no integer offset. An unread terminal is not a zero, nor does an exact identity independent of $q$ establish absence of odd steps. The [nonuniform trace fibres](https://github.com/TheCosmicPattern/axioms/blob/main/axioms/residual_closure.md#when-differences-and-traces-retain-nonuniform-freedom) provide the analogous simultaneous witness calculation when different native groups can vary. This remains a finite exact reconstruction, not infinite descent.
+
 ## §4. Standing — Scene Determination vs. Mechanical Certificate Bar
 
 Keeping the scene $(\mathbb{Z}_{>0}, <, 1)$ intact makes two distinct standards simultaneously clear — neither weakens or substitutes for the other:
