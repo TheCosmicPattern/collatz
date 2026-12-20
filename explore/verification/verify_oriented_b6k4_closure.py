@@ -1170,6 +1170,32 @@ def check_15_two_anchor_ceiling_floor_block_operator() -> None:
     print("PASS [15] Residual-Kept Two-Scene Eversion Armature (3^r u - 2^s w = q = 2^{r'} u' - w, exact eps_j = q(1-2^{-s}) 3^r-lock)")
 
 
+def check_16_real_scale_inverse_relations() -> None:
+    """Exact branch witnesses; irrational rotation is established by the written proof."""
+    checked = 0
+    for q in (-1, 1, 5, 7, 11, 13):
+        for n in range(1, 121):
+            if n % 3 == 0:
+                continue
+            count = 0
+            for r in range(41):
+                v = (2 << r)*n-q
+                if v > 0 and v % 3 == 0 and v % 9 != 0:
+                    x = v//3
+                    if not (x % 2 == 1 and x % 3 != 0 and
+                            step_aq(x, 3, q) == n << r):
+                        raise AssertionError("inverse relation")
+                    checked += 1
+                    count += 1
+            if count < 9:
+                raise AssertionError("inverse branch availability")
+    for n, nxt in ((1, 1), (5, 7), (7, 10), (10, 5)):
+        if step_aq(n, 3, -1) != nxt:
+            raise AssertionError("distinct invariant fibres at negative offset")
+        checked += 1
+    print(f"PASS [16] {checked} inverse and negative-offset witness checks")
+
+
 def main() -> None:
     check_0_ast_purity()
     check_0b_pure_order_virtual_lens_and_scene_floor(300)
@@ -1187,6 +1213,7 @@ def main() -> None:
     check_13_vinculum_v_vertex_and_reptend_coboundary()
     check_14_conjugate_fourier_blindness_and_continuous_mirror()
     check_15_two_anchor_ceiling_floor_block_operator()
+    check_16_real_scale_inverse_relations()
     print("\nALL CARRIER-FREE VIRTUAL-LENS, POST-DUALITY COALESCENCE, ORIENTED CLOSURE, & PAIR-COLLAPSE CHECKS PASSED (100% exact int/Fraction, 0 floats, 0 gcd).")
 
 
