@@ -109,7 +109,7 @@ jobs:
               for name in ["résultat.md", "two\nlines.md"]:
                   path = Path(scratch, name)
                   path.touch()
-                  expect_failure(f"no manifest row places {path}")
+                  expect_failure(f"no manifest row places {path.resolve().relative_to(Path.cwd())}")
                   path.unlink()
 
           path = Path("explore/verification/sieve_B32.c")
