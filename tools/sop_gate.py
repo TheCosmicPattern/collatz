@@ -66,6 +66,11 @@ _POLISH_SIGS = [
 ]
 
 
+def without_tex_comments(tex):
+    """Remove percent comments in ordinary manuscript text, preserving escaped symbols."""
+    return re.sub(r"\\[^\n]|%[^\n]*", lambda m: "" if m[0].startswith("%") else m[0], tex)
+
+
 def dependency_errors(tex, nodes):
     """Check the manuscript's declaration syntax and the declared graph."""
     if not nodes or not any(row.get("deps") for row in nodes.values()):
@@ -73,8 +78,9 @@ def dependency_errors(tex, nodes):
     errors = []
     graph = {}
     declarations = {}
+    active = without_tex_comments(tex)
     for match in re.finditer(r"(?m)^[ \t]*%[ \t]*\\uses\b(.*)$", tex):
-        previous = tex[:match.start()].rstrip().split("\n")[-1].split("%", 1)[0]
+        previous = without_tex_comments(tex[:match.start()].rstrip().split("\n")[-1])
         label = re.search(r"\\label\{([^{}]+)\}\s*$", previous)
         entry = re.fullmatch(r"\{([^{}]+)\}\s*", match.group(1))
         if not label or label[1] not in nodes or not entry:
@@ -85,7 +91,7 @@ def dependency_errors(tex, nodes):
             errors.append(f"{name}: multiple declarations")
         declarations[name] = [v.strip() for v in entry[1].split(",")]
     for name, node in nodes.items():
-        if tex.count("\\label{" + name + "}") != 1:
+        if active.count("\\label{" + name + "}") != 1:
             errors.append(f"{name}: expected one label")
         expected = node["deps"]
         actual = declarations.get(name, [])
@@ -133,12 +139,15 @@ def registered_routes(open_entries):
     return routes
 
 
-def supported_open_claims(entries, routes, tex):
+def supported_open_claims(entries, routes, tex, *, emitted_labels=None):
     """Check the registry's evidence for DERIVED labels, including alternative routes."""
     if "collatz" not in routes:
         raise ValueError("missing collatz entry in open-claim registry")
     valid = set()
     derived = set()
+    labels = set(re.findall(r"\\label\{([^{}]+)\}", without_tex_comments(tex)))
+    if emitted_labels is not None:
+        labels.intersection_update(emitted_labels)
     for name in routes:
         entry = entries[name]
         if entry.get("status") == "UNRESOLVED":
@@ -147,7 +156,7 @@ def supported_open_claims(entries, routes, tex):
             raise ValueError(f"{name}: expected UNRESOLVED or DERIVED")
         derived.add(name)
         label, verifier = entry.get("label"), entry.get("verifier")
-        if not isinstance(verifier, str) or not label or f"\\label{{{label}}}" not in tex:
+        if not isinstance(verifier, str) or not isinstance(label, str) or label not in labels:
             continue
         path = os.path.realpath(P(verifier))
         if os.path.commonpath([os.path.realpath(ROOT), path]) == os.path.realpath(ROOT) and os.path.isfile(path):
@@ -164,7 +173,8 @@ def supported_open_claims(entries, routes, tex):
 
 
 def sop_latex():
-    tex = read(TEX)
+    source = read(TEX)
+    tex = without_tex_comments(source)
     check("LTX-1", bool(tex), f"arXiv .tex present ({TEX})")
     for name, sig in _POLISH_SIGS:
         check("LTX-1", sig in tex, f"polishing present: {name}")
@@ -197,7 +207,7 @@ def sop_latex():
     try:
         dag = json.loads(read(DAG))
         nodes = dag["nodes"]
-        errors = dependency_errors(tex, nodes)
+        errors = dependency_errors(source, nodes)
         check("LTX-1", not errors,
               f"Manuscript dependencies and acyclicity across {len(nodes)} nodes: {errors or 'OK'}")
     except Exception as e:
@@ -237,13 +247,20 @@ def sop_latex():
         info("LTX-4", "tectonic unavailable -- compile checks skipped")
         return
     with tempfile.TemporaryDirectory() as td:
-        r = subprocess.run(["tectonic", "--keep-logs", "--outdir", td, TEX],
+        r = subprocess.run(["tectonic", "--keep-logs", "--keep-intermediates", "--outdir", td, TEX],
                            capture_output=True, text=True, cwd=os.path.dirname(TEX))
         pdf = os.path.join(td, "Collatz_Residual.pdf")
         log = os.path.join(td, "Collatz_Residual.log")
         logtxt = read(log) + r.stderr
         check("LTX-4", r.returncode == 0 and os.path.exists(pdf), f"amsart .tex compiles cleanly (tectonic rc={r.returncode})")
         if os.path.exists(pdf):
+            aux = read(os.path.join(td, "Collatz_Residual.aux"))
+            emitted = set(re.findall(r"(?m)^\\newlabel\{([^{}]+)\}", aux))
+            dag = json.loads(read(DAG))
+            expected = set(dag["nodes"]) | {f"eq:{i}" for i in range(1, 9)}
+            missing_labels = sorted(expected - emitted)
+            check("LTX-4", not missing_labels, f"Registered statements and equations have compiled labels: missing {missing_labels}")
+            supported_open_claims(dag["open"], registered_routes(dag["open"]), source, emitted_labels=emitted)
             overfull = [float(x) for x in re.findall(r"Overfull \\[hv]box \(([0-9.]+)pt", logtxt)]
             big = [x for x in overfull if x > 1.0]
             check("LTX-4", not big, f"Horizontal and vertical overflow limit 1pt (worst {max(overfull,default=0)}pt)")

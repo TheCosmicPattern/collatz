@@ -193,8 +193,8 @@ jobs:
               "B": {"status": "UNRESOLVED"},
               "collatz": {"status": "DERIVED", "routes": [["A", "B"]]},
           }
-          def evaluate():
-              return supported_open_claims(entries, registered_routes(entries), r"\label{a}")
+          def evaluate(tex=r"\label{a}", **kwargs):
+              return supported_open_claims(entries, registered_routes(entries), tex, **kwargs)
           try:
               evaluate()
           except ValueError as exc:
@@ -203,6 +203,14 @@ jobs:
               raise AssertionError("An unresolved joint prerequisite disappeared")
           entries["collatz"]["routes"] = [["A"], ["B"]]
           assert evaluate() == {"A", "collatz"}
+          assert evaluate(r"100\% \label{a} % \label{obsolete}", emitted_labels={"a"}) == {"A", "collatz"}
+          for tex, emitted in [(r"% \label{a}", {"a"}), (r"\\% \label{a}", {"a"}), (r"\label{a}", set())]:
+              try:
+                  evaluate(tex, emitted_labels=emitted)
+              except ValueError as exc:
+                  assert "unsupported DERIVED entries" in str(exc)
+              else:
+                  raise AssertionError("A claim was supported without both an active and an emitted label")
           entries["collatz"]["routes"].append(["unregistered"])
           try:
               evaluate()

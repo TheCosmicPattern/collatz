@@ -8,6 +8,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+if __package__:
+    from .sop_gate import without_tex_comments
+else:
+    from sop_gate import without_tex_comments
+
 
 ROOT = Path(__file__).resolve().parent.parent
 TEX = ROOT / "arxiv_submission" / "Collatz_Residual.tex"
@@ -50,7 +55,8 @@ def incorrect_steps(root):
 
 
 def main() -> int:
-    tex = TEX.read_text(encoding="utf-8")
+    source = TEX.read_text(encoding="utf-8")
+    tex = without_tex_comments(source)
     abs_txt = ABS.read_text(encoding="utf-8").strip()
 
     # 1. Abstract cap & citation-free
@@ -100,7 +106,7 @@ def main() -> int:
     check("Zero leftover HTML entities (&amp; / &#x...)", not re.search(r"&#x?[0-9a-fA-F]+;|&(?:nbsp|lt|gt|mdash|ndash);", tex))
     check("Zero unescaped unicode math glyphs outside ASCII/LaTeX",
           not re.search(r"[−×⋅≤≥≠≡¬→↦⇒⇔∞∑∏⌊⌋⌈⌉⟨⟩⊤⊕∪∩ℋℤℚℝℕαβγδεηθκλμνξπρστφχψωΔΘΛΩ]", tex))
-    non_ascii = sorted(set((ch, hex(ord(ch))) for ch in tex if ord(ch) > 127))
+    non_ascii = sorted(set((ch, hex(ord(ch))) for ch in source if ord(ch) > 127))
     check("Pure 7-bit ASCII LaTeX (zero non-ASCII inputenc traps)", not non_ascii, f"found={non_ascii}")
     app_part = tex.split(r"\appendix", 1)[1] if r"\appendix" in tex else ""
     app_secs = re.findall(r"\\section\{", app_part)
