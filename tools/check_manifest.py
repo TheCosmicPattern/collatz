@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """tools/check_manifest.py -- every file in the workspace has one place in the session process.
 
-The manifest is the table in README.md between `<!-- manifest:begin -->` and `<!-- manifest:end -->`:
+The manifest is the table in CONTRIBUTING.md between `<!-- manifest:begin -->` and `<!-- manifest:end -->`:
 
     | `pattern` | SLOT | role | updated when | checked by |
 
 A pattern is matched with fnmatch against the repo-relative path; `*` also crosses `/`. The FIRST matching
-row places a file. The published roles and update conditions are in README.md:
+row places a file. The published roles and update conditions are in CONTRIBUTING.md:
 
     BOOT-1..4   read at session start, in that order
     U1..U8      updated at session end, in that order, when the pass changed them
@@ -37,10 +37,10 @@ REQUIRED = ["U1", "U2", "U3", "U4", "U8", "GATE"]  # the published tree: the pap
 
 
 def manifest_rows():
-    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    text = (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8")
     m = re.search(r"<!-- manifest:begin -->(.*?)<!-- manifest:end -->", text, flags=re.S)
     if not m:
-        sys.exit("FAIL  README.md has no <!-- manifest:begin --> ... <!-- manifest:end --> block")
+        sys.exit("FAIL  CONTRIBUTING.md has no <!-- manifest:begin --> ... <!-- manifest:end --> block")
     rows = []
     for line in m.group(1).splitlines():
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
@@ -94,7 +94,7 @@ def main() -> int:
         print("\n".join("FAIL  " + x for x in fails[:60]))
         if len(fails) > 60:
             print(f"      ... and {len(fails) - 60} more")
-        print(f"\nMANIFEST CHECK FAILED ({len(fails)} issue(s)). Give each file a row in README.md, or remove the stale row.")
+        print(f"\nMANIFEST CHECK FAILED ({len(fails)} issue(s)). Give each file a row in CONTRIBUTING.md, or remove the stale row.")
         return 1
     print("PASS  every file has one place in the session process; every row places at least one file")
     return 0
