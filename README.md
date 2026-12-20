@@ -15,7 +15,7 @@ Run [the worked example](examples/worked_run_7.py) for the transfers and the des
 
 ```bash
 git clone https://github.com/TheCosmicPattern/collatz.git && cd collatz
-python3 -B -I examples/worked_run_7.py   # 10-second tour (<0.1s, zero dependencies)
+python3 -B -I examples/worked_run_7.py   # four worked examples, Python standard library only
 ./verify_all.sh                          # full 5-stage gate: manifest, 22 verifiers, companion, LaTeX
 ```
 
