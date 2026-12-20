@@ -52,11 +52,7 @@ For any nonempty parity word $w=b_0\cdots b_{L-1}$, put $k=\sum b_j$, $W=2^L$, $
 $$W\,T_{3,q}^L(x) = M x + q C \qquad\Longleftrightarrow\qquad x = u_q + t W \longmapsto v_q + t M \quad (t \in \mathbb{Z}),$$
 with canonical $u_q=(-qCM^{-1})\bmod W\in[0,W)$ and actual arrival $v_q=(M u_q+qC)/W$ (at $q=1$, $0\le v_1<M$; other shifts need not have arrivals in this interval).
 
-**Discern the shift itself from a recorded word.** Write $u=u_1$, $v=v_1$. If $qu=u_q+W\omega$, then $v_q=qv-M\omega$; this follows by substituting into the affine law. In particular the observed start $x$ and word jointly require $u q\equiv x\pmod W$. When the word is all-even, this means just $W\mid x$ and supplies no distinction among odd shifts. Otherwise let $j$ be the number of initial even steps. The actual first odd occurrence gives $\nu_2(u)=j$. Consequently $2^j\mid x$ is necessary, and the entire set of possible shifts is
-
-$$q\equiv (x/2^j)(u/2^j)^{-1}\pmod{2^{L-j}},$$
-
-provided that residue is odd; otherwise there is no odd shift. This describes all signed odd shifts, not just a bounded sample. Multiple records at different starts or lengths intersect these actual parameter cells. The moduli are nested powers of two, so consistency means the more restrictive residue agrees with each less restrictive one. An empty intersection is evidence that no single shift explains all the records; a nonempty cell is not a uniquely discerned integer shift. The [companion](manuscript/collatz_companion.py) now evaluates these cells and independently compares against actual trajectories.
+If $qu_1=u_q+W\omega$, then $v_q=qv_1-M\omega$, by the same affine relation. This is also the law for discerning an unknown shift from observed starts and words: see [the simultaneous finite-report characterization](#which-finite-parity-reports-can-belong-to-one-odd-offset).
 
 The same affine relations give:
 
@@ -169,7 +165,7 @@ The useful twin is the [all-start reduction-track theorem](https://github.com/Th
 
 ### Which finite parity reports can belong to one odd offset?
 
-The run relation $2^L v=3^k u+qC_w$ has a different use when the very same positive odd $q$ is unknown across several observed starts. For a prescribed word $w=(e_0,\ldots,e_{L-1})$, with $e_j=1$ on odd steps and zero on even steps, set
+The run relation $2^L v=3^k u+qC_w$ has a different use when the same odd $q$ is unknown across several observed starts. The congruence characterization below holds for signed odd offsets and integer starts; restricting both to positive values preserves positivity throughout. For a prescribed word $w=(e_0,\ldots,e_{L-1})$, with $e_j=1$ on odd steps and zero on even steps, set
 
 $C_w=\sum_{j:e_j=1}2^j3^{\,\sum_{i>j}e_i}.$
 
@@ -179,9 +175,9 @@ $qC_w\equiv 2^L b-3^k u\pmod{2^{L+1}}.$
 
 The integer trajectory stays positive for positive odd q. If the terminal parity is unread, keep the former modulus; it is not an even terminal parity.
 
-All such reports, of arbitrary finite lengths and at arbitrary supplied starts, imply simultaneous linear congruences in the SAME q. Include $q\equiv1\bmod2$. For an equation $qC\equiv D\bmod2^h$, put $t=\min(h,\nu_2(C))$ with $t=h$ at $C=0$. If $2^t\nmid D$, no offset realizes the report. If $t=h$ and divisibility holds, this equation places no further condition on q. Otherwise division by $2^t$ and inversion of the remaining odd coefficient gives exactly one class modulo $2^{h-t}$. When C comes from a nonempty odd support in a word, its valuation equals the index of its first odd step, since every later term has higher valuation.
+All such reports, of arbitrary finite lengths and at arbitrary supplied starts, imply simultaneous linear congruences in the same $q$. Equivalently, with the canonical $q=1$ start $u_1$, the word at observed start $x$ requires $u_1q\equiv x\pmod W$. Include $q\equiv1\bmod2$. For an equation $qC\equiv D\bmod2^h$, put $t=\min(h,\nu_2(C))$ with $t=h$ at $C=0$. If $2^t\nmid D$, no offset realizes the report. If $t=h$ and divisibility holds, this equation places no further condition on q. Otherwise division by $2^t$ and inversion of the remaining odd coefficient gives exactly one class modulo $2^{h-t}$. When C comes from a nonempty odd support in a word, its valuation equals the index of its first odd step, since every later term has higher valuation.
 
-These classes have nested moduli. They coexist exactly when each agrees with the strongest class modulo its own modulus; absent stronger observations, no particular q is selected. The intersection is one residue class modulo the largest resulting power of two, or empty. All positive odd q in that class realize the entire supplied word collection; q=1 belongs precisely when every native equation permits it. Any interval of q admits the exact ordinary count of the members of the class. Unknown parity positions in a finite report can be completed in all jointly admitted ways, retaining the union of their classes rather than conflating their marginal permissions.
+These classes have nested moduli. They coexist exactly when each agrees with the strongest class modulo its own modulus; absent stronger observations, no particular q is selected. The intersection is one residue class modulo the largest resulting power of two, or empty. Every odd $q$ in that class realizes the entire supplied word collection over the integers; $q=1$ belongs precisely when every native equation permits it. For an all-even word this is simply $W\mid x$, independently of the offset. The [companion](manuscript/collatz_companion.py) evaluates the word cells and their common intersection, including contradictory and all-even observations. Any interval of q admits the exact ordinary count of the members of the class. Unknown parity positions in a finite report can be completed in all jointly admitted ways, retaining the union of their classes rather than conflating their marginal permissions.
 
 For example, start 1 with an odd step and even terminal value requires $q=1\bmod4$. Start 3 with the same two parity observations requires $q=3\bmod4$. Each is realizable alone, with positive q, but not with the same q. Removing the second terminal observation leaves the first class intact. At $q=1$ the actual terminal values are 2 and 5, so the rejected report is not a missing count or a zero trajectory.
 
