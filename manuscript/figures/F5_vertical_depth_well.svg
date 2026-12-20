@@ -1,6 +1,6 @@
 <svg viewBox="0 0 225 520" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block; background:#ffffff;">
-<text x="112.5" y="14" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="9.0" font-weight="700" fill="#14161a">Diophantine depth well of log<tspan dy="1.8" font-size="6.4">2</tspan><tspan dy="-1.8">3</tspan></text>
-<text x="112.5" y="25" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.8" font-style="italic" fill="#474c56">depth log&#x2081;&#x2080;(k) plunges downward; cycles locked in Legendre well</text>
+<text x="112.5" y="14" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="9.0" font-weight="700" fill="#14161a">Cycle length per odd step</text>
+<text x="112.5" y="25" text-anchor="middle" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.8" font-style="italic" fill="#474c56">At seven odd steps the cycle of &#x2212;17 lies outside the dashed band</text>
 <line x1="10" y1="30" x2="215" y2="30" stroke="#d4d1c9" stroke-width="0.6"/>
 <text x="26" y="42" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.9" font-weight="700" fill="#9e2a1c">&#x2190; 3<tspan dy="-2" font-size="4.9">k</tspan><tspan dy="2"> &gt; 2</tspan><tspan dy="-2" font-size="4.9">L</tspan><tspan dy="2"> (&#x03BC;&lt;0)</tspan></text>
 <text x="207" y="42" text-anchor="end" font-family="STIX Two Text, Georgia, Times New Roman, serif" font-size="6.9" font-weight="700" fill="#1b4965">2<tspan dy="-2" font-size="4.9">L</tspan><tspan dy="2"> &gt; 3</tspan><tspan dy="-2" font-size="4.9">k</tspan><tspan dy="2"> (&#x03BC;&gt;0) &#x2192;</tspan></text>

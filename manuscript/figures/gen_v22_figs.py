@@ -463,6 +463,11 @@ def make_f4() -> str:
 def make_f5() -> str:
     w, h = 225, 520
     l23 = Decimal(3).ln() / Decimal(2).ln()
+    states, parity = orbit(-17, 11)
+    k = sum(parity)
+    # log2(3) > L/k + 1/(2*k²), checked without rounding a logarithm.
+    assert states[-1] == -17 and -17 not in states[1:-1] and k == 7
+    assert 3 ** (2*k*k) > 2 ** (2*k*len(parity) + 1)
 
     xc = 112.5
     half_w = 88.0
@@ -477,8 +482,8 @@ def make_f5() -> str:
         return xc + dist if err_signed > 0 else xc - dist
 
     b = []
-    b.append(f'<text x="{w/2}" y="14" text-anchor="middle" {SERIF} font-size="9.0" font-weight="700" fill="{INK}">Diophantine depth well of log<tspan dy="1.8" font-size="6.4">2</tspan><tspan dy="-1.8">3</tspan></text>')
-    b.append(f'<text x="{w/2}" y="25" text-anchor="middle" {SERIF} font-size="6.8" font-style="italic" fill="{INK2}">depth log&#x2081;&#x2080;(k) plunges downward; cycles locked in Legendre well</text>')
+    b.append(f'<text x="{w/2}" y="14" text-anchor="middle" {SERIF} font-size="9.0" font-weight="700" fill="{INK}">Cycle length per odd step</text>')
+    b.append(f'<text x="{w/2}" y="25" text-anchor="middle" {SERIF} font-size="6.8" font-style="italic" fill="{INK2}">At seven odd steps the cycle of &#x2212;17 lies outside the dashed band</text>')
     b.append(f'<line x1="10" y1="30" x2="{w-10}" y2="30" stroke="{RULE}" stroke-width="0.6"/>')
 
     b.append(f'<text x="26" y="42" {SERIF} font-size="6.9" font-weight="700" fill="{ACC}">&#x2190; 3<tspan dy="-2" font-size="4.9">k</tspan><tspan dy="2"> &gt; 2</tspan><tspan dy="-2" font-size="4.9">L</tspan><tspan dy="2"> (&#x03BC;&lt;0)</tspan></text>')
