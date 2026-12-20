@@ -232,7 +232,21 @@ On a cycle the divisor must be constant, and consequently its entire 3-power mus
 
 For example at offset 15 the cyclic words $(1,0)$ and $(1,0,0)$ have primitive offsets 1 and 5; their respective cycles are $(15,30)$ and $(3,12,6)$. The state 1 at $q=15$ gives $1,9,21,39,\ldots$, and its common divisor has already attained 3 after the first odd step; the actual later state need not be cyclic. The statement classifies the divisibility relation for all positive trajectories, not their boundedness or eventual cycles. At ordinary offset 1 this divisor relation is constant from the outset and cannot substitute for the missing descent argument. In the [add-and-reduce scene](https://github.com/TheCosmicPattern/prismatic-lens/blob/main/NOTE_reduction_tracks.md#all-starting-values-classify-the-basins-not-just-the-orbit-of-1), the conserved residue relative to the increment participates in a different actual contraction.
 
-## §4. Standing — Scene Determination vs. Mechanical Certificate Bar
+### Every invariant distinction occupies every relative scale
+
+Let $q=-1$ or let $q$ be positive odd with $3\nmid q$. For the positive-integer map $T_{3,q}$, let $f$ be any invariant binary reading. If both values occur, then both occur in every sufficiently dilated dyadic interval: for any $1\le a<b\le2$ and all sufficiently large integers $j$, there are integers in $(2^ja,2^jb)$ with each value of $f$. More strongly, the total adjacent variation
+$$V_j(a,b)=\sum_{2^ja<n<n+1<2^jb}|f(n+1)-f(n)|$$
+tends to infinity. This is a structural restriction on *all* invariant readings, including the basin indicators; it needs no bound on trajectory lengths.
+
+**Proof.** Each nonempty fibre contains an integer $n$ coprime to 3: halve any member until odd, then apply the odd rule once. For such $n$ choose arbitrarily large $r\ge0$ with $2^{r+1}n\equiv q\pmod3$ but $2^{r+1}n\not\equiv q\pmod9$. These choices exist because the powers of 2 run through the six units modulo 9, and three of them have the required residue modulo 3. The positive odd integer
+$$x_r=(2^{r+1}n-q)/3$$
+is coprime to 3 and satisfies $T_{3,q}(x_r)=2^r n$, so $f(x_r)=f(n)$. On the circle $\mathbb R/\mathbb Z$ the readings $\log_2 x_r$ tend to $\log_2 n-\log_2 3$. Consequently the closed set of logarithmic phases of the coprime-to-3 members of each fibre is invariant under forward rotation by $-\log_2 3$. This angle is irrational (otherwise a positive power of 2 would equal one of 3); the forward orbit of any point under an irrational rotation is dense by the pigeonhole approximation of the angle. Each nonempty closed phase set is therefore the whole circle.
+
+Every open subinterval of $(1,2)$ thus contains a normalized dyadic representative $m/2^{\lfloor\log_2 m\rfloor}$ of each fibre. Scaling those particular integers by further powers of 2 preserves the invariant and puts them in the corresponding interval at *every* sufficiently large scale. Given any $M$, choose $M+1$ successively ordered open subintervals of $(a,b)$ with alternating fibre values. A common dilation threshold admits all these witnesses simultaneously, forcing at least $M$ changes of the adjacent reading. This proves the claimed divergence.
+
+At $q=1$, the equivalence in [D2 Proposition 4](shipping_pack/D2_CARRIER_BIAS_PROOF_NOTE.md#5-proposition-4-zero-seam-oddeven-u-3u--1-pair-collapse) now has an additional sufficient criterion: any bound along an unbounded sequence of scales on the adjacent variation of every invariant binary reading (even within just one fixed interior interval) forces the universal collapse. But the same divergence holds at $q=-1$, where the $5,7,10$ cycle and the unit orbit give disjoint invariant fibres. Real-scale density is therefore not the missing sign-sensitive implication. It constrains the actual candidate residuals $b_n=f(n+1)-f(n)$, not just the finite congruence charts in §4; the two kinds of density are not interchangeable.
+
+## §4. Standing — Scene Determination vs. Universal Coalescence
 
 Keeping the scene $(\mathbb{Z}_{>0}, <, 1)$ intact makes two distinct standards simultaneously clear — neither weakens or substitutes for the other:
 
