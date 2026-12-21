@@ -2,7 +2,8 @@
 """
 explore/verification/verify_barycenter_driver_and_rungs.py -- exact-integer / Fraction verification of the 2-adic/3-adic barycenter interpolant (A1), carry machine & driver state kappa (A2), and first admissible rung time L_1(p) (A3).
 
-Everything here is exact integer / Fraction arithmetic on FIVE systems run through one code path:
+The orbit and carry checks use exact integers and fractions. The rung search uses Decimal logarithms,
+with the equality boundary handled exactly and a separate integer search for small examples. The systems include
 3x+1 on positive starts, 3x+1 on negative starts, 3x+5, 3x+7, 3x-1.  A start x0 of 3x+q is the 2-adic
 number xi = x0/q under the plain 3x+1 map; its binary digits b_j are the DRIVER.
 
@@ -20,33 +21,35 @@ A2  ONE CARRY MACHINE, ONE DRIVER.   Phases t_i(j) = 2^-(j - j_i) mod 3^i  (i-th
         sum_i t_i(j) 3^(k-i)  =  v_1(j) + N_j 3^k        (v_1 = arrival of the prefix's least start u_1)
         x_j = q v_1(j) - kappa_j 3^k,       kappa_j = (q u_1(j) - x_0)/2^j
         b_j = parity of kappa_j,            kappa_{j+1} = (kappa_j + q b_j)/2               (halving modulo q)
-    The driver state kappa lives on {0, ..., q}.  It has exactly two fixed points: kappa = 0 (b = 0 forever,
-    every column rounds UP: the positive integers) and kappa = q (b = 1 forever, every column rounds DOWN:
-    the negative integers).  The interior {1..q-1} is permuted with period ord_q(2): the 3x+q starts.
-    For q = 1 the interior is empty.  Sign and q are the same offset, read on one state.
+    Initially kappa = -x0. Once 2^j > |x0|, it is between 0 and q (inclusive, in either order):
+    substitute 0 <= u_1 < 2^j in its integer formula. If x0/q is an integer, its binary tail is
+    constant: 0 for a nonnegative quotient and 1 for a negative quotient. The corresponding states
+    are 0 and q. Otherwise neither endpoint can occur, since either would imply q divides x0.
+    For positive odd q, the interior states follow halving modulo q. The period of the permutation
+    is ord_q(2) for q > 1; an individual state can have a shorter orbit.
     Figure 8 of the paper (27 against -5 at place 5, both with T + N = 3) is reproduced.
 
-A3  THE FIRST ADMISSIBLE RUNG TIME.   A start p of 3x+1 can be at or above itself at a crossed time (L, k) only if
+A3  THE FIRST ADMISSIBLE RUNG TIME. A positive start p can be at or above itself at its first crossing (L,k) only if
         3^k < 2^L <= 3^k (1 + 1/(3p))^k                     (x_L = p 3^k P / 2^L with 1 <= P <= (1 + 1/(3p))^k).
-    Whether (L, k) passes is arithmetic of log_2 3 alone.  L_1(p) := the first such L.  It is the least-denominator
+    Before that crossing every prefix has 3^k >= 2^j, so every odd-step input is at least p.
+    This supplies the upper bound on P; at a later crossing 2 -> 1 -> 2 already violates it.
+    The upper bound depends on p. L_1(p) := the first such L. It is the least-denominator
     fraction L/k in (log_2 3, log_2 3 + delta], hence an upper convergent or semiconvergent.  Then
-        tau(p) < L_1(p)   ==>   p has a first crossing and descends there            (S and H1 for that p)
+    a finite first crossing tau(p) < L_1(p) implies descent there
     because a failure at the first crossing is a rung at time tau.  L_1(2^40) = 17,087,915 and
     L_1(2^71) = 114,208,327,604 -- the constants the paper reaches by its own route (asserted here).
-    L_1 is a staircase in p (8 for p <= 31, 27 for p <= 146, 46, 65, 149, ...).  On odd starts to 10^6 the
+    L_1 is 2 at p=1, 5 for 2..5, 8 for 6..31, and 27 for 32..146. On odd starts from 3 to 10^6 the
     starts with tau >= L_1 are exactly 27, 31, 47, 63, 71, 91, 103, 111, 703, 1055 (asserted).
 
 CONTROLS (each must trip):  a wrong driver digit; a phase taken modulo the wrong power; the interpolant
 identity with 2^j and 3^k exchanged; L_1 computed from convergents only (semiconvergents dropped).
 
-TYPE (PROOF_METHOD_PRECEDENCE.rules, Rule 2): each identity is DERIVED (derivations in
-docs/MASTER_QUILT.md §4; historical discovery notes archived in git tag pre-tier-abc-consolidation-2026-12-14); this file is its regression fixture.  All of them hold on all five systems:
-they are Class-0.  What parts the systems is only WHERE kappa sits.
+The historical derivations are in MASTER_QUILT §4. A1 and A2 exercise the signed and altered rules;
+A3 tests the positive 3x+1 first-crossing criterion.
 
 Run:  python3 -B -I explore/verification/verify_barycenter_driver_and_rungs.py
 """
 from fractions import Fraction as F
-from math import gcd
 
 
 def run(q, x0, n):
@@ -96,6 +99,12 @@ def check(q, x0, n, flip_driver_at=None, bad_phase=False):
             assert N == sum(F(ti, 3 ** i) for i, ti in enumerate(t, 1)).__floor__(); stats["floorS"] += 1
         kap = (q * u1 - x0) // W
         assert q * u1 - x0 == kap * W and x == q * v1 - kap * M
+        if W > abs(x0):
+            assert min(0, q) <= kap <= max(0, q)
+            if x0 % q == 0:
+                assert kap == (q if x0 // q < 0 else 0)
+            else:
+                assert kap not in (0, q)
         if j == n:
             break
         b = (xi >> j) & 1
@@ -108,13 +117,6 @@ def check(q, x0, n, flip_driver_at=None, bad_phase=False):
         N = (Tj + rs[j] + N - b) // 2
         kap_next = (q * (xi % (2 * W)) - x0) // (2 * W)
         assert 2 * kap_next == kap + q * b
-        h = abs(x0).bit_length() + 1
-        if j >= h:
-            assert 0 <= kap <= abs(q) if q > 0 else True
-            if q == 1:
-                assert kap == (0 if x0 > 0 else 1) and b == (0 if x0 > 0 else 1)      # the two fixed points
-            elif q > 1 and gcd(x0, q) == 1:
-                assert (1 <= kap <= q - 1) if x0 > 0 else (1 <= kap <= q)
         stats["cols"] += 1
     return stats
 
@@ -123,13 +125,17 @@ def first_admissible(p, semiconvergents=True, prec=120):
     """(L, k) with least L such that 0 < L ln2 - k ln3 <= k ln(1 + 1/(3p)); searched among the upper convergents and
     (optionally) upper semiconvergents of log_2 3, in order of denominator."""
     from decimal import Decimal as D, getcontext
+    if p < 1:
+        raise ValueError("the starting integer must be positive")
+    if p == 1:
+        return 2, 1  # 2^2 = 3 (1 + 1/3); logarithms can round this equality either way.
     getcontext().prec = prec
     ln2, ln3 = D(2).ln(), D(3).ln()
     eps = (1 + 1 / (D(3) * p)).ln()
     x, p0, q0, p1, q1, convs = ln3 / ln2, 0, 1, 1, 0, []
     for _ in range(80):
         a = int(x); p0, q0, p1, q1 = p1, q1, a * p1 + p0, a * q1 + q0; convs.append((a, p1, q1)); x = 1 / (x - a)
-    for j in range(1, len(convs) - 1, 2):                 # odd index = upper convergent m/k > log_2 3
+    for j in range(1, len(convs) - 2, 2):                 # odd index = upper convergent m/k > log_2 3
         (_, mp, kp), (_, me, ke), a_next = convs[j], convs[j + 1], convs[j + 2][0]
         for t in range(a_next if semiconvergents else 1):
             m, k = mp + t * me, kp + t * ke
@@ -149,11 +155,12 @@ def admissible_staircase(prec=60, terms=40):
     x, p0, q0, p1, q1, convs, out = ln3 / ln2, 0, 1, 1, 0, [], []
     for _ in range(terms):
         a = int(x); p0, q0, p1, q1 = p1, q1, a * p1 + p0, a * q1 + q0; convs.append((a, p1, q1)); x = 1 / (x - a)
-    for j in range(1, len(convs) - 1, 2):
+    for j in range(1, len(convs) - 2, 2):
         (_, mp, kp), (_, me, ke), a_next = convs[j], convs[j + 1], convs[j + 2][0]
         for t in range(a_next):
             m, k = mp + t * me, kp + t * ke
-            out.append((m, k, int(1 / (3 * (((m * ln2 - k * ln3) / k).exp() - 1)))))
+            p_max = 1 if (m, k) == (2, 1) else int(1 / (3 * (((m * ln2 - k * ln3) / k).exp() - 1)))
+            out.append((m, k, p_max))
     return out
 
 
@@ -191,15 +198,14 @@ def main():
     cols = floors = runs = 0
     systems = [(1, range(1, 400, 2)), (1, range(-399, 0, 2)), (5, range(1, 400, 2)), (7, range(1, 400, 2)),
                (-1, range(1, 200, 2)), (1, (27, 703, 27375, 837799)), (5, (123, 171, 259, 347, 187, 19)),
-               (1, (-1, -5, -17)), (25, (79,)), (257, (1951,))]
+               (1, (0, -1, -5, -17)), (25, (79, 10)), (257, (1951,)),
+               (-5, (-15, -3, 0, 3, 15))]
     for q, starts in systems:
         for x0 in starts:
-            if q != 1 and q != -1 and gcd(x0, q) > 1:
-                continue
             s = check(q, x0, 90 if abs(x0) < 1000 else 140)
             cols += s["cols"]; floors += s["floorS"]; runs += 1
     # 3x+5 from 123 over its whole first crossing (m = 298) and beyond
-    s = check(5, 123, 320); cols += s["cols"]; runs += 1
+    s = check(5, 123, 320); cols += s["cols"]; floors += s["floorS"]; runs += 1
 
     # the driver on Z/q: halving, period ord_q(2), parity pattern = the digits
     for q, x0 in ((5, 123), (7, 11), (17, 3), (257, 1951)):
@@ -225,13 +231,16 @@ def main():
     assert (a[5][2], a[5][3], a[5][4]) == (0, 1, 2) and (c[5][2], c[5][3], c[5][4]) == (1, 0, 1)
 
     # A3: the first admissible rung time
-    for pp, want in ((27, (8, 5)), (703, (65, 41)), (10087, (317, 200)), (35655, (485, 306))):
+    for pp, want in ((1, (2, 1)), (2, (5, 3)), (27, (8, 5)), (703, (65, 41)), (10087, (317, 200)), (35655, (485, 306))):
         assert first_admissible(pp) == want == first_admissible_brute(pp, 600), pp           # exact search agrees
     assert first_admissible(2 ** 40) == (17_087_915, 10_781_274)                             # the paper's 17,087,914 + 1
     assert first_admissible(2 ** 71) == (114_208_327_604, 72_057_431_991)                    # the paper's 2^71 length
     # the staircase: L_1(p) = L of the first candidate with p <= p_max(L, k), p_max = floor(1 / (3 (exp(gap/k) - 1)))
     stairs = admissible_staircase()
-    assert [(m, pm) for m, k, pm in stairs[1:7]] == [(5, 5), (8, 31), (27, 146), (46, 386), (65, 1192), (149, 3342)]
+    assert [(m, pm) for m, k, pm in stairs[:7]] == [(2, 1), (5, 5), (8, 31), (27, 146), (46, 386), (65, 1192), (149, 3342)]
+    for pp in range(1, 148):
+        listed = next((m, k) for m, k, limit in stairs if pp <= limit)
+        assert listed == first_admissible_brute(pp, 46), (pp, listed)
     for pp in (27, 703, 10087, 35655, 99780, 99781, 2 ** 40):
         assert next(m for m, k, pm in stairs if pp <= pm) == first_admissible(pp)[0]
     below, exceptions = 0, []
@@ -253,14 +262,16 @@ def main():
     assert any(Cs[j] - (2 ** j - 3 ** ks[j]) * 27 != 3 ** ks[j] * (xs[j] - 27) for j in range(1, 30)), "2^j/3^k exchange not caught"
 
     print(f"A1 interpolant + rational-cycle + betweenness, A2 phases/carry/driver: {runs} runs, {cols} columns, "
-          f"5 systems, 0 violations ({floors} columns with N = floor(sum of phases)).")
-    print("driver kappa: fixed point 0 = positive integers (round up), fixed point q = negative integers (round down),")
-    print("             interior = 3x+q starts, halving modulo q with period ord_q(2).  Figure 8 column reproduced.")
+          f"{floors} of {cols + runs} prefixes (including terminal prefixes) checked N = floor(sum of phases).")
+    print("After 2^j exceeds |x0|, integer x0/q has state 0 or q according to its sign; "
+          "a nonintegral quotient has an interior state. Figure 8 column reproduced.")
     print(f"A3 first admissible rung time: L_1(2^40) = 17,087,915, L_1(2^71) = 114,208,327,604 (the paper's constants);")
-    print(f"   odd starts 3..1,000,001: {below} have tau < L_1 (each descends, asserted); the exceptions are exactly {exceptions}.")
+    print(f"   odd starts 3..999,999: {below} have tau < L_1 (each descends, asserted); the exceptions are exactly {exceptions}.")
     print("controls trip: wrong driver digit, wrong phase modulus, exchanged 2^j / 3^k, convergents-only L_1.")
     print("ALL TRACK A IDENTITY CHECKS PASSED")
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Verification requires assertions; run without -O.")
     main()
