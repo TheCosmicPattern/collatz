@@ -1,10 +1,6 @@
-# Collatz — exact trajectory reconstruction and descent
+# Collatz — Exact Trajectory Reconstruction, All-Base Uniqueness & Descent
 
-Research on the 3x+1 problem through signed transfers, retained carries, and order. Prove which finite runs are compatible, build exact descent witnesses, and distinguish reconstructing a trajectory from proving universal termination.
-
-**Can the transfers 5, −3, 1 occur together?** The first stretch occurs at 10. The last stretch occurs at −6. Their shared transfer −3 belongs to different integers. At 10 the actual sequence is 5, −3, **4**. The [proof in §1](arxiv_submission/Collatz_Residual.tex) shows exactly how much overlap suffices for a list of any length.
-
-Run [the worked example](examples/worked_run_7.py) for the transfers and the descent witness. The paper develops the all-base order characterization and exact convergence equivalences. [The standing of the conjecture](docs/governance/THEOREM_DAG.json) remains open. The example proves descent for this start. [A first slope ratio of one half or less](COLLATZ_COMBINED_CLOSURE.md#a-finite-ordinary-integer-trajectory-count-from-the-complete-prefix-scene) gives a linear carry-based failure ceiling: with $k$ odd occurrences, ordinary starts $n\ge 2k/3$ must already descend at that crossing. This sharpens the ordinary-integer density estimate without identifying every exceptional start. For arbitrary positive odd offsets, [every finite collection of contractive primitive cyclic words can coexist](COLLATZ_COMBINED_CLOSURE.md#how-many-prescribed-cycles-can-coexist-at-one-positive-odd-offset) at an explicitly determined common offset; ordinary Collatz fixes that offset to one, making its exact divisibility obligation distinct.
+**Pure strict order alone uniquely selects the Collatz map $T_b$ among all integer maps with $F(bk)=k$, four independent structural locks isolate base `2` from every $b \ge 3$, and a uniform `-2` 2-adic carry defect breaks the false mirror between `3x+1` and `3x-1`.** This repository combines an arXiv-formatted `amsart` manuscript, `22` zero-float Python/C verifiers, Lean 4 formalizations, and an exhaustive 128-bit C covering reaching **99.139%** of residue classes mod `2¹⁸·3¹⁴` — while keeping universal termination explicitly separated as **`UNRESOLVED`** in [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) and [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json).
 
 [![Verify](https://github.com/TheCosmicPattern/collatz/actions/workflows/verify.yml/badge.svg)](https://github.com/TheCosmicPattern/collatz/actions/workflows/verify.yml)
 [![Compiled PDFs & Theorem DAG](https://img.shields.io/badge/PDFs_%26_Theorem_DAG-live-1d4ed8)](https://thecosmicpattern.github.io/collatz/)
@@ -12,6 +8,20 @@ Run [the worked example](examples/worked_run_7.py) for the transfers and the des
 [![Zero Dependencies](https://img.shields.io/badge/Python-stdlib_only_+_C-0f766e)](verify_all.sh)
 
 **Read the compiled PDFs & live Theorem DAG (no LaTeX install needed):** **[https://thecosmicpattern.github.io/collatz/](https://thecosmicpattern.github.io/collatz/)**
+
+## Headline Findings
+
+Every theorem below is paired with an exact zero-float verifier and failing twin (`./verify_all.sh`); universal convergence ($\forall x \ge 1, \exists t, T^t(x) = 1$) remains explicitly open.
+
+| Finding | Bottom-Line Result | Verification | Source |
+|---|---|---|---|
+| **All-Map Pure-Order Uniqueness** | Downward inversion counts $\mathrm{Inv}_F^\downarrow(x) = x$ ($b \nmid x$) uniquely determine $T_b$ among **all** maps $F(bk) = k$ on $\mathbb{Z}_{>0}$ with **zero affine or monotonicity assumptions**. | Lean 4 + exhaustive across **`14,641`** maps ($b=2$) & **`4,096`** ($b=3$) | [`CARRIER_BIAS.md`](CARRIER_BIAS.md) · [`shipping_pack/D2_Carrier_Bias_Order_Note.tex`](shipping_pack/D2_Carrier_Bias_Order_Note.tex) |
+| **Four-Way Base-2 Exclusivity** | Four structural conditions — unit shift torque $b(b-1)/2 = 1$, $b^3(b+1)$ seam-zero collapse ($T_3$ cycles at `7`, $T_4$ at `23`), singleton negative fixed point $\{-1\}$, and linear balance $T_b + \overline{T}_b = \frac{b+2}{b}I$ — hold **exclusively at $b = 2$**. | Exact proof + multi-base failing twins | [`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md) |
+| **Uniform `-2` Carry Defect** | Ordinary negation preserves **`4096/4096`** length-12 parity words while two's-complement $V(x) = -1-x$ preserves **`0/4096`** and deposits a uniform **`-2` 2-adic carry defect** across every odd step, breaking the `3x+1`/`3x-1` mirror at $n = 0$. | Exact rational + Lean 4 | [`shipping_pack/D2_CARRIER_BIAS_PROOF_NOTE.md`](shipping_pack/D2_CARRIER_BIAS_PROOF_NOTE.md) |
+| **99.139% Exhaustive 128-Bit Covering** | Exhaustive 128-bit C sieve certifies **99.139%** whole-class descent mod **`2¹⁸·3¹⁴ = 1,253,826,625,536`**, alongside analytic forced-zero density $\mu_2(Z_\infty) \ge 1/3$ ($> 0.43025$ at $L = 20$) and linear carry-based failure ceiling $n \ge 2k/3$. | Standalone C11 + exact Python | [`explore/verification/`](explore/verification/) · [`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md#a-finite-ordinary-integer-trajectory-count-from-the-complete-prefix-scene) |
+| **Cone-Free Collapse Equivalences** | Well-founded induction alone equates classical termination 1-to-1 with odd/even pair collapse ($\forall y \ge 1, \exists s,t, T^s(6y+1) = T^t(y)$) and the one-sided oriented boundary $b_{6k+4} \le 0$ (which reverses on `3x-1` at $b_7 = b_{25} = -1$). | Exact proof + `48/48` SOP/LaTeX gate | [`arxiv_submission/Collatz_Residual.tex`](arxiv_submission/Collatz_Residual.tex) · [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) |
+
+**Worked compatibility check — can the transfers `5, −3, 1` occur together?** The first stretch occurs at `10`. The last stretch occurs at `−6`. Their shared transfer `−3` belongs to different integers: at `10` the actual sequence is `5, −3, 4`. The [proof in §1](arxiv_submission/Collatz_Residual.tex) shows exactly how much overlap suffices for a list of any length. For arbitrary positive odd offsets, [every finite collection of contractive primitive cyclic words can coexist](COLLATZ_COMBINED_CLOSURE.md#how-many-prescribed-cycles-can-coexist-at-one-positive-odd-offset) at an explicitly determined common offset; ordinary Collatz fixes that offset to `1`, making its divisibility obligation distinct. Run [the worked example](examples/worked_run_7.py) for the transfers and descent witness:
 
 ```bash
 git clone https://github.com/TheCosmicPattern/collatz.git && cd collatz
