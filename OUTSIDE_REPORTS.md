@@ -8,7 +8,7 @@
 
 Link the passage or failing run and describe what you expected and what happened. An input that contradicts a claim is enough. A suspected gap is welcome too. You can use the issue without submitting code.
 
-In [the worked example](examples/worked_run_7.py), can one integer realize all three transfers 5, −3, 1? Give the start and the shared steps, or the condition that prevents them. For a proof gap, name the inference and compare its assumptions with the [declared dependencies](docs/governance/THEOREM_DAG.json).
+In [the worked example](examples/worked_run_7.py), can one integer realize all three transfers 5, −3, 1? Give the start and the shared steps, or the condition that prevents them. A [counterexample](https://github.com/TheCosmicPattern/collatz/issues/new?template=counterexample.yml) identifies the claim and the inputs that contradict it. To [question a proof step](https://github.com/TheCosmicPattern/collatz/issues/new?template=proof-gap.yml), cite the passage and explain the inference you want checked. For a [verifier report](https://github.com/TheCosmicPattern/collatz/issues/new?template=verifier-bug.yml), include the command and its output.
 
 ## Before you write
 
