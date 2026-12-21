@@ -1,14 +1,16 @@
 # Carrier Bias — Reading the Relation in Its Scene
 
+> **Navigation:** [`TheCosmicPattern`](https://github.com/TheCosmicPattern/TheCosmicPattern) › [`collatz`](README.md) › **`CARRIER_BIAS.md`** · [Combined Closure](COLLATZ_COMBINED_CLOSURE.md) · [Worked Example](examples/worked_run_7.py) · [Open Statements](OPEN_STATEMENTS.md)
+
 Every mathematical description is an imperfect reading of a structure, and the **scene** is always acting on that description — whether we state the scene explicitly or leave it assumed.
 
-A **carrier** (a radix or digit sum, a modulus, a coset, a subgroup, an exponent, a logarithm, or a step tally) is not self-contained magic. It is an **interactivity that depends on what its scene enables**. Carrier bias is what happens when we treat a carrier as if it worked on its own while leaving its scene unquantified: the distinctions obscured by the carrier are silently lost instead of being held as offsets against the scene.
+A **carrier** (a radix or digit sum, a modulus, a coset, a subgroup, an exponent, a logarithm, or a step tally) is not self-contained magic. It is a **coordinate reading that depends on what its scene enables**. Carrier bias is what happens when we treat a carrier as if it worked on its own while leaving its scene unquantified: the distinctions obscured by the carrier are silently lost instead of being held as offsets against the scene.
 
 ---
 
 ## 1. The Principle: Quantify the Scene, Preserve the Offset
 
-> **Scene-Quantification Principle.** *Carriers are interactivities enabled by their scene, never standalone mechanisms. Because the scene is always acting on every imperfect description, explicitly quantifying the scene — rather than leaving it assumed — preserves what any reading's obscurations leave in offset relative to the scene on its own.*
+> **Scene-Quantification Principle.** *Carriers are coordinate readings enabled by their scene, never standalone mechanisms. Because the scene is always acting on every imperfect description, explicitly quantifying the scene — rather than leaving it assumed — preserves what any reading's obscurations leave in offset relative to the scene on its own.*
 
 When the scene is left implicit:
 - a many-to-one reading (such as binary or ternary digit sums) silently collapses distinct integers into the same fiber (`128 → 8` or `128 → 5`) and makes those collisions look like obstructions in $3x + 1$;
@@ -90,9 +92,9 @@ Equivalently, let $A_0$ be the free abelian group of zero-sum formal vertex comb
 
 ### The changing-width return is an exact trajectory relation
 
-For an integer trajectory $x_{j+1}=F_j(x_j)$ choose **any** positive widths $m_j$ at successive steps (not necessarily constant or increasing), and write $x_j=r_j+m_jq_j$, $0\le r_j<m_j$. Then the observed transfer and its retained offset obey
+While repeating a single fixed modulus remains everywhere discontinuous by the [Discontinuity Corollary](#why-no-finite-modulus-can-be-a-target-complete-reader-discontinuity-corollary) above, retaining the exact quotient offset closes the trajectory relation across **any** changing sequence of widths. For an integer trajectory $x_{j+1}=F_j(x_j)$ choose **any** positive widths $m_j$ at successive steps (not necessarily constant or increasing), and write $x_j=r_j+m_jq_j$, $0\le r_j<m_j$. Then the observed transfer and its retained offset obey
 
-$x_{j+1}-x_j=(r_{j+1}-r_j)+(m_{j+1}q_{j+1}-m_jq_j).$
+$$x_{j+1}-x_j=(r_{j+1}-r_j)+(m_{j+1}q_{j+1}-m_jq_j).$$
 
 Summation telescopes exactly to $x_n-x_0$, with no restriction on the number or sequence of widths. For the Collatz path $7\to11\to17$, choose widths $4,6,3$: the residues are $3,5,2$ and retained offsets $4,6,15$. The visible difference is $-1$ over both steps, while the native difference is $+10$; the changing offset contributes $+11$. This is a real trajectory, not an arbitrary set of residues. Exact reconstruction requires the admissible initial state and equation or the offset; retaining the difference does not prove universal descent. See the [continuous changing-coordinate twin](https://github.com/TheCosmicPattern/navier-stokes/blob/main/docs/analysis/trajectory_return.md#the-changing-coordinate-participates-in-the-chiral-return), where dropping a weight derivative would likewise break the signed conservation law. The algebra is elementary; its use is to check the return when the scene itself changes. An exact replay (positive starts 1–199, three accelerated-by-one-step updates and all four successive widths from 1–5) passed 124,375 comparisons:
 
@@ -109,7 +111,7 @@ for x in range(1, 200):
             raise RuntimeError((xs,ms))
 ```
 
-
+---
 
 ## 5. How to Use This Diagnostic in Practice
 
