@@ -97,7 +97,7 @@ def run():
     print(f"3x+1  L<=%d, k>=2 first crossings: %d" % (LMAX, checks))
     print(f"  scope-2 identities : u2=u1+W d1 [{id_s2}], W D2=Pi(D1+mu d1) [{id_s2}], "
           f"S_push_1 [{id_push1}], S_push_2 [{id_push2}]  all exact")
-    print(f"  3*mu > k gate      : {'HOLDS for every L>=4' if gate_ok else 'FAILS'}  "
+    print(f"  3*mu > k gate      : {'holds on the enumerated first crossings' if gate_ok else 'FAILS'}  "
           f"(min 3mu/k = {min_3mu_over_k})")
     print(f"  scope-1 (S) failures Delta_1<0 (non-cycle): {noncyc1}; annihilated at scope 2 (Delta_2>0): "
           f"{annihilated}; exact cycles (Delta_1=0): {cyc}")
@@ -132,7 +132,136 @@ def run_q(q, LMAX_q):
             cycles += 1
     return before, after, cycles
 
+def check_fold_and_turn():
+    # Compare the scaled fold, the family turn, and the signed floor on the same parity word.
+    for q, start, expected in [(1, 3, (1, 0, 6, 0)), (5, 15, (5, 0, 2, 1)), (-1, 13, (6, -1, 1, -1))]:
+        x = start
+        word = []
+        for _ in range(4):
+            word.append(x % 2)
+            x = (3*x + q)//2 if x % 2 else x//2
+        assert word == [1, 1, 0, 0]
+        delta = start - x
+        assert 16*delta == 7*start - q*5 and 0 <= start < 16
+        assert (delta, (q*3)//16, (q*5*pow(16, -1, 7)) % 7, (q*5)//16) == expected
+
+
+def check_parity_duration():
+    """Continue from the actual arrivals and compare to the divisibility prediction."""
+    def step(x, q):
+        return (3*x+q)//2 if x % 2 else x//2
+
+    def compare(x, q, y, qp, predicted):
+        if not predicted:
+            for _ in range(32):
+                assert x % 2 == y % 2 and qp*x == q*y
+                x, y = step(x, q), step(y, qp)
+            return None
+        matches = (abs(predicted) & -abs(predicted)).bit_length() - 1
+        for _ in range(matches):
+            assert x % 2 == y % 2
+            x, y = step(x, q), step(y, qp)
+        assert x % 2 != y % 2
+        return matches
+
+    assert compare(2, 1, 12, 15, 14) == 1
+    assert compare(2, 1, 6, 3, 0) is None
+    assert compare(1, 1, 3, 3, 0) is None
+    def residue(x, q, ticks):
+        W, M, C = 1, 1, 0
+        for _ in range(ticks):
+            if x % 2:
+                M, C = 3*M, 3*C + W
+            W *= 2
+            x = step(x, q)
+        return (-q*C*pow(M, -1, W)) % W
+
+    unresolved = {}
+    rival = False
+    pairs = strict = cycles = 0
+    for W, M, C, length, _ in first_crossings(12):
+        rows = []
+        for q in range(-15, 16, 2):
+            u, v, delta = least_start(W, M, q*C)
+            x, bits = u, []
+            for _ in range(length):
+                bits.append(x % 2)
+                x = step(x, q)
+            assert x == v
+            if q == 1 and u > 0:
+                matches = compare(u, q, v, q, delta)
+                if matches is None:
+                    cycles += 1
+                    assert u == v
+                elif W * (1 << matches) >= C:
+                    strict += 1
+                    assert u > v
+                else:
+                    assert (C-1)//W == 1 and u > v
+                    # Retain the actual candidate until its first discrepancy.
+                    for m in range(1, 4):
+                        if residue(v, q, m) != residue(u+1, q, m):
+                            unresolved[u, v] = m
+                            break
+            if q == 5 and u == 71 and v == 73:
+                rival = True
+                assert (q*C-1)//W >= 2 and compare(v, q, u+2, q, 0) is None
+            if q > 0 and u > 0:
+                bound = (q*C-1)//W
+                for m in range(1, 5):
+                    diff = (residue(v,q,m)-residue(u,q,m)) % (1 << m)
+                    possible = {d for d in range(1,bound+1) if d % (1 << m) == diff}
+                    assert diff == (v-u) % (1 << m)
+                    assert v <= u or v-u in possible
+            for qp, vp, dp, word in rows:
+                assert bits == word
+                d = qp*delta-q*dp
+                assert (W-M)*(qp*v-q*vp) == M*d
+                compare(v, q, vp, qp, d)
+                pairs += 1
+            rows.append((q, v, delta, bits))
+    assert (pairs, strict, cycles) == (6840, 51, 1) and rival
+    assert unresolved == {(79,76):3, (199,190):2, (507,362):2, (123,118):2}
+    print("Parity continuations:", pairs, "rule pairs,", strict, "strict drops certified,", cycles, "returns.")
+
+
+def check_inverse_capacity():
+    """CARRIER_BIAS §5. Preserve the parity of each incoming origin, change incidence."""
+    def T(x):
+        return (3*x+1)//2 if x % 2 else x//2
+
+    for K in (0, 1, 19, 10**9):
+        def exchange(x):
+            if x >= 18*K+5 and (x-5) % 18 == 0:
+                return 12*((x-5)//18)+15
+            if x >= 12*K+15 and (x-15) % 12 == 0:
+                return 18*((x-15)//12)+5
+            return x
+
+        def F(x):
+            return T(exchange(x))
+
+        for k in range(K, K+31):
+            u, v = 18*k+5, 12*k+15
+            assert (F(u), F(v)) == (u+18, 27*k+8)
+            assert sorted((F(u), F(v))) == sorted((T(u), T(v)))
+            assert 2*F(u)-3*u != 1 and 2*(F(u)+F(v))-3*(u+v) == 2
+            for x in (u, v, u-1, v+1, u-2, v+2):
+                assert exchange(exchange(x)) == x and exchange(x) % 2 == x % 2
+                if x < min(18*K+5, 12*K+15):
+                    assert F(x) == T(x)
+        for y in range(1, 301):
+            origins = [2*y] + ([(2*y-1)//3] if y % 3 == 2 else [])
+            expected = sorted(exchange(x) for x in origins)
+            # F(x) >= x/2 on all three pieces. Enumerate independently.
+            assert [x for x in range(1, 2*y+1) if F(x) == y] == expected
+    print("Incoming capacity preserved despite escape on the rewired map.")
+
+
 if __name__ == "__main__":
+    check_fold_and_turn()
+    check_parity_duration()
+    check_inverse_capacity()
     run()
     print()
     print("Cross-system (non-cycle (S) failures: scope-1 -> scope-2):")
@@ -142,7 +271,7 @@ if __name__ == "__main__":
         total_before += b; total_after += a
         print(f"  3x+{q:<2}: non-cycle fails L<=18  scope1={b} -> scope2(survivors)={b - a}  "
               f"(all {a} annihilated; exact cycles among fails: {c})")
-    print(f"  TOTAL non-cycle failures {total_before} -> 0 at scope 2 "
+    print(f"  TOTAL non-cycle failures {total_before} -> {total_before-total_after} at scope 2 "
           f"({total_after}/{total_before} annihilated)")
     assert total_before > 0 and total_after == total_before
     # Explicit failing-twin separation: on 3x+7 (1100: W=16, M=9, C=5, C_7=35), u_1=5 is an exact
