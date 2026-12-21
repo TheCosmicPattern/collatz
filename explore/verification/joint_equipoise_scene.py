@@ -7,8 +7,8 @@ WHAT THIS IS (PROOF_METHOD_PRECEDENCE.rules, Rules 2, 4, 8f, 10)
   returns the joint fibres, the mixed pairs, the WITHOUT ablation, and for every reader its
   scoped NOT and off-diagonal N'T.  Every number it prints is a MEASUREMENT on K.  It enumerates
   sources, so it can refute a proposed universal statement on K and it can transcribe a proved
-  one; it cannot establish one.  ("a stored finite array decides none of the others ... none
-  implements the infinite case" -- ~/Desktop/entries/relation/AGENTS.md.)
+  one; it cannot establish one.  (A stored finite array decides none of the others, and no finite
+  enumeration implements the infinite case.)
 
 TYPED RETURNS (same source: "The displayed NOT row, a Boolean output complement, this scoped NOT,
 and N'T are different typed returns.")
