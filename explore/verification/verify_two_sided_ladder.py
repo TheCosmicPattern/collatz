@@ -44,8 +44,59 @@ def run(x, L):
         vals.append(x); bits.append(x & 1); x = (3 * x + 1) >> 1 if x & 1 else x >> 1
     return bits, vals, x
 
+def check_translations():
+    """For a contracting word and odd bias d, let e=v-u, B=hu+jv, D=hW+jM.
+    Then (h+j)dC = D*e + mu*B. A lift q replaces (e,B) by
+    (e-q*mu,B+q*D). The first coordinate tests non-descent. The second
+    must lie in B+D*N, including the origin B even when B>=D.
+    For d=1, 0<=B<D. If gcd(h+j,mu)=1 every nonnegative solution is a lift.
+    In general the full solution lattice has step (-mu/g,D/g) for that gcd g.
+    Keep the residue or fractional translations can enter the count.
+    """
+    from math import gcd
+    cases = off_grid = below = 0
+    for d in (-1, 1, 5, 7):
+        for L in range(1, 10):
+            W = 1 << L
+            for u in range(W):
+                x, M, C = u, 1, 0
+                for i in range(L):
+                    if x & 1:
+                        M, C, x = 3*M, 3*C+(1 << i), (3*x+d)//2
+                    else:
+                        x //= 2
+                v, mu = x, W-M
+                if mu <= 0:
+                    continue
+                assert W*v-M*u == d*C
+                last = (v-u)//mu
+                for h, j in ((1, 0), (0, 1), (1, 1), (2, 1), (3, 2), (2, 5)):
+                    D, B = h*W+j*M, h*u+j*v
+                    g = gcd(h+j, mu)
+                    assert gcd(D, mu) == g
+                    target = (h+j)*d*C
+                    assert target == D*(v-u)+mu*B
+                    raw = [(a, (target-D*a)//mu) for a in range(target//D, -1, -1)
+                           if (target-D*a) % mu == 0]
+                    kept = [(a, b) for a, b in raw if b >= B and (b-B) % D == 0]
+                    assert kept == [(v-u-q*mu, B+q*D) for q in range(last+1)]
+                    if (d == 1 and g == 1) or (h, j) == (1, 0):
+                        assert kept == raw
+                    for a, b in raw:
+                        assert (b-B) % (D//g) == 0
+                        off_grid += (b-B) % D != 0
+                        below += (b-B) % D == 0 and b < B
+                    cases += 1
+    assert off_grid and below
+    print(f"PASS  {cases} changes of coordinates, rejecting {off_grid} fractional and {below} negative lifts")
+
+
 def main(LMAX=17, NEG=200001):
-    n = 0; exits = set(); trips = 0
+    if not __debug__:
+        raise RuntimeError("Run without Python optimization so the ladder identities are checked.")
+    check_translations()
+    n = 0; exits = set()
+    flux_trips = side_trips = 0
     for L in range(2, LMAX + 1):
         ws = words(L)
         if not ws: continue
@@ -56,7 +107,7 @@ def main(LMAX=17, NEG=200001):
             n += 1; lad = ladder(W, M, u, v); ex = None
             for a, b in zip(lad, lad[1:]):
                 assert a[1] * b[2] - b[1] * a[2] == (C if a[0] % 2 == 0 else -C)                     # A12 flux
-                trips += (a[1] * b[2] - b[1] * a[2] != (C + 1 if a[0] % 2 == 0 else -C - 1))         # control
+                flux_trips += (a[1] * b[2] - b[1] * a[2] != (C + 1 if a[0] % 2 == 0 else -C - 1))
             for (i, R, a, s, t) in lad[1:]:
                 sg = 1 if i % 2 == 0 else -1
                 assert R == sg * (s * W - t * M) > 0 and a == sg * (s * u - t * v)
@@ -64,7 +115,7 @@ def main(LMAX=17, NEG=200001):
                 assert sg * a * mu * W == (mu * u - C) * (s * W - t * M) + C * (s - t) * W
                 if i % 2:
                     assert a > 0 and ((a < R) == (t * C < R * (W - u)))                                # A13 odd
-                    trips += ((a < R) != (t * C < R * u))                                            # control: wrong side
+                    side_trips += ((a < R) != (t * C < R * u))                                       # control: wrong side
                 else:
                     assert a < R and ((a > 0) == (t * C < R * u))                                      # A13 even
                 if ex is None and not (0 < a < R): ex = i
@@ -80,7 +131,9 @@ def main(LMAX=17, NEG=200001):
             assert Z == C + mu and W * D == Z * u + C * (-1 - u)                                     # A14
             assert 2 * D == sum(x for x, b in zip(vals, bits) if not b) + sum(-1 - x for x, b in zip(vals, bits) if b)
             assert mu * (u + v) - (W + M) * D == 2 * C and (u + v) * mu * W == (mu * u - C) * (W + M) + 2 * C * W
-    assert exits == {0, 1} and trips > 0
+    assert exits == {0, 1}
+    assert flux_trips > 0, "no changed flux was distinguished"
+    assert side_trips > 0, "no exchanged side was distinguished"
     ret = []
     for m in range(1, NEG, 2):                                                                       # A15
         x = -m; j = 0; p2 = 1; p3 = 1
@@ -96,7 +149,8 @@ def main(LMAX=17, NEG=200001):
     assert ret == [1, 5, 17]
     _, _, x8 = run(7, 8); assert x8 == 8 and 2 ** 8 > 3 ** 5                                         # false past the leaf
     print(f"PASS  verify_two_sided_ladder: A12-A14 on {n} first-crossing words (L <= {LMAX}), exits at both parities, "
-          f"{trips} control trips; A15 mirror quadrant on odd negatives to -{NEG - 2}: equality exactly at -1, -5, -17")
+          f"{flux_trips} changed fluxes and {side_trips} exchanged sides distinguished; "
+          f"A15 mirror quadrant on odd negatives to -{NEG - 2}: equality exactly at -1, -5, -17")
 
 if __name__ == "__main__":
     main()
