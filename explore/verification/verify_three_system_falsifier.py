@@ -1,15 +1,12 @@
 #!/usr/bin/env python3
 """
-explore/verification/verify_three_system_falsifier.py — Reusable Exact-Arithmetic Three-System Falsification Harness
-(Three-System Filter + NOT/n't Plane Classifier + Exact Residual Context).
+Test a proposed first-crossing predicate on finite lists of exact trajectories.
 
-Zero floating-point leaks. Standalone `python3 -I`.
-Tests any candidate structural/differential predicate against:
-  (1) 3x+1 POS (q = +1): odd starts 3..2001 + hard near-misses {27, 47, 63, 703, 27375}
-  (2) 3x+1 NEG (q = -1): exact negative cycles {-1, -5, -17} + negative crossings
-  (3) 3x+5 POS (q = +5): all 13 canonical positive first-crossing failures
-      {3, 7, 11, 19, 23, 71, 99, 103, 123, 171, 187, 259, 347}
-  (4) 3x+7 POS (q = +7): {5} on 1100.
+The default positive 3x+1 list starts with odd integers 3 through 1001 and
+adds HARD_3X1_POS. The negative list uses odd starts -3 through -301 under
+that same q=1 rule. Both lists retain crossings with at least two odd steps.
+The altered-rule controls are the 13 starts in FAIL_3X5 and the q=7 return
+5, 11, 20, 10, 5. The verdict describes these supplied occurrences.
 """
 from __future__ import annotations
 from dataclasses import dataclass
@@ -35,7 +32,7 @@ class CrossingCtx:
     u1: int          # least nonnegative start of word r in 3x+1 (q=1)
     v1: int          # arrival of u1 in 3x+1
     Delta1: int      # u1 - v1
-    u: int           # least nonnegative start in 3x+q (for q>0) or x0
+    u: int           # supplied start x0; u1 is the canonical q=1 start
     v: int           # arrival x_m
     Delta: int       # x0 - x_m
     Delta_bar: int   # mu - Delta
@@ -194,21 +191,26 @@ def run_gate(
 ) -> str:
     pos_fail = [c for c in pos_list if not pred(c)]
     neg_fail = [c for c in neg_list if not pred(c)]
-    f5_caught = [c for c in f5_list if not pred(c)]
     f5_missed = [c for c in f5_list if pred(c)]
-    f7_caught = [c for c in f7_list if not pred(c)]
+    caught5 = len(f5_list) - len(f5_missed)
+    caught7 = sum(not pred(c) for c in f7_list)
 
     if pos_fail:
         w = pos_fail[0]
-        verdict = f"FALSIFIED on 3x+1 POS (witness x0={w.x0}, m={w.m}, k={w.k}, Delta={w.Delta})"
-    elif len(f5_caught) == 0:
-        verdict = "CLASS-0 (q-BLIND: passes 3x+1 POS AND all 13 3x+5 failures!)"
+        label = f"FALSIFIED on 3x+1 POS (witness x0={w.x0}, m={w.m}, k={w.k}, Delta={w.Delta})"
+    elif not pos_list or not (f5_list or f7_list):
+        label = "INSUFFICIENT (need a positive crossing and an altered-rule control)"
+    elif caught5:
+        label = "GATED-PASS (CLASS-1 on the supplied 3x+5 controls)"
+    elif caught7:
+        label = "SEPARATES 3x+7"
     else:
-        verdict = (
-            f"GATED-PASS (CLASS-1: 100% on {len(pos_list)} 3x+1 POS; "
-            f"catches {len(f5_caught)}/13 3x+5 failures, {len(f7_caught)}/1 3x+7; "
-            f"3x+1 NEG holds on {len(neg_list)-len(neg_fail)}/{len(neg_list)})"
-        )
+        label = "CLASS-0 (passes every supplied altered-rule control)"
+    verdict = (
+        f"{label}; 3x+1 POS holds on {len(pos_list)-len(pos_fail)}/{len(pos_list)}; "
+        f"catches {caught5}/{len(f5_list)} 3x+5 failures, {caught7}/{len(f7_list)} 3x+7; "
+        f"3x+1 NEG holds on {len(neg_list)-len(neg_fail)}/{len(neg_list)}"
+    )
     print(f"[GATE 1->2] {name}")
     print(f"   Verdict: {verdict}")
     if f5_missed and not pos_fail:
@@ -217,12 +219,18 @@ def run_gate(
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("This verifier uses assertions. Run without -O.")
     pos, neg, f5, f7 = build_standard_corpus()
     print(f"Corpus loaded: {len(pos)} 3x+1 POS, {len(neg)} 3x+1 NEG, {len(f5)} 3x+5 failures, {len(f7)} 3x+7.")
     # Sanity checks:
     # 1) Known Class-0 predicate: mu >= 2^{m-k}
     v0 = run_gate("Canary Class-0 (mu >= 2^{m-k})", lambda c: c.mu >= (1 << c.n), pos, neg, f5, f7)
     assert v0.startswith("CLASS-0"), v0
+    excluded_return = (5, 11, 20, 10, 5)
+    only7 = run_gate("Exclude this q=7 return", lambda c: c.orbit != excluded_return, pos, neg, f5[:2], f7)
+    assert only7.startswith("SEPARATES 3x+7") and "catches 0/2 3x+5 failures, 1/1 3x+7" in only7
+    assert run_gate("No controls supplied", lambda c: True, pos[:1], [], [], []).startswith("INSUFFICIENT")
     # 2) Known Class-1 exact separator: kappa_q == 0 (zero winding)
     v1 = run_gate("Canary Class-1 (kappa_q == 0)", lambda c: c.kappa_q == 0, pos, neg, f5, f7)
     assert v1.startswith("GATED-PASS") and "catches 13/13" in v1, v1
