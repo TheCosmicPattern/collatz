@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 title: "When Remainders Are Retained: Structure and Descent in the 3x+1 Process"
-message: "If you use this work, please cite it as below."
-type: article
+message: "Cite the manuscript for its mathematical claims. For a reproduced verifier result, also give the Git revision you ran."
+type: software
 authors:
   - name: "TheCosmicPattern"
 abstract: >-
@@ -32,3 +32,11 @@ date-released: 2026-12-14
 license: Apache-2.0
 repository-code: "https://github.com/TheCosmicPattern/collatz"
 url: "https://thecosmicpattern.github.io/collatz/"
+preferred-citation:
+  type: article
+  title: "When Remainders Are Retained: Structure and Descent in the 3x+1 Process"
+  authors:
+    - family-names: "Probasco"
+      given-names: "Jacob T."
+  year: 2026
+  url: "https://thecosmicpattern.github.io/collatz/Collatz_Residual.pdf"
