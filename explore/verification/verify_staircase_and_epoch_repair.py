@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 """
 explore/verification/verify_staircase_and_epoch_repair.py — exact-integer checks of the controlled staircase (N2), epoch re-pairing (N3), one-modulus-per-length (F1), and 3-system (S) identities in
-docs/MASTER_QUILT.md §4 (shipped standalone copy; historical ledger archived in git tag pre-tier-abc-consolidation-2026-12-14).
-Standalone (no imports from the repo). Every assertion is falsifiable: each block also runs a negative control
-that must FAIL the identity when one ingredient is perturbed.
+the historical MASTER_QUILT §4. This standalone verifier runs without the research ledger.
 
   N2  controlled staircase:  W*S_r(y) = M*y + sum_{j : y_j odd} eps_j * w_j
       and (S) fails at r  <=>  S_r has an integer fixed point y* >= u_r       (all words, 3 <= m <= 14)
@@ -96,23 +94,25 @@ def check_N2():
 
 def check_N2_q5():
     """Same equivalence must DETECT the 3x+5 failures (three-system control)."""
-    seen = 0
-    for x0 in (19, 23, 71, 99, 103, 187, 347):
-        x, r, W, M = x0, [], 1, 1
-        while True:
+    # (start, first-crossing length, arrival). The last start descends.
+    cases = ((19, 5, 19), (23, 5, 23), (71, 8, 73), (99, 27, 109),
+             (103, 8, 104), (187, 27, 187), (347, 27, 347), (9, 2, 8))
+    failures = 0
+    for x0, length, arrival in cases:
+        x, r = x0, []
+        for _ in range(length):
             b = x & 1
             r.append(b)
             x = T(x, 5)
-            W <<= 1
-            M *= 3 if b else 1
-            if W > M:
-                break
+        assert is_first_crossing(r) and x == arrival, (x0, r, x, arrival)
         # in 3x+5 the start x0 has the 3x+1 record of x0/5; the rational class member is y = x0/5
         m, k, W, M, mu, C, Z, u, v, w = word_invariants(tuple(r))
         assert W * x == M * x0 + 5 * C
         assert (x0 - x <= 0) == (5 * C >= mu * x0)        # failure <=> x0/5 <= c_r
-        seen += 1
-    print(f"[N2/q5] on {seen} 3x+5 failures the same word identities hold and the failure is x0/5 <= C/mu (a rational at or below the barycenter)")
+        failures += x >= x0
+    assert failures == 7
+    print("[N2/q5] seven non-descending returns and one descending control: "
+          "the return is non-descending exactly when x0/5 <= C/mu")
 
 
 def check_N3():
@@ -127,6 +127,7 @@ def check_N3():
             y, z = T(y), T(z)
         a1 = -z
         assert a1 >= 1 and y == 3 ** k - a1
+        assert (y & 1) != (z & 1), (x, h, y, z)
         h1 = y.bit_length()
         a2 = (1 << h1) - y
         assert a2 == a1 + (1 << h1) - 3 ** k
@@ -163,12 +164,15 @@ def check_F1_F2():
     assert all(len(ks) <= 1 for ks in by_m.values())
     empty = [m for m, ks in by_m.items() if not ks]
     assert all(not any(3 ** k < (1 << m) < 2 * 3 ** k for k in range(m + 1)) for m in empty)
+    assert (pos_fail, neg_fail, q5_fail) == (0, 0, 5), (pos_fail, neg_fail, q5_fail)
     print(f"[F1] at most one k (one modulus mu_m) per first-crossing length, m=3..16: {{m: k}} = "
           f"{ {m: next(iter(ks)) for m, ks in by_m.items() if ks} }; empty lengths {empty} (no k with 3^k < 2^m < 2*3^k)")
     print(f"[F2] first-crossing words m<=16, k>=2: failures  3x+1: {pos_fail}   3x-1: {neg_fail} (theorem: Delta_bar >= ceil(Z/M) >= 1)   3x+5: {q5_fail}")
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Verification requires assertions; run without -O.")
     check_N2()
     check_N2_q5()
     check_N3()
