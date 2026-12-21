@@ -65,9 +65,41 @@ def first_crossings(k: int) -> tuple[int, list[tuple[int, ...]]]:
     return m, words
 
 
+def orbit(x, q, steps):
+    states = [x]
+    for _ in range(steps):
+        x = (3*x+q)//2 if x%2 else x//2
+        states.append(x)
+    return states
+
+
+def check_signed_continuations():
+    for u, entry, cycle in [(-11,9,[5,11,20,10]), (5,0,[5,11,20,10]), (21,4,[14,7])]:
+        track = orbit(u,7,20)
+        assert track[entry:] == [cycle[i%len(cycle)] for i in range(21-entry)]
+        assert all(x not in cycle for x in track[:entry])
+    # All lifts of each turn to the next depth. Every suffix is attained.
+    for k in range(14):
+        seen = set()
+        for t in range(-(1<<k),1<<k):
+            u = 5+16*t
+            track = orbit(u,7,k+4)
+            assert orbit(-u,-7,k+4) == [-a for a in track]
+            assert track[:5] == [u,11+24*t,20+36*t,10+18*t,5+9*t]
+            v = track[4]
+            assert divmod(16*v-9*u,7) == (5,0)
+            assert (u-v, (u-v)%7, u%16, v%9) == (7*t,0,5,5)
+            assert (v == u) == (u == 5)
+            seen.add(tuple(a%2 for a in track[4:-1]))
+        assert len(seen) == 1<<k
+    assert orbit(11,-7,4)[-1] == 4
+    assert orbit(-5,-7,4)[-1] == -5
+
+
 def verify_seked_rwy_axioms() -> None:
+    check_signed_continuations()
     # Base (7, 3) reciprocity: 3*r7 - 7*r3 + 4*n == 21*(q3 - q7)
-    for n in range(0, 210):
+    for n in range(-210, 211):
         q7, r7 = divmod(n, 7)
         q3, r3 = divmod(n, 3)
         if 3 * r7 - 7 * r3 + 4 * n != 21 * (q3 - q7):
@@ -132,7 +164,7 @@ def verify_same_word_differential() -> dict[str, int]:
                 skm_c = Fraction(mu_val - r_mu, mu_val) if r_mu > 0 else Fraction(0)
                 if Fraction(w_val * d_q, mu_val) != (u_q - q_mu - (1 if r_mu > 0 else 0)) + skm_c:
                     raise RuntimeError("full + skm identity failed")
-                if d_q == 0 and not (r_mu == 0 and q_mu == u_q):
+                if (d_q == 0) != (r_mu == 0 and q_mu == u_q):
                     raise RuntimeError("NULL cycle characterization failed")
                 if q == 5 and d_q <= 0:
                     fails_q5 += 1
