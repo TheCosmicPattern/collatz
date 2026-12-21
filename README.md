@@ -1,8 +1,8 @@
 # Collatz — Exact Trajectory Reconstruction, All-Base Uniqueness & Descent
 
-> **Location:** [`TheCosmicPattern`](https://github.com/TheCosmicPattern/TheCosmicPattern) › Scale IV (Infinite Frontiers) › **`collatz`** · **Resolution:** `amsart` Manuscript, C11 Sieve & `22` Verifiers · **Mode:** Attack Open Frontiers · **Peers:** [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) (`CollatzOrder.lean`) · [`notes`](https://github.com/TheCosmicPattern/notes) (byte-identical `D2`) · [`prismatic-lens`](https://github.com/TheCosmicPattern/prismatic-lens) (`NOTE_reduction_tracks.md`) · [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals) · [`axioms`](https://github.com/TheCosmicPattern/axioms)
+> **Navigation:** [`TheCosmicPattern`](https://github.com/TheCosmicPattern/TheCosmicPattern) › [Scene Atlas: Missing contributions](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#where-did-the-missing-contribution-go) › **`collatz`** · [Carrier Bias (`CARRIER_BIAS.md`)](CARRIER_BIAS.md) · [Combined Closure](COLLATZ_COMBINED_CLOSURE.md) · [Open Statements](OPEN_STATEMENTS.md) · Peers: [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) · [`notes`](https://github.com/TheCosmicPattern/notes) · [`prismatic-lens`](https://github.com/TheCosmicPattern/prismatic-lens) · [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals) · [`axioms`](https://github.com/TheCosmicPattern/axioms)
 
-**Strip imposed numeral bases and retain the 2-adic carry remainder, and the Collatz map separates cleanly from every higher base $b \ge 3$ and every rival offset $3x+q$.** Inside [`TheCosmicPattern`](https://github.com/TheCosmicPattern/TheCosmicPattern)'s 16-repository loop, this Scale IV frontier pairs an arXiv-formatted `amsart` manuscript, `22` zero-float Python/C verifiers, Lean 4 formalizations, and an exhaustive 128-bit C covering — while keeping universal termination explicitly isolated as **`UNRESOLVED`** in [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) and [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json).
+**Research on the `3x + 1` problem through signed transfers, retained carries, and pure strict order.** Across an arXiv-formatted `amsart` manuscript, `22` zero-float Python/C verifiers, Lean 4 formalizations, and an exhaustive 128-bit C covering (`99.139%` mod `2¹⁸·3¹⁴`), this repository proves which finite runs are compatible, separates `(2, 3, 1)` from rival maps and higher bases $b \ge 3$ with zero affine assumptions, and keeps classical universal convergence explicitly isolated as **`UNRESOLVED`** in [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) and [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json).
 
 [![Verify](https://github.com/TheCosmicPattern/collatz/actions/workflows/verify.yml/badge.svg)](https://github.com/TheCosmicPattern/collatz/actions/workflows/verify.yml)
 [![Compiled PDFs & Theorem DAG](https://img.shields.io/badge/PDFs_%26_Theorem_DAG-live-1d4ed8)](https://thecosmicpattern.github.io/collatz/)
@@ -13,7 +13,7 @@
 
 ---
 
-## Headline Findings
+## Outstanding Findings
 
 Every established theorem below carries a zero-float verifier and failing twin (`./verify_all.sh`); classical universal convergence ($\forall x \ge 1,\ \exists t,\ T^t(x) = 1$) remains explicitly open:
 
@@ -29,7 +29,7 @@ Every established theorem below carries a zero-float verifier and failing twin (
 
 ## Worked Trajectory Mechanics (`examples/worked_run_7.py`)
 
-**Can the transfers `5, −3, 1` occur together?** The first stretch occurs at `10`, the last at `−6`, and their shared `−3` belongs to different integers (`10` continues `5, −3, 4`). The [proof in §1](arxiv_submission/Collatz_Residual.tex) determines the exact overlap required for any length. For arbitrary positive odd offsets, [every finite family of contractive primitive cyclic words can coexist](COLLATZ_COMBINED_CLOSURE.md#how-many-prescribed-cycles-can-coexist-at-one-positive-odd-offset) at a computed common offset; ordinary Collatz fixes that offset to `1`, making its divisibility obligation distinct. Run the four worked witnesses in `< 0.1 s`:
+**Can the transfers `5, −3, 1` occur together?** The first stretch occurs at `10`, the last at `−6`, and their shared `−3` belongs to different integers (`10` continues `5, −3, 4`). The [proof in §1](arxiv_submission/Collatz_Residual.tex) determines the exact overlap required for any length. [A first slope ratio of one half or less](COLLATZ_COMBINED_CLOSURE.md#a-finite-ordinary-integer-trajectory-count-from-the-complete-prefix-scene) gives a linear carry-based failure ceiling: with $k$ odd occurrences, ordinary starts $n \ge 2k/3$ must already descend at that crossing, sharpening the ordinary-integer density estimate without identifying every exceptional start. For arbitrary positive odd offsets, [every finite family of contractive primitive cyclic words can coexist](COLLATZ_COMBINED_CLOSURE.md#how-many-prescribed-cycles-can-coexist-at-one-positive-odd-offset) at a computed common offset; ordinary Collatz fixes that offset to `1`, making its divisibility obligation distinct. Run the four worked witnesses in `< 0.1 s`:
 
 ```bash
 git clone https://github.com/TheCosmicPattern/collatz.git && cd collatz
@@ -95,7 +95,7 @@ with complement barycenters $c = C / \mu$ and $\bar{c} = -Z / \mu$ obeying $c + 
 
 ---
 
-## 4. Workspace Manifest & Workshop Synergy
+## 4. Workspace Manifest & Peer Repositories
 
 [Report a discrepancy](OUTSIDE_REPORTS.md) · [Contribute a repair](CONTRIBUTING.md) · [Check the latest revision](https://github.com/TheCosmicPattern/collatz/actions/workflows/verify.yml)
 
