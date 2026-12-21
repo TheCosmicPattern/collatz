@@ -78,6 +78,14 @@ Equivalently, let $A_0$ be the free abelian group of zero-sum formal vertex comb
    $$\bigl(\forall k \ge 0,\; b_{6k+4} \le 0\bigr) \;\Longleftrightarrow\; f \equiv 0$$
    (which reverses sign on $3x - 1$ to $b_{6k+1} \ge 0$ and fails immediately at $b_7 = b_{25} = -1$).
 
+### Residual-Kept Two-Scene Eversion Armature (One Integer Equation Across Scenes)
+
+Rather than studying $3x + q$ inside a single fixed modulus or splitting positive and negative orbits into separate worlds, keeping the exact carry $2^{s_j}$ across the two coupled scenes
+$$3 r_j u_j - 2^{s_j} w_j = q = 2 r_{j+1} u_{j+1} - w_j$$
+eliminates $q$ into one exact cross-scene conservation identity with zero logarithms and zero rounding loss:
+$$3 r_j u_j - 2 r_{j+1} u_{j+1} = (2^{s_j} - 1) w_j, \qquad 2^{s_j}(2 r_{j+1} u_{j+1}) - 3 r_j u_j = q(2^{s_j} - 1),$$
+while reversing the sign of the odd offset ($q \mapsto -q$, e.g. $3x + 1$ vs. $3x - 1$) separates the two scenes by exact defect $2q = 2$. Formalized in pure-`Init` Lean 4 as `two_scene_eversion_armature` in both [`JointReciprocity.lean`](https://github.com/TheCosmicPattern/relational-distinction/blob/main/lean/ResidualObstruction/JointReciprocity.lean) (paired with `precipitated_offset_differential_spine`) and [`UnboundedTessellation.lean`](https://github.com/TheCosmicPattern/exact-residuals/blob/main/lean/PRCTOne/UnboundedTessellation.lean).
+
 ### Scene–Reading–Target–Offset Map (Explicit Interface)
 
 | Admissible Scene | Reading / Carrier | Target | What the Reading Preserves / Obscures | Failing Twin |
