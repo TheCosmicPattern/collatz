@@ -1,26 +1,26 @@
-name: Report a Proof Gap or Overclaim
-description: Flag a DERIVED statement whose proof has a gap, or prose claiming more than THEOREM_DAG.json supports.
+name: Question a proof step or the scope of a claim
+description: Identify an inference to check, a missing hypothesis, or a difference between a proof and its stated scope.
 title: "[Proof Gap] "
 labels: ["proof-gap"]
 body:
   - type: markdown
     attributes:
       value: |
-        This is the highest-value report this repository can receive.
-        See `OPEN_STATEMENTS.md` and `docs/governance/THEOREM_DAG.json` for exact claim typing.
+        The [dependency graph](https://github.com/TheCosmicPattern/collatz/blob/main/docs/governance/THEOREM_DAG.json) lists the main paper's propositions and their hypotheses. For a companion paper, cite its own theorem or passage.
   - type: input
     id: location
     attributes:
-      label: File and Line Number
-      placeholder: "e.g., arxiv_submission/Collatz_Residual.tex:285 or shipping_pack/D2_Carrier_Bias_Order_Note.tex:107"
+      label: Where does the step occur?
+      description: A link, theorem name, or file and section is enough.
+      placeholder: "For example, Proposition 4 (equipoise) in the main paper, or part (5) of thm:inv_closed in the D2 note."
     validations:
       required: true
   - type: dropdown
     id: kind
     attributes:
-      label: Defect Type
+      label: What needs checking?
       options:
-        - Proof gap in a DERIVED / proved statement
+        - An inference in a proof
         - Unstated hypothesis or boundary case (e.g., mu = 1, k = 1, x0 <= 2)
         - Prose overclaims relative to THEOREM_DAG.json
         - Claim typed weaker than its proof actually supports
@@ -29,7 +29,7 @@ body:
   - type: textarea
     id: details
     attributes:
-      label: Exact Objection
-      description: State the missing step, quantifier mismatch, or overclaim.
+      label: Which step or claim should we check?
+      description: Quote the passage and explain what remains unclear, or give the change of hypothesis that affects the conclusion.
     validations:
       required: true

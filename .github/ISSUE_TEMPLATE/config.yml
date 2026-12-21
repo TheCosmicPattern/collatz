@@ -3,6 +3,9 @@ contact_links:
   - name: Outside Objections & Reporting Channel
     url: https://github.com/TheCosmicPattern/collatz/blob/main/OUTSIDE_REPORTS.md
     about: Read how objections are filed, tested, and permanently recorded in ERRATA.md.
-  - name: Current Errata & Open Statements
+  - name: Open mathematical statements
     url: https://github.com/TheCosmicPattern/collatz/blob/main/OPEN_STATEMENTS.md
-    about: Check the exact footing of every proved and open statement before opening an issue.
+    about: Read which statements still need a proof.
+  - name: Confirmed corrections
+    url: https://github.com/TheCosmicPattern/collatz/blob/main/ERRATA.md
+    about: Find the original claim and evidence for a recorded correction.
