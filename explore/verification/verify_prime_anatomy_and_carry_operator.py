@@ -4,18 +4,18 @@ explore/verification/verify_prime_anatomy_and_carry_operator.py -- pure-stdlib v
 1. Exact prime anatomy of 17,087,914 = 2 * 8,543,957 and convergent 15 (17,087,915 / 10,781,274):
    - 8,543,957 is prime; both 2 and 3 are full primitive roots mod 8,543,957;
    - 8,543,957 mod 39 = 32 = (2, 6) in GF(3) x GF(13) (base-13 primitive-root sector);
-   - Carmichael adjoint B(17,087,914) = 24, I(17,087,914) = 2 (UNIT_GROUP_MODULUS_RETURN.md);
-   - Small prime divisors of mu_15 = 2^17087915 - 3^10781274 include 17, 41, 47 (17, 47 in JP000013).
-2. Self-challenge of flat-Parseval dismissal of Next 6:
+   - Carmichael adjoint B(17,087,914) = 24, I(17,087,914) = 2;
+   - Small prime divisors of mu_15 = 2^17087915 - 3^10781274 include 17, 41, 47 (with 17, 47 coset-escape primes: ord_q(2) = (q-1)/2, ord_q(10) = q-1).
+2. Exact dyadic cascade and band-restricted Parseval check:
    - Exact closed-form dyadic cascade: S_tilde_m(2^v * eta) = -sum_{j=0}^v 2^j F_tilde_{m-j}(2^{v-j} * eta);
    - Exact high-v2 Dirichlet kernel annihilation: K_{2^h}(xi) = 0 for all v2(xi) >= m - h;
    - Non-crossing spectral gap: S_tilde_m(2*eta + 1) = 0 identically whenever F_m = empty (e.g. m=9,11,14);
    - Band-restricted Parseval RMS still grows asymptotically (honest residual retained).
-3. Collatz Cyclic Carry Operator A_r = 2*P - D_r (CYCLOMETRY_OPERATOR_RETURN.md (13a)/(18)):
+3. Collatz Cyclic Carry Operator A_r = 2*P - D_r:
    - det(A_r) = (-1)^(m-1) * mu, left nullvector w_j = 2^j * 3^(k - o(j+1)) satisfies w^T A_r = mu * e_0^T, w^T r = C;
    - Homogeneous cyclotomic factorization mu = prod_{e|d} Phi_e(2^(m/d), 3^(k/d)) at d = gcd(m,k) > 1
      creates exact block-swap invariance on C mod Phi_e (verified at m=16 mod 499, m=20 mod 1753, m=24 mod 186793).
-4. Exact unscrambling of §13 Frontier B FFT spikes & Earlier-Mass Resonance Law:
+4. Exact unscrambling of dyadic FFT spikes & Earlier-Mass Resonance Law:
    - T(2^(m-s) mod mu) == sum_{r in F_m} exp(2*pi*i*(u_r/2^s - C_r/(2^s*mu))) for s=1..7 at m=16;
    - 9*mu_24 - mu_27 = 2^24 (mu_24 == W/72 mod mu_27) and 3*(-mu_19) + mu_21 = 2^19 (-mu_19 == W/12 mod mu_21).
 """
@@ -146,11 +146,11 @@ def verify_1_prime_anatomy_17087914():
     # Small prime divisors (<500) of mu_15 = 2^m15 - 3^k15
     small_divs = [q for q in range(5, 500) if is_prime(q) and (pow(2, m15, q) - pow(3, k15, q)) % q == 0]
     assert small_divs == [17, 41, 47], small_divs
-    # Verify 17 and 47 are JP000013 coset-escape primes: ord_q(2) == (q-1)/2 and ord_q(10) == q-1
+    # Verify 17 and 47 are coset-escape primes: ord_q(2) == (q-1)/2 and ord_q(10) == q-1
     for q in (17, 47):
         assert mult_order(2, q) == (q - 1) // 2 and mult_order(10, q) == q - 1
     print(f"  17,087,914 = 2 * {p} (prime), ord_p(2)=ord_p(3)=p-1, p mod 39 = 32 = (2,6).")
-    print(f"  B(17,087,914) = 24, I = 2; mu_15 = 2^{m15} - 3^{k15} divisible by {small_divs} (17, 47 in JP000013).")
+    print(f"  B(17,087,914) = 24, I = 2; mu_15 = 2^{m15} - 3^{k15} divisible by {small_divs} (17, 47 coset-escape primes).")
     print("[PASS] Verification 1 passed.")
 
 
@@ -271,8 +271,8 @@ def verify_3_carry_operator_and_cyclotomic_blocks():
     print("[PASS] Verification 3 passed.")
 
 
-def verify_4_frontierB_unscrambling_and_section13_spikes():
-    print("\n=== 4. Exact Unscrambling of §13 Frontier B FFT Spikes & Unification with Next 6 ===")
+def verify_4_dyadic_fft_unscrambling_and_resonance():
+    print("\n=== 4. Exact Unscrambling of Dyadic FFT Spikes & Earlier-Mass Resonance ===")
     # Enumerate F_16 with (u, v, C) and verify exact identity:
     # T(2^(m-s) mod mu) == sum_{r in F_m} exp(2pi i (u_r / 2^s - C_r / (2^s * mu)))
     act = [(0, 0, 1, 0, 0)]
@@ -293,7 +293,7 @@ def verify_4_frontierB_unscrambling_and_section13_spikes():
         T_ex = sum(cmath.exp(2j * math.pi * h * (u - v) / mu) for (u, v, _, _, _) in fc)
         T_un = sum(cmath.exp(2j * math.pi * (u / (1 << s) - C / ((1 << s) * mu))) for (u, v, _, _, C) in fc)
         assert abs(T_ex - T_un) < 1e-7
-    # Exact Earlier-Mass Resonance Law explaining the §13 spikes:
+    # Exact Earlier-Mass Resonance Law explaining the dyadic FFT spikes:
     # (a) m=24, h=2^19 = W/32: 15*3^14 < 32*mu_24 (ratio 0.923 < 1 -> C/(32*mu_24) never wraps!)
     mu24 = (1 << 24) - 3 ** 15
     mu27 = (1 << 27) - 3 ** 17
@@ -313,5 +313,5 @@ if __name__ == "__main__":
     verify_1_prime_anatomy_17087914()
     verify_2_dyadic_cascade_and_spectral_gaps()
     verify_3_carry_operator_and_cyclotomic_blocks()
-    verify_4_frontierB_unscrambling_and_section13_spikes()
+    verify_4_dyadic_fft_unscrambling_and_resonance()
     print("\nALL PRIME DISAMBIGUATION & SELF-CHALLENGE CHECKS PASSED (EXIT CODE 0).")

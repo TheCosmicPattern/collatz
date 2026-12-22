@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gate verifier (R24): the even offset, the odd offset and the NOT face in one frame.  Exact integers.
+"""Gate verifier: the even offset, the odd offset and the NOT face in one frame.  Exact integers.
 
 Raw: r_j = 2^j / 3^(k_j).  An even step adds r_j to it, an odd step removes r_j / 3.  With
     C_j = sum over odd steps i<j of 2^i 3^(k_j - k_(i+1))      (the face's offset:        x_j     = (3^k x_0 + C_j) / 2^j)

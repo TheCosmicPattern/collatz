@@ -75,7 +75,7 @@ def main(NMAX=12001, HOR=3000):
 
 
 
-# ---- R44 additions (run by main2) ----
+# ---- A23-A25 (run by main2) ----
 def main2():
     """A23 (finished, then dissolved).  Prefix j of a x + q from n0: W = 2^j, M = a^k, mu = W - M, c_j = qC_j/mu.
           x_j - c_j = (M/W)(n0 - c_j);  mu n0 - W Dl = qC = mu x_j - M Dl  (Dl = n0 - x_j);
@@ -133,13 +133,13 @@ def main2():
     xs = [27]
     while xs[-1] >= 27: xs.append(Tq(xs[-1], 3, 1))
     assert breaches(xs, 3)[0] == 3
-    print(f"PASS  verify_self_caused (R44): A23 finished/dissolved forms and two-place statement at {n} times on six orbits; "
+    print(f"PASS  verify_self_caused: A23 finished/dissolved forms and two-place statement at {n} times on six orbits; "
           f"A24 offset bound E_q on 3x+5, 3x+7 with {fails} failures of (S) all inside 2^j/3^k <= E_q; "
           f"A25 the cycles of 3x+5 through 19, 187, 347 fail in every rotation and on no proper subword")
 
 
 
-# ---- R45 additions ----
+# ---- A26-A30 ----
 def main3():
     """A26 (the height as a fair game exactly at a = 3).  Over all 2^L parity words the mean of a^k/2^L is ((a+1)/4)^L:
           1 for a = 3; so the fraction of words whose height ever reaches H is at most 1/H (L = 16, H = 2, 4, 16).
@@ -147,7 +147,7 @@ def main3():
        A27 (first-power balance at every time).  sum(even values) - (a-2) sum(odd values) = k + 2(n0 - x_j).
        A28 (residue-dependent offset q(x) = 5 if x mod 16 in {1,3} else 1).  x_j 2^j/3^k = n0 prod(1 + q(x_i)/(3x_i));
           tail minima inside the horizon each lie in (m, (3m+5)/2].
-       A29 (Track G D-G69a, L = 4).  An odd value x in (n0, (4n0-2)/3] of the orbit of n0 with four further values
+       A29 (L = 4 mod-48 shell).  An odd value x in (n0, (4n0-2)/3] of the orbit of n0 with four further values
           >= n0 lies in {7, 11, 23, 31, 43, 47} mod 48.  Control: with only three further values the class 19 occurs.
        A30 (two different complements).  For an odd start with r trailing ones, the least start of the bit-exchanged
           word agrees with W - 1 - start on at least r + 1 low bits, and on exactly r + 1 when r is odd (L = 10)."""
@@ -205,13 +205,13 @@ def main3():
         r = 0
         while (u >> r) & 1 and r < LL: r += 1
         assert t >= min(r + 1, LL) and (r % 2 == 0 or t == min(r + 1, LL))
-    print(f"PASS  verify_self_caused (R45): A26 mean height ((a+1)/4)^L and the 1/H bound at a = 3 only; A27 first-power balance; "
+    print(f"PASS  verify_self_caused: A26 mean height ((a+1)/4)^L and the 1/H bound at a = 3 only; A27 first-power balance; "
           f"A28 residue-dependent product form with {len(mem)} tail minima; A29 {cnt} low odd values all in 6 classes mod 48 ({ctl} control trips); "
           f"A30 bit-exchanged word against NOT(start): r + 1 low bits")
 
 
 
-# ---- R46 additions ----
+# ---- A31-A34 ----
 def main4():
     """A31 (one numeral from both sides).  With theta = log_3 2:  1 - H(theta) = D(theta|1/2) = D(theta|3/4)
           = -log2 min_s ((3/2)^s + (1/2)^s)/2  (to 1e-12);  the share of the total height 2^j held by one word is
@@ -222,7 +222,7 @@ def main4():
        A33 (law (K) as a table with typed zeros).  Odd |n| <= 4001, both signs, every prefix to the first crossing
           or return: the cells (uncrossed, lower) and (crossed, higher) are empty; the equal cells hold exactly
           n = 1 (crossed) and n = -1, -5, -17 (uncrossed).
-       A34 (coalescence, Track G D-G70d).  T^4(16m+3) = T(6m+1), T^4(16m+5) = 3m+1, T^4(16m+1) = 9m+1."""
+       A34 (coalescence).  T^4(16m+3) = T(6m+1), T^4(16m+5) = 3m+1, T^4(16m+1) = 9m+1."""
     from math import log, log2
     def Tq(x, a=3, q=1): return (a * x + q) >> 1 if x & 1 else x >> 1
     th = log(2) / log(3); H = -th * log2(th) - (1 - th) * log2(1 - th)
@@ -271,13 +271,13 @@ def main4():
         y = 16 * mm + 1
         for _ in range(4): y = Tq(y)
         assert y == 9 * mm + 1
-    print("PASS  verify_self_caused (R46): A31 one rate from both measures and the share 3^k/4^j; A32 word matrix (discriminant = gap^2, "
+    print("PASS  verify_self_caused: A31 one rate from both measures and the share 3^k/4^j; A32 word matrix (discriminant = gap^2, "
           "powers keep the balance point) and the reflected map with cycles at 0, 4, 16; A33 the table of law (K) with its four typed zeros; "
           "A34 coalescence identities")
 
 
 
-# ---- R47 additions ----
+# ---- A35-A37 ----
 def main5():
     """A35 (unit scale gap).  The pairs (j, k), j <= 12, with |2^j - 3^k| = 1 are (1,1), (2,1), (3,2); the balance
           points of their words are -1; 1, 2; -5, -7, -10.  The cycle through -17 has gap -139 and offset 17*139.
@@ -332,12 +332,12 @@ def main5():
     for L in range(5, 17):
         ws = set(fc(L)); a = {w for w in ws if w[:4] == (1, 1, 1, 0)}; b = {w for w in ws if w[:4] == (1, 1, 0, 1)}
         assert {w[:2] + (w[3], w[2]) + w[4:] for w in a} == b
-    print("PASS  verify_self_caused (R47): A35 unit-gap words are the cycles 1, -1, -5 (and -17 is the gap -139 word); "
+    print("PASS  verify_self_caused: A35 unit-gap words are the cycles 1, -1, -5 (and -17 is the gap -139 word); "
           "A36 fair game stopped at the first crossing sums to 1 at every L <= 30; A37 starts 7 and 11 mod 16 by exchange of two letters")
 
 
 
-# ---- R48 additions ----
+# ---- A38-A40 ----
 def main6():
     """A38 (drift identity at the first crossing).  Over the first-crossing code (lengths <= 300, Haar mass within
           1e-8 of 1): mean of log2(3^k/2^len) = ((log2 3 - 2)/2) * mean length, to 1e-6.
@@ -371,14 +371,14 @@ def main6():
             k += x & 1; x = Tq(x); j += 1
             if (1 << j) > 3 ** k: seen.add(last % 8); break
     assert seen == {1, 5}
-    print(f"PASS  verify_self_caused (R48): A38 mean log-height at the first crossing = drift * mean length ({El:.6f}, mean length {Et:.6f}); "
+    print(f"PASS  verify_self_caused: A38 mean log-height at the first crossing = drift * mean length ({El:.6f}, mean length {Et:.6f}); "
           "A39 gap of a repeated word factors into the cells; A40 the odd value before a first crossing is 1 or 5 mod 8")
 
 
 
-# ---- R52 additions ----
+# ---- A41-A42 ----
 def main7():
-    """A41 (one rate from both measures, every base; with Track G D-G71b).  For base b and multiplier b + 1, with
+    """A41 (one rate from both measures, every base).  For base b and multiplier b + 1, with
           theta_b = log b / log(b+1):  D(theta_b | (b-1)/b) = D(theta_b | (b^2-1)/b^2)  to 1e-12, b = 2..12.
        A42 (cycles and gaps).  On |x| <= 1500: the base-3 symmetric map (4x -+ 1)/3 has only the cycles 0, 1, -1, all
           of unit gap; 3x+1 has least members -17, -5, -1, 0, 1 with gaps -139, -1, -1, 1, 1."""
@@ -404,14 +404,14 @@ def main7():
         return out
     assert cycles(T3s, 3) == {0: 2, 1: -1, -1: -1}
     assert cycles(T2, 2) == {-17: -139, -5: -1, -1: -1, 0: 1, 1: 1}
-    print("PASS  verify_self_caused (R52): A41 the rate identity for bases 2..12; A42 cycles and gaps of the base-3 symmetric map and of 3x+1")
+    print("PASS  verify_self_caused: A41 the rate identity for bases 2..12; A42 cycles and gaps of the base-3 symmetric map and of 3x+1")
 
 
 
-# ---- R57 addition ----
+# ---- A43 ----
 def main8():
     """A43 (forward and backward curves are one).  Per odd step, F(s) = sum_{c>=1} 2^-c (3/2^c)^s = 3^s/(2^(s+1) - 1)
-          has F(0) = F(1) = 1, and Track G's backward-tree curve Phi(alpha) = 3^(alpha-1)/(2^alpha - 1) is F(alpha - 1).
+          has F(0) = F(1) = 1, and the backward-tree curve Phi(alpha) = 3^(alpha-1)/(2^alpha - 1) is F(alpha - 1).
           The least value of F gives -log2 = 0.079319 bits per odd step = (1 - H(theta)) * log2(3) (to 1e-9).
           On the negative face x_j 2^j/3^k = n0 * prod_odd (1 - 1/(3|x_i|)); over one period of the cycles through
           -5 and -17 the product is 2^3/3^2 and 2^11/3^7.   Control: the product over a non-period is not 2^j/3^k."""
@@ -435,14 +435,14 @@ def main8():
             assert F(x << j, 3 ** k) == n0 * P
             if j < per: assert P != F(1 << j, 3 ** k)
         assert x == n0 and P == F(1 << per, 3 ** k)
-    print("PASS  verify_self_caused (R57): A43 the per-odd-step curve F(s) with F(0) = F(1) = 1, the backward-tree curve as F(alpha - 1), "
+    print("PASS  verify_self_caused: A43 the per-odd-step curve F(s) with F(0) = F(1) = 1, the backward-tree curve as F(alpha - 1), "
           "one rate 0.079319 bits per odd step; negative-face product form closing over one period")
 
 
 
-# ---- R59 addition ----
+# ---- A44 ----
 def main9():
-    """A44 (both shift signs and both start signs on one footing; with Track G D-G74, D-G75).
+    """A44 (both shift signs and both start signs on one footing).
           T_q(qx) = q T_1(x) for every integer x and q in {5, 7, -1, -5};  on odd x, (3x+1)/2 = ceil(3x/2) and
           (3x-1)/2 = floor(3x/2);  a negative value can step to a non-negative one only from an odd x with
           -q/3 <= x < 0, a set that is empty exactly for q = 1 among q = 1, 5, 7, 11;  the integer balance points
@@ -463,15 +463,14 @@ def main9():
                 if b: C = 3 * C + (1 << j)
             if C % mu == 0: ints.add(C // mu)
     assert ints == {-10, -7, -5, -1, 0, 1, 2}
-    print("PASS  verify_self_caused (R59): A44 3x+q carries 3x+1 on multiples of q; shift sign = rounding direction; "
+    print("PASS  verify_self_caused: A44 3x+q carries 3x+1 on multiples of q; shift sign = rounding direction; "
           "the exit from the negatives is empty exactly at q = 1; integer balance points of words to length 10")
 
 
 
-# ---- R67 addition ----
+# ---- A45 ----
 def main10():
-    """A45 (the step as a surjection; operator: "epimorphism solves"; sources [UT2], [UT6], [UT7] of the operator's
-          UNBOUNDED_NONSYMMETRIC_TESSELLATION.md).
+    """A45 (the step as a surjection; rank-free chart H and kernel-pair descent).
           (i) One step is well defined Z/2^m -> Z/2^(m-1), onto and exactly two-to-one (m <= 10); j steps
               Z/2^m ->> Z/2^(m-j) is onto and every fibre holds each word of length j exactly once (m = 10, j = 4):
               Z/2^m = (words of length j) x Z/2^(m-j).
@@ -506,13 +505,13 @@ def main10():
         q, r = divmod(x, 2); assert Tq(x) == q + r * (x + 1)
         for y in range(-200, 201, 7):
             assert Hc(x ^ y) == Hc(x) ^ Hc(y) and Hc(x + y) == Hc(x) ^ Hc(y) ^ Hc((x + y) ^ x ^ y)
-    print("PASS  verify_self_caused (R67): A45 the step as a two-to-one surjection down the tower of powers of 2, every fibre of j steps "
+    print("PASS  verify_self_caused: A45 the step as a two-to-one surjection down the tower of powers of 2, every fibre of j steps "
           "holding each word once; no descent to any Z/m (m <= 40); rank-free chart laws on integers of both signs")
 
 
 
 def main11():
-    """A46 (the least start, stated jointly; operator: "your SOP forbids 'by itself'"; operator_leads_9.py).
+    """A46 (the least start, stated jointly).
     (i) tree of uncrossed words: the two children of a word have starts u and u+2^L and complementary letters; a word
     on the floor keeps exactly one child, the odd letter, and it is the stay child iff the arrival is odd; no word
     loses both.  (ii) n and n-2^b share b letters, differ at letter b, arrivals differ by 3^k.  (iii) every uncrossed
@@ -571,15 +570,14 @@ def main11():
             x, M = u, 1
             for _ in range(L): M *= 3 if x & 1 else 1; x = Tq(x)
             assert 0 <= x < M
-    print("PASS  verify_self_caused (R68): A46 the least start stated jointly - stay/move children with complementary letters, "
+    print("PASS  verify_self_caused: A46 the least start stated jointly - stay/move children with complementary letters, "
           "floor words keep the odd child; n and n-2^b; uncrossed balance points negative and integral only at -1, -5, -17 (L <= 13); "
           "shadow identity; barycentric average on the uncrossed side; sign law on all words (L <= 10)")
 
 
 
 def main12():
-    """A47 (C and its complement Z; first worded "two sources sent separately", withdrawn in R70 - see A48; operator: "accounting for the needless embedded topography by
-    transmitting its sources separately ... through the NOTS"; operator_leads_10.py).  C = sum over odd letters at d of
+    """A47 (C and its complement Z in one carrier).  C = sum over odd letters at d of
     3^(odd letters after d) 2^d, Z = the same sum over even letters.  (i) 3^k - 2^L = C - Z (Z = C + mu, A6), so the
     height is the difference of the sources; height > 1 iff C > Z at every prefix.  (ii) 2^L (T^L(n) - n) = (n+q)C - nZ
     for 3x+q, both signs.  (iii) low parts complementary in the carrier 2^L.  (iv) sum of C = sum of Z = L 4^(L-1) over
@@ -621,15 +619,14 @@ def main12():
             x = Tq(x); j += 1
             if Z > C: break
         assert n * Z > (n + 1) * C and x < n
-    print("PASS  verify_self_caused (R69): A47 the offset of the odd letters C and its complement Z in one carrier - 3^k - 2^L = C - Z; "
+    print("PASS  verify_self_caused: A47 the offset of the odd letters C and its complement Z in one carrier - 3^k - 2^L = C - Z; "
           "2^L (T^L(n) - n) = (n+q)C - nZ on both signs and q in (1,-1,5,7); low parts complementary; sum C = sum Z = L 4^(L-1); "
           "cycle points (n+1)C = nZ; (S) as Z/C > 1 + 1/n at the first length with Z > C (odd n < 20001)")
 
 
 
 def main13():
-    """A48 (one remainder stream pushed through as it goes; operator: "the signal is pushed through and comes from the
-    remainders as it goes along; nothing is processed separately anywhere"; operator_leads_11.py).
+    """A48 (one remainder stream pushed through as it goes).
     (i) T(x) = q + r(x+1) and the next remainder is the remainder of the quotient.  (ii) 2^L T^L(n) = n + sum over odd
     steps j < L of 2^j (2 x_j + q), for 3x+q, both signs - no power of 3.  (iii) the pushed sum is -n below every cut and
     equals (3^k - 1) n + C.  (iv) C + Z = P with P <- 3^r P + 2^L: Z is the complement of C in one carrier; C takes fewer
@@ -669,17 +666,14 @@ def main13():
             if x & 1: S += (2 * x + 1) << j
             x = Tq(x)
         assert x == n and S == ((1 << per) - 1) * n
-    print("PASS  verify_self_caused (R70): A48 one remainder stream pushed through - T(x) = q + r(x+1), next remainder = remainder of "
+    print("PASS  verify_self_caused: A48 one remainder stream pushed through - T(x) = q + r(x+1), next remainder = remainder of "
           "the quotient; 2^L T^L(n) = n + sum over odd steps of 2^j (2 x_j + q) with no power of 3; pushed sum = -n below every cut; "
-          "C + Z = P; at a period the pushed sum is (2^L - 1) n with the start carried above the cut (wording 'neither alone' and 'close exactly' withdrawn, see A49)")
+          "C + Z = P; at a period the pushed sum is (2^L - 1) n with the start carried above the cut")
 
 
 
 def main14():
-    """A49 (three carriers; what the whole set dictates; no exact comparator with the remainder kept; operator:
-    "The remainder versus the scene is the potential relative to all of the NOTs carried; you are only seeing 1/3rd of
-    the picture", "The WHOLE SET OF ALL IN THE MOMENT WITH SCENE AND PRESENTATION DICTATES", "no dual comparator in here
-    can be exact if you are maintaining the remainder through and allowing nonsymmetric reveal"; operator_leads_12.py).
+    """A49 (three carriers of one line; what the whole set dictates).
     (i) one line W x = M n + C has three word-fixed remainders: n mod 2^L, x mod 3^k, (x - n) mod |gap|.
     (ii) an odd step lands on 2 mod 3 only; after the first odd letter the value mod 3 is 2 or 1 by the parity of the
     count of even letters since the last odd letter, never 0.  (iii) above the bit length of n > 0 the value is
@@ -756,7 +750,7 @@ def main14():
             assert x == pt and S == ((1 << per) - 1) * pt
             sums.add(S)
         assert len(sums) == per
-    print("PASS  verify_self_caused (R71): A49 three carriers of one line - start mod 2^L, arrival mod 3^k, move mod |gap| all "
+    print("PASS  verify_self_caused: A49 three carriers of one line - start mod 2^L, arrival mod 3^k, move mod |gap| all "
           "fixed by the word; value mod 3 = parity of the even letters since the last odd letter; above the start's bits the "
           "value is C 2^-j mod 3^k (its NOT side for negative starts); (k, Z), (C, Z), (L, k, C) each dictate the word; "
           "C - Z odd on every word, x_L never 0, period sums differ by cycle point: no comparator is exact with the remainder kept")
@@ -764,8 +758,8 @@ def main14():
 
 
 def main15():
-    """A50 (own leads N1-N16 and Track G's D-G80..D-G84 taken with A48/A49; operator: "Onward."; own_leads_1.py,
-    expand_batch15.py).  (i) (S) with the start eliminated: on a first-crossing word the least start of 3x+q drops
+    """A50 ((S) with the start eliminated, carry-operator determinant, and 2-adic/3-adic coupling).
+    (i) (S) with the start eliminated: on a first-crossing word the least start of 3x+q drops
     strictly exactly when (qC 2^-L mod gap) > floor(qC / 2^L) - the same quotient read in the carrier gap and in the
     integers.  (ii) det(2P - D_w) = (-1)^(L-1) (2^L - 3^k).  (iii) T^L(n) = 1 exactly when C = 2^L mod 3^k (L above the
     bit length).  (iv) v_2(Tx - Ty) = v_2(x - y) - 1 and v_3(Tx - Ty) = v_3(x - y) + letter for x = y mod 2.
@@ -839,7 +833,7 @@ def main15():
             else: R -= 1 << j
             x, y = Tq(x), Tr(y)
             assert y == -1 - x and S + R == 1 - (1 << (j + 1))
-    for n in list(range(-120, 0)) + list(range(1, 120)):          # product form, both signs (joins R57)
+    for n in list(range(-120, 0)) + list(range(1, 120)):          # product form, both signs
         x, C, k, P = n, 0, 0, Fraction(1)
         for j in range(25):
             if x & 1: P *= Fraction(3 * x + 1, 3 * x); C = 3 * C + (1 << j); k += 1
@@ -871,7 +865,7 @@ def main15():
             if cur is not None and runs:
                 assert f9.setdefault((cur % 6, runs[-1] % 2), x % 9) == x % 9
     assert len(f9) == 12
-    print("PASS  verify_self_caused (R72): A50 (S) with the start eliminated - the least start of 3x+q on a first-crossing word drops "
+    print("PASS  verify_self_caused: A50 (S) with the start eliminated - the least start of 3x+q on a first-crossing word drops "
           f"strictly exactly when (qC 2^-L mod gap) > floor(qC/2^L) ({nS} drops, {nF} not, q in 1,5,7; never fails at q = 1 to L = 14); "
           "det(2P - D_w) = +-gap; T^L(n) = 1 iff C = 2^L mod 3^k; v_2 falls by 1 and v_3 rises by the letter; pushed sums of n under T and "
           "NOT n under T^neg add to 1 - 2^L; (2n+1) Phi + n + 2D = 0; value mod 9 from the last two even runs")
@@ -879,7 +873,7 @@ def main15():
 
 
 def main16():
-    """A51 (Track G's D-G77a, 77c, 78d, 79b, 79c taken with the three carriers; operator: "Onward."; expand_batch16.py).
+    """A51 (dual-base step, mod-6 transitions, d-step preimages, and adjacent swaps).
     (i) an odd step appends the digit 1 to x in base 3 and T(x) is that number with a final 0 removed in base 2.
     (ii) after the first odd letter the value mod 6 is 2, 5, 4, 1 by (parity of the even run, next letter).
     (iii) the number of values sent to y in d steps is fixed by y mod 3^d and sums to 4^d over the residues (d = 1, 2, 3).
@@ -925,7 +919,7 @@ def main16():
                     assert C2 - C == 3 ** sum(w[j + 2:]) << j
     for q in (1, -1, 5, 7, 3):
         for x in range(-199, 200, 2): assert Tq(x, q) % 3 == (2 * q) % 3
-    print("PASS  verify_self_caused (R73): A51 an odd step appends 1 in base 3 and drops a 0 in base 2; value mod 6 from (even-run parity, "
+    print("PASS  verify_self_caused: A51 an odd step appends 1 in base 3 and drops a 0 in base 2; value mod 6 from (even-run parity, "
           "next letter); d-step preimage count fixed by y mod 3^d with total 4^d; swap 10 -> 01 raises C by 3^(odd after) 2^j; 3x+q lands on 2q mod 3")
 
 if __name__ == "__main__":
