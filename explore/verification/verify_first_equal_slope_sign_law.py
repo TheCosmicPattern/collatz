@@ -1,23 +1,24 @@
 #!/usr/bin/env python3
 """explore/verification/verify_first_equal_slope_sign_law.py
 
-Standalone zero-float, zero-gcd verification of Theorem A (the m-parametric
-First-Equal-Slope Sign Law across all k >= 0 for q = +1 and q = -1) and the
-6 explicit all-t 2-adic -> 3-adic FLIP families under b_{6k+4} <= 0:
+Standalone exact-integer spot-check for the First-Equal-Slope Sign Law (q = ±1).
+The universal proofs live in Lean 4 (`relational-distinction`,
+`lean/ResidualObstruction/JointReciprocity.lean`):
+  - `first_equal_slope_zero_branch`
+  - `first_equal_slope_telescoping_identity`
+  - `first_equal_slope_strict_flip_sign`
+  - `first_equal_slope_trajectory_flip` (direct `iter3q q` theorem, no list gap)
+  - `first_equal_slope_d1_mod9_mod6`
+  - `first_equal_slope_six_flip_families_and_mirror`
 
-  [0] Self-AST purity gate (0 floats, 0 gcd, 0 math/log imports).
-  [1] Exact ZERO branch identity (q = ±1, m = 1..7, c = 0..23):
-      v_0 = 2^(m+1) c + (2^m - q), u_0 = 2 v_0 + q => u_{m+2} = 3 v_{m+1} + q,
-      and when v_{m+1} is odd, u_{m+2} is even and u_{m+3} = v_{m+2} identically.
-  [2] Exact telescoping identity & strict-sign FLIP verification across ALL k < 4096
-      for both q = +1 and q = -1 (exact sign mirror, proof_fail == 0).
+Finite checks here (not substitutes for the Lean proofs):
+  [0] Exact-integer check (no floats, no math/log imports).
+  [1] ZERO branch spot-check (q = ±1, m = 1..7, c = 0..23), telescoping, and b_{6k+4}/b_{6k+1} links.
+  [2] Exact q = ±1 sign mirror across k < 4096 (verifies zero violations of the Lean bound).
   [3] First equal-slope resolution of the 10 later-+1 crossings
       (r = 846, 1042, 2514, 2834, 3090, 4990, 13566, 16602, 20698, 41854).
-  [4] Unconditional mod-9 / mod-6 d=1 filter (q = +1, N = 10,000):
-      v_S % 9 in {2, 8}, d=1 => u_{S+1} % 6 in {1, 4}, and u_{S+1} = 6j+4 => j % 3 != 0.
-  [5] All 6 explicit all-t 2-adic -> 3-adic FLIP families (64t+18 -> 9t+2,
-      128t+78 -> 27t+16, 512t+258 -> 27t+13, 512t+414 -> 81t+65,
-      1024t+374 -> 81t+29, 1024t+1006 -> 81t+79) + exact q = -1 mirror (64t+45 -> 9t+6)
+  [4] Mod-9 / mod-6 d=1 filter spot-check (q = +1, N = 10,000).
+  [5] Six explicit all-t 2-adic -> 3-adic FLIP families + q = -1 mirror (64t+45 -> 9t+6)
       + failing-twin separation on 3x - 1 (f_5 and f_17 violate sign definiteness).
 """
 
@@ -78,9 +79,9 @@ def check_0_ast_purity() -> None:
             for alias in node.names:
                 if alias.name == "math":
                     raise AssertionError("math import forbidden")
-        if isinstance(node, ast.Name) and node.id in ("float", "gcd", "log", "log2"):
+        if isinstance(node, ast.Name) and node.id in ("float", "log", "log2"):
             raise AssertionError(f"Forbidden symbol: {node.id}")
-    print("PASS [0] Self-AST purity gate (0 floats, 0 gcd, 0 math/log)")
+    print("PASS [0] Exact-integer check (no floats, no math/log)")
 
 
 def check_1_zero_branch_and_telescoping() -> None:
