@@ -14,7 +14,7 @@ Verifies:
      divisors {17, 41, 47, 2281} 100% inside the Fano line {1, 7, 17, 23} mod 24.
 2. Multi-Prime Blocking Complex C(mu) on F_4..F_24 (3x+1 vs 3x+5 vs 3x+7):
    - 0 words with w_NOT == 0 for 3x+1 across all 80,872+ first crossings of F_4..F_24;
-   - Prime puncturing when gcd(q, mu) > 1 (w=omega drops to 0) & PRES_19 pairwise blocking;
+   - Prime puncturing when gcd(q, mu) > 1 (w=omega drops to 0) & pairwise prime blocking;
    - Exact m=54 (mu = 5*71*3607*14303*73013) x_0=47 (all 5 primes at Not(0) = -1 -> NOT)
      vs m=27 (3x+5, x_0=99, p=5 punctured to NULL(0), j_71 == j_14303 == 10 -> FAIL).
 3. Prime-as-Scene Affine Group G_p = <E_p, O_p> = F_p rtimes <2, 3> <= Aff(1, F_p):
@@ -22,7 +22,7 @@ Verifies:
    - Exact p=7 Fano-plane identity |G_7| = 42 = |Aff(F_7)|, chi_7(E)=+1, chi_7(O)=-1;
    - Relation lattice Lambda_p structural exclusion index r_p = [<2,3>:<2>].
 4. Collatz-as-Scene on Prime Actors & Shared (NOT / n't / CAN) + (EVEN / ODD / NULL) Grammar:
-   - D21 Prime Law: lambda_C(n) - lambda_L(n) == n <=> n is prime (n in [2..2000]);
+   - Carmichael-Liouville Prime Law: lambda_C(n) - lambda_L(n) == n <=> n is prime (n in [2..2000]);
    - Primorial wheel alias-free windows (NOT vs n't=0 vs CAN below p_{next}^2) & [8,4,4] S_2={2,3,5,7} cube;
    - Odd-step Prime-Ejection Triad (supp_odd(x), supp_odd(x+1), supp_odd((3x+1)/2) pairwise disjoint, 3 !| T(x));
    - Exact mod-12 C_{2,3} Collatz split ({1, 5} mod 12 descend in m=2; {7, 11} mod 12 enter I_2 as n't).
@@ -246,7 +246,7 @@ def verify_3_prime_affine_group_and_actors() -> dict[str, int]:
         if p == 7:
             assert len(seen) == 42 and mult_order(2, 7) == 3 and mult_order(3, 7) == 6
 
-    # D21 Prime Law on [2..2000]
+    # Carmichael-Liouville Prime Law on [2..2000]
     def carmichael(n: int) -> int:
         if n == 1:
             return 1
@@ -391,7 +391,7 @@ def main() -> int:
     print("PRIME <-> COLLATZ HAMMING-LIKE COMPLEX VERIFICATION: ALL CHECKS PASS")
     print(f"  [8,4,4] Mod-24 Orthogonality : {r1}")
     print(f"  Multi-Prime Complex C(mu)    : {r2}")
-    print(f"  Affine G_p, D21, Triad, Wheel: {r3}")
+    print(f"  Affine G_p, Prime Law, Triad, Wheel: {r3}")
     print(f"  Curvature & Cyclic Link Chain: {r4}")
     return 0
 

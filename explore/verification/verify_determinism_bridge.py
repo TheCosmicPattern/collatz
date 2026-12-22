@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 explore/verification/verify_determinism_bridge.py
-Exact-integer / Fraction verifier for two new DERIVED structural identities (Pass 2026-11-23-R15-G):
+Exact-integer / Fraction verifier for two structural identities:
 
   T1  NEWBORN-PHASE PARITY-LOCK & CENTERED SUB-WAVEFORM RECURRENCE (A2 differential sub-waveforms):
       For EVERY odd multiplier a >= 3 with s = v_2(a + 1) >= 1 and EVERY odd-step index i >= 1:

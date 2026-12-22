@@ -83,7 +83,7 @@ SWEEP_C = r"""/* Sweep of |x| <= 2^(D+1) for the accelerated 3x+1 map T, in exac
    (then every start u + 2^a q does), except the class of 1 (the cycle {1, 2}).
    At length D each kept class is followed on both lifts below 2^(D+1) to its first positive mass: assert x < x0.
    Negative side: starts u - q 2^D, q = 1, 2, are followed until they pass their start; returns to the start are printed.
-   Build: gcc -O2 -fopenmp sweep.c -o sweep ; run: ./sweep D [S s]   (D = 28 reproduces verify_D.py's sweep; S s runs stripe s of S, all stripes together are the whole sweep) */
+   Build: gcc -O2 -fopenmp sweep.c -o sweep ; run: ./sweep D [S s]   (S s runs stripe s of S; all stripes together cover the full sweep) */
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -556,7 +556,7 @@ int main(int argc, char **argv) {
 }
 """
 RELATIONS_PY = r'''#!/usr/bin/env python3
-"""Twenty-third pass. No relation is chosen. Every module's output is tabulated for every word, and the complete space of exact
+"""No relation is chosen. Every module's output is tabulated for every word, and the complete space of exact
 linear relations (over Q) and of parity checks (over GF(2)) is computed for each population; then the differences of those spaces."""
 import sys
 from fractions import Fraction as Fr
@@ -1429,7 +1429,7 @@ for (w, u, v) in _all:
         if _tight is None or _Fr(3 * (us - vs), us + 1) < _tight[0]: _tight = (_Fr(3 * (us - vs), us + 1), tail, us, vs)
 assert _tight[1] == (1, 1, 0, 1, 1, 0, 0) and _tight[2:] == (59, 38)
 _m = min((_Fr(u - v, u + 1), u, v) for (w, u, v) in _all if len(w) >= 3)
-assert _m == (_Fr(1, 40), 39, 38) and T(39) == 59 and (2 * 59 - 1) // 3 == 39 and 59 - 38 == 21 and (59 + 1) // 3 == 20   # the tightest case, m <= 20 here (m <= 29: explore/tight.py)
+assert _m == (_Fr(1, 40), 39, 38) and T(39) == 59 and (2 * 59 - 1) // 3 == 39 and 59 - 38 == 21 and (59 + 1) // 3 == 20   # the tightest case, m <= 20 here
 
 # the equipoise at m = 2: the one first crossing is the class of 1, whose offset IS the least member (the cycle {1, 2})
 assert _class((1, 0)) == (4, 3, 1, 1, 1) and (4 - 3) * 1 == 1 and T(1) == 2 and T(2) == 1
@@ -2719,7 +2719,7 @@ for _h in range(41, 3000):                                                      
 for _x0 in (12235060455, 14500812391):                                             # recorded by --tails 36: the longest first crossing below 2^34
     _f = _mfc(_x0); assert (len(_f[0]), sum(_f[0])) == (547, 345) and _x0 < 1 << 34 and _f[1][-1] < _x0
 
-# ---- Pass 30: both faces of the count past the digits; the other face of Law 11 and the two intervals together;
+# ---- Appendix C: both faces of the count past the digits; the other face of Law 11 and the two intervals together;
 # ---- the even runs; weight against height and 47 odd runs; the ternary columns; ceiling and floor
 import cmath as _cm
 from math import pi as _pi, sin as _sin, cos as _cos, log2 as _lg2
@@ -2844,7 +2844,7 @@ for _n in range(1, 48):
 assert _kupmax <= _D50("1.54e12")
 print("  a failure has at least 47 odd runs (weight tied to height; first length not excluded: 47 runs at 217976794617/137528045312); 27 rounds up and -5 down at place 5")
 
-# Stage 2 (v24b): exact-integer verification of the 2x2 affine algebra (E, O, V, Theta)
+# Exact-integer verification of the 2x2 affine algebra (E, O, V, Theta)
 # and the situational complement barycenter pair c + c-bar = -1
 from fractions import Fraction as _Frac2
 def _mm2(A, B):

@@ -320,8 +320,8 @@ def verify_holonomy_gyrator_and_aoe() -> None:
             raise RuntimeError(f"AOE pinning mismatch at k={k}, m={m}: fwd={fwd}, bwd={bwd}, inv={inv_m}")
 
 
-def verify_v10_scene_inversion_plane() -> dict[str, int]:
-    """Verify §5 (Collatz_Residual_v10.html:882 & v24:1458):
+def verify_scene_inversion_plane() -> dict[str, int]:
+    """Verify the 1-bit horizon window and H-coset scene inversion plane:
     1. 1-bit horizon window (-k/3, mu) has width < 2*mu on F_4..F_18 with 0 words in j_lock < k/3;
     2. Context-preserving nonsymmetric seam (~_q u = (W - q - u) mod W) across Extended Hamming
        cosets on I_8 and I_16 for 3x+1 (seam -1) and 3x+5 (seam -5).
@@ -375,7 +375,7 @@ def verify_v10_scene_inversion_plane() -> dict[str, int]:
             exp_tot = 19 if L == 8 else 2114
             exp_c00 = 1 if L == 8 else 61
             if tot_unc != exp_tot or len(c00_u) != exp_c00 or (W - q) not in c00_u:
-                raise RuntimeError(f"v10 I_{L} (q={q}) mismatch: tot={tot_unc}, c00={len(c00_u)}")
+                raise RuntimeError(f"H-coset I_{L} (q={q}) mismatch: tot={tot_unc}, c00={len(c00_u)}")
             # Own-scene seam check: C_(0,0) holds N+ == 0, N-_own == 1 past the digits
             hs = (2, 3, 4, 5) if L == 8 else (4, 6, 8, 10)
             for h in hs:
@@ -383,7 +383,7 @@ def verify_v10_scene_inversion_plane() -> dict[str, int]:
                 cp = sum(1 for u in c00_u if u < lim)
                 cn = sum(1 for u in c00_u if ((W - q - u) % W) < lim)
                 if (cp, cn) != (0, 1):
-                    raise RuntimeError(f"v10 L={L} q={q} h={h} C_(0,0) own-seam expected (0,1), got {(cp,cn)}")
+                    raise RuntimeError(f"H-coset L={L} q={q} h={h} C_(0,0) own-seam expected (0,1), got {(cp,cn)}")
             out[f"I_{L}_q{q}_c00"] = len(c00_u)
     return out
 
@@ -393,11 +393,11 @@ def main() -> int:
     sw = verify_same_word_differential()
     dr = verify_dyadic_rungs_and_coset_congruences()
     verify_holonomy_gyrator_and_aoe()
-    v10 = verify_v10_scene_inversion_plane()
+    inv_plane = verify_scene_inversion_plane()
     print("PRCT SEKED/RWY DIFFERENTIAL CODIFICATION VERIFICATION: ALL CHECKS PASS")
     print(f"  Same-word F_4..F_16 checks : {sw['first_crossings_checked_F4_to_F16']} words (3x+5 fails seen: {sw['three_x_plus_5_failures_seen']})")
     print(f"  Dyadic rung coset checks   : L=8 ({dr['L8_cosets_verified']}), L=16 ({dr['L16_cosets_verified']}), L=7 q_sec ({dr['L7_qsec_cosets_verified']})")
-    print(f"  v10 H-coset inversion plane: {v10}")
+    print(f"  H-coset inversion plane    : {inv_plane}")
     print("  Aff(1,Q) holonomy, Lag-1 gyrator J, AOE modular-inverse pinning: PASS")
     return 0
 

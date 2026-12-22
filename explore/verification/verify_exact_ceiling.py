@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gate verifier (R22): the exact maximum of the offset, the exact failure ceiling, and the two completions of S.
+"""Gate verifier: the exact maximum of the offset, the exact failure ceiling, and the two completions of S.
 
 A4 (termwise maximum).  In an uncrossed word the i-th odd step sits at j_i <= J_i := floor((i-1) log2 3)
     (since 2^(j_i) < 3^(i-1) for i >= 2 and j_1 = 0), with equality for all i on the staircase word.  Hence

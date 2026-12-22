@@ -2,7 +2,7 @@
 """explore/verification/verify_three_primitive_closure.py
 
 Authoritative shipped GATE verifier (run automatically by ./verify_all.sh) consolidating
-Primitives I-III, all 15 original leads, and the operative joint-invariant proof core in
+Primitives I-III and the operative joint-invariant proof core in
 100% exact Python int / Fraction arithmetic (0 floats, 0 gcd, 0 math/log):
 
   [AST] Self-AST purity gate: 0 floats, 0 gcd, 0 math/log;
@@ -514,11 +514,11 @@ def gate_3_primitive_II_duality_and_guards() -> None:
     g_ord = lambda n: n if n <= 2 else 2 * n
     assert g_ord(T_q(6, 1)) == 6
 
-    # 3E. All-x pure-order inversion uniqueness (all_infinity_step.py), unhalved V-commutation
+    # 3E. All-x pure-order inversion uniqueness, unhalved V-commutation
     #     3*V(x)+q == V(3x+q)+2(q-1), denominator binding (gcd(mu, 6) == 1 => d=1 or d>=5),
-    #     log-free undirected step & pushed sum (R45-G), carrier-3^k box law (2^L - C == 3^k*x_0),
-    #     wave-envelope (2*D - mu)^2 < mu^2 (R53-G), two-face line mu*x - q*C == mu*(x+q) - q*Z (R76),
-    #     & unit-carry block core 2^{e+a'}*o' == 3^a*o + (2^e - 1) (WHOLE_CHAIN §38 T4):
+    #     log-free undirected step & pushed sum, carrier-3^k box law (2^L - C == 3^k*x_0),
+    #     wave-envelope (2*D - mu)^2 < mu^2, two-face line mu*x - q*C == mu*(x+q) - q*Z,
+    #     & unit-carry block core 2^{e+a'}*o' == 3^a*o + (2^e - 1):
     for q in (-1, 1, 3, 5, 7, 13):
         for x in range(-40, 41):
             assert (3 * J_inv(x) + q) == J_inv(3 * x + q) + 2 * (q - 1)
@@ -751,7 +751,7 @@ def gate_4_primitive_III_two_ended_obstruction() -> None:
     assert 1 - v2_upper > Fraction(12, 25)  # > 0.4809 standalone from V_2 = 4/9
     assert 1 - v14_upper > Fraction(13, 25)  # > 0.5224 > 1/2 certified from V_14
 
-    # 4C. B=2 Exact CRT Obstruction, Lead A4 Lift-Identity Clarification, Universal C(w) <= k*3^{k-1}
+    # 4C. B=2 Exact CRT Obstruction, Lift-Identity Universality, Universal C(w) <= k*3^{k-1}
     #     Unified Pin Reduction, & 4-Environment 2x2 Matrix (3x+1, 3x-1, 3x+5, 5x+1):
     b2_checked = 0
     for a1 in range(1, 22):
@@ -782,7 +782,7 @@ def gate_4_primitive_III_two_ended_obstruction() -> None:
     assert word_canonical_a((1, 1, 0, 1, 0), 3, 5)[6] == 0
     assert word_canonical_a((1, 1, 0, 1, 1, 1, 0, 0), 3, 5)[6] == -2
 
-    # Lead A4 lift-identity universality: EVERY delta in [1, W) satisfies d_1/W - E_2/mu == delta/(W*mu)
+    # Lift-identity universality: EVERY delta in [1, W) satisfies d_1/W - E_2/mu == delta/(W*mu)
     for L_a4 in (4, 5):
         W_a4 = 1 << L_a4
         mu_a4 = W_a4 - (3 ** (2 if L_a4 == 4 else 3))
@@ -966,7 +966,7 @@ def gate_5_operative_joint_invariants_companion() -> None:
             d_S[n] = -sum(c_S[n // div] * d_S[div] for div in range(1, n) if n % div == 0)
         assert all(d_S[k] == (1 if all(k % p != 0 for p in S_p) else 0) for k in range(1, N_lim + 1))
 
-    # 5E. Two-Pin Moment Offset & Bilinear Cross-Incidence (Review §B):
+    # 5E. Two-Pin Moment Offset & Bilinear Cross-Incidence:
     #     J_a(P) = (X - a)P => J_a - J_b = (b - a)I; joint block Gram of (P, Q) -> J_a P + J_b Q
     #     on deg <= N-1 has exact rank N+1, kernel N-1, and preserves inertia of B on deg <= N plus N-1 zeros!
     def mat_inv_Q(M: list[list[Fraction]]) -> list[list[Fraction]]:
@@ -1011,7 +1011,7 @@ def gate_5_operative_joint_invariants_companion() -> None:
         rb = mom[k + 1] - b_pin * mom[k]
         assert (ra - rb) == (b_pin - a_pin) * mom[k]
 
-    # 5F. Jacobi Site-Cut Schur Feedforward & Full Signed-Perturbation Inertia (Review §C):
+    # 5F. Jacobi Site-Cut Schur Feedforward & Full Signed-Perturbation Inertia:
     #     5x5 symmetric tridiagonal Jacobi matrix J, cut at interior site n = 2:
     #     <e_n, (zI - J)^{-1} e_n> == 1 / D_n(z),  N_J(a) == N_L(a) + N_R(a) + 1_{D_n(a) < 0},
     #     plus exact Schur recursion g_n^+(z) and full signed-perturbation inertia n_-(H_+ - V V^T) == #{eig(V^T H_+^{-1} V) > 1}!
@@ -1061,7 +1061,7 @@ def gate_5_operative_joint_invariants_companion() -> None:
         in_Hp, in_Im = exact_symmetric_inertia(H_pert), exact_symmetric_inertia(I_minus)
         assert in_Hp[1] == in_Im[1] == exp_neg and in_Hp[2] == exp_zero
 
-    # 5G. Two-Cluster Heat Cross-Count 4|A||B| (Review §D) & Mixed Full/Square-Free Euler Semigroup AP (Review §A):
+    # 5G. Two-Cluster Heat Cross-Count 4|A||B| & Mixed Full/Square-Free Euler Semigroup AP:
     A_cl = [Fraction(-5), Fraction(-2), Fraction(1)]
     B_cl = [Fraction(4), Fraction(7), Fraction(11), Fraction(19)]
     # p_1 cross-sum cancels identically; p_2 cross-sum equals 4 * |A| * |B|!
@@ -1184,7 +1184,7 @@ def gate_6_offset_alignment_boundary_and_extensions() -> None:
         assert f5[2 * n] == f5[n]
         assert b5[n] == b5[2 * n] + b5[2 * n + 1]
     for n in range(0, 120):
-        # For q=5: f5(3n+4) = f5(2n+1)? Wait: T_{3,5}(2n+1) = (6n+8)/2 = 3n+4
+        # For q=5: T_{3,5}(2n+1) = (6n+8)/2 = 3n+4, so f5(3n+4) == f5(2n+1)
         assert f5[3 * n + 4] == f5[2 * n + 1]
     # Exact q=5 commutator (B6): sum_{j=6n+5}^{6n+9} b5[j] == e5(n) - e5(2n)
     for n in range(1, 50):
@@ -1693,7 +1693,7 @@ def gate_7_boundary_field_renewal_and_mirror_barrier() -> None:
     assert euler_cycles(500, 3, 5) == 4
     assert euler_cycles(500, 5, 1) == 3
 
-    # 7G. Exact On-Disk Hamming Minimal Packing Alignment (discrete_incidence.md Axioms II.1-II.4 + Laws 1,3,4,5,8
+    # 7G. Exact Hamming Minimal Packing Alignment (discrete_incidence.md Axioms II.1-II.4 + Laws 1,3,4,5,8
     #     & PRIME_COLLATZ_HAMMING_COMPLEX.md):
     #     (1) Tight packing q^r = (q-1)n + 1: binary [7,4,3]->[8,4,4] (r=3, n=7) & ternary [4,2,3] (r=2, n=4),
     #         product 8*9 = 72 dividing Table 12's base modulus 2^7 * 3^4 = 10,368 = 144 * 72.
