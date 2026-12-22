@@ -13,7 +13,6 @@
 #                                     LTX-4 live tectonic compile (0 overfull > 1pt, 0 undefined refs,
 #                                     0 Type-3, every named result renders). INFO-skips without tectonic.
 #
-# Legacy v26b HTML replay files are preserved in git tag `pre-tier-abc-consolidation-2026-12-14`.
 # Exits non-zero on the first failure. Standard library only; cc is used for *.c verifiers when present;
 # The figure checks require Poppler's pdffonts and pdfimages.
 # The manuscript checks use pdftotext and tectonic when available.

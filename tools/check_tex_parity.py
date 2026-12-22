@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automated HTML <-> amsart LaTeX 1:1 parity & arXiv readiness verifier (Session S6)."""
+"""Automated HTML <-> amsart LaTeX 1:1 parity & arXiv readiness verifier."""
 from __future__ import annotations
 import re
 import runpy
@@ -141,7 +141,7 @@ def main() -> int:
     check("anc/collatz_companion.py byte-identical to manuscript",
           ANC.exists() and ANC.read_bytes() == (ROOT / "manuscript" / "collatz_companion.py").read_bytes())
 
-    # 7. Source SVGs free of tofu-risk Unicode subscript/superscript entities (ERRATA L99)
+    # 7. Source SVGs free of tofu-risk Unicode subscript/superscript entities
     bad_entities = ("&#x209A;", "&#x1D63;", "&#x2C7C;", "&#x1D4F;", "&#x1D38;")
     svg_hits = []
     for svg in sorted(SVGDIR.glob("F*.svg")):
@@ -180,7 +180,7 @@ def main() -> int:
     if fails:
         print(f"\nPARITY FAILED ({len(fails)} issue(s)): {fails}")
         return 1
-    print("\nALL S6 ARXIV PARITY CHECKS PASSED.")
+    print("\nALL ARXIV PARITY CHECKS PASSED.")
     return 0
 
 

@@ -16,7 +16,7 @@ all L >= 4 (min 3*mu/k = 5 at L = 5; Rhin mu/3^k > L^{-13.3} for L >= 220). Henc
     mu * d_1 >= mu > k/3 > -Delta_1   ==>   Delta_1 + mu*d_1 > 0   ==>   Delta_2 > 0.
 Only exact cycles (Delta_1 = 0  <=>  d_1 = 0) survive to scope 2.
 
-Scope-1 separation canary (OPERATOR_CONSTRAINTS_AND_SESSION_TRACKER.md): because u_2 = u_1 + W*d_1
+Scope-1 separation canary: because u_2 = u_1 + W*d_1
 is a DIFFERENT start (u_2 != u_1 whenever d_1 >= 1), the exact same mechanism annihilates every
 non-cycle failure of 3x+q for q = 5, 7, 11, 13 -- proving scope-2 annihilation alone does NOT
 close (S) at scope 1 (u_1). Pure stdlib, exact integers / Fractions (zero floats).
