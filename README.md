@@ -2,7 +2,7 @@
 
 > **Navigation:** [`TheCosmicPattern`](https://github.com/TheCosmicPattern/TheCosmicPattern) › [Scene Atlas: Missing contributions](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#where-did-the-missing-contribution-go) › **`collatz`** · [Carrier Bias (`CARRIER_BIAS.md`)](CARRIER_BIAS.md) · [Combined Closure](COLLATZ_COMBINED_CLOSURE.md) · [Open Statements](OPEN_STATEMENTS.md) · Peers: [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) · [`notes`](https://github.com/TheCosmicPattern/notes) · [`prismatic-lens`](https://github.com/TheCosmicPattern/prismatic-lens) · [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals) · [`axioms`](https://github.com/TheCosmicPattern/axioms)
 
-**Research on the `3x + 1` problem through signed transfers, retained carries, and pure strict order.** Across an arXiv-formatted `amsart` manuscript, `22` zero-float Python/C verifiers, Lean 4 formalizations, and an exhaustive 128-bit C covering (`99.139%` mod `2¹⁸·3¹⁴`), this repository proves which finite runs are compatible, separates `(2, 3, 1)` from rival maps and higher bases $b \ge 3$ with zero affine assumptions, and keeps classical universal convergence explicitly isolated as **`UNRESOLVED`** in [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) and [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json).
+**Research on the `3x + 1` problem through signed transfers, retained carries, and pure strict order.** Across an arXiv-formatted `amsart` manuscript, `23` zero-float Python/C verifiers, Lean 4 formalizations, and an exhaustive 128-bit C covering (`99.139%` mod `2¹⁸·3¹⁴`), this repository proves which finite runs are compatible, separates `(2, 3, 1)` from rival maps and higher bases $b \ge 3$ with zero affine assumptions, and keeps classical universal convergence explicitly isolated as **`UNRESOLVED`** in [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) and [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json).
 
 [![Verify](https://github.com/TheCosmicPattern/collatz/actions/workflows/verify.yml/badge.svg)](https://github.com/TheCosmicPattern/collatz/actions/workflows/verify.yml)
 [![Compiled PDFs & Theorem DAG](https://img.shields.io/badge/PDFs_%26_Theorem_DAG-live-1d4ed8)](https://thecosmicpattern.github.io/collatz/)
@@ -24,6 +24,7 @@ Every established theorem below carries a zero-float verifier and failing twin (
 | **Uniform `-2` Carry Defect & Unique Complement-Pair Conservation** | Ordinary negation preserves **`4096/4096`** length-12 parity words while two's-complement $V(x) = -1-x$ preserves **`0/4096`** and deposits a uniform **`-2` 2-adic carry defect** across every odd step, breaking the `3x+1`/`3x-1` mirror at $n = 0$; bare-`Init` Lean 4 proves **`complement_pair_conservation_iff_3x_plus_1`** (`3x + 1` uniquely achieves exact complement-pair conservation) alongside exact `popcount(3m) - popcount(m)` mean `2/3 - h/3`, variance `b/3 - (h + h²)/9`, and reverse-return uncovered measure `< 12/25` (`dossiers`). | Exact rational + Lean 4 (`190` headline theorems) | [`shipping_pack/D2_CARRIER_BIAS_PROOF_NOTE.md`](shipping_pack/D2_CARRIER_BIAS_PROOF_NOTE.md) · [`verify_scope2_equipoise_closure.py`](explore/verification/verify_scope2_equipoise_closure.py) |
 | **99.139% Exhaustive 128-Bit Covering** | Exhaustive 128-bit C sieve certifies **99.139%** whole-class descent mod **`2¹⁸·3¹⁴ = 1,253,826,625,536`**, alongside analytic forced-zero density $\mu_2(Z_\infty) \ge 1/3$ ($> 0.43025$ at $L = 20$) and linear carry failure ceiling $n \ge 2k/3$. | Standalone C11 + exact Python | [`explore/verification/`](explore/verification/) · [`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md#a-finite-ordinary-integer-trajectory-count-from-the-complete-prefix-scene) |
 | **Cone-Free Collapse Equivalences** | Well-founded induction alone equates classical termination 1-to-1 with $\mathcal{M}^\circ(T) = \varnothing$, odd/even pair collapse ($\forall y \ge 1,\ \exists s,t,\ T^s(6y+1) = T^t(y)$), and the one-sided boundary $b_{6k+4} \le 0$ (which reverses on `3x-1` at $b_7 = b_{25} = -1$). | Exact proof + `48/48` SOP/LaTeX gate | [`arxiv_submission/Collatz_Residual.tex`](arxiv_submission/Collatz_Residual.tex) · [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) |
+| **First-Equal-Slope Sign Law (`q = ±1`) & `2`-Adic → `3`-Adic Pinning** | For $v_0 = 2k+1$, $u_0 = 2v_0 + q$, $m = \nu_2(v_0 + q) \ge 1$: `50%` of all $k$ hit exact `ZERO` ($u_{m+3} = v_{m+2}$); on the other `50%`, telescoping proves $2C_v - C_u > 3^K$ at every **first** equal-slope crossing $\Delta k(S) = 0$, forcing $u_{S+1} < v_S$ ($q=+1$) and $u_{S+1} > v_S$ ($q=-1$, exact mirror; resolves all later-$+1$ crossings). Under $b_{6k+4} \le 0$, $v_S \equiv 2, 8 \pmod 9$ forces $d = 1 \implies u_{S+1} \equiv 1, 4 \pmod 6$ ($j \not\equiv 0 \pmod 3$), and six explicit all-$t$ families (`64t+18 -> 9t+2` through `1024t+1006 -> 81t+79`) drive exact all-$t$ union coverage to **`67.15%`** (`M = 2¹⁵`; `Δk` recurrence, `j ≡ 0 mod 3`, `d > 1`, and `b_{6k+4} ≤ 0` remain open). | Lean 4 `JointReciprocity.lean` + zero-float stdlib verifier + `f_5`/`f_17` failing twins | [`verify_first_equal_slope_sign_law.py`](explore/verification/verify_first_equal_slope_sign_law.py) · [`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md) |
 
 ---
 
@@ -34,7 +35,7 @@ Every established theorem below carries a zero-float verifier and failing twin (
 ```bash
 git clone https://github.com/TheCosmicPattern/collatz.git && cd collatz
 python3 -B -I examples/worked_run_7.py   # four worked examples, Python standard library only
-./verify_all.sh                          # full 5-stage gate: manifest, 22 verifiers, companion, LaTeX
+./verify_all.sh                          # full 5-stage gate: manifest, 23 verifiers, companion, LaTeX
 ```
 
 <p align="center">
@@ -60,7 +61,7 @@ python3 -B -I examples/worked_run_7.py   # four worked examples, Python standard
 | **Full arXiv `amsart` manuscript & 8 vector figures** (Main Structural Theorem, Propositions 1–11, Lemmas 1–9, Appendices A–C) | **[`arxiv_submission/Collatz_Residual.tex`](arxiv_submission/Collatz_Residual.tex)** · frozen HTML: [`manuscript/Collatz_Residual.html`](manuscript/Collatz_Residual.html) |
 | **Standalone pure-order & virtual-lens proof note** (`D2`, byte-identical to [`notes`](https://github.com/TheCosmicPattern/notes)) | **[`shipping_pack/D2_Carrier_Bias_Order_Note.tex`](shipping_pack/D2_Carrier_Bias_Order_Note.tex)** · [`D2_CARRIER_BIAS_PROOF_NOTE.md`](shipping_pack/D2_CARRIER_BIAS_PROOF_NOTE.md) |
 | **Exact standing, open certificate bar, & theorem DAG** | **[`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md)** · **[`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json)** |
-| **Zero-float executable verifiers & failing twins** (`22` programs + exact companion) | **[`explore/verification/`](explore/verification/)** · **[`manuscript/collatz_companion.py`](manuscript/collatz_companion.py)** |
+| **Zero-float executable verifiers & failing twins** (`23` programs + exact companion) | **[`explore/verification/`](explore/verification/)** · **[`manuscript/collatz_companion.py`](manuscript/collatz_companion.py)** |
 
 ---
 
@@ -70,7 +71,7 @@ python3 -B -I examples/worked_run_7.py   # four worked examples, Python standard
 ./verify_all.sh
 ```
 
-Runs all five stages end-to-end: (1) workspace manifest coverage (`tools/check_manifest.py`), (2) all `22` shipped Python stdlib and C verifiers (`0` skipped, `0` third-party packages), (3) exact-integer paper companion (`manuscript/collatz_companion.py`), (4) arXiv `.tex` parity and vector figure checks (`0` tofu entities), and (5) claim-typing, `THEOREM_DAG.json` dependencies, and live `tectonic` compile of both `Collatz_Residual.tex` and `D2_Carrier_Bias_Order_Note.tex` (`tools/sop_gate.py --latex`, `48/48` checks, `0` overfull boxes, `0` Type-3 fonts).
+Runs all five stages end-to-end: (1) workspace manifest coverage (`tools/check_manifest.py`), (2) all `23` shipped Python stdlib and C verifiers (`0` skipped, `0` third-party packages), (3) exact-integer paper companion (`manuscript/collatz_companion.py`), (4) arXiv `.tex` parity and vector figure checks (`0` tofu entities), and (5) claim-typing, `THEOREM_DAG.json` dependencies, and live `tectonic` compile of both `Collatz_Residual.tex` and `D2_Carrier_Bias_Order_Note.tex` (`tools/sop_gate.py --latex`, `48/48` checks, `0` overfull boxes, `0` Type-3 fonts).
 
 ---
 
