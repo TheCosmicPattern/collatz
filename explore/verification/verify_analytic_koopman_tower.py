@@ -127,9 +127,8 @@ def check_K1_exact_mod9_at_s2(flip_sign=False):
     # Also test concretely on the EXACT tail-completed sum for S = Z_{>0} at s = 2 (using exact 1/n^2):
     # Every odd integer n in [1, 2M-1] maps to m = (3n+1)/2 in [2, 3M-1];
     # Every even integer n = 2m in [2, 2M] maps to m in [1, M].
-    # Check EXACT algebraic identity on a finite invariant cycle? On a cycle S = {1, 2}:
-    # Wait: S = {1, 2} is NOT T_1^{-1}-closed (4 -> 2 is outside {1,2}), so use the exact symbolic
-    # check on a large T_1-invariant prefix [1..N] with exact boundary correction!
+    # Because S = {1, 2} is not T_1^{-1}-closed (4 -> 2 lies outside {1, 2}), verify the exact
+    # identity on a T_1-invariant prefix [1..N] with explicit boundary correction.
     N = 1800  # divisible by 18
     # For any m in 1..N, its even preimage is 2m, its odd preimage (if m==2 mod 3) is (2m-1)/3.
     # Exact identity over ALL n in [1..N]:

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-gen_v22_figs.py — Unified publication-grade SVG suite (F1–F8) for v22 of
+gen_v22_figs.py — Unified publication-grade SVG suite (F1–F8) for
 *When Remainders Are Retained: Structure and Descent in the 3x+1 Process*.
 
 Every coordinate, orbit, offset, semigroup gap, Hamming coset sum, convergent of
@@ -456,8 +456,8 @@ def make_f4() -> str:
 
 
 # =============================================================================
-# F5: NATIVE VERTICAL DIOPHANTINE DEPTH WELL OF log_2 3 (225 x 520, SPOILER-FREE!)
-# Strictly §6-§7: zero premature X* or c=6671 annotations!
+# F5: NATIVE VERTICAL DIOPHANTINE DEPTH WELL OF log_2 3 (225 x 520)
+# Scoped strictly to §6-§7 quantities.
 # =============================================================================
 
 def make_f5() -> str:
@@ -515,7 +515,7 @@ def make_f5() -> str:
     b.append(f'<line x1="{xc-half_w}" y1="{y_neg_gate:.1f}" x2="{xc}" y2="{y_neg_gate:.1f}" stroke="{ACC}" stroke-width="1.2" stroke-dasharray="2.5,1.5"/>')
     b.append(f'<line x1="{xc}" y1="{y_pos_gate:.1f}" x2="{xc+half_w}" y2="{y_pos_gate:.1f}" stroke="{BLU}" stroke-width="1.2" stroke-dasharray="2.5,1.5"/>')
 
-    # Strictly §6-§7 labels (zero §6 X* or App C c=6671 spoilers!)
+    # Scoped strictly to §6-§7 labels
     right_specs = [
         (2, 1, "2/1", "{1, 2}", 0),
         (5, 3, "5/3", "", 0),

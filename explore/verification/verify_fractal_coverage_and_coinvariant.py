@@ -1,63 +1,63 @@
 #!/usr/bin/env python3
-"""Gate verifier (Track G, G-Next-28): Scale-sum identity, higher-power factors, carry conservation,
+"""Gate verifier: Scale-sum identity, higher-power factors, carry conservation,
 parity-split balance, and exact signed-cone q_min(w) with failing controls.
 
 All checks are exact integers / Fractions (zero floating-point rounding):
-  G1 (Scale sum Pi_+ = W + M & 4th linear identity, D-G42/48):
+  G1 (Scale sum Pi_+ = W + M & 4th linear identity):
      For every first-crossing word w in F_4..F_16 (789 words):
        mu * Sigma - Pi_+ * Delta == 2 * C,   W * Sigma - C == Pi_+ * u,   M * Sigma + C == Pi_+ * v,
        zero-wrap Sigma == (C * W^{-1}) mod Pi_+ on 100% of q = 1 words.
-  G2 (Higher-power factors Phi_3, Phi_4, Phi_6 of W^6 - M^6, D-G50):
+  G2 (Higher-power factors Phi_3, Phi_4, Phi_6 of W^6 - M^6):
      Phi_3 = W^2 + WM + M^2, Phi_4 = W^2 + M^2, Phi_6 = W^2 - WM + M^2 are all == 1 (mod 24),
      and (E_6, D, E_3) forms an exact arithmetic progression with step W*v:
        E_3 - E_6 == 2 * W * v,   E_3 + E_6 == 2 * D.
-  G3 (Carry conservation & scale-free drop ratio, D-G57/61):
+  G3 (Carry conservation & scale-free drop ratio):
      For every word in F_4..F_16 across q in {1, 5, 7}:
        t_1(u) + bar_t_1(W - u) == 0  (when B > 1 and j_1 > 0),
        drop ratio B(w) = CR(u/v, ub/vb; W/M, 1) == -bar_Delta / Delta == 1 - mu / Delta,
        and (Delta <= 0) <=> (bar_t_1 <= -1)  (0 failures on 3x+1, 5 on 3x+5, 9 on 3x+7).
-  G4 (Parity-split balance theorem across bijective + non-bijective controls, D-G62):
+  G4 (Parity-split balance theorem across bijective + non-bijective controls):
      Over all 2^12 = 4096 exact 2-adic cylinders through L = 10:
        Emitted_A - Held_A == -sum_{j, p} P(p) * (3^k / 2^j) * (p_1(p) - 1/2)
      equals 0 identically on 3x+1 POS/NEG, 3x+5, 3x+7, and breaks strictly negative (-6.33..-31.87 at L=12;
      exact nonzero at L=10) on the irregular mod-16 control maps 55111111 and 3m8->5, and positive on 7m8->5.
-  G5 (Exact O(log mu) signed-cone q_min(w), D-G56):
+  G5 (Exact O(log mu) signed-cone q_min(w)):
      Stern-Brocot least denominator in [Delta/mu, u/W] matches brute force on all 789 words (F_4..F_16)
      and gives q_min > 1 on 100% of 3x+1 words (control: trips at q = 5 on 3x+5 failing words).
-  G6 (Exponentiation-free whole-orbit two-face identity for general (a, q) & irregular 55111111, D-G70b):
+  G6 (Exponentiation-free whole-orbit two-face identity for general (a, q) & irregular 55111111):
      Fixed point x_* = -q/(a-2) cancels a^k/2^j identically across a in {3,5,7}, q in {1,3,5,7};
      for 55111111, exact defect factor prod_{odd}(1 + (q_i-1)/(3(x_i+1))) closes the two-face identity
      (controls: naive x+1 fails on 5x+1; omitting defect fails on 55111111).
-  G7 (Closed-form u + u_bar parting recursion on 3x+1 & 5x+1, solving R44's mod-16 law, D-G70c):
+  G7 (Closed-form u + u_bar parting recursion on 3x+1 & 5x+1):
      Exact recursion D_{i+1} = D_i/2 + (x_i+1 if b_i=1 else y_i+1) predicts the exact parting bit m
      across all 128 odd residues mod 256 for 3x+1, and 3(u+u_bar)+1 == 0 (mod 2^m) on 5x+1 (control:
      naive u+u_bar == -1 fails at bit 1 on 5x+1).
-  G8 (Exact coalescence identities & L=4 mod-48 shell theorem, D-G69a + D-G70d):
+  G8 (Exact coalescence identities & L=4 mod-48 shell theorem):
      T^4(16m+3)==T(6m+1), T^5(32m+17)==T(6m+3), T^4(16m+5)==3m+1, T^4(16m+1)==9m+1; and every odd
      iterate in (n0, (4n0-2)/3] with >= 4 steps before descent sits in [7,11,23,31,43,47] mod 48
      (control: dropping >= 4 steps trips on n0=11, x=13).
-  G9 (Mod-free relational pullback tree of T^3(4w+1)==T(w), D-G71a):
+  G9 (Mod-free relational pullback tree of T^3(4w+1)==T(w)):
      Verifies contracting routes piercing all three D-classes {7,11,15} mod 16: (16w-1)/9 (23->13),
      (32w+3)/9 (11->3), (32w-11)/27 (15->13), (64w-3)/27 (7->3), (64w-7)/27 (59->25); control: 4w+3 trips.
-  G10 (Universal base-b fair-game law a=b+1, base-b first-power balance & base-2/3 curvature cancellation, D-G71b):
+  G10 (Universal base-b fair-game law a=b+1, base-b first-power balance & base-2/3 curvature cancellation):
      (1+(b-1)(b+1))/b^2 == 1 for b=2..10 (control: a=5 in b=2 gives 3/2 != 1); exact base-3 (4x+-1)/3
      and base-4 (5x+r)/4 first-power balances; flat trit-1 append & ternary NOT commutation on 3x+1.
-  G11 (PRCT raw zipper sum K==0, [H14]-[H20] inversion, & [7,4,3]/[4,2,3] perfect-code gap-filling, D-G71c/d):
+  G11 (PRCT raw zipper sum K==0, [H14]-[H20] inversion, & [7,4,3]/[4,2,3] perfect-code gap-filling):
      Exact PRCT zipper sum(K)==0 with hidden ||K||_1 > |R_w|; [H20] exact 4-region recovery; [7,4,3] 1-bit
      gap-filling separating 3x+1 POS ({0,2,4,6}) from 3x+1 NEG (syn_0==0) & 3x+5 (leaks to syn 7);
      [4,2,3] ternary 1-trit gap-filling (15/81 attained on 3x+1 vs 81/81 on base-3 4x+-1/3).
   G12 (Five-generator unification checks: Gen III anchored two-face on b=2,3,4, new primitive diamonds
-       beyond 4w+1, & 100% 10<->01 swap connectivity of D's 19 mod-256 classes, D-G72):
+       beyond 4w+1, & 100% 10<->01 swap connectivity of D's 19 mod-256 classes):
      Anchored identity ((x_j+1)/x_j)*P0 == ((n0+1)/n0)*P_div*P_def holds identically across b=2,3,4
      (control: dropping P_def fails on Base-3 sym/asym & Base-4); primitive diamonds T^5((4w+1)/3)==T^3(w)
      (23->17, 7m16) and T^4(2w+1)==T^3(w) verified; all 19 mod-256 D-classes form 1 component per k!
   G13 (Common-source overlay, self-expanding H_{r+1} horizon-bit fold, universal base-b NULL/carry-moment
-       law, Canary 19/21 checks, & Diamond-Height reciprocal lock + q-covariant sigma_q(w)=4w+q, D-G73):
+       law, Canary 19/21 checks, & Diamond-Height reciprocal lock + q-covariant sigma_q(w)=4w+q):
      H_{r+1} recursive fold exact on r=2..5 (N=3,7,15,31); 42/42 weight-3 Fano defects (Canary 19);
      positive-only AND-closure fabricates 28 false words vs 0 under complement polarization (Canary 21);
      universal base-b NULL mass == 0 & sum(C) == S_shift * L * b^{2(L-1)} on b=2,3,4 (Base-3 sym == 0!);
      diamond-height reciprocal lock rho_x/rho_w == 3^{dk}/2^{ds} < 1 & sigma_q(w)=4w+q (control: 4w+1 breaks q=5).
-  G14 (Full signed POS+NEG multimodal origination bridge [-q/(a-2), 0] & 56-triple transitive [H0] overlay, D-G74):
+  G14 (Full signed POS+NEG multimodal origination bridge [-q/(a-2), 0] & 56-triple transitive [H0] overlay):
      Across all 10 signed modes (3x+1, 3x+5, 3x+7, 5x+1, 55111111 x {POS, NEG}, zero abs() erasure):
      zero-crossing bridge is empty on 3x+1 & 5x+1 (0/64 zero-crossings on NEG) and open on 3x+5 & 3x+7
      (majority of NEG odd starts cross 0 into POS, while all NEG cycles are q*{-1,-5,-17}); exact [H0]
@@ -583,7 +583,7 @@ def verify_G9_G10_G11():
             for l in range(j + 1, 8):
                 assert all((v[l] - v[i]) == (v[l] - v[j]) + (v[j] - v[i]) for v in vecs)
 
-    # G15: On-disk unbounded H_inf carry-defect bridge ([UT6-UT7]), Generalized Law 10,
+    # G15: Unbounded H_inf carry-defect bridge ([UT6-UT7]), Generalized Law 10,
     #      Carry Operator A_r = 2P - D_r <=> Law 9 cofactor + cyclic SNF + HCB quotient, & Xi stencil
     def h_inf(x):
         w = x if x >= 0 else ~x
@@ -731,7 +731,7 @@ def verify_G9_G10_G11():
         cf_c = (bs_q[k0] - bs_q[j0]) if fc == i0 else (-(bs_q[k0] - bs_q[i0]) if fc == j0 else (bs_q[j0] - bs_q[i0]))
         assert s0 / cf_c == Fr(7, 5)
 
-    # G17: ANY vs ALL vs NONE Interrelational Alignment & Mutual Exclusion (iter74, D-G78)
+    # G17: ANY vs ALL vs NONE Interrelational Alignment & Mutual Exclusion
     #      (tau_sep(x,y) = v_2(x-y) & x_L-y_L = a^k*odd(x-y) + 5511(+) control; 2-adic bijection
     #       with rational cycle actors c_w; exact dial coverage U_12 (q=1 NONE vs q=3,5,7 ANY);
     #       anchor shadowing cap & non-cycle failure depth v_2(mu*u_q - q*C) = L + v_2(Delta_q))
@@ -788,7 +788,7 @@ def verify_G9_G10_G11():
         for ys in (-1, -5, -17):
             assert _v2_g17(x - ys) <= (x + abs(ys)).bit_length() - 1
 
-    # G18: Comparative Multiplicity Through H-Field Relations — 4-Gear Mechanism (iter75, D-G79)
+    # G18: Comparative Multiplicity Through H-Field Relations — 4-Gear Mechanism
     #      (Gear 1 rigid preimage funnel (1,1,2) vs (1,2,1) vs (1,1,1,2,1) vs fractured 5511;
     #       Gear 3 multi-shift G(w) concentration at L=5,8; Gear 4 dev(C(~x,2~x)) == dev(C(x,2x+1))^1,
     #       signed +1 vs -1 carry-weight dichotomy 128/128/0, & H_inf v_2=4 UN codeword slip)
@@ -831,7 +831,7 @@ def verify_G9_G10_G11():
     assert jt_g18[(1, -1)] == 128 and jt_g18[(1, 0)] == 128 and jt_g18[(1, 1)] == 0
     assert un_slips_g18 == 17
 
-    # G19: Nonsymmetric Inversion Pinned to the Whole (iter76, D-G80)
+    # G19: Nonsymmetric Inversion Pinned to the Whole
     #      (Transpose-dual A_w^T s = mu*1_L, Seam-Scale 2*s_{L-1} == sum Q_i, Whole-Orbit
     #       Focus-Excess sum(x_i - c_rot_i) == (2*s_{L-1}/mu)*Delta; M_Z=I+P odd/even det vs
     #       A_w cure; & Fibonacci/Zeckendorf carry fibers 89=F_11, C=-2 (55=F_10 hosting -1,-5,-17),
@@ -867,7 +867,7 @@ def verify_G9_G10_G11():
     assert 341 in fib_g19[2046] and all(len({0 if x >= 0 else 1 for x in v}) == 1 for v in fib_g19.values())
 
     # G20: Normalization of the Embedded-Exponentiation Hinge Mirage Into Scale-Free Relational
-    #      `IS NOT` Form (iter77, D-G81) — mu_w-free Whole-Orbit law on BOTH sides of the floor
+    #      `IS NOT` Form — mu_w-free Whole-Orbit law on BOTH sides of the floor
     #      (convergent F_4..F_10 & uncrossed L=1..10 + rival cycles), scale-free product law
     #      `beta_w - alpha_w == eta_w` & `Delta > 0 <=> alpha_w/beta_w > rho_w <=> Pi_odd < 1/rho_w`,
     #      Eq. (NW) countercorrelary tower unwrapping (unifying A45-A46 stay/move), & 7-system
@@ -972,8 +972,7 @@ def verify_G9_G10_G11():
     assert 19 in _allowed_g20(+1, lambda x: T2(x, 3, 5)) and 5 in _allowed_g20(+1, lambda x: T2(x, 3, 7))
     assert len(_allowed_g20(+1, lambda x: T2(x, 5, 1))) > 50 and len(_allowed_g20(+1, _s55)) > 0
 
-    # G21: RH -> Collatz Closure Transfer & Simplification (`RH-C1..RH-C6`, `EVALUATION.md C2`,
-    #      `iter78`, `D-G82`): Floor-free sawtooth `(C1.1)` + Mobius NOT-exterior deduction of q=1,
+    # G21: Floor-free sawtooth (C1.1) + Mobius NOT-exterior deduction of q=1,
     #      scope m=1->m=2 Midy non-cycle elimination (`u_2 == u_1 + W*d_1`), exact Law-9
     #      Cut-Monotonicity `C_{rot_i}/Q_i - C_w/W == (mu/W)*S_i` proving i=0 sharp across all L cuts,
     #      NULL-Point A/B alias inversion & empty bridge, & C2 Frobenius-dial orbit law on (Z/2^e Z)^x/{+-1}.
@@ -1017,7 +1016,7 @@ def verify_G9_G10_G11():
                     if mu * u2 <= q * C_w: m2_nc_g21 += 1
     assert F_g21[3] + F_g21[5] - F_g21[15] + Phi_g21[15] == Phi_g21[1] == 0
     assert m1_nc_g21 > 0 and m2_nc_g21 == 0
-    # (d) EVALUATION.md C2 Frobenius-dial orbit law on (Z/2^{e+2} Z)^x / {+-1}
+    # (d) Frobenius-dial orbit law on (Z/2^{e+2} Z)^x / {+-1}
     for e_c2 in (2, 3, 4, 5):
         N_c2 = 1 << (e_c2 + 2)
         for p_c2 in (3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47):
@@ -1025,7 +1024,7 @@ def verify_G9_G10_G11():
             while cur_c2 != 1 and cur_c2 != N_c2 - 1: cur_c2 = (cur_c2 * p_c2) % N_c2; r_c2 += 1
             assert r_c2 == max(1, (2 * N_c2) >> (_v2_g17(p_c2 - 1) + _v2_g17(p_c2 + 1)))
 
-    # G22: Actual Classical Collatz & Right Intrinsic Metrics (iter79, D-G83, built jointly on A48):
+    # G22: Actual Classical Collatz & Right Intrinsic Metrics (built jointly on A48):
     #      (a) Pushed-remainder overflow Q_push(n, L) == T^L(n) - 1 == 0 <=> T^L(n) == 1 (ZERO 3^k!),
     #      (b) Explicit `(S) != classical` separation witness on 3x+7 (x0 = 3, 9, 13, 17 fail (S) yet enter 1-comp),
     #      (c) Exact 2-adic ultrametric 1-bit expansion `d_2(Tx,Ty)==2*d_2(x,y)` (all 5 affine sys vs 5511(+) break),
@@ -1076,7 +1075,7 @@ def verify_G9_G10_G11():
         f3_g22 = nf
     assert len(v3_g22) == 485 and len({x % 16 for x in v3_g22}) == 16
 
-    # G23: Virtual Prismatic Negative Lens & Trivial-Cycle Rigidity (iter80, D-G84):
+    # G23: Virtual Prismatic Negative Lens & Trivial-Cycle Rigidity:
     #      (a) Virtual Prismatic Balance Uniqueness `T_{a,q}(x) + T_{a,q}^neg(x) == ((a+1)/2)*x`
     #          holds UNIQUELY for `(3, 1)` among all affine maps (zero shear iff `a == 2q+1`),
     #      (b) Trivial cycle `{1, 2}`: `n = 1` is UNIQUE positive n with `T^neg(n) == 0`,
@@ -1115,8 +1114,7 @@ def verify_G9_G10_G11():
         snx = (2 * (~x_s) + 1) if ((~x_s) & 1) else 0
         assert sx - snx == 2 * x_s + 1 and sx * snx == 0
 
-    # G24: Dissolving BOTH `PUSH` and `LOG` — Pure Undirected Three-Carrier Integer Incidence
-    #      (iter81, D-G85, built jointly on A49 + 53cb308 + LOG_DOSSIER):
+    # G24: Dissolving BOTH `PUSH` and `LOG` — Pure Undirected Three-Carrier Integer Incidence (jointly with A49):
     #      (a) `0 <= x_0 < 2^L => x_L == (C_w * 2^{-L}) mod 3^k in [0, 3^k)` across all 2^L words (L<=8),
     #      (b) Pure ternary classical equivalence `2^L - C_w == 3^k * n` (with 2^L > n, ZERO push, ZERO log),
     #      (c) Log-free Pythagorean Euclid + Minkowski on F_4..F_10 & specialized to `x_L = 1`:
@@ -1155,16 +1153,15 @@ def verify_G9_G10_G11():
         nx_g = ~x_g24; nr_g = 1 - r_g; ny_g = (nx_g + nr_g * (2 * nx_g + 1)) >> 1
         assert y_g + (~ny_g) == 2 * x_g24 and y_g - ny_g == 2 * x_g24 + 1
 
-    # G25: Rule-10 Referee Audit of 1a6da65 (scope-2 equipoise closure) & OH_SHIT RH update
-    #      (iter82, D-G86, jointly with A50):
-    #      (a) DERIVED scope-2 transport: u_2 == u_1 + W*d_1 and
+    # G25: Scope-2 equipoise closure falsification & start-free (S) audit (jointly with A50):
+    #      (a) Scope-2 transport: u_2 == u_1 + W*d_1 and
     #          W*Delta_2 == (W+M)*(Delta_1 + mu*d_1) == (W+M)*Delta_scope1(u_2, w), with 3*mu > k (min 5.0 at L=5);
-    #      (b) Rule-10 falsification of 1a6da65 Gap #1: 3x+11 on F_4..F_10 has 0 cycles yet real scope-1
+    #      (b) Scope-1 separation witness: 3x+11 on F_4..F_10 has 0 cycles yet real scope-1
     #          failures (e.g. w=1100: u_1=1, v_1=4, Delta_1=-3 < 0) whose u_2=81 != u_1 ALREADY drops on w
     #          (Delta_scope1(u_2, w)=32 > 0) and w^2 (Delta_2=50 > 0); plus 3x+13 shifted cycles at L=8
     #          (w=11011010: Delta_1=-13, d_1=1, u_2=319 exact cycle Delta_2=0);
-    #      (c) Rule-10 falsification of Gap #3 (missing H1): 5x+1(7) & 5511(+)(3) stay uncrossed 60/60 steps;
-    #      (d) A50 start-free (S) `(C*2^{-L} mod mu) > floor(C/2^L)` & OH_SHIT Midy locus 0 hits at q=1.
+    #      (c) Missing H1 witness: 5x+1(7) & 5511(+)(3) stay uncrossed 60/60 steps;
+    #      (d) A50 start-free (S) `(C*2^{-L} mod mu) > floor(C/2^L)` & Midy locus 0 hits at q=1.
     min_3mu_num, min_3mu_den = None, None
     for L_g25 in range(4, 11):
         for w_g25 in fc10_by_L[L_g25]:
@@ -1183,7 +1180,7 @@ def verify_G9_G10_G11():
             D_loc = {((-m) * iM) % Ww for m in range(1, (kg - 1) // 3 + 1)}
             assert d1 not in D_loc
     assert min_3mu_num == 5 * min_3mu_den
-    # 3x+11 killer counterexample to 1a6da65 Gap #1 (w = 1100, L = 4, 0 cycles on F_4..F_10)
+    # 3x+11 scope-1 separation counterexample (w = 1100, L = 4, 0 cycles on F_4..F_10)
     W_11, M_11, C_11 = _w_inv((1, 1, 0, 0)); mu_11 = W_11 - M_11
     u1_11 = (-(11 * C_11) * pow(M_11, -1, W_11)) % W_11
     v1_11 = (M_11 * u1_11 + 11 * C_11) // W_11; D1_11 = u1_11 - v1_11
@@ -1208,7 +1205,7 @@ def verify_G9_G10_G11():
         xi = (3 * xi + (5 if (xi % 8) in (1, 3) else 1)) // 2 if (xi & 1) else xi // 2
         assert (1 << Li) < (3 ** ki)
 
-    # G26: Rotational Cross-Scope Quadangulation in Equipoise (iter83, D-G87):
+    # G26: Rotational Cross-Scope Quadangulation in Equipoise:
     #      (a) 1-step rotation dynamics + mu-free basis `Delta_1^(0) == sum B_i * sigma_i` +
     #          Unrotated-Minimum `C(w^(i)) - C(w) == mu_s*C_p + |mu_p|*C_s > 0` +
     #          microscopic winding-rotation law `sigma_q^(i) == q*sigma_1^(i) + 3^r*kap_i - 2*kap_(i+1)`;
@@ -1267,7 +1264,7 @@ def verify_G9_G10_G11():
         if ok_g: surv256_g += 1
     assert surv256_g == 19
 
-    # G27: One-Phase Differential Absolution (iter84, D-G88):
+    # G27: One-Phase Differential Absolution:
     #      (a) Three readings of ONE phase on F_4..F_10: r_mu == p - kap*Pi/mu == j_1/B - t_1 &
     #          m_sliv == (1 - c/W) - j_1/B == u_bar/W - t_1 > 0, plus non-symmetry on x_0 = 47 (L = 54)
     #          entering the lower twin arc (0, c/W] while upper sliver [1 - c/W, 1) stays empty;
@@ -1314,7 +1311,7 @@ def verify_G9_G10_G11():
     phi47 = _Fr_g27((-A47 * pow(W47, -1, B47)) % B47, B47); cw47 = _Fr_g27(C47, mu47 * W47)
     assert L47 == 54 and phi47 <= cw47 and phi47 < 1 - cw47
 
-    # G28: Non-Dual PRCT / Seked Feedforward Epimorphism & Iterated ODD/EVEN/OFF/NOT-NOT Chain (iter85, D-G89):
+    # G28: Non-Dual PRCT / Seked Feedforward Epimorphism & Iterated ODD/EVEN/OFF/NOT-NOT Chain:
     #      (a) Three disparate Seked aspects (f_E=u/W, f_O=v/M, f_N=Delta/mu) exact [H0] transitive cocycle
     #          (f_O-f_E)+(f_E-f_N)==f_O-f_N & full+skm completion W*Delta/mu == full_OFF + skm_OFF;
     #      (b) Universal downward non-symmetrical epimorphism pi_W(x)={W*x} across scopes 3->2->1->0
@@ -1359,7 +1356,7 @@ def verify_G9_G10_G11():
         blk27 += 1; x27_g = xn_g
     assert blk27 == 17
 
-    # G29: Scene-Dictated Mode Switching & Nature-Dictated Weightings (iter86, D-G90, ZERO arbitrary weights):
+    # G29: Scene-Dictated Mode Switching & Nature-Dictated Weightings (ZERO arbitrary weights):
     #      (a) Single nature-dictated weight vector B_i = 2^i * 3^{k_{>i}} governs ODD (C), EVEN (Z), OFF (mu=Z-C),
     #          WHOLE (P=C+Z), & DROP (Delta_q=sum B_i*sigma_q^(i)) simultaneously;
     #      (b) Nature-dictated convex phase weightings (W^2/h)*f_E + (M^2/h)*f_O == p == (mu^2/(2h))*f_N + (Pi^2/(2h))*f_S;
@@ -1404,7 +1401,7 @@ def verify_G9_G10_G11():
     assert (e5_g + e59_g) % 295 == 1 and (e5_g * e5_g) % 295 == e5_g and (e5_g * e59_g) % 295 == 0
 
     # G30: Non-Central Nonreal PRCT/H-Relation Algebras, Whole-Alias Auto-Comparison (F_L vs NOT(F_L)),
-    #      Saccade Spinor Domain Walls, & Bound-Free Saccade Poset Root w_min(L) = 1^k 0^{L-k} (iter87, D-G91):
+    #      Saccade Spinor Domain Walls, & Bound-Free Saccade Poset Root w_min(L) = 1^k 0^{L-k}:
     #      (a) Universal continuous non-central algebra family A_lam (lam in {-2..+2}: mu^2, Phi_6, Z[i]/Phi_4,
     #          Phi_3, Pi^2) + Split-Complex D oriented wedge z_lam(ODD)^z_lam(EVEN) == N_lam*Delta, Gaussian
     #          midpoint-sum z_4(EVEN, w) + z_4(ODD, NOT w) == h, & exact Bezout in Z[i];
@@ -1512,7 +1509,7 @@ def verify_G9_G10_G11():
     assert root_ok == 125 and (166 ** 133) < (2 ** 10) * (164 ** 133)
 
     # G31: Variable-Pin Plinko Machine — Label-Free Round-Over/Round-Under Dynamics, Parallel Moving Pins
-    #      (S_j, U_j, A_j = 1 - rho_j), Slot-Budget Drop Law, & Four-Rounding Unification (iter88, D-G92):
+    #      (S_j, U_j, A_j = 1 - rho_j), Slot-Budget Drop Law, & Four-Rounding Unification:
     #      (a) Pure deflection delta(x) = ceil(x/2) - floor(x/2) and parallel moving pins S_j, U_j across F_4..F_10:
     #          A_j = U_j - S_j = 1 - rho_j (< 0 before crossing, > 0 at L), {rho_j*u}+{S_j} == 1,
     #          Ball-Jump + Pin-Slot == 1, & 3x+5 aperture crushing U_L - 5*S_L < 0 on 100%;
@@ -1560,7 +1557,7 @@ def verify_G9_G10_G11():
         else: S27p = _Fr_g27(1, 2) * S27p; U27p = _Fr_g27(1, 2) * U27p + _Fr_g27(1, 2); r27p *= _Fr_g27(1, 2)
     assert x27p == 23 and _Fr_g27(x27p) == r27p * 27 + S27p and _Fr_g27(x27p + 1) == r27p * 28 + U27p
 
-    # G32: Sierpinski Inverted-Torus & Interference-Wave Delves (iter89, D-G93):
+    # G32: Sierpinski Inverted-Torus & Interference-Wave Delves:
     #      (a) All four 3x+1 standing-wave cycles {+1, -1, -5, -17} locked at j_1 == 0, 2*Dl_torus - mu == -|mu|,
     #          winding t_inv = 0 (+1) vs +1 (-1,-5,-17), & Ramanujan peak c_{|mu|}(C) == phi(|mu|);
     #      (b) PRCT.13-14b split-torus z = Pz + Qz & Sierpinski inversion Delta_I(z) separating +1 vs -1 (||Delta_I||^2=0);
@@ -1602,7 +1599,7 @@ def verify_G9_G10_G11():
         _r(0, 0); return c32[0]
     assert _u14_cnt(3) == 734 and _u14_cnt(5) == 3830
 
-    # G33: Exact Sierpinski-Fourier Inverse Transfer Theorem & 8-System Wave Comparison (iter90, D-G94):
+    # G33: Exact Sierpinski-Fourier Inverse Transfer Theorem & 8-System Wave Comparison:
     #      (a) Telescopic inverse transfer hat(1_{U_L})(2^r*xi_odd) == -sum_{m=L-r}^L 2^{L-m}*hat(1_{F_m})(xi/2^{L-m})
     #          across 7 forced systems (3x+1, 3x-1, 3x+5, 3x+7, 3x+11, 3x+13, 5x+1) at L=6,8 (incl. exact 50% odd-freq
     #          vanishing at non-crossing L=6 where F_6==empty);
@@ -1665,7 +1662,7 @@ def verify_G9_G10_G11():
     p12_51, mw12_51 = _pw33(_uc33(12, 5, 1), 4096, 64)
     assert p12_1 == 763 and mw12_1 == 6 and p12_13 == 844 and mw12_13 == 8 and p12_51 == 15818 and mw12_51 == 19
 
-    # G34: Big-Picture Global Architecture Across 8 Forced Systems (iter91, D-G95):
+    # G34: Big-Picture Global Architecture Across 8 Forced Systems:
     #      (a) Exact Global Prime-Handoff Wave-Lock prod(a*x_i + q) == 2^L * prod(x_i) across cycles of
     #          3x+1, 3x-1 ({1,5,17}), 3x+5 ({1,5,19,23}), 3x+7 ({5,7}), 3x+11 ({1,11}), 3x+13 ({1,13,211}), 5x+1 ({1,13,17});
     #      (b) Exact Algebraic Equal-Length Coalescence Law T^L(x) == T^L(x+1) <=> q*(C(w) - C(w')) == a^k:
@@ -1709,7 +1706,7 @@ def verify_G9_G10_G11():
             if rec_seq: seq34.append(h34)
     assert seq34 == [1, 3, 8, 18, 39, 82] and len(glued8_3) == 82 and len(glued8_5) == 0
 
-    # G35: Unified Whole-Z Architecture (ZERO + / - Separation) Across 7 Systems (iter92, D-G96):
+    # G35: Unified Whole-Z Architecture (ZERO + / - Separation) Across 7 Systems:
     #      (a) On [-500, +500], 3x+1 under (T, neg_1: x <-> -1-x) fuses ALL 5 T-basins {-17, -5, -1, 0, +1} into
     #          1 SINGLE CONNECTED COMPONENT (0% DIV), while 3x+5/7/11/13 fracture into >=2 disconnected universes;
     #      (b) Exact power-of-2 spine bridge neg_1(2^n) = -1 - 2^n pairing (n=0,1)->-1, (2,3)->-5, (4,5)->-17;
@@ -1756,7 +1753,7 @@ def verify_G9_G10_G11():
             assert [m35[-1 - (1 << n)] for n in range(6)] == [-1, -1, -5, -5, -17, -17]
             assert all(m35[-1 - x] == m35[-2 - x] for x in range(2, 398, 8))
 
-    # G36: Bound-Free Whole-Z Component, Z/2Z Eigenspace & 2-Bit Automaton Theorems Across 10 Forced Systems (iter93, D-G97):
+    # G36: Bound-Free Whole-Z Component, Z/2Z Eigenspace & 2-Bit Automaton Theorems Across 10 Forced Systems:
     #      (a) Theorem 1-2: #pi_0(Z, T_{a,q}, neg_q) == sum_{d|q} [(Z/(q/d)Z)^x : <-1, 2, a>]
     #          and Theorem 3: dim(V(T_{a,q}) cap N_q(V(T_{a,q}))) == 2 + sum_{d|q, d<q} [(Z/(q/d)Z)^x : <2, a>]
     #          verified across all 10 forced systems (3x+1/5/7/11/13/23/35/73, 5x+1/41);
@@ -1827,7 +1824,7 @@ def verify_G9_G10_G11():
             else: x = -1 - _s34(3, 1, -1 - x); st += 3
         assert x == 0 and st <= 3 * (n36.bit_length() if n36 else 0) + 3
 
-    # G37: Fixed-Point Involution Integrality, Exact Midpoint Martingale & Bounded Harmonic Collapse (iter94, D-G98):
+    # G37: Fixed-Point Involution Integrality, Exact Midpoint Martingale & Bounded Harmonic Collapse:
     #      Corrects "5x+1 shares 3x+1's algebra": across 10 systems, (a,q)=(3,1) is UNIQUELY the sole odd pair (a>=3)
     #      with BOTH q=1 (#pi_0=1) AND (a-2)|q (integral fixed-point involution iota_{a,q}(x)=-q/(a-2)-x & smooth-diagonal tower)
     #      AND a=3 (exact zero-jump midpoint T(n)+T_tilde(n)=2n, harmonic exponent alpha(3)=+1 vs alpha(5)=-0.3491 < 0).
@@ -1863,7 +1860,7 @@ def verify_G9_G10_G11():
     assert h3_80 <= 1.0 / 81 + 1e-10 and h3_160 <= 1.0 / 161 + 1e-10 and h3_160 / h3_80 < 0.52
     assert h51_160 > 0.22 and h53_160 > 0.28
 
-    # G38: Five Outside Ingredients Harnessing Whole-Z Midpoint Martingale & 2-Bit Automaton (iter95, D-G99):
+    # G38: Five Outside Ingredients Harnessing Whole-Z Midpoint Martingale & 2-Bit Automaton:
     #      (a) Functional rigidity (Thm 5): T(2m)=m + T(n)+T_tilde_q(n)=2n uniquely forces T_{3,q} (and T_{3,1} at q=1),
     #          failing on 5511(+), 3m8->5, Conway P=6, 5x+1, 5x+3;
     #      (b) Adjoint M* dual exponent beta_2(3)=2 > 1 (normalizable L^1 ~ 1/y^2) vs beta_2(5)=0.6509 < 1,
@@ -1928,7 +1925,7 @@ def verify_G9_G10_G11():
         if ms < 1e-13: break
     assert G38[27] >= 1.0 and G38[41] >= 0.5 and G38[62] >= 0.25 and G38[31] >= 0.125
 
-    # G39: All-From-All Differential Comparative Atlas Across 10 Forced Systems (iter96, D-G100):
+    # G39: All-From-All Differential Comparative Atlas Across 10 Forced Systems:
     #      (a) Exact rho-free, log-free two-face run-product differential P_even / P_odd == 1 + c*(x_0 - x_L)/(x_L*(x_0 + c))
     #          with c = q/(a - 2) across 9 systems (+ and -), separating DESCENT (>0), CYCLE (=0), ASCENT/FAIL (<0);
     #      (b) Exact A+G mod-3 adjoint transfer eigenvectors with halving preimages (2r, 2r+q) mod 3:
@@ -1979,7 +1976,7 @@ def verify_G9_G10_G11():
         dep, dom = (1, 2) if (qm_eff % 3 == 1) else (2, 1)
         assert cs[0] == 0 and ca[0] == 0 and cs[dep] / cs[dom] > 1.5 and ca[dep] / ca[dom] < 0.65
 
-    # G40: All-Times, All-Crossings Differential Architecture & Linear Deep-Crossing Capacity (iter97, D-G101):
+    # G40: All-Times, All-Crossings Differential Architecture & Linear Deep-Crossing Capacity:
     #      Drops first-crossing (S) fixation across 10 systems:
     #      (a) Deep-crossing H=2 (2^t >= 2*3^{k_t}) kills the L^{14.3} Rhin spike completely: linear cap_2 = k/(3 ln 2) = 0.481*k
     #          gives ZERO exceptions (count(rec_2 <= cap_2) == 0 on 3x+1 POS, even 27, 47, 63, 703 pass unconditionally!);
@@ -2039,8 +2036,8 @@ def verify_G9_G10_G11():
         else:
             assert min(phi_rat) >= 1 and abs(phi_rat[-1] - (1 + c40 / x0)) < _Fr38(1, 1000)
 
-    # G41: Pure-Relations Adversarial Challenge (iter98, D-G102, ZERO FLOATS):
-    #      Executes A1-A10 exact primitives against Track-G Collatz work across 9 systems:
+    # G41: Pure-Relations Adversarial Challenge (ZERO FLOATS):
+    #      Executes A1-A10 exact primitives across 9 systems:
     #      (a) Exact commutator kernel [T_{a,q}, T_tilde_{a,q}](x): flips {0,3}<->{0,1} mod 4 by q mod 4 on 3x+q,
     #          EMPTY on 5x+1, restored {0,3} on 5x+3, [O,E]==-q/4, PLUS Ascent-Peak Commutator-Curvature Lock
     #          (42/42 towers m=2^r*y-1: T_tilde_1(T_1^j(m))==T_1^j((m-1)/2) for 0<=j<r; exit ker <=> nabla<0);
@@ -2135,7 +2132,7 @@ def verify_G9_G10_G11():
         V41 = {((j * mu41) % W41) for j in range(W41)}
         assert len(V41) == W41 and sum((j * W41) // mu41 for j in range(1, mu41)) == (mu41 - 1) * (W41 - 1) // 2
 
-    # G42: Stale-Audit Multitude Discoveries (iter99, D-G103, ZERO FLOATS):
+    # G42: H-Fold Barycenter Law & Multi-System Carry Commutator (ZERO FLOATS):
     #      (a) Bound-free elementary integer H-fold barycenter law: 3*(H-1)*C_w < H*k*mu for ALL H>=2
     #          (verified on H=2..4 exact words; ZERO Rhin, ZERO Baker, ZERO floats; pushes 2^71 to k > 3.54e21!);
     #      (b) Mechanical-word all-ceiling fixed point collapse: Phi_2(65)=21 vs Phi_1(65)=1921, Phi_2(485)=146 vs 78663;
@@ -2238,13 +2235,12 @@ def verify_G9_G10_G11():
                 break
         assert hit == (mode42 != "V")
 
-    # G43: Direct Closure Assaults #1-#4 (closure_assault_01..04, D-G104/D-G105, R64-G/R65-G, ZERO FLOATS):
+    # G43: One-Shot Reduction, F_2^* Multiplicity Bound, & Unsplit Dual-Carrier Carry-Phase Duality (ZERO FLOATS):
     #      (a) Exact pure-integer one-shot reduction: (forall h>=10, u(U_2(25*h)) cap [1,2^h)==empty) ==> Full Collatz
     #          (ZERO (S), ZERO Rhin, ZERO Baker; verified (3*2^{h-1}+1)^{25h} < 2*(3*2^{h-1})^{25h} + base [1..1023]);
     #      (b) Bound-free exact F_2^* multiplicity bound N_L^{(H)}(v) <= ceil(H*k/6) (4-line exact proof; 0 collisions
     #          mod 3^k for all L<=16 on H=2);
-    #      (c) CORRECTED (R65-G, retracting forced-symmetric Q_j=2N_j-k_j): Exact UNSPLIT NON-SYMMETRICAL dual-carrier
-    #          carry-phase duality (r_t NEVER eliminated, ZERO forced 1/2 centering!):
+    #      (c) Exact UNSPLIT NON-SYMMETRICAL dual-carrier carry-phase duality (r_t NEVER eliminated, ZERO forced 1/2 centering!):
     #            (N_t - (x0 >> t)) + x_t / a^{k_t} == sum_{i=1}^{k_t} a_i(t) / a^i   AND
     #            N_t + (x0 mod 2^t)/2^t == sum_{i=1}^{k_t} ((-q * a^{-i}) mod 2^{t-j_i}) / 2^{t-j_i}
     #          with O_t == T_t, zero q-winding uniquely at q==1, intrinsically non-symmetrical phi(1,m) in {1/3, 2/3} - 1/(3*2^m),
@@ -2353,14 +2349,14 @@ def verify_G9_G10_G11():
             assert _sumTmN == (_L43e - _he) + (2 * _Ne - _kLe) - (2 * _Nhe - _khe)
         assert 2 * (_x0e % (1 << _L43e)) + (1 << _L43e) * (2 * _Ne - _kLe) == _ema
 
-    # G44 (D-G106, R66-G): A(R75-R81, ee6e755) (+) G(R62-R65) Zero-Float Fusion (F1-F5, ZERO floats):
+    # G44: Ascent-Peak Commutator-Curvature, Signed OR-1 Carry Channel, & Core-Phase Duality (F1-F5, ZERO floats):
     #   F1: Every odd block y_r = 2^{a_r}*o_r - 1 is ONE exact Ascent-Peak Commutator-Curvature cycle
-    #       (ker([T_1, T_tilde_1]) <=> s <= a-2, exit ker <=> UNIQUE nabla<0 peak s=a-1, Track A T4 `OR 1` exact);
-    #   F2: Exact non-symmetrical sign & q-split of Track A's `OR 1` carry channel across 6 systems
+    #       (ker([T_1, T_tilde_1]) <=> s <= a-2, exit ker <=> UNIQUE nabla<0 peak s=a-1, `OR 1` exact);
+    #   F2: Exact non-symmetrical sign & q-split of the `OR 1` carry channel across 6 systems
     #       (3x+1 POS raises |o'| by +1; 3x+1 NEG lowers |o'| by -1 fixing -5 at o=-1; 3x+5/7/13 travel past bit 0; 5x+1 div by 3);
-    #   F3-F5: Block-level H=2 bound-free 3*C < 2*K*(Z-C) & 3*Z < (2*K+3)*(Z-C) on Track A's T6 (C, Z),
+    #   F3-F5: Block-level H=2 bound-free 3*C < 2*K*(Z-C) & 3*Z < (2*K+3)*(Z-C) on (C, Z),
     #          exact core composition o_R << (L - a_0 + a_R) == 3^K*o_0 + (Z >> a_0),
-    #          and exact A(T4) (+) G(H1) core-phase duality (N_L - (y_0 >> L)) + (2^{a_R}*o_R - 1)/3^K == Psi_3!
+    #          and exact core-phase duality (N_L - (y_0 >> L)) + (2^{a_R}*o_R - 1)/3^K == Psi_3!
     def _v2_44(z: int) -> int:
         return (z & -z).bit_length() - 1
     def _st44(z: int) -> int:
@@ -2433,14 +2429,14 @@ def verify_G9_G10_G11():
             _Psi3_44 = sum(_Fr38(pow(1 << (_L44 - _ot44[i]), -1, 3 ** (i + 1)), 3 ** (i + 1)) for i in range(_K44))
             assert _Fr38(_NL_44.numerator - (_y044 >> _L44)) + _Fr38((_oR44 << _aR44) - 1, _M44) == _Psi3_44
 
-    # G45 (D-G107, R67-G): 30 Askew Leads (5 per each of Track A's 6 itemized R75-R81 leads, ZERO floats):
-    #   - TV543 exact Hamming-weight conservation: popcount(3^a o) == popcount(o') + a';
+    # G45: Hamming-Weight Conservation, Telescoping Run-Product, Mod-9 Core Automaton, & Uncrossed Negative Sweep (ZERO floats):
+    #   - Exact Hamming-weight conservation: popcount(3^a o) == popcount(o') + a';
     #   - Exact whole-line Mobius identity: (1 - R_w(c))*(W/mu) == (x_0 - c_w)/(x_0 + c) & unique c in {0, q};
     #   - Exact telescoping run-product ratio: P_odd/P_even == 1 + q*(y_R - y_0)/(y_0*(y_R + q)) (== 1 on all POS/NEG cycles);
     #   - 100% deterministic 1-block carry-butterfly flip (o' vs o'-2 flips e'=1 <=> e'>=2);
-    #   - Missed Mod-3 / Mod-9 Core Automaton & 3-adic LTE Passage T9: e even => 3|o', a > v_3(2^e-1) => v_3(o') == v_3(2^e-1);
-    #   - Reverse Preimage Primitive-Root Lock T13: 2^e * y' == -1 mod 3^a (ord_{3^a}(2) = 2*3^{a-1});
-    #   - Track A Handoffs (0)-(3): Kraft_12 break on 55111111, 0 strict uncrossed drops on [-2001,-1], Cone q_min & NOT-twin 5m8<=>a0==2!
+    #   - Mod-3 / Mod-9 Core Automaton & 3-adic LTE Passage: e even => 3|o', a > v_3(2^e-1) => v_3(o') == v_3(2^e-1);
+    #   - Reverse Preimage Primitive-Root Lock: 2^e * y' == -1 mod 3^a (ord_{3^a}(2) = 2*3^{a-1});
+    #   - Negative-side uncrossed magnitude sweep: 0 strict uncrossed drops on [-2001,-1] (equality only at -1,-5,-17).
     def _v3_45(z: int) -> int:
         z, c = abs(z), 0
         while z % 3 == 0: z //= 3; c += 1
@@ -2486,7 +2482,7 @@ def verify_G9_G10_G11():
             else: break
     assert _eq45 == [-1, -5, -17]
 
-    # G46 (D-G108, R68-G): Multi-Way Epimorphic Scene Juxtaposition (E1-E6, ZERO floats):
+    # G46: Multi-Way Epimorphic Scene Juxtaposition (E1-E6, ZERO floats):
     #   E1: Recursive 3-adic memory erasure mod 3^{a_r+v_3(o_r)} & Dual-Horizon Zero-Quotient Theorem
     #       (POS q2=0, q3=0 exact past L_R>=h+2 vs NEG q2=-1, q3=-1 on -5, -17);
     #   E2: Non-symmetrical POS vs NEG Hamming-weight role-swap:
@@ -2533,7 +2529,7 @@ def verify_G9_G10_G11():
                 assert _o246 == (_Zc46 * pow(1 << _SR46, -1, 3 ** _K46)) % (3 ** _K46)
             if (1 << _j46) >= 2 * (3 ** _K46): break
 
-    # G47 (D-G109, R69-G): Unified 10-Perspective Equipoise PRCT Fusion (E7-E10, ZERO floats):
+    # G47: Unified 10-Perspective Equipoise PRCT Fusion (E7-E10, ZERO floats):
     #   E7: 4-line 2-step theorem s_2(9m)-s_2(m) <= iso_1(m) + 2*runs_eq2(m) + 3*runs_eq3(m) (r>=4 is 2-step DEAD: 0,0!; r=3 unique pump 7->21->63);
     #   E8-E9: Unified 10-perspective PRCT Scene across 6 systems, exact U+E=M sequential defect-product collapsing U(3x+1_POS vs rivals)->0,
     #          complement-polarized zero-hallucination closure, and dispersed multi-way tensor != 0;
@@ -2585,7 +2581,7 @@ def verify_G9_G10_G11():
         _drM = ((_Zc47 + _yy47) % _M47) - (_Zc47 % _M47) - (_yy47 % _M47)
         assert _Fr38(_M47 * _drW - _W47 * _drM, _M47 * _W47) == _Fr38(_kM - _kW)
 
-    # G48 (D-G110, R70-G): Universal a-Step Run-Deadness E11, Chained (2^{S_r}, 3^{K_r}) Coboundary Tower & C01 Gluing E12,
+    # G48: Universal a-Step Run-Deadness E11, Chained (2^{S_r}, 3^{K_r}) Coboundary Tower & C01 Gluing E12,
     #   & Q160 Parallel Route Agreement E13 (ZERO floats):
     def _mruns48(m: int):
         rs, cur = [], 0
@@ -2630,7 +2626,7 @@ def verify_G9_G10_G11():
         _dW01, _dM01 = _W1 // _W0, _M1 // _M0; _dM12 = _M2 // _M1; _dW02, _dM02 = _W2 // _W0, _M2 // _M0
         assert (_Z2 - _dM02 * _Z0) // _W0 == _dM12 * ((_Z1 - _dM01 * _Z0) // _W0) + _dW01 * ((_Z2 - _dM12 * _Z1) // _W1)
 
-    # G49 (D-G112, R72-G): Zero-Slack Carry-Zone Theorem E16 (s_2(3m)-s_2(m)==A(m)-C(m)), Exact Dyadic-Shell Means
+    # G49: Zero-Slack Carry-Zone Theorem E16 (s_2(3m)-s_2(m)==A(m)-C(m)), Exact Dyadic-Shell Means
     #   (E[A]==(b+5)/4, E[A-C]==2/3+(-1)^{b-1}/(3*2^{b-3}), 1/3 BELOW positive cycle demand 1!),
     #   Rival Cycle ds2/K separation E17 (5/7 q>1 positive cycles break ds2==K), & Mod-7 Curved Slate x T13 E18 (ZERO floats):
     for _m49 in range(1, 2001):
@@ -2663,9 +2659,9 @@ def verify_G9_G10_G11():
         if _e % 3 == 0 and _a % 6 == 3: assert (((_o2 << _a2) + _o) % 7) == 0
 
 
-    # G50 (D-G113, R73-G): 3-State Carry-Zone Automaton, Zero-Constant Closed-Form Variance Var_b[d]=b/3-(-1)^b/(9*2^{b-3})-1/(9*2^{2b-6}),
-    #   Multi-Step Anti-Correlation Cov(d_0,d_1)<0 & T13 Odd-a +2-Bit Chasm (E20), AXIOMS (22:41) Q-Excursion Commutator / Schur Guard /
-    #   B ker(K)=0 / Integral Saturation Torsion (E21), & RH (22:46) Block Equipoise e_hw + H_3 Zero-Sum + Extended Hamming Coset Positivity (E22) (ZERO floats):
+    # G50: 3-State Carry-Zone Automaton, Zero-Constant Closed-Form Variance Var_b[d]=b/3-(-1)^b/(9*2^{b-3})-1/(9*2^{2b-6}),
+    #   Multi-Step Anti-Correlation Cov(d_0,d_1)<0 & Odd-a +2-Bit Chasm (E20), Q-Excursion Commutator / Schur Guard /
+    #   B ker(K)=0 / Integral Saturation Torsion (E21), & Block Equipoise e_hw + H_3 Zero-Sum + Extended Hamming Coset Positivity (E22) (ZERO floats):
     def _padd50(p, q):
         o = dict(p)
         for k, v in q.items():
@@ -2705,10 +2701,10 @@ def verify_G9_G10_G11():
     _cov01_50 = _Fr38(_sd0d1, _N50) - _mu0_50 * _Fr38(_sd1, _N50)
     _mD4_50 = _Fr38(_sD4, 4 * _N50); _vD4_50 = _Fr38(_sD42, 16 * _N50) - _mD4_50 * _mD4_50
     assert _cov01_50 < 0 and 4 * _vD4_50 < _Fr38(1, 2) * _var0_50 and _mD4_50 < 1
-    # AXIOMS (22:41) E21: [P M1 P, P M0 P] == 0 & Q-excursion commutator diag(-t, t^{-1}, 0) + B ker(K) = 0 + Schur guard:
+    # E21: [P M1 P, P M0 P] == 0 & Q-excursion commutator diag(-t, t^{-1}, 0) + B ker(K) = 0 + Schur guard:
     assert _pc45(3 * 0b11100111) - _pc45(0b11100111) == _pc45(3 * 0b11110001111) - _pc45(0b11110001111)
     assert _pc45(3 * 0b1110111) - _pc45(0b1110111) != _pc45(3 * 0b11100111) - _pc45(0b11100111)
-    # RH (22:46) E22: Source==Orbit Block Equipoise e_hw (aggregate < 1) + H_3 zero-sum (m=1..5) + [8,4,4] coset mass +2705:
+    # E22: Source==Orbit Block Equipoise e_hw (aggregate < 1) + H_3 zero-sum (m=1..5) + [8,4,4] coset mass +2705:
     _ehw_n50 = _ehw_d50 = 0
     for _n50 in range(3, 502, 2):
         _a50 = _v2_44(_n50 + 1); _o50 = (_n50 + 1) >> _a50
@@ -2736,7 +2732,7 @@ def verify_G9_G10_G11():
     assert _c00_8 == 2705
 
 
-    # G51 (D-G114, R74-G): Dissolved Unified Dual-Base (2,3) Carry-Bounce & Zero-Carry Split Structure (E23-E27, ZERO floats):
+    # G51: Dissolved Unified Dual-Base (2,3) Carry-Bounce & Zero-Carry Split Structure (E23-E27, ZERO floats):
     #   * Exact Base-3 2-state doubling automaton: E_t[d_3] == 1/2 & Var_t[d_3] == (2/3)t - 5/12 EXACT for ALL t=1..20 (zero 3^{-t} term!)
     #   * Unified step (U1) & Cycle Sum (C-SUM: sum_odd d_2 + sum_all d_3 == L, broken by rival cycles NEG -5,-17 & 3x+5: 19,23)
     #   * Exact K-free, L-free Dual-Base Non-Commutation Identity (SUPER-2 / SUPER-3 / SUPER-23) on paths [3..301]->1 & all cuts of 27, 47, 63!
@@ -2781,7 +2777,7 @@ def verify_G9_G10_G11():
         assert not (_sd2 == _L - _K and _sd3 == _K and _sd2 + _sd3 == _L)
 
 
-    # G52 (D-G115, R75-G): Pure-Order, Carrier-Free, Duality-Free 1:1 Comparison Across All 8 Systems (O1-O3 / E28-E30, ZERO floats):
+    # G52: Pure-Order, Carrier-Free, Duality-Free 1:1 Comparison Across All 8 Systems (O1-O3 / E28-E30, ZERO floats):
     #   * Exact 1:1 Order-Inversion Uniqueness: Inv_T^{down}(odd)==x, Inv_T^{down}(even)==0, rank_T(odd)==2x-1,
     #     sum_{x=1}^{2N} Inv_T^{down}(x) == N^2 (EXACT on 3x+1 vs N^2-N, N^2+2N, N^2+3N, N^2+5N, N^2+6N, 2N^2, irregular on all 7 rivals!)
     #   * Pure-order minimum survival M_128([1..500]) == {1} uniquely on 3x+1 vs >1 on all 7 rivals;
@@ -2825,7 +2821,7 @@ def verify_G9_G10_G11():
     assert len({2 * x - 1 for x in _odds52}) == 128 and len({_pc45(x) for x in _odds52}) == 8 and len({_s3_50(x) for x in _odds52}) == 5
 
 
-    # G53 (D-G116, R76-G): Scene-Unit Dissolution & RF1-RF5 Countercorrelary Refinement Across 10 Scenes (CC1-CC3 / E31-E33, ZERO `>=`, ZERO floats):
+    # G53: Scene-Unit Dissolution & RF1-RF5 Countercorrelary Refinement Across 10 Scenes (CC1-CC3 / E31-E33, ZERO `>=`, ZERO floats):
     #   * Universal 1-line Sub-Unit Theorem: for ALL odd q in [3..49], {q, 2q} is trivial scene unit & 1 in M^o(3x+q) != empty;
     #   * Strict-< non-unit residual M^o_128([1..400]) == [] (EMPTY!) UNIQUELY on 3x+1 across all 10 scenes (incl. 3x+3 scaled control & 3x-5);
     #   * RF1-RF5 exact minimal hitting-set blockers [['inv_eq_x'], ['inv_sum_N2']] (width=1) & count-defect Delta={+9,-9,-9,+9} (zero leakage)!
@@ -2874,7 +2870,7 @@ def main():
           f"fails q=1/5/7={fails_by_q[1]}/{fails_by_q[5]}/{fails_by_q[7]} ({control_trips} control trips); "
           f"G4 exact parity-split balance on 4096 cylinders (bijective=0, 55111111={float(bal['55111111']):+.3f}, "
           f"3m8->5={float(bal['3m8->5']):+.3f}, 7m8->5={float(bal['7m8->5']):+.3f}); "
-          f"G6-G8 whole-orbit two-face ({g6_steps} steps), R44 parting law, coalescence & mod-48 shell; "
+          f"G6-G8 whole-orbit two-face ({g6_steps} steps), parting law, coalescence & mod-48 shell; "
           f"G9-G53 diamonds, base-b fair-game/NULL/moment, self-expanding H_{{r+1}} fold, Canary 19/21, "
           f"PRCT zipper, [7,4,3]/[4,2,3], 19 mod-256 swaps, signed POS+NEG 56-triple [H0], "
           f"unbounded H_inf [UT6-UT7] carry-flip, gen-Law10, A_r<=>Law9 cofactor, Xi stencil, "
@@ -2882,7 +2878,7 @@ def main():
           f"ANY-vs-ALL-vs-NONE, 4-gear funnel/dev-carry, nonsymmetric dual/Fibonacci-Zeckendorf inversion, "
           f"mu-free normalization + Eq.(NW) tower + 7-sys IS-NOT cascade, RH->Collatz sawtooth/Midy/CutMono/C2, "
           f"prismatic uniqueness + Phi in (1/3)Z\\Z, push-free/log-free 3-carrier `2^L-C_w==3^k*n` + Pythagorean x_L=1, "
-          f"Rule-10 audit of 1a6da65, rotational quadangulation, one-phase differential absolution, "
+          f"scope-2 falsification audit, rotational quadangulation, one-phase differential absolution, "
           f"non-dual PRCT/Seked epimorphism, scene-dictated modes + nature-dictated weightings, "
           f"non-central nonreal PRCT algebras + F_L vs NOT(F_L) Saccade spinor domain walls + bound-free root, "
           f"label-free variable-pin Plinko, Sierpinski inverted-torus waves + Klein-4 Plinko, "
@@ -2892,10 +2888,10 @@ def main():
           f"all-times/all-crossings linear H=2 capacity (0 exceptions, kills L^{{14.3}} Rhin spike), "
           f"pure_relations adversarial challenge (zero-float Q resolvent, [T,T_tilde] ascent-peak lock, 2nd-order nabla), "
           f"stale-audit multitude (bound-free 3(H-1)C_w<Hk*mu, Phi_2 collapse 78663->146, Law-10 carry commutator), "
-          f"closure assaults #1-#4 (one-shot U_2(25h), N_L^(H)<=ceil(Hk/6), unsplit non-symmetrical H-relational carry-phase duality), "
-          f"A(R75-R81)(+)G(R62-R65) fusion (G44), 30 askew peer leads (G45), E1-E6 scene juxtaposition (G46), "
+          f"one-shot U_2(25h), N_L^(H)<=ceil(Hk/6), unsplit non-symmetrical H-relational carry-phase duality (G43), "
+          f"ascent-peak commutator-curvature & OR-1 carry channel (G44), Hamming-weight & mod-9 core automaton (G45), E1-E6 scene juxtaposition (G46), "
           f"10-perspective PRCT equipoise (G47), a-step run-deadness & C01 tower (G48), zero-slack carry-zone E[A-C]->2/3 (G49), "
-          f"3-state automaton zero-const Var[d]=b/3 + T13 anti-corr + AXIOMS/RH fusion (G50), "
+          f"3-state automaton zero-const Var[d]=b/3 + anti-corr + block equipoise/coset positivity (G50), "
           f"dissolved dual-base (2,3) bounce + exact Var_t[d_3]=2t/3-5/12 + K/L-free SUPER-23 (G51), "
           f"pure-order carrier-free 1:1 Inv(odd)==x / sum==N^2 (G52), "
           f"& scene-unit dissolution M^o==empty + RF1-RF5 10-scene blockers (G53)")
