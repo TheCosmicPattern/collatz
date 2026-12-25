@@ -13,6 +13,8 @@
 
 ---
 
+**When can repeating a first-crossing word still give a rise?** With at least two odd steps, the smallest positive odd offset is **53** for two copies and $(16^n+49)/5$ for $n\ge3$ copies. At 53 the start 7 leaves the repeated word while 39 follows it to 71 and then 98. [Proof for every length and every turn](CARRIER_BIAS.md#which-odd-offset-first-survives-repetition).
+
 ## Outstanding Findings
 
 Every established theorem below carries a zero-float verifier and failing twin (`./verify_all.sh`); classical universal convergence ($\forall x \ge 1,\ \exists t,\ T^t(x) = 1$) remains explicitly open:
