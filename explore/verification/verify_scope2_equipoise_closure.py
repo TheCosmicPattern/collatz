@@ -1,28 +1,15 @@
 #!/usr/bin/env python3
-"""verify_scope2_equipoise_closure.py -- scope-2 equipoise annihilation & scope-1 separation canary.
+"""Regression tests for the sharp repetition threshold in CARRIER_BIAS.md.
 
-A non-cycle (S) failure (Delta_1 < 0) at the least start u_1 of a first-crossing word w is
-annihilated when lifted to the repeated word w^2 (the next disk/(NW) scope), UNCONDITIONALLY
-for every length L >= 4, with no sweep.
-
-Exact scope-2 identities (W = 2^L, M = 3^k, mu = W - M, Pi = W + M, C the offset):
-    u_2 = u_1 + W * d_1,          d_1 = (Delta_1 * M^{-1}) mod W   (base-W Midy digit)
-    W * Delta_2 = Pi * (Delta_1 + mu * d_1)
-    S_push(u_2, 2L) - (W^2 - 1) u_2 = -W * Pi * (Delta_1 + mu * d_1)
-where S_push(n, L) = 2^L T^L(n) - n is the pushed remainder stream (2^L T^L(n) = n + S_push).
-
-Forcing at scope 2: a non-cycle failure has 0 < -Delta_1 < k/3, so d_1 >= 1; and 3*mu > k for
-all L >= 4 (min 3*mu/k = 5 at L = 5; Rhin mu/3^k > L^{-13.3} for L >= 220). Hence
-    mu * d_1 >= mu > k/3 > -Delta_1   ==>   Delta_1 + mu*d_1 > 0   ==>   Delta_2 > 0.
-Only exact cycles (Delta_1 = 0  <=>  d_1 = 0) survive to scope 2.
-
-Scope-1 separation canary: because u_2 = u_1 + W*d_1
-is a DIFFERENT start (u_2 != u_1 whenever d_1 >= 1), the exact same mechanism annihilates every
-non-cycle failure of 3x+q for q = 5, 7, 11, 13 -- proving scope-2 annihilation alone does NOT
-close (S) at scope 1 (u_1). Pure stdlib, exact integers / Fractions (zero floats).
+For first crossings with k >= 2, the first odd offset with a negative
+least-start defect at scope two is 53. The proof covers all lengths.
+Changing scope can change the start. A fixed point can occupy another turn.
 """
 import sys
 from fractions import Fraction
+
+if not __debug__:
+    raise RuntimeError("run with assertions enabled")
 
 LMAX = int(sys.argv[1]) if len(sys.argv) > 1 else 20
 
@@ -79,7 +66,7 @@ def run():
         S_push_2 = W2 * v2 - u2
         assert S_push_1 - (W - 1) * u1 == -W * D1;         id_push1 += 1
         assert S_push_2 - (W2 - 1) * u2 == -W * (W + M) * (D1 + mu * d1); id_push2 += 1
-        # the unconditional gate 3*mu > k (all L >= 4), exact Fraction
+        # historical comparison 3*mu > k (all L >= 4), exact Fraction
         r = Fraction(3 * mu, k)
         min_3mu_over_k = r if min_3mu_over_k is None else min(min_3mu_over_k, r)
         if 3 * mu <= k:
@@ -91,7 +78,7 @@ def run():
             assert d1 == 0                                 # exact cycle <=> d1 = 0
         elif D1 < 0:                                       # a (non-cycle) scope-1 (S) failure
             noncyc1 += 1
-            assert 0 < -D1 and 3 * (-D1) < k + 3           # exact integer band forcing d1 >= 1
+            assert 0 < -D1 and 3 * (-D1) < k           # exact integer band forcing d1 >= 1
             assert d1 >= 1
             assert D2 > 0;                                 annihilated += 1
     print(f"3x+1  L<=%d, k>=2 first crossings: %d" % (LMAX, checks))
@@ -99,7 +86,7 @@ def run():
           f"S_push_1 [{id_push1}], S_push_2 [{id_push2}]  all exact")
     print(f"  3*mu > k gate      : {'holds on the enumerated first crossings' if gate_ok else 'FAILS'}  "
           f"(min 3mu/k = {min_3mu_over_k})")
-    print(f"  scope-1 (S) failures Delta_1<0 (non-cycle): {noncyc1}; annihilated at scope 2 (Delta_2>0): "
+    print(f"  scope-1 (S) failures Delta_1<0 (non-cycle): {noncyc1}; strict descents at scope 2 (Delta_2>0): "
           f"{annihilated}; exact cycles (Delta_1=0): {cyc}")
     assert noncyc1 == annihilated
     assert cyc == 0, "3x+1 first crossings (L<=LMAX, k>=2) carry no exact cycle"
@@ -118,7 +105,7 @@ def run_q(q, LMAX_q):
         uq = (-Cq * pow(M, -1, W)) % W
         vq = (M * uq + Cq) // W
         Dq = uq - vq
-        is_cycle = (q * C) % mu == 0
+        is_cycle = Cq % mu == 0
         if Dq < 0 and not is_cycle:
             before += 1
             # scope 2 on the q-word
@@ -129,6 +116,7 @@ def run_q(q, LMAX_q):
             if u2 - v2 > 0:
                 after += 1
         elif Dq < 0 and is_cycle:
+            assert scope2(W, M, Cq)[-1] == 0
             cycles += 1
     return before, after, cycles
 
@@ -294,7 +282,32 @@ def check_arbitrary_scope_return():
     print("Constructive scope-time carry return:", checks, "exact cases")
 
 
+def check_threshold():
+    for n in range(2, 9):
+        q_star = 53 if n == 2 else (16**n + 49)//5
+        for W, M, C, L, k in first_crossings(10):
+            if k < 2:
+                continue
+            assert 3*C <= k*M
+            for q in (1, 13, q_star-2, q_star):
+                u = q*C*pow(W-M, -1, W**n) % W**n
+                x = u
+                for _ in range(n):
+                    y = x
+                    for _ in range(L):
+                        x = (3*x+q)//2 if x%2 else x//2
+                    assert W*x == M*y+q*C
+                assert (u-x)*(W-M)*W**n == (W**n-M**n)*((W-M)*u-q*C)
+                if q < q_star:
+                    assert u >= x
+                elif C == (23 if n == 2 else 5):
+                    assert u == (39 if n == 2 else 7) and x > u
+                    assert q*C % (W-M)
+    assert scope2(32, 27, 53*23)[3:] == (39, 98, -59)
+
+
 if __name__ == "__main__":
+    check_threshold()
     check_arbitrary_scope_return()
     check_fold_and_turn()
     check_parity_duration()
@@ -307,9 +320,9 @@ if __name__ == "__main__":
         b, a, c = run_q(q, 18)
         total_before += b; total_after += a
         print(f"  3x+{q:<2}: non-cycle fails L<=18  scope1={b} -> scope2(survivors)={b - a}  "
-              f"(all {a} annihilated; exact cycles among fails: {c})")
+              f"({a} strict descents; cycles at a higher turn: {c})")
     print(f"  TOTAL non-cycle failures {total_before} -> {total_before-total_after} at scope 2 "
-          f"({total_after}/{total_before} annihilated)")
+          f"({total_after}/{total_before} strict descents)")
     assert total_before > 0 and total_after == total_before
     # Explicit failing-twin separation: on 3x+7 (1100: W=16, M=9, C=5, C_7=35), u_1=5 is an exact
     # cycle (Delta_1 = 0, d_1 = 0) that survives scope 2 with u_2 = u_1 = 5 and Delta_2 = 0.
@@ -322,9 +335,8 @@ if __name__ == "__main__":
     v2_t = (M2_t * u2_t + C2_t) // W2_t
     assert (u2_t, v2_t, u2_t - v2_t) == (5, 5, 0)
     print()
-    print("PASS: every non-cycle (S) failure at scope 1 is annihilated at w->w^2 (u_2 != u_1) for all")
-    print("      L>=4 across 3x+1 and 3x+{5,7,11,13}; exact cycles (e.g. 3x+7 at u=5) survive scope 2.")
-    print("      Canary confirmed: scope-2 annihilation alone does NOT close (S) at scope 1 (u_1).")
+    print("PASS: bounded comparisons completed. See CARRIER_BIAS.md for the all-length proof.")
+    print("Repetition can select a different start.")
 
     # Signed First-Quadrant 2D Gauss Lattice Theorem on Lambda_w = Z(C, W*j) + Z(0, W*mu):
     # Every 3x+q failure (Delta_q <= 0) lies in Q1 (q >= 1, 0 <= W*d <= C*q, ||v||^2 <= 2 C^2 q^2).
