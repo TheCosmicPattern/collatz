@@ -279,19 +279,40 @@ def check_arbitrary_scope_return():
                     arrival, rem = divmod(M**n*u+C*geom,N)
                     if rem or u-arrival != geom*defect:
                         raise AssertionError("repeated-word differential")
-                    # Once N>C, the normalized differential is the unique
+                    # Once N>C, the scope-indexed quotient reading is the unique
                     # residue in [0,mu) satisfying N*defect == -C (mod mu).
                     if N>C:
                         expected = (-C*pow(N,-1,mu))%mu if mu>1 else 0
                         if defect != expected:
-                            raise AssertionError("normalized resultant orbit")
+                            raise AssertionError("scope-indexed quotient orbit")
                         if (defect==0) != (C%mu==0):
                             raise AssertionError("integral fixed-point separation")
-                        # The next scope rotates the normalized resultant by W^-1.
+                        # The next scope rotates the quotient reading by W^-1.
                         next_u = C*pow(mu,-1,N*W)%(N*W)
                         next_defect = (mu*next_u-C)//(N*W)
                         if (W*next_defect-defect)%mu:
                             raise AssertionError("directional scope transport")
+                    # Retain the entire block-time trajectory of this start.
+                    # A scope lift and a time step are different operations.
+                    path = [u]
+                    for tick in range(n):
+                        value, remainder = divmod(M*path[-1]+C,W)
+                        if remainder:
+                            raise AssertionError("inadmissible intermediate time")
+                        path.append(value)
+                    if path[-1] != arrival:
+                        raise AssertionError("endpoint does not match time path")
+                    if any(W*(path[t+1]-path[t+2]) !=
+                           M*(path[t]-path[t+1]) for t in range(n-1)):
+                        raise AssertionError("time differential transport")
+                    # Compare the shared time range of the two actual paths,
+                    # rather than identify their endpoints or their starts.
+                    if previous is not None:
+                        shift = u-previous
+                        for tick, (new, old) in enumerate(zip(path, previous_path)):
+                            if W**tick*(new-old) != M**tick*shift:
+                                raise AssertionError("scope/time incidence")
+                    previous_path = path
                     previous = u
                     checks += 1
     print("Arbitrary-scope affine return:", checks, "exact cases")
