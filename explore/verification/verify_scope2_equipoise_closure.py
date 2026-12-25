@@ -260,62 +260,38 @@ def check_inverse_capacity():
 
 
 def check_arbitrary_scope_return():
-    """Repeated-word closure is a change of admitted start, not original descent."""
+    """Generate scope and time together through the carry of the containing word."""
     checks = 0
     for W in (2, 4, 8, 16, 32):
         for M in range(1, W, 2):
             mu = W-M
             for C in range(80):
-                previous = None
+                # Empty block-time path, before the first scope is attained.
+                N, u, e, path = 1, 0, -C, [0]
                 for n in range(1, 5):
-                    N = W**n
-                    u = C*pow(mu, -1, N)%N
-                    defect, rem = divmod(mu*u-C, N)
-                    if rem or (N>C and defect<0):
-                        raise AssertionError((W,M,C,n,u,defect))
-                    if previous is not None and (u<previous or (u-previous)%(N//W)):
-                        raise AssertionError("incompatible scope lift")
+                    # mu*u-C=N*e. The carry digit is determined by this
+                    # whole relation, not selected by a later admission test.
+                    digit = (-e*pow(mu,-1,W))%W
+                    next_e = (e+mu*digit)//W
+                    # Lift each existing time occurrence with its own scale.
+                    lifted = [x+M**t*(N//W**t)*digit
+                              for t,x in enumerate(path)]
+                    # The new terminal occurrence follows from the retained
+                    # seam: mu*lifted[-1]-C = W*M**(n-1)*next_e.
+                    lifted.append(lifted[-1]-M**(n-1)*next_e)
+                    N, u, e, path = N*W, lifted[0], next_e, lifted
+                    # Independent audit of the generated construction.
+                    if mu*u-C != N*e or not 0<=u<N:
+                        raise AssertionError("whole carry relation")
+                    if any(W*y != M*x+C for x,y in zip(path,path[1:])):
+                        raise AssertionError("time seam identity")
                     geom = (N-M**n)//mu
-                    arrival, rem = divmod(M**n*u+C*geom,N)
-                    if rem or u-arrival != geom*defect:
-                        raise AssertionError("repeated-word differential")
-                    # Once N>C, the scope-indexed quotient reading is the unique
-                    # residue in [0,mu) satisfying N*defect == -C (mod mu).
-                    if N>C:
-                        expected = (-C*pow(N,-1,mu))%mu if mu>1 else 0
-                        if defect != expected:
-                            raise AssertionError("scope-indexed quotient orbit")
-                        if (defect==0) != (C%mu==0):
-                            raise AssertionError("integral fixed-point separation")
-                        # The next scope rotates the quotient reading by W^-1.
-                        next_u = C*pow(mu,-1,N*W)%(N*W)
-                        next_defect = (mu*next_u-C)//(N*W)
-                        if (W*next_defect-defect)%mu:
-                            raise AssertionError("directional scope transport")
-                    # Retain the entire block-time trajectory of this start.
-                    # A scope lift and a time step are different operations.
-                    path = [u]
-                    for tick in range(n):
-                        value, remainder = divmod(M*path[-1]+C,W)
-                        if remainder:
-                            raise AssertionError("inadmissible intermediate time")
-                        path.append(value)
-                    if path[-1] != arrival:
-                        raise AssertionError("endpoint does not match time path")
-                    if any(W*(path[t+1]-path[t+2]) !=
-                           M*(path[t]-path[t+1]) for t in range(n-1)):
-                        raise AssertionError("time differential transport")
-                    # Compare the shared time range of the two actual paths,
-                    # rather than identify their endpoints or their starts.
-                    if previous is not None:
-                        shift = u-previous
-                        for tick, (new, old) in enumerate(zip(path, previous_path)):
-                            if W**tick*(new-old) != M**tick*shift:
-                                raise AssertionError("scope/time incidence")
-                    previous_path = path
-                    previous = u
+                    if u-path[-1] != geom*e:
+                        raise AssertionError("whole endpoint differential")
+                    if N>C and not 0<=e<mu:
+                        raise AssertionError("scope quotient range")
                     checks += 1
-    print("Arbitrary-scope affine return:", checks, "exact cases")
+    print("Constructive scope-time carry return:", checks, "exact cases")
 
 
 if __name__ == "__main__":
