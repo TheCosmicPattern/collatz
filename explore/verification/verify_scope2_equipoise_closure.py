@@ -279,6 +279,19 @@ def check_arbitrary_scope_return():
                     arrival, rem = divmod(M**n*u+C*geom,N)
                     if rem or u-arrival != geom*defect:
                         raise AssertionError("repeated-word differential")
+                    # Once N>C, the normalized differential is the unique
+                    # residue in [0,mu) satisfying N*defect == -C (mod mu).
+                    if N>C:
+                        expected = (-C*pow(N,-1,mu))%mu if mu>1 else 0
+                        if defect != expected:
+                            raise AssertionError("normalized resultant orbit")
+                        if (defect==0) != (C%mu==0):
+                            raise AssertionError("integral fixed-point separation")
+                        # The next scope rotates the normalized resultant by W^-1.
+                        next_u = C*pow(mu,-1,N*W)%(N*W)
+                        next_defect = (mu*next_u-C)//(N*W)
+                        if (W*next_defect-defect)%mu:
+                            raise AssertionError("directional scope transport")
                     previous = u
                     checks += 1
     print("Arbitrary-scope affine return:", checks, "exact cases")
