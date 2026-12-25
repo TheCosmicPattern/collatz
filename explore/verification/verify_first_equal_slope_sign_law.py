@@ -259,14 +259,52 @@ def check_5_six_all_t_families_and_failing_twins() -> None:
     print("PASS [5] All 6 all-t 2-adic->3-adic FLIP families, q=-1 mirror, & f_5/f_17 failing twins")
 
 
+def check_6_scope_and_interval_transport() -> None:
+    # Whole-prefix compatibility, not merely endpoint or slope equality.
+    for k, S, K, lo, hi in ((73, 12, 8, 238, 242),
+                             (10246, 39, 20, 130, 137)):
+        for t in (0, 1, 2, 7):
+            j = k + (1 << S) * t
+            u, v = step3q(4*j+3), 2*j+1
+            lead, count = 1, 0
+            for s in range(S):
+                assert lead > 0
+                p, r = u & 1, v & 1
+                lead += p-r
+                count += r
+                u, v = step3q(u), step3q(v)
+            assert lead == 0 and count == K
+            shift = 2 * 3**K * t
+            assert (u, v) == (lo+shift, hi+shift)
+            assert u % 18 == 4
+            assert v-u in (4, 7)
+    # Failing twin: endpoint coincidence does not imply equal slope.
+    for q, x in ((1, -1), (-1, 1)):
+        assert step3q(x, q) == x and x & 1
+    # Ordered scope composition: same horizon and odd count, different carry.
+    assert word_carry([0]) != word_carry([1])
+    # Four-source mixed contribution, invisible on every coordinate-null face.
+    for mask in range(16):
+        a, b, c, d = ((mask >> i) & 1 for i in range(4))
+        assert a*b*c*d == int(mask == 15)
+    # Unequal-slope interval transport: both admissible words are checked.
+    for h in range(64):
+        assert iter3q(36*h+22, 2) == 27*h+17
+        assert iter3q(36*h+29, 2) == 27*h+22
+    print("PASS [6] Scope, nonunit interval families and boundary twins")
+
+
 def main() -> None:
+    if not __debug__:
+        raise RuntimeError("Verification requires assertions enabled")
     check_0_ast_purity()
     check_1_zero_branch_and_telescoping()
     check_2_all_k_mirror_sign_law()
     check_3_resolve_later_plus1_crossings()
     check_4_mod9_mod6_d1_filter()
     check_5_six_all_t_families_and_failing_twins()
-    print("ALL 6 FIRST-EQUAL-SLOPE SIGN LAW CHECKS PASSED")
+    check_6_scope_and_interval_transport()
+    print("ALL 7 FIRST-EQUAL-SLOPE SIGN LAW CHECKS PASSED")
 
 
 if __name__ == "__main__":
