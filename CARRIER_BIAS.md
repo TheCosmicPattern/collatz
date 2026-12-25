@@ -121,6 +121,41 @@ for x in range(1, 200):
 
 ---
 
+### Which odd offset first survives repetition?
+
+Fix a parity word whose slope first falls below one on its last step, with at least two odd steps. Write $W=2^L$, $M=3^k$, $\mu=W-M$, and $Wx_L=Mx_0+qC$ for positive odd $q$. At scope $n$ take the least nonnegative start $u_n$ of $n$ copies and write $\Delta_n=u_n-x_{nL}$.
+
+**Sharp threshold.** Among all such words, the smallest positive odd offset giving $\Delta_n<0$ is
+
+$$
+q_*(2)=53,\qquad q_*(n)=(16^n+49)/5\quad(n\ge3).
+$$
+
+Both minima occur on words without an integral fixed point. Thus the same thresholds apply if cycles are excluded. These are minima over words. Larger offsets need not all fail.
+
+**Proof.** The terminal stride after any parity prefix is odd when the start stride is two to the prefix length. The next parity selects exactly one of the two lifts, doubling the start stride and multiplying the terminal stride by one or three. Hence one full residue class realizes every word. Iterating the affine law gives
+
+$$
+S_n=\sum_{j=0}^{n-1}W^{n-1-j}M^j,\qquad
+W^n\Delta_n=S_n(\mu u_n-qC).
+$$
+
+Since $S_n$ is odd, $e_n=(\mu u_n-qC)/W^n$ is integral and $\Delta_n=S_ne_n$. Conversely this congruence determines $u_n$ uniquely since $\mu$ is odd. At turn $t$ the defect is $S_n(e_n+\mu t)$. Thus **every** rising start at this scope has $t<-e_n/\mu$, with equality giving a fixed point. A negative least defect requires $qC=\mu u_n+jW^n$ for an integer $j\ge1$.
+
+At the $i$th odd step (one-based), let $p_i$ count preceding steps. Before crossing, $2^{p_i}\le3^{i-1}$. Consequently
+$$
+C=\sum_{i=1}^k 2^{p_i}3^{k-i}\le kM/3<kW/3.
+$$
+Therefore $q>3W^{n-1}/k$. For $k\ge4$ and $n=2$ this exceeds 51 since $W>3^k$ and $3^k/k$ increases. For $k\ge3$ and $n\ge3$ it suffices to use $W\ge32$ at $k=3$ and $W>3^k$ thereafter. The lower bound is at least $32^{n-1}$ (at $k=4$, $3\cdot81^{n-1}/4>32^{n-1}$), which exceeds $(16^n+49)/5$.
+
+The first crossing ends on an even step, so $M<W<2M$. For $k=2$ only 1100 survives the proper prefixes, giving $(W,M,C)=(16,9,5)$. At every $n\ge2$, $5q=7u_n+j16^n$ first occurs for $j=1$ and $u_n=7$ because $u_n$ is odd and $u_n\equiv2\pmod5$ for that digit. Higher $j$ cost more even at zero start. This gives 61 at scope two.
+
+For $k=3$ only 11100 and 11010 remain, with $(W,M)=(32,27)$ and $C=19,23$ respectively. At scope two the first needs $19q\ge1024$. For the second, below 53 the only possibility is $j=1$ and $q\ge45$ with $23q\equiv1024\pmod5$, hence $q\equiv3\pmod5$. The first odd choice is 53. It gives $u_2=39$, $e_2=-1$ and $\Delta_2=-59$. In both minimizing constructions $\mu$ does not divide $qC$, since $j=1$ and $W$ is coprime to $\mu$. This proves sharpness.
+
+**Which start moved?** At $q=53$, the same word takes 7 to 44 and 39 to 71. Only 39 continues through the second copy to 98. For any fixed $q$, once $W^n>qC$ the least defect is nonnegative. The starts are nested residues, $u_{n+1}=u_n+W^nd_n$, with $d_n=(-e_n/\mu)\bmod W$ by modular inversion. One ordinary integer follows infinitely many copies exactly when it is $qC/\mu$ integral, since $W^n$ must divide its fixed discrepancy for every $n$. This leaves the original start's unrestricted continuation open.
+
+[Run the scope and native path comparisons](explore/verification/verify_scope2_equipoise_closure.py).
+
 ## 5. How to Use This Diagnostic in Practice
 
 Whenever a proposed step in an argument requires a fixed modulus, base, subgroup, logarithm, range cap, or forced duality **in order to state itself**, apply two tests:
