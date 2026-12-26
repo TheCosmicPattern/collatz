@@ -154,6 +154,22 @@ For $k=3$ only 11100 and 11010 remain, with $(W,M)=(32,27)$ and $C=19,23$ respec
 
 **Which start moved?** At $q=53$, the same word takes 7 to 44 and 39 to 71. Only 39 continues through the second copy to 98. For any fixed $q$, once $W^n>qC$ the least defect is nonnegative. The starts are nested residues, $u_{n+1}=u_n+W^nd_n$, with $d_n=(-e_n/\mu)\bmod W$ by modular inversion. One ordinary integer follows infinitely many copies exactly when it is $qC/\mu$ integral, since $W^n$ must divide its fixed discrepancy for every $n$. This leaves the original start's unrestricted continuation open.
 
+**How long does the same transition persist at every cut?** In a repeated history write $x_t$ for each occurrence and $D_t=x_t-x_{t+L}$ wherever both exist. At every step with matching parity, $2D_{t+1}=a_tD_t$ with $a_t=1$ or $3$. Hence for any two cuts $i<j$ joined by matching parities,
+
+$$
+2^{j-i}D_j=3^{k_{ij}}D_i,
+$$
+
+where $k_{ij}$ counts the odd steps between them. Each difference recovers every other one on that stretch, with the same sign. The underlying prefix and suffix still contribute their separate offsets $C=M_B C_A+W_A C_B$ for a block $AB$.
+
+**Exact first disagreement.** For fixed odd $q$, if $D_0\ne0$, the first time $t$ at which $x_t$ and $x_{t+L}$ differ in parity is exactly $\nu_2(|D_0|)$. Indeed an even difference forces the same branch and loses exactly one factor of two. An odd difference forces opposite branches. At the actual start $u_n+t'W^n$ we have $D_0=W^{n-1}(e_n+\mu t')$, so the first disagreement occurs at
+
+$$
+(n-1)L+\nu_2(|e_n+\mu t'|).
+$$
+
+Zero difference repeats forever by determinism. At $q=53$, the path from 39 to 71 to 98 has successive block differences $-32,-27$. The first disagreement is at time five, between 71 and 98. The two blocks agree in parity throughout their five steps while the third block departs immediately. This concerns the actual continuation at the retained start. [Compare schedules changing with time](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#can-the-same-return-move-in-opposite-directions-at-the-same-time), where differing offsets add a term even on matching odd steps.
+
 [Run the scope and native path comparisons](explore/verification/verify_scope2_equipoise_closure.py).
 
 ## 5. How to Use This Diagnostic in Practice
