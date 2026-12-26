@@ -278,6 +278,14 @@ def check_arbitrary_scope_return():
                         raise AssertionError("whole endpoint differential")
                     if N>C and not 0<=e<mu:
                         raise AssertionError("scope quotient range")
+                    if N > C:
+                        expected = (-C*pow(N,-1,mu))%mu if mu>1 else 0
+                        if e != expected or (e==0) != (C%mu==0):
+                            raise AssertionError("whole path and quotient orbit disagree")
+                        other = C*pow(mu,-1,N*W)%(N*W)
+                        following = (mu*other-C)//(N*W)
+                        if (W*following-e)%mu:
+                            raise AssertionError("scope transport")
                     checks += 1
     print("Constructive scope-time carry return:", checks, "exact cases")
 

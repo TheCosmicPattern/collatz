@@ -154,6 +154,8 @@ For $k=3$ only 11100 and 11010 remain, with $(W,M)=(32,27)$ and $C=19,23$ respec
 
 **Which start moved?** At $q=53$, the same word takes 7 to 44 and 39 to 71. Only 39 continues through the second copy to 98. For any fixed $q$, once $W^n>qC$ the least defect is nonnegative. The starts are nested residues, $u_{n+1}=u_n+W^nd_n$, with $d_n=(-e_n/\mu)\bmod W$ by modular inversion. One ordinary integer follows infinitely many copies exactly when it is $qC/\mu$ integral, since $W^n$ must divide its fixed discrepancy for every $n$. This leaves the original start's unrestricted continuation open.
 
+**The quotient returns to govern the lift.** Once $W^n>qC$, the defining equation gives $0\le e_n<\mu$. Reducing it modulo $\mu$ gives $e_n\equiv-qC(W^n)^{-1}$. Thus $We_{n+1}\equiv e_n\pmod\mu$ and the least eventual period is the multiplicative order of $W$ modulo $\mu/\gcd(\mu,qC)$, taking period one for modulus one. Indeed a return after $p$ steps means precisely $\mu\mid qC(W^p-1)$. The digit $d_n=(We_{n+1}-e_n)/\mu$ is determined by successive returns. Conversely the tail of digits determines $e_n$ since equal tails force the difference of two quotient values to be divisible by every power of $W$. So their least eventual periods agree. The [timed comparison](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#when-a-rule-becomes-a-participant) explains why changing the generating rule would require a new calculation.
+
 **How long does the same transition persist at every cut?** In a repeated history write $x_t$ for each occurrence and $D_t=x_t-x_{t+L}$ wherever both exist. At every step with matching parity, $2D_{t+1}=a_tD_t$ with $a_t=1$ or $3$. Hence for any two cuts $i<j$ joined by matching parities,
 
 $$
