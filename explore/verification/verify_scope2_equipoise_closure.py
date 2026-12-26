@@ -291,6 +291,22 @@ def check_threshold():
             assert 3*C <= k*M
             for q in (1, 13, q_star-2, q_star):
                 u = q*C*pow(W-M, -1, W**n) % W**n
+                e = ((W-M)*u-q*C)//W**n
+                for turn in (-1, 0, 1, 2):
+                    start = u + turn*W**n
+                    defect = e + (W-M)*turn
+                    lag = (n-1)*L + ((defect & -defect).bit_length()-1 if defect else L)
+                    path = [start]
+                    for _ in range(L+lag):
+                        v = path[-1]
+                        path.append((3*v+q)//2 if v%2 else v//2)
+                    assert start-path[L] == W**(n-1)*defect
+                    odd_count = 0
+                    for i in range(lag+1):
+                        d = path[i]-path[L+i]
+                        assert (d << i) == 3**odd_count*(start-path[L])
+                        assert bool(d%2) == bool(defect and i == lag)
+                        odd_count += path[i]%2
                 x = u
                 for _ in range(n):
                     y = x
