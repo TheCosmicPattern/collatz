@@ -3,10 +3,9 @@
 gen_v22_figs.py — Unified publication-grade SVG suite (F1–F8) for
 *When Remainders Are Retained: Structure and Descent in the 3x+1 Process*.
 
-Every coordinate, orbit, offset, semigroup gap, Hamming coset sum, convergent of
-log_2 3, Proposition 11 carry column, and 3x+5 falsification point is computed dynamically
-from exact integer / 80-digit Decimal arithmetic. Every SVG uses unique marker IDs
-so all 8 figures embed safely inline in a single HTML5 / Print PDF document.
+Integer calculations decide the comparisons. Logarithms and screen
+coordinates place their marks. Each drawing has its own marker IDs
+so all eight can share a printed page.
 
 Outputs inside manuscript/figures/:
   - F1_seam_cascade.svg              (§1, 1000x1130: signed transfers and eight boundary offsets)
@@ -190,7 +189,7 @@ def make_f1() -> str:
 def make_f2() -> str:
     w, h = 296, 188
     b = []
-    b.append(f'<text x="10" y="14" {SERIF} font-size="8.8" font-weight="700" fill="{INK}">Complement pair (c, c&#x0304;) via V: run 1110 (W=16, M=27, &#x03BC;=&#x2212;11)</text>')
+    b.append(f'<text x="10" y="14" {SERIF} font-size="8.8" font-weight="700" fill="{INK}">Run 1110 and its reflection (W=16, M=27, &#x03BC;=&#x2212;11)</text>')
     b.append(f'<line x1="10" y1="19" x2="{w-10}" y2="19" stroke="{RULE}" stroke-width="0.6"/>')
 
     def bx(v: float) -> float:
@@ -234,7 +233,7 @@ def make_f2() -> str:
 
     b.append(f'<rect x="10" y="156" width="276" height="27" rx="2.5" fill="{WASH}" stroke="{RULE}" stroke-width="0.6"/>')
     b.append(f'<text x="148" y="166.5" text-anchor="middle" {SERIF} font-size="7.1" fill="{INK}">balance: <tspan font-weight="700">19 &#x22C5; (8/11) = 8 &#x22C5; (19/11)</tspan>  &#xB7;  dilation 27/16: <tspan font-weight="700" fill="{BLU}">7 &#x21A6; 13</tspan></text>')
-    b.append(f'<text x="148" y="177.8" text-anchor="middle" {SERIF} font-size="6.8" fill="{INK2}">flipped run VRV: <tspan font-weight="700" fill="{ACC}">c&#x0304;&#x2009;=&#x2009;+8/11</tspan>  (<tspan font-weight="700" fill="{INK}">c + c&#x0304;&#x2009;=&#x2009;&#x2212;1</tspan>)  &#xB7;  <tspan font-weight="700" fill="{ACC}">&#x2212;8 &#x21A6; &#x2212;14</tspan></text>')
+    b.append(f'<text x="148" y="177.8" text-anchor="middle" {SERIF} font-size="6.8" fill="{INK2}">Reflected run VRV at V(c) = &#x2212;1 &#x2212; c = 8/11 &#xB7; &#x2212;8 &#x21A6; &#x2212;14</text>')
 
     return wrap_svg(w, h, "\n".join(b), arrow_defs("f2"))
 
@@ -350,9 +349,9 @@ def make_f4() -> str:
     assert sum(m for _, _, _, m in cosets[(0, 0)]) == -50
 
     b = []
-    b.append(f'<text x="10" y="15" {SERIF} font-size="9.0" font-weight="700" fill="{INK}">All 16 runs of L = 4 sorted into the 8 cosets of &#x210B;<tspan dy="2" font-size="6.5">4</tspan></text>')
+    b.append(f'<text x="10" y="15" {SERIF} font-size="9.0" font-weight="700" fill="{INK}">At length 4 the 16 words form eight pairs</text>')
     b.append(f'<line x1="10" y1="21" x2="{w-10}" y2="21" stroke="{RULE}" stroke-width="0.6"/>')
-    b.append(f'<text x="10" y="33" {SERIF} font-size="7.2" fill="{INK2}">Each coset pairs a run r with its complement r&#x0304; (M(r)M(r&#x0304;) = 3&#x2074; = 81 &lt; 256 = W&#xB2;).</text>')
+    b.append(f'<text x="10" y="33" {SERIF} font-size="7.2" fill="{INK2}">Each coset pairs a word with its complement. Their multipliers give 81 &lt; 256.</text>')
 
     ordered = [
         ((1, 0), "p=1, &#x03C8;=0"),
@@ -362,7 +361,7 @@ def make_f4() -> str:
         ((0, 1), "p=0, &#x03C8;=1"),
         ((0, 2), "p=0, &#x03C8;=2"),
         ((0, 3), "p=0, &#x03C8;=3"),
-        ((0, 0), '&#x210B;<tspan dy="1.7" font-size="5.4">4</tspan><tspan dy="-1.7"> (0,0)</tspan>'),
+        ((0, 0), 'p=0, &#x03C8;=0'),
     ]
 
     x_zero = 196.0
@@ -416,9 +415,8 @@ def make_f4() -> str:
     b.append(f'<text x="160" y="{y_eq+12}" text-anchor="middle" {SERIF} font-size="7.0" fill="{INK2}">Set aside the single run <tspan font-weight="700" fill="{ACC}">1111</tspan> (x = &#x2212;1): <tspan font-weight="700" fill="{BLU}">every coset has positive mass</tspan> (+2, +14, +15).</text>')
 
     y_in = y_eq + 32
-    b.append(f'<text x="10" y="{y_in}" {SERIF} font-size="7.8" font-weight="700" fill="{INK}">Same lock at L = 8 (W = 256, 16 cosets): total (&#x2211;M)/(|&#x210B;<tspan dy="1.7" font-size="5.4">8</tspan>|W) per coset</text>')
-    # Dynamically compute all 4 L=8 coset ratios from exact integers (W=256, 16 cosets of |H_8|=16, |H_8|W=4096)
-    l8_sums = {}
+    b.append(f'<text x="10" y="{y_in}" {SERIF} font-size="7.8" font-weight="700" fill="{INK}">Length 8. Divide total M by 256 per retained word.</text>')
+    l8_sums, sizes = {}, {}
     for bits in range(1 << 8):
         k8 = bin(bits).count("1")
         s8 = 0
@@ -426,31 +424,36 @@ def make_f4() -> str:
             if (bits >> j) & 1:
                 s8 ^= j
         l8_sums[(k8 & 1, s8)] = l8_sums.get((k8 & 1, s8), 0) + 3 ** k8
-    nw8 = (256 // 16) * 256
-    h8_with = l8_sums[(0, 0)] / nw8
-    h8_without = (l8_sums[(0, 0)] - 3 ** 8) / nw8
-    other_p0 = next(v for (p8, s8), v in l8_sums.items() if p8 == 0 and s8 != 0) / nw8
-    every_p1 = next(v for (p8, _), v in l8_sums.items() if p8 == 1) / nw8
+        key = k8 & 1, s8
+        sizes[key] = sizes.get(key,0)+1
+
+    def common(keys):
+        # A label saying "every" needs agreement on the whole class.
+        value, = {(l8_sums[key], sizes[key]*256) for key in keys}
+        return value
+
+    full, capacity = common([(0,0)])
     bars_l8 = [
-        ('&#x210B;<tspan dy="1.5" font-size="5.1">8</tspan><tspan dy="-1.5"> (with 1&#x2078;)</tspan>', h8_with, ACC),
-        ('&#x210B;<tspan dy="1.5" font-size="5.1">8</tspan><tspan dy="-1.5"> without 1&#x2078;</tspan>', h8_without, BLU),
-        ("other p = 0", other_p0, BLU_MID),
-        ("every p = 1", every_p1, "#7ea4bd"),
+        ("Code, all words", (full, capacity), ACC),
+        ("Code, omit 11111111", (full-3**8, capacity-256), BLU),
+        ("Other even cosets", common(key for key in sizes if key[0]==0 and key[1]), BLU_MID),
+        ("Odd cosets", common(key for key in sizes if key[0]), "#467394"),
     ]
     x_b0 = 98.0
-    bw_max = 180.0
-    x_one = x_b0 + (1.0 / 2.0) * bw_max
-    for i, (lbl, val, col) in enumerate(bars_l8):
+    bw_max = 158.0
+    x_one = x_b0 + bw_max / 2
+    b[:0] = ["<title>Mass before and after deleting the all-ones word</title>",
+             "<desc>At length eight, the multiplier sum divided by the retained capacity. "
+             + ". ".join(f"{name}: {v}/{d}, mass {d-v}" for name,(v,d),_ in bars_l8)
+             + ".</desc>"]
+    for i, (lbl, (amount, scale), col) in enumerate(bars_l8):
         yy = y_in + 7 + i * 14.0
-        bw = (val / 2.0) * bw_max
+        bw = amount * bw_max / (2*scale)
         b.append(f'<text x="{x_b0-5}" y="{yy+8.5}" text-anchor="end" {SERIF} font-size="6.9" fill="{INK2}">{lbl}</text>')
-        b.append(f'<rect x="{x_b0}" y="{yy+1}" width="{bw:.1f}" height="9.5" rx="1.5" fill="{col}"/>')
-        if 0.65 <= val <= 1.05:
-            b.append(f'<text x="{x_b0+bw-4:.1f}" y="{yy+8.4}" text-anchor="end" {SERIF} font-size="6.9" font-weight="700" fill="#ffffff">{val:.3f}</text>')
-        else:
-            b.append(f'<text x="{x_b0+bw+4:.1f}" y="{yy+8.5}" {SERIF} font-size="7.0" font-weight="700" fill="{col}">{val:.3f}</text>')
+        b.append(f'<rect x="{x_b0}" y="{yy+1}" width="{bw:.2f}" height="9.5" rx="1.5" fill="{col}"/>')
+        b.append(f'<text x="307" y="{yy+8.5}" text-anchor="end" {SERIF} font-size="7.0" font-weight="700" fill="{col}">{amount}/{scale}</text>')
     b.append(f'<line x1="{x_one:.1f}" y1="{y_in+5}" x2="{x_one:.1f}" y2="{y_in+64}" stroke="{INK}" stroke-width="0.9" stroke-dasharray="2.5,1.5"/>')
-    b.append(f'<text x="{x_one:.1f}" y="{y_in+74}" text-anchor="middle" {SERIF} font-size="6.8" fill="{INK}">M/W = 1 (zero mass)</text>')
+    b.append(f'<text x="{x_one:.1f}" y="{y_in+74}" text-anchor="middle" {SERIF} font-size="6.8" fill="{INK}">Ratio 1 means zero mass</text>')
 
     return wrap_svg(w, h, "\n".join(b))
 
@@ -501,7 +504,8 @@ def make_f5() -> str:
 
     for exp in range(0, 8):
         yv = sy(10 ** exp)
-        b.append(f'<line x1="{xc-half_w}" y1="{yv:.1f}" x2="{xc+half_w}" y2="{yv:.1f}" stroke="{RULE}" stroke-width="0.45"/>')
+        if exp:
+            b.append(f'<line x1="{xc-half_w}" y1="{yv:.1f}" x2="{xc+half_w}" y2="{yv:.1f}" stroke="{RULE}" stroke-width="0.45"/>')
         lbl = "1" if exp == 0 else f"10<tspan dy='-2' font-size='4.8'>{exp}</tspan>"
         b.append(f'<text x="21" y="{yv+2.4:.1f}" text-anchor="end" {SERIF} font-size="6.2" fill="{INK2}">{lbl}</text>')
     b.append(f'<text x="7" y="{(y_top+y_bot)/2}" text-anchor="middle" {SERIF} font-size="6.8" font-style="italic" fill="{INK}" transform="rotate(-90 7 {(y_top+y_bot)/2})">depth: odd steps k</text>')
@@ -510,23 +514,32 @@ def make_f5() -> str:
     b.append(f'<rect x="{xc-26}" y="{y_top-8}" width="52" height="12" rx="2" fill="#ffffff" stroke="{RULE}" stroke-width="0.5"/>')
     b.append(f'<text x="{xc}" y="{y_top+0.5}" text-anchor="middle" {SERIF} font-size="6.8" font-weight="700" fill="{INK}">L/k = log&#x2082;3</text>')
 
-    y_neg_gate = sy(6589460)
-    y_pos_gate = sy(10781274)
+    # The positive point is inside the dashed band. Replacing the
+    # numerator and denominator with their values in millions to two
+    # decimals moves it outside. Keep the actual integers in the label.
+    negative = (10444047, 6589460)
+    positive = (17087915, 10781274)
+    b[:0] = ["<title>Cycle length per odd step</title>",
+             f"<desc>The negative limit {negative[0]}/{negative[1]} is outside the dashed band. "
+             f"The positive limit {positive[0]}/{positive[1]} is inside. "
+             "These are limits of the bounds, not observed cycles.</desc>"]
+    y_neg_gate = sy(negative[1])
+    y_pos_gate = sy(positive[1])
     b.append(f'<line x1="{xc-half_w}" y1="{y_neg_gate:.1f}" x2="{xc}" y2="{y_neg_gate:.1f}" stroke="{ACC}" stroke-width="1.2" stroke-dasharray="2.5,1.5"/>')
     b.append(f'<line x1="{xc}" y1="{y_pos_gate:.1f}" x2="{xc+half_w}" y2="{y_pos_gate:.1f}" stroke="{BLU}" stroke-width="1.2" stroke-dasharray="2.5,1.5"/>')
 
-    # Scoped strictly to §6-§7 labels
     right_specs = [
-        (2, 1, "2/1", "{1, 2}", 0),
-        (5, 3, "5/3", "", 0),
-        (8, 5, "8/5", "", 0),
-        (27, 17, "27/17", "", 0),
-        (65, 41, "65/41", "", 0),
-        (485, 306, "485/306", "", 0),
-        (24727, 15601, "24727/15601", "", 0),
-        (17087915, 10781274, "17.09M / 10.78M", "2&#x2074;&#x2070; gate", 6),
+        (2, 1, "{1, 2}", 0),
+        (5, 3, "", 0),
+        (8, 5, "", 0),
+        (27, 17, "", 0),
+        (65, 41, "", 0),
+        (485, 306, "", 0),
+        (24727, 15601, "", 0),
+        (*positive, "2&#x2074;&#x2070; gate", 6),
     ]
-    for L, k, frac, note, dy_off in right_specs:
+    for L, k, note, dy_off in right_specs:
+        frac = f"{L}/{k}"
         err = float(Decimal(L) / Decimal(k) - l23)
         assert err > 0
         px, py = sx_err(err), sy(k)
@@ -540,21 +553,22 @@ def make_f5() -> str:
                 b.append(f'<text x="{px+13:.1f}" y="{py+10.2+dy_off:.1f}" text-anchor="start" {SERIF} font-size="5.9" fill="{INK2}">{note}</text>')
 
     left_specs = [
-        (1, 1, "1/1", "{&#x2212;1}", 0),
-        (3, 2, "3/2", "{&#x2212;5,&#x2212;7,&#x2212;10}", 0),
-        (11, 7, "11/7", "cycle of &#x2212;17", 0),
-        (19, 12, "19/12", "", 3),
-        (84, 53, "84/53", "", 0),
-        (1054, 665, "1054/665", "", 0),
-        (10444047, 6589460, "10.44M / 6.59M", "&#x2212;2&#x2074;&#x2070; gate", -20),
+        (1, 1, "{&#x2212;1}", 0),
+        (3, 2, "{&#x2212;5,&#x2212;7,&#x2212;10}", 0),
+        (11, 7, "cycle of &#x2212;17", 0),
+        (19, 12, "", 3),
+        (84, 53, "", 0),
+        (1054, 665, "", 0),
+        (*negative, "&#x2212;2&#x2074;&#x2070; gate", -20),
     ]
-    for L, k, frac, note, dy_off in left_specs:
+    for L, k, note, dy_off in left_specs:
+        frac = f"{L}/{k}"
         err = float(Decimal(L) / Decimal(k) - l23)
         assert err < 0
         px, py = sx_err(err), sy(k)
         b.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="2.8" fill="{ACC}" stroke="#ffffff" stroke-width="0.7"/>')
-        if L == 10444047:
-            tx = xc - 11
+        if (L, k) == negative:
+            tx = xc - 18
             b.append(f'<line x1="{px:.1f}" y1="{py-3.2:.1f}" x2="{tx-1:.1f}" y2="{py+dy_off+12.2:.1f}" stroke="{ACC}" stroke-width="0.55"/>')
             b.append(f'<text x="{tx:.1f}" y="{py+dy_off+2:.1f}" text-anchor="end" {SERIF} font-size="6.5" font-weight="700" fill="{ACC}">{frac}</text>')
             b.append(f'<text x="{tx:.1f}" y="{py+dy_off+9.8:.1f}" text-anchor="end" {SERIF} font-size="5.9" fill="{INK2}">{note}</text>')
@@ -706,15 +720,54 @@ def make_f6() -> str:
 # F7: PANORAMIC FAILURE EXCLUSION WINDOW [551, 17,087,914] + 3x+5 FALSIFICATION (540 x 212)
 # =============================================================================
 
+def first_open_length(bound):
+    """Find the mediant at the threshold and certify both sides by integers."""
+    if type(bound) is not int or bound < 2:
+        raise ValueError("expected a sweep bound of at least two")
+    lo, hi = (1,1), (2,1)
+    a, b = Decimal(2).ln(), Decimal(3).ln()
+    # Decimal arithmetic proposes neighbours. Only integer powers
+    # decide the certificate, including the side of the last dot.
+    while True:
+        i,j = lo
+        p,q = hi
+        m,k = i+p,j+q
+        d = m*a-k*b
+        if d < 0:
+            lo = m,k
+        elif 3*bound*d > k:
+            hi = m,k
+        else:
+            break
+    M = 3**k
+    if not (p*j-i*q == 1 and 1<<i < 3**j and
+            3*bound*((1<<p)-3**q) > q*(1<<p) and
+            0 < 3*bound*((1<<m)-M) <= k*M):
+        raise ArithmeticError("no certified cut at this mediant")
+    return lo,hi,(m,k)
+
+
 def make_f7() -> str:
     w, h = 540, 212
     l23 = Decimal(3).ln() / Decimal(2).ln()
 
-    sweep_pts = [
-        (2, 2), (5, 59), (10, 81), (14, 105), (16, 135), (19, 173), (20, 183),
-        (21, 224), (23, 246), (24, 287), (25, 298), (26, 376), (28, 395),
-        (31, 433), (32, 447), (34, 547), (40, 550),
-    ]
+    # Read the archived maxima at their own sweep limits. An extra
+    # point at 2^2 can be obtained directly: the only start is 3.
+    import re
+    record = (OUT.parent / "collatz_companion.py").read_text(encoding="utf-8")
+    block, = re.findall(r"^  longest  recorded:(.*?)^  bend ", record, re.M | re.S)
+    measured = [(int(j),int(m)) for j,m in re.findall(r"2\^(\d+): (\d+)", block)]
+    if (not measured or measured[-1] != (40,550) or
+            any(j>=n or m>r for (j,m),(n,r) in zip(measured,measured[1:]))):
+        raise ValueError("reconcile the first-crossing sweep with the paper")
+    x, W, M, length = 3, 1, 1, 0
+    while W <= M:
+        W *= 2
+        if x % 2:
+            M *= 3
+        x = T_map(x)
+        length += 1
+    sweep_pts = [(2,length)] + measured
 
     def bound_log2(m: int, k: int) -> float:
         delta = float(Decimal(m) - Decimal(k) * l23)
@@ -722,11 +775,13 @@ def make_f7() -> str:
         denom = math.expm1(delta * math.log(2))
         return math.log2(k / 3.0) - math.log2(denom)
 
-    conv_upper = [
-        (2, 1), (5, 3), (8, 5), (27, 17), (65, 41), (485, 306),
-        (24727, 15601), (17087915, 10781274),
-    ]
-    conv_pts = [(m, bound_log2(m, k)) for m, k in conv_upper]
+    exponent, last = sweep_pts[-1]
+    lower, upper, first = first_open_length(1<<exponent)
+    cutoff = first[0]
+    # The selected ceilings are discrete. Joining the upper neighbour
+    # to the mediant would cross the sweep limit too soon.
+    samples = [(2,1), (5,3), (8,5), (27,17), (65,41), (485,306),
+               (24727,15601), upper, first]
 
     b = []
     b.append(f'<text x="10" y="14" {SERIF} font-size="9.2" font-weight="700" fill="{INK}">Whole lengths excluded at once (&#xA7;6) and the sharp 3x+5 falsification boundary (Proposition 10, &#xA7;7)</text>')
@@ -741,17 +796,12 @@ def make_f7() -> str:
     def sy_a(log2x: float) -> float:
         return ay0 - (max(0.0, min(52.0, log2x)) / 52.0) * (ay0 - ay1)
 
-    b.append(f'<text x="{(ax0+ax1)/2}" y="31" text-anchor="middle" {SERIF} font-size="8.0" font-weight="700" fill="{INK}">(a) 3x + 1: zero failures for 2 &lt; x&#x2080; &lt; 2&#x2074;&#x2070; clears lengths 551..17,087,914</text>')
-
-    x_550 = sx_a(550)
-    x_17m = sx_a(17087915)
-    y_40 = sy_a(40)
-    b.append(f'<rect x="{ax0}" y="{y_40:.1f}" width="{x_550-ax0:.1f}" height="{ay0-y_40:.1f}" fill="{BLU_SOFT}" opacity="0.58"/>')
-    b.append(f'<rect x="{x_550:.1f}" y="{y_40:.1f}" width="{x_17m-x_550:.1f}" height="{ay0-y_40:.1f}" fill="{WASH}"/>')
-
-    red_poly = [(sx_a(m), sy_a(v)) for m, v in conv_pts]
-    area_pts = [(ax0, ay0)] + red_poly + [(red_poly[-1][0], ay0)]
-    b.append(f'<polygon points="{" ".join(f"{x:.1f},{y:.1f}" for x,y in area_pts)}" fill="{ACC_SOFT}" opacity="0.65"/>')
+    b[:0] = ['<title>First crossing and the sweep limit</title>',
+             f'<desc>Among starts above two and below 2 to the power {exponent}, the longest recorded crossing takes {last} steps. The bound at {upper[0]:,} remains below the limit. The first bound reaching it is at {cutoff:,}. Panel b uses 3x + 5 on positive odd starts below 2 to the power 32 coprime to five, with at least two odd steps at first crossing. Four return and nine rise. At step 27, 99 rises by ten, 187 and 347 return. The drop of five from 379 excludes it.</desc>']
+    b.append(f'<text x="{(ax0+ax1)/2}" y="31" text-anchor="middle" {SERIF} font-size="8.0" font-weight="700" fill="{INK}">(a) 3x + 1: no failures at lengths {last+1:,} through {cutoff-1:,}</text>')
+    left_edge, right_edge, level = sx_a(last), sx_a(cutoff), sy_a(exponent)
+    b.append(f'<rect x="{ax0}" y="{level:.1f}" width="{left_edge-ax0:.1f}" height="{ay0-level:.1f}" fill="{BLU_SOFT}"/>')
+    b.append(f'<rect x="{left_edge:.1f}" y="{level:.1f}" width="{right_edge-left_edge:.1f}" height="{ay0-level:.1f}" fill="{WASH}"/>')
 
     for exp in range(0, 8):
         xv = sx_a(10 ** exp)
@@ -769,76 +819,58 @@ def make_f7() -> str:
     b.append(f'<text x="{(ax0+ax1)/2}" y="{ay0+22}" text-anchor="middle" {SERIF} font-size="7.0" font-style="italic" fill="{INK}">first-crossing length m (log scale)</text>')
     b.append(f'<text x="12" y="{(ay0+ay1)/2}" text-anchor="middle" {SERIF} font-size="7.0" font-style="italic" fill="{INK}" transform="rotate(-90 12 {(ay0+ay1)/2})">start size x&#x2080;</text>')
 
-    b.append(f'<line x1="{ax0}" y1="{y_40:.1f}" x2="{ax1}" y2="{y_40:.1f}" stroke="{INK}" stroke-width="0.75" stroke-dasharray="3,2"/>')
-
-    blue_pts = [(sx_a(m), sy_a(l2x)) for l2x, m in sweep_pts]
-    b.append(f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x,y in blue_pts)}" fill="none" stroke="{BLU}" stroke-width="1.6"/>')
-    b.append(f'<circle cx="{x_550:.1f}" cy="{y_40:.1f}" r="2.8" fill="{BLU}" stroke="#fff" stroke-width="0.8"/>')
-
-    b.append(f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x,y in red_poly)}" fill="none" stroke="{ACC}" stroke-width="1.45"/>')
-    for m, v in conv_pts:
-        b.append(f'<circle cx="{sx_a(m):.1f}" cy="{sy_a(v):.1f}" r="2.2" fill="{ACC}"/>')
-
-    y_arr = y_40 - 11.0
-    b.append(f'<line x1="{x_550+3:.1f}" y1="{y_arr:.1f}" x2="{x_17m-3:.1f}" y2="{y_arr:.1f}" stroke="{INK}" stroke-width="0.95" marker-start="url(#f7-ink-rev)" marker-end="url(#f7-ink)"/>')
-    b.append(f'<line x1="{x_550:.1f}" y1="{y_arr-3.5:.1f}" x2="{x_550:.1f}" y2="{y_40-2:.1f}" stroke="{BLU}" stroke-width="0.65"/>')
-    b.append(f'<line x1="{x_17m:.1f}" y1="{y_arr-3.5:.1f}" x2="{x_17m:.1f}" y2="{y_40-2:.1f}" stroke="{ACC}" stroke-width="0.65"/>')
-    b.append(f'<text x="{(x_550+x_17m)/2:.1f}" y="{y_arr-4.5:.1f}" text-anchor="middle" {SERIF} font-size="6.9" font-weight="700" fill="{INK}">no failure possible here</text>')
-    b.append(f'<text x="{x_550-3:.1f}" y="{y_40-4:.1f}" text-anchor="end" {SERIF} font-size="6.7" font-weight="700" fill="{BLU}">550</text>')
-    b.append(f'<text x="{x_17m-2:.1f}" y="{y_40+11:.1f}" text-anchor="end" {SERIF} font-size="6.5" font-weight="700" fill="{ACC}">17,087,915</text>')
-
-    b.append(f'<text x="{ax0+4}" y="{sy_a(31):.1f}" {SERIF} font-size="6.6" fill="{BLU}">all starts &lt; 2&#x2074;&#x2070;</text>')
-    b.append(f'<text x="{ax0+4}" y="{sy_a(25.5):.1f}" {SERIF} font-size="6.6" fill="{BLU}">cross by m &#x2264; 550</text>')
-    b.append(f'<text x="{sx_a(3000):.1f}" y="{sy_a(12):.1f}" {SERIF} font-size="6.6" font-weight="700" fill="{ACC}">Proposition 8 ceiling k&#x22C5;3<tspan dy="-1.8" font-size="4.7">k</tspan><tspan dy="1.8">/3&#x03BC;</tspan></text>')
-    b.append(f'<text x="{sx_a(3000):.1f}" y="{sy_a(6):.1f}" {SERIF} font-size="6.3" fill="{INK2}">(failure must sit below red)</text>')
+    b.append(f'<line x1="{ax0}" y1="{level:.1f}" x2="{ax1}" y2="{level:.1f}" stroke="{INK}" stroke-width="0.75" stroke-dasharray="3,2"/>')
+    for power,m in sweep_pts:
+        b.append(f'<rect data-power="{power}" data-longest="{m}" x="{sx_a(m)-1.6:.1f}" y="{sy_a(power)-1.6:.1f}" width="3.2" height="3.2" fill="{BLU}"/>')
+    for m,k in samples:
+        y = sy_a(bound_log2(m,k))
+        b.append(f'<circle data-length="{m}" data-odd="{k}" cx="{sx_a(m):.1f}" cy="{y:.1f}" r="2.2" fill="{ACC}"/>')
+    b.append(f'<line x1="{left_edge+3:.1f}" y1="{level-11:.1f}" x2="{right_edge-3:.1f}" y2="{level-11:.1f}" stroke="{INK}" stroke-width="0.95" marker-start="url(#f7-ink-rev)" marker-end="url(#f7-ink)"/>')
+    b.append(f'<text x="{(left_edge+right_edge)/2:.1f}" y="{level-15:.1f}" text-anchor="middle" {SERIF} font-size="6.9" fill="{INK}">No failure in this interval</text>')
+    b.append(f'<text x="{left_edge-3:.1f}" y="{level-4:.1f}" text-anchor="end" {SERIF} font-size="6.7" fill="{BLU}">{last}</text>')
+    b.append(f'<text x="{right_edge-5:.1f}" y="{sy_a(bound_log2(*first))+2:.1f}" text-anchor="end" {SERIF} font-size="6.5" fill="{ACC}">{cutoff:,}</text>')
+    b.append(f'<text x="{sx_a(upper[0]):.1f}" y="{level+10:.1f}" text-anchor="middle" {SERIF} font-size="6.6" fill="{ACC}">At {upper[0]:,}, still below the limit</text>')
+    b.append(f'<text x="{ax0+4}" y="{sy_a(31):.1f}" {SERIF} font-size="6.6" fill="{BLU}">Squares: longest</text>')
+    b.append(f'<text x="{ax0+4}" y="{sy_a(26):.1f}" {SERIF} font-size="6.6" fill="{BLU}">first crossing in</text>')
+    b.append(f'<text x="{ax0+4}" y="{sy_a(21):.1f}" {SERIF} font-size="6.6" fill="{BLU}">each sweep</text>')
+    b.append(f'<text x="{sx_a(3000):.1f}" y="{sy_a(12):.1f}" {SERIF} font-size="6.6" fill="{ACC}">Dots: selected ceilings</text>')
+    b.append(f'<text x="{sx_a(3000):.1f}" y="{sy_a(6):.1f}" {SERIF} font-size="6.3" fill="{INK2}">Above the limit the test is inconclusive.</text>')
 
     bx0, bx1 = 338.0, 526.0
     by0, by1 = 174.0, 38.0
-    b.append(f'<text x="{(bx0+bx1)/2}" y="31" text-anchor="middle" {SERIF} font-size="8.0" font-weight="700" fill="{INK}">(b) 3x + 5: 13 failing starts coprime to 5 (k &#x2265; 2)</text>')
+    b.append(f'<text x="{(bx0+bx1)/2}" y="27" text-anchor="middle" {SERIF} font-size="7.5" font-weight="700" fill="{INK}">(b) 3x + 5: 13 non-descents at first crossing</text>')
+    b.append(f'<text x="{(bx0+bx1)/2}" y="35" text-anchor="middle" {SERIF} font-size="6.7" fill="{INK}">Positive odd starts &lt; 2^32, coprime to 5, k &#x2265; 2</text>')
 
+    # The archived sweep supplies the starts. Replay each first crossing
+    # and its consecutive tail crossings from the actual intermediate states.
+    (count, values, longest), = re.findall(
+        r"^  family +recorded, q = 5, H = 32: (\d+) starts: ([\d, ]+) \(171: m/k = (\d+)/",
+        record, re.M)
+    starts = [int(x) for x in values.split(",")]
+    if len(set(starts)) != len(starts) or len(starts) != int(count):
+        raise ValueError("incomplete or repeated bias-five starts")
     fails_q5 = []
-    for x in range(1, 500, 2):
-        if x % 5 == 0:
-            continue
-        W, M, y = 1, 1, x
-        rec = []
-        for m in range(1, 700):
-            W *= 2
-            r = y & 1
-            rec.append(r)
-            if r:
-                y = (3 * y + 5) // 2
+    for x in starts:
+        if not (0 < x < 2**32 and x%2 and x%5):
+            raise ValueError("ineligible bias-five start")
+        path, M = [x], 1
+        for m in range(1, int(longest)+1):
+            if path[-1] & 1:
                 M *= 3
-            else:
-                y //= 2
-            if W > M:
-                if m >= 4 and y >= x:
-                    idx, yc = 1, (3 * x + 5) // 2
-                    all_desc = True
-                    while idx < m:
-                        Wt, Mt, sy0 = 1, 1, yc
-                        while idx < m:
-                            Wt *= 2
-                            if rec[idx]:
-                                yc = (3 * yc + 5) // 2
-                                Mt *= 3
-                            else:
-                                yc //= 2
-                            idx += 1
-                            if Wt > Mt:
-                                break
-                        if not (yc < sy0):
-                            all_desc = False
-                    fails_q5.append((x, m, y, all_desc))
+            path.append(T_map(path[-1], 5))
+            if 1 << m > M:
                 break
-    # Starts and arrivals from the full census: collatz_companion.py --family 5 32.
-    # The short trajectories above supply the coordinates and the tail classification.
-    assert [(x, m, y) for x, m, y, _ in fails_q5] == [
-        (3, 35, 19), (7, 24, 19), (11, 16, 19), (19, 5, 19),
-        (23, 5, 23), (71, 8, 73), (99, 27, 109), (103, 8, 104),
-        (123, 298, 187), (171, 485, 347), (187, 27, 187),
-        (259, 214, 347), (347, 27, 347),
-    ]
+        if 1 << m <= M or M < 9 or path[-1] < x:
+            raise ValueError(f"recheck bias-five crossing at {x}")
+        start, tail_m, all_desc = 1, 1, True
+        for j in range(1, m):
+            if path[j] & 1:
+                tail_m *= 3
+            if 1 << (j+1-start) > tail_m:
+                all_desc &= path[j+1] < path[start]
+                start, tail_m = j+1, 1
+        assert start == m
+        fails_q5.append((x, m, path[-1], all_desc))
     assert [x for x, _, _, descends in fails_q5 if descends] == [19, 23, 71, 99, 103, 187, 347]
 
     def sx_b(m: float) -> float:
@@ -860,13 +892,22 @@ def make_f7() -> str:
     b.append(f'<line x1="{bx0}" y1="{by0}" x2="{bx1}" y2="{by0}" stroke="{INK}" stroke-width="0.8"/>')
     b.append(f'<line x1="{bx0}" y1="{by0}" x2="{bx0}" y2="{by1}" stroke="{INK}" stroke-width="0.8"/>')
     b.append(f'<text x="{(bx0+bx1)/2}" y="{by0+22}" text-anchor="middle" {SERIF} font-size="7.0" font-style="italic" fill="{INK}">first-crossing length m (log scale)</text>')
+    b.append(f'<text transform="translate(317 106) rotate(-90)" text-anchor="middle" {SERIF} font-size="7" fill="{INK}">starting value (log scale)</text>')
 
     for x, m, y_arr, all_desc in fails_q5:
         px, py = sx_b(m), sy_b(x)
+        b.append(f'<g data-start="{x}" data-gain="{y_arr-x}" data-steps="{m}">'
+                 f'<title>Start {x}, first crossing {m}, arrival {y_arr}, gain {y_arr-x:+d}</title>')
         if all_desc:
-            b.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="3.2" fill="{ACC}" stroke="#ffffff" stroke-width="0.7"/>')
+            # At length five, 19 and 23 are less than five drawing units apart.
+            radius = 1.9 if m == 5 else 3.2
+            b.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{radius}" fill="{ACC}" stroke="#ffffff" stroke-width="0.7"/>')
         else:
             b.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="3.2" fill="#ffffff" stroke="{BLU}" stroke-width="1.2"/>')
+        if y_arr == x:
+            b.append(f'<path d="M{px-3.8:.1f},{py:.1f}h7.6" stroke="white" stroke-width="2"/>')
+            b.append(f'<path d="M{px-3.8:.1f},{py:.1f}h7.6" stroke="{INK}" stroke-width="1"/>')
+        b.append("</g>")
 
     p99x, p99y = sx_b(27), sy_b(99)
     b.append(f'<line x1="{p99x-3.5:.1f}" y1="{p99y-1.5:.1f}" x2="{sx_b(14.5):.1f}" y2="{sy_b(220):.1f}" stroke="{ACC}" stroke-width="0.65"/>')
@@ -876,14 +917,16 @@ def make_f7() -> str:
     p171x, p171y = sx_b(485), sy_b(171)
     b.append(f'<line x1="{p171x-2.5:.1f}" y1="{p171y+2.5:.1f}" x2="{p171x-16:.1f}" y2="{p171y+21:.1f}" stroke="{BLU}" stroke-width="0.65"/>')
     b.append(f'<text x="{bx1-3}" y="{p171y+30:.1f}" text-anchor="end" {SERIF} font-size="6.5" font-weight="700" fill="{BLU}">171 &#x2192; 347 (m=485)</text>')
-    b.append(f'<text x="{bx1-3}" y="{p171y+38:.1f}" text-anchor="end" {SERIF} font-size="6.0" fill="{INK2}">interval measure 1.5&#xD7;10<tspan dy="-1.8" font-size="4.6">&#x2212;8</tspan></text>')
+    b.append(f'<text x="{bx1-3}" y="{p171y+38:.1f}" text-anchor="end" {SERIF} font-size="6.0" fill="{INK2}">gain +176 after 306 odd steps</text>')
 
     lgx = sx_b(62)
     b.append(f'<rect x="{lgx-5:.1f}" y="{by0-29}" width="{bx1-lgx+3:.1f}" height="25" rx="2.5" fill="#ffffff" opacity="0.9" stroke="{RULE}" stroke-width="0.5"/>')
     b.append(f'<circle cx="{lgx+2:.1f}" cy="{by0-21}" r="2.7" fill="{ACC}"/>')
     b.append(f'<text x="{lgx+8:.1f}" y="{by0-18.8}" {SERIF} font-size="6.1" fill="{INK}">7: all tail crossings descend</text>')
     b.append(f'<circle cx="{lgx+2:.1f}" cy="{by0-10}" r="2.7" fill="#ffffff" stroke="{BLU}" stroke-width="1.1"/>')
-    b.append(f'<text x="{lgx+8:.1f}" y="{by0-7.8}" {SERIF} font-size="6.1" fill="{INK}">6: cycle in tail (incl. 171)</text>')
+    b.append(f'<text x="{lgx+8:.1f}" y="{by0-7.8}" {SERIF} font-size="6.1" fill="{INK}">6: a tail crossing fails</text>')
+    returns = sum(x == y for x, _, y, _ in fails_q5)
+    b.append(f'<text x="{(bx0+bx1)/2}" y="{by0+31}" text-anchor="middle" {SERIF} font-size="6.3" fill="{INK}">Bar through a point: return ({returns}). Other points: rise ({len(fails_q5)-returns}).</text>')
 
     return wrap_svg(w, h, "\n".join(b), arrow_defs("f7"))
 
