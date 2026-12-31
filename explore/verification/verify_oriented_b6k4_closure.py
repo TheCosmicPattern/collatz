@@ -14,7 +14,9 @@ and Odd-Even Pair-Collapse Reduction (`odd_even_pair_collapse_T31`) in A_0 / L (
       & k=1..10 cumulative dyadic adjacent-coalescence tower.
   [4-5] Gate 7H odd-step carry orientation reversal & 3x-1 / 3x+5 / 5x+1 / 3x+3 failing twins.
   [6] Odd-even pair-collapse reduction (`odd_even_pair_collapse_T31`): every (2m, 2m+1) -> (u, 3u+1)
-      with odd u merging in 1 step and even u = 2y landing on (y, 6y+1), plus 3x-1 failing twin (7 -> 10 -> 5 -> 7).
+      with odd u merging in 1 step and even u = 2y yielding (y, 6y+1) by halving the first member.
+  [D2] Inversion errors, loss of the growth bound versus descent, and component mergers.
+  [16] Inverse branches and the negative-offset comparison.
 """
 
 from __future__ import annotations
@@ -348,9 +350,18 @@ def check_6_odd_even_pair_collapse_T31(M: int = 200) -> None:
     """Verify odd_even_pair_collapse_T31:
     Every pair (2m, 2m+1) collapses under T to (u, 3u+1) where:
       - odd u = 2j+1 merges in 1 step: T(u) = 3j+2 = T(6j+4) = T(3u+1);
-      - even u = 2y lands on (y, 6y+1) via T(2y) = y and T(6y+1) = 9y+2 (so 2-step (2m, 2m+1) reduces to (y, 6y+1)).
+      - for even u = 2y, halve u alone to compare y and 6y+1.
+        Advancing both instead gives y and 9y+2.
     Failing twin: T_{3,-1} fixes 1 and traps 7 -> 10 -> 5 -> 7 disjoint from {1, 2, 3, 4}."""
     for m in range(1, M + 1):
+        # A comparison at m and 3m+1 alone does not check that the
+        # adjacent inputs reach the claimed pair at the same step.
+        r = nu2(m+1)
+        u = (3**r * ((m+1) >> r) - 1)//2
+        left, right = 2*m, 2*m+1
+        for _ in range(r+2):
+            left, right = step_aq(left), step_aq(right)
+        assert (left,right) == (u,3*u+1)
         u_even = step_aq(2 * m, 3, 1)
         u_odd = step_aq(2 * m + 1, 3, 1)
         assert u_even == m and u_odd == 3 * m + 2
@@ -1196,8 +1207,234 @@ def check_16_real_scale_inverse_relations() -> None:
     print(f"PASS [16] {checked} inverse and negative-offset witness checks")
 
 
+def check_order_and_occurrences() -> None:
+    from fractions import Fraction
+    from itertools import product
+
+    sums = [set() for _ in range(8)]
+    for x in range(1,256,2):
+        y, total = x, 0
+        while y:
+            y, digit = divmod(y,3)
+            total += digit
+        sums[bin(x).count("1")-1].add(total)
+    assert [len(row) for row in sums] == [1,3,5,4,4,5,4,1]
+    assert set.union(*sums) == {1,3,5,7,9}
+
+    # The infinite tail is T_b. Count later inputs directly through b*max(F).
+    maps = 0
+    for b in range(2, 7):
+        def base(x):
+            m, r = divmod(x, b)
+            return m if not r else x + m + 1
+
+        for i in range(80):
+            x, y = b**4*i+b*b-1, b**3*i+b-1
+            for _ in range(3):
+                x,y = base(x),base(y)
+            assert (base(x)==y) == (b==2)
+        for w in range(1, 81):
+            z = b*b*w + b-1
+            assert base(base(z)) == (b+1)*w + 1
+            assert (base(base(base(z))) == base(w)) == (w % b == b-1)
+        points = [x for x in range(1, 10) if x % b][:4]
+        for values in product(range(1, 9), repeat=4):
+            changes = dict(zip(points, values))
+            bound = max(points[-1], b*max(values))
+            image = [changes.get(y, base(y)) for y in range(bound+1)]
+            worst = 0
+            for x in reversed(points):
+                inv = sum(v < image[x] for v in image[x+1:])
+                worst = max(worst, x-inv)
+                assert image[x]-base(x) <= inv-x
+                assert min(x, base(x)-image[x]) <= worst
+            maps += 1
+
+    for q in range(3, 40, 2):
+        for x in range(1, 80):
+            assert step_aq(q*x, 3, q) == q*step_aq(x)
+        assert step_aq(q, 3, q) == 2*q and step_aq(2*q, 3, q) == q
+    for a, q, m, period in ((3,-1,5,3), (3,5,5,2), (5,1,13,7)):
+        x = m
+        for i in range(period):
+            x = step_aq(x, a, q)
+            assert (x == m if i+1 == period else x > m)
+
+    # For j below the cutoff every preimage k is <= j. Keep the entire list.
+    groups = {}
+    for k in range(8192):
+        r = nu2(k+1)
+        t = (k+1) >> r
+        j = 3**r*t - 1
+        groups.setdefault(j, []).append(k)
+        u, v = 4*k+3, 2*k+1
+        for _ in range(r):
+            u, v = step_aq(u), step_aq(v)
+        assert (u, v) == (4*j+3, 2*j+1)
+        i = j//4
+        for _ in range(3):
+            u, v = step_aq(u), step_aq(v)
+        if j % 4 == 0:
+            assert step_aq(u) == v == 9*i+2
+        else:
+            assert (u, v) == (18*i+13, 3*i+2)
+            n = 4*k+3
+            for _ in range(r+2):
+                assert n % 2
+                n = step_aq(n)
+            assert n == 3**(r+2)*t-1 and n % 4 == 2
+    for j in range(0, 8192, 2):
+        expected = [j]
+        while (expected[-1]+1) % 3 == 0:
+            expected.append(2*((expected[-1]+1)//3)-1)
+        assert groups[j] == expected[::-1]
+
+    rho = Fraction(9, 10)
+    assert (rho**5 + rho**(-3))/2 < 1 and 7**3 > 2**8
+    assert Fraction(10, 3)**4 < 2**7 and Fraction(7, 6)**7 * Fraction(3, 4)**4 < 1
+    x, score, low = 3, 0, None
+    for _ in range(4096):
+        score += 5 if x % 2 else -3
+        low = score if low is None else min(low, score)
+        x = step_aq(x, 7)
+        assert x > 3
+    assert (low, score) == (5, 4216)
+    # Compare each continuation with its own start. A nonpositive
+    # score only ends a sufficient growth test.
+    depth = 4096
+    multiplier = 7 ** ((score+3*depth)//8)
+    extra = multiplier.bit_length() - depth
+    assert depth+extra == 5792 and x % 32 == 22
+    assert 3*multiplier < x << depth and x < 3 << extra
+    step = 1 << extra
+    t = (-x * pow(multiplier,-1,step)) % step
+    loss = (score+2)//3
+    assert score-3*loss == -2 and extra-loss == 290
+    # All these siblings keep the earliest loss. Flip each still-free
+    # digit separately. It changes which halving first becomes impossible.
+    for bit in range(loss,extra):
+        sibling = t ^ (1 << bit)
+        assert (x+multiplier*sibling) % (2 << bit) == 1 << bit
+    for turn in (0, t, t+step, t+step//2, t ^ (1 << loss)):
+        start = 3+(turn << depth)
+        current = start
+        first_loss = first_fall = None
+        value = 0
+        for j in range(1, depth+extra+1):
+            value += 5 if current & 1 else -3
+            current = step_aq(current,7)
+            if j == depth:
+                assert current == x+multiplier*turn
+            if value <= 0 and first_loss is None:
+                first_loss = j
+            if current < start and first_fall is None:
+                first_fall = j
+        assert first_loss == (None if turn == 0 else 5502)
+        assert first_fall == (5792 if turn % step == t else None)
+    print("PASS [D2] loss of the score at 5502, first possible descent at 5792")
+    for L in range(1, 13):
+        good = 0
+        for n in range(1, 2**L+1):
+            x, score, kept = n, 0, True
+            for j in range(1, L+1):
+                score += 5 if x % 2 else -3
+                kept &= score > 0
+                x = step_aq(x, 7)
+                if kept:
+                    assert (x << j)**8 > 7**(3*j)*n**8
+            good += kept
+        assert good >= 2**(L-1)*(1-rho**5)
+    print(f"PASS [D2] {maps} perturbed maps, 4096 complete index fibers, three cycle minima, 4096-step prefix and barrier counts")
+
+
+
+def check_free_edges() -> None:
+    """Compare odd-vertex insertion with independent forward endpoints."""
+    def odd(x):
+        return x // (x & -x)
+
+    def up(x):
+        return odd(3*x+1)
+
+    parent = {}
+
+    def root(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def join(x, y):
+        lo, hi = sorted((root(x), root(y)))
+        parent[hi] = lo
+
+    live, cycles = set(), 0
+    for n in range(1, 12001, 2):
+        parent[n] = n
+        if n == 1:
+            continue
+        if n % 12 in (3, 7):
+            live.add(n)
+        if n % 12 == 5:
+            a, b = (2*n-1)//3, up(n)
+            if n == 3077:
+                assert (a, b, root(a), root(b)) == (2051, 577, 27, 1)
+            if root(a) == root(b):
+                cycles += 1
+            else:
+                live.remove(max(root(a), root(b)))
+        if n % 3 == 2:
+            join((2*n-1)//3, n)
+        if up(n) < n:
+            join(n, up(n))
+        if n not in (3, 5, 7, 11, 17, 27, 119, 1199, 3075, 3077, 11999):
+            continue
+        # Terminals determined by forward paths, independently of the unions.
+        end = {}
+        for x in parent:
+            y, seen = x, set()
+            while y <= n and y not in seen:
+                seen.add(y)
+                y = up(y)
+            if y <= n:
+                assert y == 1  # finite control only
+            assert end.setdefault(y, root(x)) == root(x)
+        assert set(end.values()) == live | {1}
+        assert len(end) == len(live)+1
+        exits = [x for x in parent if x % 4 == 3 and 3*x+1 > 2*n]
+        assert len(live) == len(exits)+cycles
+        assert {up(x) for x in exits} == set(end)-{1}
+        if n in (1199, 11999):
+            assert len(live) == (n+1)//12
+        # Independent integer increments on all edges, then invert the tree.
+        value = {1: 0}
+        for m in sorted(live):
+            assert m % 12 in (3, 7)
+            value[m] = value[root(odd(m//2))] + (-1)**(m//4)*m
+
+        def f(x):
+            z = odd(x)
+            if z > n:
+                assert z % 3 == 2
+                z = (2*z-1)//3
+                assert z <= n and up(z) == odd(x)
+            return value[root(z)]
+
+        for x in parent:
+            assert f(x) == f(2*x) == f((3*x+1)//2)
+        for m in live:
+            j = 6*(m//4)+4
+            assert f(j+1)-f(j) == (-1)**(m//4)*m
+    assert cycles == 0
+    print("PASS [D2] free differences at 11 cutoffs, 27 merges at 3077, ranks 100 and 1000")
+
+
 def main() -> None:
+    if not __debug__:
+        raise SystemExit("Run without -O so the orbit checks execute.")
     check_0_ast_purity()
+    check_order_and_occurrences()
+    check_free_edges()
     check_0b_pure_order_virtual_lens_and_scene_floor(300)
     check_1_universal_quotient_reconstruction(400)
     check_2_and_3_self_similarity_and_syzygies()
