@@ -2,12 +2,12 @@
 
 > **Navigation:** [`TheCosmicPattern`](https://github.com/TheCosmicPattern/TheCosmicPattern) › [Scene Atlas: Missing contributions](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#where-did-the-missing-contribution-go) › **`collatz`** · [Carrier Bias (`CARRIER_BIAS.md`)](CARRIER_BIAS.md) · [Combined Closure](COLLATZ_COMBINED_CLOSURE.md) · [Open Statements](OPEN_STATEMENTS.md) · Peers: [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) · [`notes`](https://github.com/TheCosmicPattern/notes) · [`prismatic-lens`](https://github.com/TheCosmicPattern/prismatic-lens) · [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals) · [`axioms`](https://github.com/TheCosmicPattern/axioms)
 
-**What distinguishes the `3x + 1` rule from its rivals, and what distinguishes an actual trajectory from a compatible local report?** Pure strict order narrows the candidate family. Signed transfers and retained carries can distinguish continuations with the same slope. An offset participates in the operation. Its effect depends on the incident and the subsequent use of its result. Across an arXiv-formatted `amsart` manuscript, `22` zero-float Python/C verifiers, Lean 4 formalizations, and an exhaustive 128-bit C covering (`99.139%` mod `2¹⁸·3¹⁴`), this repository proves which finite runs are compatible, separates `(2, 3, 1)` from rival maps and higher bases $b \ge 3$ with zero affine assumptions, and keeps classical universal convergence explicitly isolated as **`UNRESOLVED`** in [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) and [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json).
+**What distinguishes the `3x + 1` rule from its rivals, and what distinguishes an actual trajectory from a compatible local report?** Pure strict order narrows the candidate family. Signed transfers and retained carries can distinguish continuations with the same slope. An offset participates in the operation. Its effect depends on the incident and the subsequent use of its result. Across an arXiv-formatted `amsart` manuscript, Python and C verifiers, Lean 4 formalizations, and an exhaustive 128-bit C covering modulo `2¹⁸·3¹⁴`, this repository proves which finite runs are compatible, separates `(2, 3, 1)` from rival maps and higher bases $b \ge 3$ with zero affine assumptions, and keeps classical universal convergence explicitly isolated as **`UNRESOLVED`** in [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) and [`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json).
 
 [![Verify](https://github.com/TheCosmicPattern/collatz/actions/workflows/verify.yml/badge.svg)](https://github.com/TheCosmicPattern/collatz/actions/workflows/verify.yml)
 [![Compiled PDFs & Theorem DAG](https://img.shields.io/badge/PDFs_%26_Theorem_DAG-live-1d4ed8)](https://thecosmicpattern.github.io/collatz/)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
-[![Zero Dependencies](https://img.shields.io/badge/Python-stdlib_only_+_C-0f766e)](verify_all.sh)
+[![Python standard library and C](https://img.shields.io/badge/Python-stdlib_only_+_C-0f766e)](verify_all.sh)
 
 **Read the compiled PDFs & live Theorem DAG (no LaTeX install needed):** **[https://thecosmicpattern.github.io/collatz/](https://thecosmicpattern.github.io/collatz/)**
 
@@ -19,21 +19,21 @@
 
 ## Outstanding Findings
 
-Every established theorem below carries a zero-float verifier and failing twin (`./verify_all.sh`); classical universal convergence ($\forall x \ge 1,\ \exists t,\ T^t(x) = 1$) remains explicitly open:
+The programs include exact counts and numerical probes. The paper states the hypotheses of each proof. Classical universal convergence ($\forall x \ge 1,\ \exists t,\ T^t(x) = 1$) remains explicitly open:
 
 | Finding | Bottom-Line Verified Result | Verification | Source |
 |---|---|---|---|
 | **All-Map Pure-Order Uniqueness** | Downward inversion counts $\mathrm{Inv}_F^\downarrow(x) = x$ ($b \nmid x$) uniquely determine $T_b$ among **all** maps $F(bk) = k$ on $\mathbb{Z}_{>0}$ with **zero affine or monotonicity assumptions**. | Lean 4 + exhaustive across **`14,641`** maps ($b=2$) & **`4,096`** ($b=3$) | [`CARRIER_BIAS.md`](CARRIER_BIAS.md) · [`shipping_pack/D2_Carrier_Bias_Order_Note.tex`](shipping_pack/D2_Carrier_Bias_Order_Note.tex) |
 | **Four-Way Base-2 Exclusivity** | Four structural conditions — unit shift torque $b(b-1)/2 = 1$, $b^3(b+1)$ seam-zero collapse ($T_3$ cycles at `7`, $T_4$ at `23`), singleton negative fixed point $\{-1\}$, and linear balance $T_b + \overline{T}_b = \frac{b+2}{b}I$ — hold **exclusively at $b = 2$**. | Exact proof + multi-base failing twins | [`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md) |
 | **Uniform `-2` Carry Defect & Unique Complement-Pair Conservation** | Ordinary negation preserves **`4096/4096`** length-12 parity words while two's-complement $V(x) = -1-x$ preserves **`0/4096`** and deposits a uniform **`-2` 2-adic carry defect** across every odd step, breaking the `3x+1`/`3x-1` mirror at $n = 0$; bare-`Init` Lean 4 proves **`complement_pair_conservation_iff_3x_plus_1`** (`3x + 1` uniquely achieves exact complement-pair conservation) alongside exact `popcount(3m) - popcount(m)` mean `2/3 - h/3`, variance `b/3 - (h + h²)/9`, and reverse-return uncovered measure `< 12/25` (`dossiers`). | Exact rational + Lean 4 (`190` headline theorems) | [`shipping_pack/D2_CARRIER_BIAS_PROOF_NOTE.md`](shipping_pack/D2_CARRIER_BIAS_PROOF_NOTE.md) · [`verify_scope2_equipoise_closure.py`](explore/verification/verify_scope2_equipoise_closure.py) |
-| **99.139% Exhaustive 128-Bit Covering** | Exhaustive 128-bit C sieve certifies **99.139%** whole-class descent mod **`2¹⁸·3¹⁴ = 1,253,826,625,536`**, alongside analytic forced-zero density $\mu_2(Z_\infty) \ge 1/3$ ($> 0.43025$ at $L = 20$) and linear carry failure ceiling $n \ge 2k/3$. | Standalone C11 + exact Python | [`explore/verification/`](explore/verification/) · [`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md#a-finite-ordinary-integer-trajectory-count-from-the-complete-prefix-scene) |
-| **Cone-Free Collapse Equivalences** | Well-founded induction alone equates classical termination 1-to-1 with $\mathcal{M}^\circ(T) = \varnothing$, odd/even pair collapse ($\forall y \ge 1,\ \exists s,t,\ T^s(6y+1) = T^t(y)$), and the one-sided boundary $b_{6k+4} \le 0$ (which reverses on `3x-1` at $b_7 = b_{25} = -1$). | Exact proof + `48/48` SOP/LaTeX gate | [`arxiv_submission/Collatz_Residual.tex`](arxiv_submission/Collatz_Residual.tex) · [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) |
+| **Which exclusions are new?** | The [integer sieve](explore/verification/verify_inverted_covering_c.c) leaves 10,799,903,018 possible classes of minima out of **`2¹⁸·3¹⁴ = 1,253,826,625,536`**. At fixed binary depth 18, increasing ternary depth from 12 to 14 excludes 52,516,609 more lifts. Table 12 explains why 323,901 reverse rejections already had a mixed witness. Compare the analytic forced-zero density $\mu_2(Z_\infty) \ge 1/3$ ($> 0.43025$ at $L = 20$) and linear carry failure ceiling $n \ge 2k/3$. | C with 128-bit integers and Python | [`explore/verification/`](explore/verification/) · [`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md#a-finite-ordinary-integer-trajectory-count-from-the-complete-prefix-scene) |
+| **Cone-Free Collapse Equivalences** | Well-founded induction alone equates classical termination 1-to-1 with $\mathcal{M}^\circ(T) = \varnothing$, odd/even pair collapse ($\forall y \ge 1,\ \exists s,t,\ T^s(6y+1) = T^t(y)$), and the one-sided boundary $b_{6k+4} \le 0$ (which reverses on `3x-1` at $b_7 = b_{25} = -1$). | Proof and manuscript checks | [`arxiv_submission/Collatz_Residual.tex`](arxiv_submission/Collatz_Residual.tex) · [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) |
 
 ---
 
 ## Worked Trajectory Mechanics (`examples/worked_run_7.py`)
 
-**Can the transfers `5, −3, 1` occur together?** The first stretch occurs at `10`, the last at `−6`, and their shared `−3` belongs to different integers (`10` continues `5, −3, 4`). The [proof in §1](arxiv_submission/Collatz_Residual.tex) determines the exact overlap required for any length. [A first slope ratio of one half or less](COLLATZ_COMBINED_CLOSURE.md#a-finite-ordinary-integer-trajectory-count-from-the-complete-prefix-scene) gives a linear carry-based failure ceiling: with $k$ odd occurrences, ordinary starts $n \ge 2k/3$ must already descend at that crossing, sharpening the ordinary-integer density estimate without identifying every exceptional start. For arbitrary positive odd offsets, [every finite family of contractive primitive cyclic words can coexist](COLLATZ_COMBINED_CLOSURE.md#how-many-prescribed-cycles-can-coexist-at-one-positive-odd-offset) at a computed common offset; ordinary Collatz fixes that offset to `1`, making its divisibility obligation distinct. Run the four worked witnesses in `< 0.1 s`:
+**Can the transfers `5, −3, 1` occur together?** The first stretch occurs at `10`, the last at `−6`, and their shared `−3` belongs to different integers (`10` continues `5, −3, 4`). The [proof in §1](arxiv_submission/Collatz_Residual.tex) determines the exact overlap required for any length. [A first slope ratio of one half or less](COLLATZ_COMBINED_CLOSURE.md#a-finite-ordinary-integer-trajectory-count-from-the-complete-prefix-scene) gives a linear carry-based failure ceiling: with $k$ odd occurrences, ordinary starts $n \ge 2k/3$ must already descend at that crossing, sharpening the ordinary-integer density estimate without identifying every exceptional start. For arbitrary positive odd offsets, [every finite family of contractive primitive cyclic words can coexist](COLLATZ_COMBINED_CLOSURE.md#how-many-prescribed-cycles-can-coexist-at-one-positive-odd-offset) at a computed common offset; ordinary Collatz fixes that offset to `1`, making its divisibility obligation distinct. Try all four examples:
 
 ```bash
 git clone https://github.com/TheCosmicPattern/collatz.git && cd collatz
@@ -58,29 +58,34 @@ python3 -B -I examples/worked_run_7.py   # four worked examples, Python standard
 
 | What you want to inspect | Open this hub |
 | :--- | :--- |
-| **10-second runnable tour (`<0.1s`, zero deps)** — complement half-transfer, `<81, 47>` gap, carrier collapse, & `b_{6k+4} <= 0` | **[`examples/worked_run_7.py`](examples/worked_run_7.py)** *(run first)* |
+| **Worked examples (Python standard library)** — complement half-transfer, `<81, 47>` gap, carrier collapse, & `b_{6k+4} <= 0` | **[`examples/worked_run_7.py`](examples/worked_run_7.py)** *(run first)* |
 | **Why imposed numeral bases hide the obstruction** (pure strict order vs. radix collapse) | **[`CARRIER_BIAS.md`](CARRIER_BIAS.md)** *(read first)* |
 | **Scene-aware pure-order & three-primitive synthesis** (all-base exclusivity, multi-branch inward coalescence, partial-order collapse, & standing) | **[`COLLATZ_COMBINED_CLOSURE.md`](COLLATZ_COMBINED_CLOSURE.md)** |
-| **Full arXiv `amsart` manuscript & 8 vector figures** (Main Structural Theorem, Propositions 1–11, Lemmas 1–9, Appendices A–C) | **[`arxiv_submission/Collatz_Residual.tex`](arxiv_submission/Collatz_Residual.tex)** · frozen HTML: [`manuscript/Collatz_Residual.html`](manuscript/Collatz_Residual.html) |
+| **Full arXiv `amsart` manuscript & 8 vector figures** (Main Structural Theorem, Propositions 1–11, Lemmas 1–9, Appendices A–C) | **[`arxiv_submission/Collatz_Residual.tex`](arxiv_submission/Collatz_Residual.tex)** · HTML edition: [`manuscript/Collatz_Residual.html`](manuscript/Collatz_Residual.html) |
 | **Standalone pure-order & virtual-lens proof note** (`D2`, byte-identical to [`notes`](https://github.com/TheCosmicPattern/notes)) | **[`shipping_pack/D2_Carrier_Bias_Order_Note.tex`](shipping_pack/D2_Carrier_Bias_Order_Note.tex)** · [`D2_CARRIER_BIAS_PROOF_NOTE.md`](shipping_pack/D2_CARRIER_BIAS_PROOF_NOTE.md) |
 | **Exact standing, open certificate bar, & theorem DAG** | **[`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md)** · **[`docs/governance/THEOREM_DAG.json`](docs/governance/THEOREM_DAG.json)** |
-| **Zero-float executable verifiers & failing twins** (`22` programs + exact companion) | **[`explore/verification/`](explore/verification/)** · **[`manuscript/collatz_companion.py`](manuscript/collatz_companion.py)** |
+| **Executable checks and counterexamples** (`22` programs + exact companion) | **[`explore/verification/`](explore/verification/)** · **[`manuscript/collatz_companion.py`](manuscript/collatz_companion.py)** |
 
 ---
 
-## 2. Verify in One Command (Zero Floats, Zero `gcd`)
+<a id="2-verify-in-one-command-zero-floats-zero-gcd"></a>
+## 2. Check the paper and try a missing point
 
 ```bash
 ./verify_all.sh
 ```
 
-Runs all five stages end-to-end: (1) workspace manifest coverage (`tools/check_manifest.py`), (2) all `22` shipped Python stdlib and C verifiers (`0` skipped, `0` third-party packages), (3) exact-integer paper companion (`manuscript/collatz_companion.py`), (4) arXiv `.tex` parity and vector figure checks (`0` tofu entities), and (5) claim-typing, `THEOREM_DAG.json` dependencies, and live `tectonic` compile of both `Collatz_Residual.tex` and `D2_Carrier_Bias_Order_Note.tex` (`tools/sop_gate.py --latex`, `48/48` checks, `0` overfull boxes, `0` Type-3 fonts).
+The gate checks the manifest, runs the standalone verifiers and paper companion, compares the figures and checks the proof dependencies. Read the final report for skips. Full verification needs a C compiler, Poppler and Tectonic for the paper and D2.
+
+**What would you count twice?** Try `python3 -B manuscript/collatz_companion.py --sweep 18`, then append `2 0` and `2 1` in separate runs. Both parts visit the same 790 early crossings. Count them once. Add the later crossings and the lifts across the two parts. Keep the larger length. A missing part leaves the comparison open. The release check counts the prefixes behind the larger recorded run separately from rerunning its trajectories.
+
+Why does [Figure 7](manuscript/figures/F7_exclusion_window_falsifier.svg) show 99, 187 and 347 at step 27 but leave out 379? Try the four starts with the odd step `(3*x+5)//2` and halve on even steps. Run `python3 -B explore/verification/verify_exact_ceiling.py` to check the signed gains and see why checking through 672 settles this question for every positive start.
 
 ---
 
 ## 3. Algebraic Core & Standing Boundary
 
-Across any $L$-step run ($k$ odd, $n = L - k$ even), the step matrices multiply into one run matrix and its $V$-conjugate:
+Across any $L$-step run (with $k$ odd steps and $n = L - k$ even steps), the step matrices multiply into one run matrix and its $V$-conjugate:
 
 ```math
 R = \begin{pmatrix} M & C \\ 0 & W \end{pmatrix}, \qquad VRV = \begin{pmatrix} M & -Z \\ 0 & W \end{pmatrix}, \qquad W = 2^L,\;\; M = 3^k,\;\; \mu = W - M,\;\; Z = C + \mu,
