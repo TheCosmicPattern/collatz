@@ -2,11 +2,13 @@
 """When Remainders Are Retained: Structure and Descent in the 3x+1 Process -- the companion computations, in one file.
 TheCosmicPattern, November 20, 2026.
 
-The paper stands without this file; this file lets every number in it be recomputed.
+The default audit checks finite cases. Larger recorded runs have separate commands below.
 
-  python3 collatz_companion.py                    the audit: every theorem, identity and table of the paper, exact integers (about 2.5 minutes)
-  python3 collatz_companion.py paper.html [paper.pdf]   the audit, and also that the paper's text states what was checked
-  python3 collatz_companion.py --sweep D [S s]    the sweep of |x| <= 2^(D+1), 17 <= D <= 39, in C (needs gcc with OpenMP); S s = stripe s of S
+  python3 collatz_companion.py                    the audit (integer and rational checks, numerical estimates and recorded comparisons)
+  python3 collatz_companion.py paper.html [paper.pdf]   also check selected HTML passages and PDF text (PDF needs pdftotext)
+  python3 collatz_companion.py --sweep D [S s]    17 <= D <= 39, C compiler, optional OpenMP. Stripe s of S uses 0 <= s < S.
+           For the full range run without stripes or collect every stripe once.
+           Count shared crossings once, add the later counts and lifts, and take the greatest length.
   python3 collatz_companion.py --longest J        longest first crossing among the integers below 2^j, j <= J (Figure 7(a), blue)
   python3 collatz_companion.py --bend N [j]       greatest c/x0 among starts 2^j <= x0 < 2^N (Appendix, the run in ratio)
   python3 collatz_companion.py --returns X        every start 3 <= x0 < X, every time: where the trajectory is at or above its start under positive mass
@@ -21,7 +23,7 @@ The paper stands without this file; this file lets every number in it be recompu
                                                   the count past the digits; Appendix A, the longest first crossing)
   python3 collatz_companion.py --records H        every start below 2^H that sets a record for tau, with (m, k) and where it lands (Appendix C)
   python3 collatz_companion.py --weighted H       greatest K (the odd steps counted by where the ratio stands) by octave below 2^H (Appendix C)
-  python3 collatz_companion.py --relations        every linear, parity and quadratic relation among the outputs of a vector (Appendix C, by elimination)
+  python3 collatz_companion.py --relations        compare the specified columns and populations in Empirical Observation C.2
   python3 collatz_companion.py --sources DIR      write the embedded C and Python sources to DIR
 
 What each part establishes
@@ -33,7 +35,8 @@ What each part establishes
            |x| <= 2^29 class by class; the limits 17,087,915 / 10,444,047 from 2^40 (Denjoy-Koksma); the partial quotients of log_2 3 (294, greatest 964);
            the comparison (a+2)k^2 <= 2 x0 and its 27 exceptions; the negative staircase; the ratio form on both faces.
   sweep    every 2 < x0 < 2^40 lands below itself at its first crossing; negative starts return only on the cycles of -1, -5, -17.
-           Recorded run, D = 39 in two stripes:
+           Recorded run, D = 39 in two stripes. The old counts each include the same 790 crossings through
+           length 16. They give 203601458 + 204834143 - 790 = 408434811 distinct first-crossing words.
              stripe 0 of 2: first crossings 2<=m<=39: 203601458  positive lifts followed: 3575778408  longest first crossing: 550  all descend
              stripe 1 of 2: first crossings 2<=m<=39: 204834143  positive lifts followed: 3647293316  longest first crossing: 547  all descend
              RETURN -1, RETURN -5, RETURN -17
@@ -66,8 +69,8 @@ What each part establishes
   records  recorded, H = 32: 22 starts above 2: 3, 7, 27, 703, 10087, 35655, 270271, 362343, 381727, 626331, 1027431, 1126015, 8088063,
            13421671, 20638335, 26716671, 56924955, 63728127, 217740015, 1200991791, 1827397567, 2788008987 (m = 447, k = 282, lands on 2710690535).
   weighted recorded, H = 29, octaves 2^20, 2^24, 2^28: 25.7631 at 1220095, 28.7902 at 23245403, 31.7253 at 289755227.
-  relations recorded: 5 linear relations among 22 outputs, 10 among 20 scaled, 18 parity relations among 41 bits, 2 of degree two among 15;
-           particular to first crossings: the first two steps odd, W < 2M, and 0 <= Delta < mu (the descent is the least residue of -C/W modulo mu).
+  relations  The first-crossing sample gives 5 relations among 22 outputs, 10 among 20 scaled, 18 among 41 bits and 2 quadratic relations.
+             Try 11001 from 19. Two odd steps, W < 2M and 0 <= Delta < mu all hold, yet 1100 already crossed.
 Standing: (S) for every x0 > 2 is equivalent to the conjecture at its minimal counterexample (Corollary); everything above is proved or computed as stated.
 """
 import re, sys, html
@@ -77,13 +80,18 @@ from decimal import Decimal as D, getcontext
 from pathlib import Path
 import os, subprocess, tempfile
 
+if not __debug__:
+    sys.exit("Run without -O: this audit requires assertions.")
+
 SWEEP_C = r"""/* Sweep of |x| <= 2^(D+1) for the accelerated 3x+1 map T, in exact integers (unsigned/signed 128-bit).
    Classes of starts are grown one step at a time and kept while no prefix has positive mass (2^a > 3^b).
    A class that reaches positive mass at length a <= D is a first crossing: its least start u must arrive at v < u
    (then every start u + 2^a q does), except the class of 1 (the cycle {1, 2}).
    At length D each kept class is followed on both lifts below 2^(D+1) to its first positive mass: assert x < x0.
    Negative side: starts u - q 2^D, q = 1, 2, are followed until they pass their start; returns to the start are printed.
-   Build: gcc -O2 -fopenmp sweep.c -o sweep ; run: ./sweep D [S s]   (S s runs stripe s of S; all stripes together cover the full sweep) */
+   Build: cc -O2 sweep.c -o sweep (add -fopenmp when supported).
+   Run ./sweep D [S s]. Collect all stripe indices 0 through S-1 exactly once.
+   Only later crossings and lifts add. Keep one copy of the shared count. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -92,7 +100,7 @@ typedef unsigned __int128 u128; typedef __int128 i128;
 typedef struct { uint64_t u, v, M; int b; } node;
 static int D;
 static uint64_t fc_count, lifts; static int longest; static int fail;
-#pragma omp threadprivate(fc_count, lifts, longest)
+#pragma omp threadprivate(fc_count, lifts, longest, fail)
 static void leaf(uint64_t u, uint64_t v, uint64_t M, int b) {
     for (int q = 0; q < 2; q++) {                       /* positive lifts */
         u128 x0 = (u128)u + ((u128)q << D), x = (u128)v + (u128)q * M; int a = D, bb = b;
@@ -132,24 +140,51 @@ static void collect(uint64_t u, uint64_t v, uint64_t M, int b, int a, int P) {
     uint64_t y = v + (d ? 0 : M);
     collect(u + (d ? 0 : W), y + (y >> 1) + 1, 3 * M, b + 1, a + 1, P);
 }
+static int number(const char *s, int limit) {
+    if (!*s) return -1;
+    int value = 0;
+    for (; *s; ++s) {
+        if (*s < '0' || *s > '9') return -1;
+        value = 10*value + (*s-'0');
+        if (value > limit) return -1;
+    }
+    return value;
+}
 int main(int argc, char **argv) {
-    D = argc > 1 ? atoi(argv[1]) : 28; int P = 16;
-    int S = argc > 3 ? atoi(argv[2]) : 1, sidx = argc > 3 ? atoi(argv[3]) : 0;   /* optional: only roots i with i % S == sidx */
+    int P = 16;
+    if (argc != 1 && argc != 2 && argc != 4) {
+        fprintf(stderr, "usage: sweep D [S s]\n"); return 2;
+    }
+    D = argc > 1 ? number(argv[1],39) : 28;
+    int S = argc == 4 ? number(argv[2],1<<P) : 1;
+    int sidx = argc == 4 ? number(argv[3],1<<P) : 0;
     if (D < P + 1 || D > 39) { fprintf(stderr, "D out of range\n"); return 2; }
     roots = malloc(sizeof(node) * ((size_t)1 << P));
+    if (!roots) return 2;
     collect(1, 2, 3, 1, 1, P);
-    uint64_t fc = fc_count, lf = 0; int lg = 0;
-    #pragma omp parallel for schedule(dynamic, 8) reduction(+:fc, lf) reduction(max:lg)
+    /* Every stripe visits the same short prefixes. Only the surviving
+       roots split. An empty stripe once reported success with no lifts. */
+    if (S < 1 || S > nroots || sidx < 0 || sidx >= S) {
+        fprintf(stderr, "require 1 <= S <= %ld and 0 <= s < S\n", nroots); return 2;
+    }
+    uint64_t shared = fc_count, fc = 0, lf = 0;
+    int lg = 0, failed = fail;
+    #pragma omp parallel for schedule(dynamic, 8) reduction(+:fc, lf) reduction(max:lg) reduction(|:failed)
     for (long i = 0; i < nroots; i++) {
         if (i % S != sidx) continue;
-        fc_count = 0; lifts = 0; longest = 0;
+        fc_count = 0; lifts = 0; longest = 0; fail = 0;
         grow(roots[i].u, roots[i].v, roots[i].M, roots[i].b, P);
-        fc += fc_count; lf += lifts; if (longest > lg) lg = longest;
+        fc += fc_count; lf += lifts; failed |= fail;
+        if (longest > lg) lg = longest;
     }
-    if (S > 1) printf("stripe %d of %d: ", sidx, S);
-    printf("D=%d  range |x| <= 2^%d  first crossings 2<=m<=%d: %llu  positive lifts followed: %llu  longest first crossing: %d  %s\n",
-           D, D + 1, D, (unsigned long long)fc, (unsigned long long)lf, lg, fail ? "FAILURES" : "all descend");
-    return fail;
+    printf("D=%d  shared first crossings through %d: %llu\n", D, P, (unsigned long long)shared);
+    if (S > 1) printf("partial stripe %d of %d: ", sidx, S);
+    else printf("range |x| <= 2^%d: ", D+1);
+    printf("later first crossings through %d: %llu  positive lifts followed: %llu  longest lift crossing: %d  %s\n",
+           D, (unsigned long long)fc, (unsigned long long)lf, lg,
+           failed ? "FAILURES" : "checked lifts descend");
+    free(roots);
+    return failed;
 }
 """
 LONGEST_C = r"""/* Longest first crossing (coefficient stopping time) among the positive integers of each binary length, by direct iteration.
@@ -182,7 +217,6 @@ BEND_C = r"""// bend.c: for every start 48 <= x0 < 2^N, the multiplicative devia
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
-#include <omp.h>
 #include "need_table.h"
 int main(int argc, char **argv) {
     int N = argc > 1 ? atoi(argv[1]) : 30;
@@ -556,8 +590,7 @@ int main(int argc, char **argv) {
 }
 """
 RELATIONS_PY = r'''#!/usr/bin/env python3
-"""No relation is chosen. Every module's output is tabulated for every word, and the complete space of exact
-linear relations (over Q) and of parity checks (over GF(2)) is computed for each population; then the differences of those spaces."""
+"""Find linear and parity relations on the first-crossing sample and on the union of the three samples."""
 import sys
 from fractions import Fraction as Fr
 from itertools import product
@@ -655,26 +688,40 @@ for L in range(2, 14):
     for w in product((0, 1), repeat=L):
         f = fields(w)
         if f: pops["allpos"].append(f)
+family_counts = []
 for q in (5, 7, 11, 13):
+    start = len(pops["family"])
     for x in range(1, 4000, 2):
         if gcd(x, q) != 1: continue
         w = word_of(x, q)
         if w and x < 1 << len(w):
             f = fields(w, q)
-            if f: pops["family"].append(f)
+            if f:
+                # The same start can occur for two different offsets.
+                # Compare the computed drop with the actual trajectory.
+                y = x
+                for b in w:
+                    assert y%2 == b
+                    y = Tq(y,q)
+                assert (f[1]["u"],f[1]["v"]) == (x,y)
+                pops["family"].append(f)
+    new = pops["family"][start:]
+    family_counts.append((q,len(new),sum(row["Delta"] != row["D"] for _,row,_ in new)))
+assert family_counts == [(5,221,9),(7,238,8),(11,249,17),(13,253,23)]
+print("offset, eligible starts, drops outside the least residue interval:",family_counts)
 pops = {k: [f for f in v if f] for k, v in pops.items()}
 print({k: len(v) for k, v in pops.items()})
 for idx, title, mod2 in ((0, "small integers, relations over Q", False), (1, "scene-scaled integers, relations over Q", False), (2, "parity checks over GF(2)", True)):
     names = list(pops["leaves"][0][idx].keys()); rows = {k: [[f[idx][n] for n in names] for f in v] for k, v in pops.items()}
     nl = nullspace(rows["leaves"], names, mod2); nu = nullspace(rows["leaves"] + rows["allpos"] + rows["family"], names, mod2)
-    print(f"\n== {title}: {len(names)} fields; relations on the leaves: {len(nl)}; of them holding on every word and system: {len(nu)}")
-    print("   holding everywhere:")
+    print(f"\n== {title}: {len(names)} fields; relations on the leaves: {len(nl)}; dimension on the union: {len(nu)}")
+    print("   holding on all three samples:")
     for vct in nu: print("     ", show(vct, names, mod2))
-    print("   on the leaves and not everywhere (with where else each holds):")
+    print("   leaf basis vectors that fail on some comparison rows:")
     for vct in nl:
         ha = sum(holds(vct, r, mod2) for r in rows["allpos"]); hf = sum(holds(vct, r, mod2) for r in rows["family"])
         if ha < len(rows["allpos"]) or hf < len(rows["family"]):
-            print("     ", show(vct, names, mod2), f"   [all positive-mass words: {ha}/{len(rows['allpos'])}; 3x+q: {hf}/{len(rows['family'])}]")
+            print("     ", show(vct, names, mod2), f"   [lengths 2..13, mass > 1: {ha}/{len(rows['allpos'])}; 3x+q: {hf}/{len(rows['family'])}]")
 '''
 RELATIONS2_PY = r'''#!/usr/bin/env python3
 """Same computation with every product of two outputs added (quadratic relations), rank over a large prime field.
@@ -683,7 +730,9 @@ import sys, importlib.util, itertools
 src = open("explore/relations.py").read().split("for idx, title, mod2 in")[0]
 ns = {}; exec(src, ns); pops = ns["pops"]
 P = (1 << 61) - 1
-base = ["L", "k", "NW", "PC2", "A2", "PC3", "A3", "len2u", "len3v", "qCW", "qCM", "qZM", "tstar", "win", "trail"]   # s2u, s3v are tied by the two digit identities; qZW = qCW + 1 on positive mass
+# Use the same columns on both populations. A quotient identity on
+# the first crossings can fail on the other words (see the check below).
+base = ["L", "k", "NW", "PC2", "A2", "PC3", "A3", "len2u", "len3v", "qCW", "qCM", "qZM", "tstar", "win", "trail"]
 def expand(f):
     v = [1] + [f[0][n] for n in base]
     return v + [a * b for a, b in itertools.combinations_with_replacement(v[1:], 2)]
@@ -700,11 +749,14 @@ def rank(rows):
         inv = pow(r[pc], P - 2, P); basis[pc] = [(x * inv) % P for x in r]
         if len(basis) == n: break
     return len(basis)
-Lv = [expand(f) for f in pops["leaves"]]; Av = [expand(f) for f in pops["allpos"][::3]]
+Lv = [expand(f) for f in pops["leaves"]]; Av = [expand(f) for f in pops["allpos"]]
+print("quadratic rows: first crossings", len(Lv), "positive mass > 1 at lengths 2 through 13", len(Av))
 rl = rank(Lv); ra = rank(Av); rb = rank(Lv + Av)
 print(f"columns (1, {len(base)} outputs, their {len(names) - 1 - len(base)} products): {len(names)}")
-print(f"rank on the leaves: {rl} (relations: {len(names) - rl}); on all positive-mass words: {ra} (relations: {len(names) - ra}); on both together: {rb} (relations: {len(names) - rb})")
-print("quick check that qZW = qCW + 1 on positive mass:", all(f[0]["qZW"] == f[0]["qCW"] + 1 for f in pops["allpos"]))
+print(f"rank on the leaves: {rl} (relations: {len(names) - rl}); on the comparison rows: {ra} (relations: {len(names) - ra}); on both together: {rb} (relations: {len(names) - rb})")
+assert (len(Lv),len(Av),rl,ra,rb)==(1608,13519,134,135,135)
+print("Is the width quotient one larger for every comparison word?",
+      all(f[0]["qZW"] == f[0]["qCW"] + 1 for f in pops["allpos"]))
 def nullvecs(rows):
     n = len(names); basis = {}
     for r in rows:
@@ -733,13 +785,17 @@ def recon(x):
         if abs(num) < 10 ** 6: return num, den
     return None
 from math import gcd
-for title, rows in (("on the leaves", Lv), ("on leaves and all positive-mass words", Lv + Av)):
+for title, rows in (("on the leaves", Lv), ("on leaves and comparison words", Lv + Av)):
     print(title)
     for vec in nullvecs(rows):
         terms = [(recon(x), nm) for x, nm in zip(vec, names) if x]
         if any(t[0] is None for t in terms): print("   (coefficients not small)", [nm for _, nm in terms][:12]); continue
         den = 1
         for (a, b), _ in terms: den = den * b // gcd(den, b)
+        # A modular dependency alone does not prove a rational identity.
+        coefficients = [recon(x) if x else (0,1) for x in vec]
+        lifted = [a*den//b for a,b in coefficients]
+        assert all(sum(a*x for a,x in zip(lifted,row))==0 for row in rows)
         print("   " + " ".join(f"{'+' if a * den // b > 0 else '-'} {abs(a * den // b)}·{nm}" for (a, b), nm in terms) + " = 0")
 '''
 def _need_h(): return "static const int NEED[6001] = {" + ",".join(str((3 ** b).bit_length()) for b in range(6001)) + "};\n"
@@ -979,7 +1035,7 @@ for _L in (4, 8, 16):
     assert len(_one) == _L and len(_two) == _L - 1 and _one | _two | {(0, 0)} == set(_cos)
     assert min(bin(x).count("1") for x in range(1, 1 << _L) if _lab(x) == (0, 0)) == 4
 
-# Theorem 4: coset sums
+# Proposition 5: coset sums
 for L in (1, 2, 4, 8, 16):
     Wd = 2 ** L; K = (-8) ** (L // 2) if L > 1 else None
     sums = {}; allodd = None
@@ -999,9 +1055,40 @@ for L in (1, 2, 4, 8, 16):
             assert 2 * L * val == want
     for key, val in sums.items():
         size = Wd // (2 * L) if L > 1 else 1
-        assert (val - (3 ** L if key == allodd else 0)) < size * Wd
+        # Removing a run removes its W as well as its M. At length two
+        # the affected class is empty, so its remaining mass must be zero.
+        removed = int(key == allodd)
+        kept = size-removed
+        total = val-removed*3**L
+        assert (kept*Wd-total > 0) if kept else total == 0
+        if L == 8 and removed:
+            assert (val, total, kept*Wd, kept*Wd-total) == (7696,1135,3840,2705)
     if L >= 4:
         assert allodd == (0, 0)
+
+# Count deletions independently of the character sum. After position i
+# a subset either omits i or adds it to a smaller subset with XOR s ^ i.
+# Decreasing size prevents reusing this position as its own partner.
+def successful_deletions(L):
+    counts = [[0]*L for _ in range(L+1)]
+    counts[0][0] = 1
+    for i in range(L):
+        for z in range(i+1, 0, -1):
+            for s, n in enumerate(counts[z-1]):
+                counts[z][s ^ i] += n
+    width = 1 << L
+    words = {z: counts[z][0] for z in range(0, L+1, 2) if counts[z][0]}
+    assert sum(words.values())*2*L == width
+    mass = sum(n*(width-3**(L-z)) for z,n in words.items())
+    assert -2*L*mass == width+(2*L-2)*8**(L//2)
+    return {z:n for z,n in words.items() if mass+3**(L-z)-width > 0}
+
+
+for L in (4,8,16,32,64):
+    assert successful_deletions(L) == {0:1}
+assert successful_deletions(128) == {0:1, 4:85344, 6:42330624}
+assert 3**124 > 8**64 and 3**120 <= (2**128+254*8**64)//256+2**128
+assert 3**252 > 8**128
 
 # cycles: product identity (9), hurdles (Theorem 5), few steps (Theorem 6)
 CYC = ([1, 2], [-5, -7, -10], [-17, -25, -37, -55, -82, -41, -61, -91, -136, -68, -34])
@@ -1089,11 +1176,10 @@ for L in range(1, 21):
                 stack.append((W2, M2, j + 1))
     assert cnt * cnt * 16 ** L < 15 ** L * 4 ** L          # (cnt/2^L)^2 < (15/16)^L, squared to stay in integers
     assert F(cnt, 2 ** L) ** 2 < F(15, 16) ** L
-assert 48 < 49
 for x0 in range(3, 4000):
     y = x0; W = M = 1; C = 0; k = 0; j = 0
     while True:
-        r = y % 2; C = C + r * (2 * C + W) if False else (3 * C + W if r else C); y = T(y); W *= 2; M *= 3 ** r; k += r; j += 1
+        r = y % 2; C = 3 * C + W if r else C; y = T(y); W *= 2; M *= 3 ** r; k += r; j += 1
         if W > M:
             break
         assert y > x0
@@ -1107,7 +1193,9 @@ assert orb[7] == 5 and orb[8] == 8 and 2 ** 8 > 3 ** 5 and 2 ** 7 > 3 ** 4 and 2
 
 assert (1, 1) in conv and 2 ** 8 - 3 ** 5 == 13 and 3 ** 16 < 2 ** 26 < 3 ** 17 and min(n(x) for x in CYC[1]) == 4
 # whole classes at once: first crossings 3 <= m <= 26, greatest offset S(m,k), threshold X*(m,k)
-from math import log2, floor
+def _Sst(m, k):
+    # The last admissible bit is the highest set bit of 3**i.
+    return sum(2 ** min((3 ** i).bit_length() - 1, m - 1 - k + i) * 3 ** (k - 1 - i) for i in range(k))
 cnt = {}; worst = {}; minu = {}; classes = []
 stack = [(1, 2, 3, 2, 1, 1, 1)]
 while stack:
@@ -1121,8 +1209,7 @@ while stack:
 assert sum(c for m, c in cnt.items() if 3 <= m <= 26) == 190067
 XS = {}
 for (m, k), Cmax in worst.items():
-    js = [min(floor(i * log2(3)), m - 1 - k + i) for i in range(k)]
-    S = sum(2 ** j * 3 ** (k - 1 - i) for i, j in enumerate(js))
+    S = _Sst(m,k)
     assert Cmax == S <= k * 3 ** (k - 1)
     XS[(m, k)] = S // (2 ** m - 3 ** k)
 for m, k, u, v in classes:
@@ -1130,16 +1217,13 @@ for m, k, u, v in classes:
         assert u > XS[(m, k)] and v < u
 assert max(x for (m, k), x in XS.items() if 8 <= m <= 26) == XS[(8, 5)] == 24 and [XS[(4, 2)], XS[(5, 3)], XS[(7, 4)]] == [0, 4, 1]
 assert min(u for m, k, u, v in classes if m >= 8) >= 27 and sorted(u for m, k, u, v in classes if m == 7 and u < 27) == [7, 15]
-_js = [min(floor(i * log2(3)), 27 - 1 - 17 + i) for i in range(17)]
-assert sum(2 ** j * 3 ** (16 - i) for i, j in enumerate(_js)) // (2 ** 27 - 3 ** 17) == 108
+assert _Sst(27,17) // (2 ** 27 - 3 ** 17) == 108
 assert [(m, u) for m, k, u, v in classes if m in (4, 5)] and sorted(u for m, k, u, v in classes if m == 4) == [3] and sorted(u for m, k, u, v in classes if m == 5) == [11, 23]
 
 # the other face has the same staircase: from its extreme member a negative cycle has negative mass at every length,
 # the greatest offset of such a vector is S(L + 1, k), and w <= S(L + 1, k)/(3^k - 2^L) - 1; it must also clear the
 # crude Theorem 6 hurdle (2w + 1)(3^k - 2^L) <= n 3^k. Neither governs alone: excluded once either forbids w >= 2^40,
 # so the staircase binds to 6,820,118 and Theorem 6 past it, the joint limit being 9,538,064 (first admits at 9,538,065).
-def _Sst(m, k):
-    return sum(2 ** min((3 ** i).bit_length() - 1, m - 1 - k + i) * 3 ** (k - 1 - i) for i in range(k))
 for _L in range(1, 17):
     _best = {}
     for _v in __import__('itertools').product((0, 1), repeat=_L):
@@ -1382,8 +1466,7 @@ for m in range(2, 120):
     k = 0
     while 3 ** (k + 1) < 2 ** m: k += 1
     if not 2 ** (m - 1) < 3 ** k: continue
-    js = [min(floor(i * log2(3)), m - 1 - k + i) for i in range(k)]
-    X = sum(2 ** j * 3 ** (k - 1 - i) for i, j in enumerate(js)) // (2 ** m - 3 ** k)
+    X = _Sst(m,k) // (2 ** m - 3 ** k)
     if X > _rec:
         _rec = X; _recs.append((m, k, X)); assert (m, k) in NEAR
 assert _recs[:6] == [(2, 1, 1), (5, 3, 4), (8, 5, 24), (27, 17, 108), (46, 29, 281), (65, 41, 867)]
@@ -1440,6 +1523,7 @@ assert _class((1, 0)) == (4, 3, 1, 1, 1) and (4 - 3) * 1 == 1 and T(1) == 2 and 
 #     A class that reaches positive mass at length L <= 28 is a first crossing: its least start must descend there
 #     (then every start u + 2^L q does, since v + 3^k q < u + 2^L q), except the class of 1, the cycle {1, 2}.
 _act, _fc, _tight28 = [(1, 2, 3)], 0, None
+_odd_count = {3**k:k for k in range(29)}
 for _L in range(2, 29):
     _Wp, _Wc, _nxt = 1 << (_L - 1), 1 << _L, []
     for _u, _v, _M in _act:
@@ -1449,7 +1533,7 @@ for _L in range(2, 29):
         else:
             _fc += 1; _uu, _vv = _u + _d * _Wp, (_v + _d * _M) >> 1
             assert _vv < _uu or (_L, _uu, _vv) == (2, 1, 1)
-            _mu = _Wc - _M; _Cc = _Wc * _vv - _M * _uu; _kk = len(str(_M)) and round(__import__("math").log(_M, 3))
+            _mu = _Wc - _M; _Cc = _Wc * _vv - _M * _uu; _kk = _odd_count[_M]
             assert 3 ** _kk == _M
             _Dd = (-_Cc * pow(_Wc, -1, _mu)) % _mu if _mu > 1 else 0          # the descent modulo the mass
             assert (_uu - _vv - _Dd) % _mu == 0 and -_kk < 3 * (_uu - _vv) and _uu - _vv < _mu
@@ -1758,7 +1842,7 @@ for _L in range(1, 27):
             assert _xi == (3 * _uu + 1) >> _L and (_v & 1) == _b == (2 * _uu) >> _L and _xi in (0, 1, 2)      # Law 1
             assert _uu - _C // _mu == -((-_Wc * _D) // _mu) and _v2 - _C // _mu == -((-_M2 * _D) // _mu)     # the third scale
             assert (_C + _mu < _mu * (_uu + 1)) == (_D > 0)                                                 # the other face: Z < mu (u + 1)
-            _kc = round(_m2.log(_M2, 3)); assert 3 ** _kc == _M2 and 2 * _C + _mu < (_L - _kc) * _M2 and 3 * _C <= _kc * _M2   # both count bounds on the offset
+            _kc = _odd_count[_M2]; assert 3 ** _kc == _M2 and 2 * _C + _mu < (_L - _kc) * _M2 and 3 * _C <= _kc * _M2   # both count bounds on the offset
             _tot += 1; _f0 = _xi == 0; _r1 = _C // _Wc >= 1
             if _f0: assert _b == 0
             _e0 += _f0; _rg += _r1; _both += _f0 and _r1
@@ -3005,7 +3089,8 @@ for _x_nm in (27, 47, 63):
 # (k, lead, n, T, T1, T2, L3, c3, a, e); re-simulate each witness start, re-derive its feature vectors, and
 # check (i) sum y_t dF_t = sum y_s F_s with sum y_t = 1, y >= 0 (so eps* <= 0: no strictly decreasing
 # nonnegative linear potential), and (ii) the post-digit transitions of the 10 starts span Q^10 (rank 10
-# => trivial lineality: no nonzero potential at all).
+# rules out nonzero linear invariants). Decrease alone is possible:
+# lead - 2k decreases on every step but fails nonnegativity.
 _p3f = [1]
 for _ in range(500): _p3f.append(_p3f[-1] * 3)
 _bl3f = [p.bit_length() for p in _p3f]
@@ -3076,7 +3161,10 @@ for _c in range(10):
         if i != _Rfk and _rowsfk[i][_c] != 0:
             _fac = _rowsfk[i][_c] / _pv; _rowsfk[i] = [_rowsfk[i][jj] - _fac * _rowsfk[_Rfk][jj] for jj in range(10)]
     _Rfk += 1
-assert _Rfk == 10                                              # rank 10 => trivial lineality
+assert _Rfk == 10
+assert {d[1]-2*d[0] for d in _dfsfk} == {-2,-1}
+assert all(_featfk[x][j-x.bit_length()][1] < 2*_featfk[x][j-x.bit_length()][0]
+           for (x,j),_ in _swit)
 
 # Sweep-free B <= 13 unconditional odd-run exclusion (modulo Rhin's measure m^-13.3, ZERO external 2^40 sweep):
 # Every first crossing with B odd runs satisfies C < B*3^k (each run starts at 2^{p_t} <= 3^{o_t}) and
@@ -3188,7 +3276,7 @@ for _j7, _b7 in enumerate(_w7):
 _A7 = [[(2 if _c7 == (_r7 + 1) % _m7 else 0) - ((3 ** _w7[_r7]) if _c7 == _r7 else 0) for _c7 in range(_m7)] for _r7 in range(_m7)]
 _wA7 = [sum(_wt7[_r7] * _A7[_r7][_c7] for _r7 in range(_m7)) for _c7 in range(_m7)]
 assert _wA7 == [47, 0, 0, 0, 0, 0, 0] and sum(_wt7[_j7] * _w7[_j7] for _j7 in range(_m7)) == 73
-# Closed-form Walsh-Fourier transform of C(r) and all-length Hamming coset offset residual (-1)^p |H_L|/2 mod 2^L (L=8,16),
+# Closed-form Walsh-Fourier transform of C(r) and full coset offset residual (-1)^p |H_L|/2 mod 2^L (L=8,16),
 # plus three-word horizon lock u = R + H - 2(R & H) and carry-floor jump floor(mu*v/M) - floor(mu*u/W) = floor(C/M) - floor(C/W):
 for _Lw in (4, 8):
     _Ww = 1 << _Lw
@@ -3215,6 +3303,7 @@ for _Lh in (8, 16):
     for (_ph, _sh), _sv in _csum.items():
         assert (_sv % _Wh) == ((_Nh // 2) if _ph == 0 else (_Wh - _Nh // 2))
 # Three-word horizon lock u = R + H - 2(R & H) and carry-floor jump on all 256 words of L=8 + witness 11101100:
+_opposite = 0
 for _rw in range(256):
     _uw = 0; _vw = 0; _Hw = 0; _Cw = 0; _Mw = 1; _wjw = 1
     for _jw in range(8):
@@ -3227,9 +3316,21 @@ for _rw in range(256):
         if _rb: _Cw = 3 * _Cw + _wjw; _Mw *= 3
         _wjw <<= 1
     assert (_uw ^ _rw ^ _Hw) == 0 and _uw == _rw + _Hw - 2 * (_rw & _Hw)
+    # Follow both rules. Complementing the input alone need not
+    # complement the parity record of the original map.
+    x, paired, other = _uw, ~_uw, ~_uw
+    opposite = True
+    for j in range(8):
+        assert x & 1 == (_rw >> j) & 1 and paired == ~x
+        opposite &= (other ^ x) & 1
+        paired = (paired-1)//2 if paired & 1 else 3*paired//2
+        x, other = _mT(x), _mT(other)
+    assert paired == ~x and x == _vw
+    _opposite += opposite
     _muw = 256 - _Mw
     if _muw > 0:
         assert (_muw * _vw) // _Mw - (_muw * _uw) // 256 == (_Cw // _Mw) - (_Cw // 256)
+assert _opposite == 16
 # Specific carry-floor jump witness w = 11101100 (M=243 < C=251 < W=256, Delta=1):
 _c_jmp, _w_jmp, _m_jmp = _mC([1, 1, 1, 0, 1, 1, 0, 0])
 assert (_w_jmp, _m_jmp, _c_jmp) == (256, 243, 251) and (_c_jmp // _m_jmp) - (_c_jmp // _w_jmp) == 1
@@ -3269,7 +3370,7 @@ if _PAPER:
                    "convergentorsemiconvergent", "on11/7",
                    "readsthesameon", "3kj+μv", "atmost964", "(a+2)k2>2x0", "readbackwardon¬x", "Thetwofacessharethemass", "aliasesofoneresidue", "Inwholenumbers", "oneitherscale", "longerthan550", "arrivalparitiesaddtozero", "onlyat27,47,63", "Crandall", "MonksandJ.Yazinski", "T.Tao", "17,087,915",
                    "7.2·10", "Retainingtheparityremainder", "whattheoddstepcontributionsandtheevenstepcontributionsaddupto", "Joiningrunsmultipliestheirmatrices", "barycenter",
-                   "Wholelengthsatonce", "Proposition10(threepoints;thefamily3x+q)", "Δ/μ<u/W<v/M", "Thestartsof3x+qthatfailonrarethefractionsp/qin[Δ/μ,u/W),thoseprimetoqthefractionsinlowestterms", "thosethatchangesignarethefractionsin(u/W,v/M]", "(S)saysthatnoneliesinthefirst:0<Δ/μ", "thewaystowriteqCasaμ+bWwitha,b≥0(Popoviciu)", "∑c/W,1.8137", "Themeandoesnotsettleapoint", "2/5liesinoneofthem,thestart171of3x+5", "theintervals(Δ/μ,v/M]ofProposition10thathold0", "ThemembersofProposition10withawholedescentj", "PropositionC.1(uncrossed-taildensityimplies(S))", "Ifthosestartsnumberatmostm2hU(m)foreveryh>40andeverym>h,then(S)holds", "itsgreatestvalueanywhereis26.04", "neverfallsbelow3", "pastthelastdigitofvthecolumnsumTl+Nlisnever0modulo3", "PropositionC.2(universallength-4failurefor3x+q,q≥7)", "primitivefailureson1100correspondtofractionsp/qinlowesttermsinside[1/7,3/16)", "Theconjectureneeds(S)atonestartonly", "goroundacycletheyreachwithinsixsteps", "ArunofaoddstepsfromymultipliesPby1+(1−(2/3)a)/y", "<B+1overBoddruns", "Itsrecordhasatleast47oddruns", "y′+1≤(y+1)α", "nolengthisleftforB≤46", "andthesamewithu+1,v+1,Zforu,v,C(thecomplement¬x)", "withthesign-changers,thewaysasaμ+bM", "=1,sinceΔ≡−C/Wmoduloμ", "matchingHercher’s91forcycles[9]", "Neededandseen,ononerecord", "Theleaststartthatdidnotwouldsetarecordforc", "Below236thereare36recordsafterthestart1", "c<6,671below236ateverylength", "thetwocountsarethetwopartsofonesumofproductsovertheoddsteps(Lemma2),subtractedandadded", "K≤43.73and3k/μ≤977.74", "lessthan0.6h+1.2ofK", "andweighsunder3P(x0+1)/(y+1)inK", "K=3x0(P−1)andK¯=(x0+1)(P¯−1)(AppendixA)", "anoddstepcountsasthestartovertheiteratethattakesit", "andwithKitselfatnone", "landsbelowitselfwhenever483kK≤x0", "andall1,228,671,534oflengthatmost40,satisfy", "u−c>2⌊K¯⌋", "the13failuresofProposition10arealltherearebelow232", "12356466735", "33980539439", "5,093,912", "AppendixA.SummaryofResults,WorkedExample,andExact-IntegerVerification", "Standingofeachstatement", "impliestheconjecture", "multiplicativedeviations", "ninthrootofthecount", "593timesinall", "Lemma1(everycut:theendsaresizes,andthejoinisanintegermap)", "Lemma2(thedigits,contributedbytheoddsteps;onestepmoved)", "Lemma3(thresholdssplit)", "Lemma4(theweightthathasnotcrossed)", "Lemma5(everytime)", "Lemma6(threeplaces)", "PropositionC.3(odd-runlowerboundandzero-carryinteriorofafailure)", "afirstcrossingnoneofwhosemovesisreduceddescends", "Onthemassscaleμ", "Lemma7(thereadingsinpairs;themassscaleμ)", "Lemma8(twofamiliesclosedunderjoining)", "Lemma9(everytimeofafirstcrossing)", "Proposition11(thearrivalparitiesareacarry)", "countseveryoddstepalike", "isthefirsttime3", "Everyvector(Lemma8,continued)", "Cosetsums(Proposition5,continued)", "Thelineasarotation", "(Rayleigh)", "(DenjoyandKoksma[10]", "72,058besidethe99,729above", "canfailonlyonanunboundedtrajectory", "−1,−5and−17havenofirstcrossing", "thetwosumsdifferbythesingleresidual", "thestepcontributionsadduptoonestartoftheclass,itsarrivalanditsdescent", "theirsumsgiveoneclassmember,eachdescentcontributionpositiveatafirstcrossing", "atafailureeverycarrybetweenthetwoendsiszero", "h+g<24log2m", "donotdifferinsign", "Popoviciu", "thesumoftheoffsetsbelongstothesumofthefaces", "halfofit,roundedup", "nothingelseamongtheseoutputstellsafirstcrossingapart", "(2x0+1)μ≤C+Z≤n3k", "AppendixC.ExactClosingFormandCarryMechanics", "2,264,815", "31,730", "99,729", "2.1588", "0.843", "71,079.32", "Jchangessignonce", "theiterateistheleastresidueof", "Props.1–11,C.1–C.3;Lemmas1–9(App.B–C)", "uncrossed-tailbound", "Theclassononeline", "EmpiricalObservationC.2(exhaustivenessoflinear,parity,andquadraticrelations)", "EmpiricalObservationC.1(threeinequalitiesacross1.23⋅109crossings)", "holdsthecyclequestionwithinit", "withoneN", "onanegativestartbj=1thereanditisroundeddown", "AppendixB.MatrixIdentitiesandtheStructuralLemmasofaFirstCrossing", "AppendixB,continued.Lemmas5to9", "StructuralBarriersandFalsification", "Twobarriers", "MatrixAlgebra", "selecteddirectlybythekeptremainder", "OE−EO=Θ", "E+O=4I+Θ", "VΘV=−Θ", "V2=I", "Θ2=0", "c+c¯=−1", "VRV=", "2C+μ≤n3k", "3(a+2)kn≤4x0", "WΔ=x0Z+¬x0⋅C", "everytwocolumnshavedeterminantWΔ", "Theoffsetscarrythelength", "μx0>C", "Z<μ(u+1)", "483k2", "km13.3/3", "Rhin", "(S)every", "nostartabove4,614", "17,087,915/10,781,274", "from2to28", "11B83", "standsonthecomplement¬xtoo", "Garner", "Hercher", "Lagarias[12]", "StérinandWoods", "Relationtopriorwork", "Whatisadded,andthestructuraldetermination", "Followoneorbitandyouhavelearnedoneorbit", "Onestructuraldetermination", "provedateverylength,independentof",
+                   "Wholelengthsatonce", "Proposition10(threepoints;thefamily3x+q)", "Δ/μ<u/W<v/M", "Thestartsof3x+qthatfailonrarethefractionsp/qin[Δ/μ,u/W),thoseprimetoqthefractionsinlowestterms", "thosethatchangesignarethefractionsin(u/W,v/M]", "(S)saysthatnoneliesinthefirst:0<Δ/μ", "thewaystowriteqCasaμ+bWwitha,b≥0(Popoviciu)", "∑c/W,1.8137", "Themeandoesnotsettleapoint", "2/5liesinoneofthem,thestart171of3x+5", "theintervals(Δ/μ,v/M]ofProposition10thathold0", "ThemembersofProposition10withawholedescentj", "PropositionC.1(uncrossed-taildensityimplies(S))", "Ifthosestartsnumberatmostm2hU(m)foreveryh>40andeverym>h,then(S)holds", "sixstartsstilluncrossedat536", "exactly6times2501dividedbyA", "26.04totwodecimalplaces", "neverfallsbelow3", "pastthelastdigitofvthecolumnsumTl+Nlisnever0modulo3", "PropositionC.2(universallength-4failurefor3x+q,q≥7)", "primitivefailureson1100correspondtofractionsp/qinlowesttermsinside[1/7,3/16)", "Theconjectureneeds(S)atonestartonly", "goroundacycletheyreachwithinsixsteps", "ArunofaoddstepsfromymultipliesPby1+(1−(2/3)a)/y", "<B+1overBoddruns", "Itsrecordhasatleast47oddruns", "y′+1≤(y+1)α", "nolengthisleftforB≤46", "andthesamewithu+1,v+1,Zforu,v,C(thecomplement¬x)", "withthesign-changers,thewaysasaμ+bM", "=1,sinceΔ≡−C/Wmoduloμ", "matchingHercher’s91forcycles[9]", "Neededandseen,ononerecord", "Theleaststartthatdidnotwouldsetarecordforc", "Below236thereare36recordsafterthestart1", "c<6,671below236ateverylength", "thetwocountsarethetwopartsofonesumofproductsovertheoddsteps(Lemma2),subtractedandadded", "K≤43.73and3k/μ≤977.74", "lessthan0.6h+1.2ofK", "andweighsunder3P(x0+1)/(y+1)inK", "K=3x0(P−1)andK¯=(x0+1)(P¯−1)(AppendixA)", "anoddstepcountsasthestartovertheiteratethattakesit", "andwithKitselfatnone", "landsbelowitselfwhenever483kK≤x0", "andall1,228,671,534oflengthatmost40,satisfy", "u−c>2⌊K¯⌋", "the13failuresofProposition10arealltherearebelow232", "12356466735", "33980539439", "5,093,912", "AppendixA.SummaryofResults,WorkedExample,andExact-IntegerVerification", "Standingofeachstatement", "impliestheconjecture", "multiplicativedeviations", "ninthrootofthecount", "593timesinall", "Lemma1(everycut:theendsaresizes,andthejoinisanintegermap)", "Lemma2(thedigits,contributedbytheoddsteps;onestepmoved)", "Lemma3(thresholdssplit)", "Lemma4(theweightthathasnotcrossed)", "Lemma5(everytime)", "Lemma6(threeplaces)", "PropositionC.3(odd-runlowerboundandzero-carryinteriorofafailure)", "afirstcrossingnoneofwhosemovesisreduceddescends", "Onthemassscaleμ", "Lemma7(thereadingsinpairs;themassscaleμ)", "Lemma8(twofamiliesclosedunderjoining)", "Lemma9(everytimeofafirstcrossing)", "Proposition11(thearrivalparitiesareacarry)", "countseveryoddstepalike", "isthefirsttime3", "Everyvector(Lemma8,continued)", "Cosetsums(Proposition5,continued)", "Thelineasarotation", "(Rayleigh)", "(DenjoyandKoksma[10]", "72,058besidethe99,729above", "canfailonlyonanunboundedtrajectory", "−1,−5and−17havenofirstcrossing", "thetwosumsdifferbythesingleresidual", "thestepcontributionsadduptoonestartoftheclass,itsarrivalanditsdescent", "theirsumsgiveoneclassmember,eachdescentcontributionpositiveatafirstcrossing", "atafailureeverycarrybetweenthetwoendsiszero", "h+g<24log2m", "donotdifferinsign", "Popoviciu", "thesumoftheoffsetsbelongstothesumofthefaces", "halfofit,roundedup", "italreadycrossedat1100", "(2x0+1)μ≤C+Z≤n3k", "AppendixC.ExactClosingFormandCarryMechanics", "2,264,815", "31,730", "99,729", "2.1588", "0.843", "71,079.32", "Jchangessignonce", "theiterateistheleastresidueof", "Props.1–11,C.1–C.3;Lemmas1–9(App.B–C)", "uncrossed-tailbound", "Theclassononeline", "EmpiricalObservationC.2(Whichrelationssurviveachangeofpopulation?)", "Thatis57of961.", "EmpiricalObservationC.1(threeinequalitiesacross1.23⋅109crossings)", "holdsthecyclequestionwithinit", "withoneN", "onanegativestartbj=1thereanditisroundeddown", "AppendixB.MatrixIdentitiesandtheStructuralLemmasofaFirstCrossing", "AppendixB,continued.Lemmas5to9", "StructuralBarriersandFalsification", "Twobarriers", "MatrixAlgebra", "selecteddirectlybythekeptremainder", "OE−EO=Θ", "E+O=4I+Θ", "VΘV=−Θ", "V2=I", "Θ2=0", "c+c¯=−1", "VRV=", "2C+μ≤n3k", "3(a+2)kn≤4x0", "WΔ=x0Z+¬x0⋅C", "everytwocolumnshavedeterminantWΔ", "Theoffsetscarrythelength", "μx0>C", "Z<μ(u+1)", "483k2", "km13.3/3", "Rhin", "(S)every", "nostartabove4,614", "17,087,915/10,781,274", "from2to28", "11B83", "standsonthecomplement¬xtoo", "Garner", "Hercher", "Lagarias[12]", "StérinandWoods", "Relationtopriorwork", "Whatisadded,andthestructuraldetermination", "Followoneorbitandyouhavelearnedoneorbit", "Onestructuraldetermination", "provedateverylength,independentof",
                    "extendingTerras’s2,593[24]andGarner’s105,000[8]by162×", "M(r)M(r¯)=3L<4L=W2", "Remark(zero-windingseparation)", "Δq=qΔ1−μωq", "Remark(nolocallinearcarryLyapunovpotential)", "Farkascertificate", "qmin(r)∈{1}∪(W/u,∞)", "closedbyRhinfork≥139andexactcheckfork≤138", "excludeeveryB≤13", "k≥165,412", "u≤31,623", "noneforB≤90", "g=10−13=−3", "monotoneifandonlyifq=±1", "Ar=2P−Dr", "Δ≤μ−⌈Z/M⌉", "μ≥2m−k", "maxFix(Tr)<u", "boundaryvectorr*(m)",
                    "mass-scaleintegerstep", "cosetsofsize|ℋL|", "λscale", "ψcosetsyndrome", "ℓBeattyfloor", "Localscope", "ℓi=⌊ilog23⌋", "ψ=0", "(zerostrict-decreasemargin)", "base2(respectively3)", "totalvariation1/2on0≤t≤1"):
         assert needle in txt, needle
@@ -3290,7 +3391,7 @@ if _PAPER:
     assert labels.count(expected) == 1, "Figure 3 must label the start, arrival and descent together"
     # The print footer and the on-screen byline belong to the same edition.
     authors = re.findall(r'<meta name="author" content="([^"]+)">', page)
-    assert len(authors) == 1 and authors[0] == "TheCosmicPattern", "author metadata"
+    assert authors == ["TheCosmicPattern"], "author metadata"
     byline = authors[0]
     assert page.count(f" — {byline}</title>") == 1, "title attribution"
     for selector in ("@bottom-right", ".titleblock::after"):
@@ -3304,8 +3405,15 @@ if _TEX:
     _tex_src = Path(_TEX[0]).read_text(encoding="utf-8")
     for _tn in ("\\begin{proposition}", "\\begin{lemma}", "\\begin{propapp}", "17,087,915", "10,444,046", "165,412", "31,623", "Farkas"):
         assert _tn in _tex_src, _tn
-if _PDF:
-    _pdf_bytes = Path(_PDF[0]).read_bytes()
-    _n_pages = len(re.findall(rb"/Type\s*/Page\b(?!s)", _pdf_bytes))
-    assert _n_pages == 12, f"PDF has {_n_pages} pages, expected 12"
+for pdf in _PDF:
+    # Compressed page objects need a PDF parser. Reflow can change the
+    # page count while a different article can have exactly as many pages.
+    text = subprocess.check_output(["pdftotext", "-layout", str(Path(pdf).resolve()), "-"],
+                                   encoding="utf-8")
+    visible = re.sub(r"\s+", "", text).casefold()
+    for witness in ("whenremaindersareretained", "structureanddescentinthe3x+1process",
+                    "proposition8", "lemma9", "references"):
+        if witness not in visible:
+            sys.exit(f"PDF missing {witness}: {pdf}")
+    print("PDF checked: title and selected passages in", pdf)
 print("ALL CHECKS PASSED (step, Propositions 1-11, Lemmas 1-9, Appendix C, identities (1)-(8), the sweep of |x| <= 2^29, the limits for 2^29 and for 2^40, the partial quotients of log_2 3)")
