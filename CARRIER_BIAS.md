@@ -181,6 +181,22 @@ Whenever a proposed step in an argument requires a fixed modulus, base, subgroup
 1. **Factorization test:** Restate the claim in pure order $(<, =, >)$, residuals, and ambient scene boundaries. If the claim disappears when the carrier is removed, it was a carrier artifact.
 2. **Failing-twin test:** Check the claim across the companion scenes ($3x - 1$, $3x + q$ for $q \in \{5, 7, 11, 13\}$, $5x + 1$, and $T_b$ for $b \ge 3$). Any argument that passes identically on a scene with live counterexamples cannot close $3x + 1$.
 
+### Can the first disagreement force a meeting?
+
+In the $3x+5$ example, 123 and 379 differ by 256. Their first eight parities agree. Now they stand at 1091 and 3278, one odd, one even. The very next step takes both to 1639. Could another pair do this with the same gap? What survives a change of rule?
+
+Let $q$ be odd. Halve even integers and send odd $x$ to $(3x+q)/2$. Take **signed** starts $x,x+2^r h$ with $h$ odd and $r\ge0$. For the common prefix of $r$ steps write $W=2^r$, $M=3^k$ and $Wu=Mx+qC$. Start with $C=0$ and at each odd step $j$ from zero replace $C$ by $3C+2^j$. The gap loses one factor of two at every step and gains a factor of three at each odd step. Thus the first opposite parities occur at $u,u+g$ with $g=Mh$.
+
+**Exactly one pair with this prefix and gap meets on step $r+1$ if**
+
+$$ M\mid q(W+2C). $$
+
+**Otherwise none does.** A meeting requires the even state to be three times the odd state plus $q$. Solve for the left state. It must be $(g-q)/2$ if odd or $(-3g-q)/2$ if even. The candidates differ by $2g$ and have the same parity, so exactly one qualifies. Now $x=(Wu-qC)/M$. Since $2u\equiv-q\pmod M$ and $M$ is odd, integrality is exactly the displayed condition. This also suffices. Reverse the given steps from $u$. Each even branch doubles. Each odd branch subtracts $q$ after doubling and divides by three. A surviving denominator of three could never disappear later, so every predecessor is integral and has the required parity. Adding $Wh$ preserves the prefix. Earlier equality is impossible because the intermediate gaps never vanished.
+
+The permitted prefixes depend on $q$ only through its factors of three, and are independent of the odd part $h$ of the gap. The actual pairs retain both. At gap 256, offsets 5 and 7 allow the same 18 prefixes. The prefix `11111110` selects $(123,379)$ at 5 but $(-391,-135)$ at 7. Among all 18 pairs, six have both starts positive at 5 and four at 7. A restriction to positive starts changes the answer.
+
+**Keep the earlier agreement instead.** At 7 take $(121,377)$ so the gap and both initial values of $x+q$ stay fixed. The same prefix now ends at $(1090,3277)$. The next states are 545 and 4919. The rule still allows the prefix to end in a meeting, but only for different starts. [Reconstruct every pair](explore/verification/verify_exact_ceiling.py) and compare the first crossings in Figure 7. A meeting alone leaves those earlier crossings unresolved.
+
 ---
 
 ## 6. Where This Principle Lives in the Repository

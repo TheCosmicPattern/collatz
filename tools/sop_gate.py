@@ -54,7 +54,6 @@ def read(path):
 
 _POLISH_SIGS = [
     ("Lemma 4 L>=2 intro",        r"So for every $L\ge 2$"),
-    ("Prop 5 L=2 immediate",      r"and $L=2$ is immediate."),
     ("Prop 8 2^j <= 3^{o(j)}",    r"${2}^{j}\le {3}^{o(j)}$"),
     ("Prop 8 Rhin 640-digit CF",  r"$640$-digit continued fraction"),
     ("Lemma 2 B=1 justification", r"$u\equiv -1\pmod{{2}^{k}}$ forces"),
@@ -186,6 +185,12 @@ def sop_latex():
     source = read(TEX)
     tex = without_tex_comments(source)
     check("LTX-1", bool(tex), f"arXiv .tex present ({TEX})")
+    # At length two the affected coset is empty. A reference to
+    # the length elsewhere cannot witness its zero contribution.
+    prop = tex.partition(r"\label{thm5}")[2].partition(r"\end{proof}")[0]
+    check("LTX-1", all(t in prop for t in
+          (r"$L=2$", "Deletion empties one", r"$3,1,1$", r"nW-\sum M", r"3^k>W+E")),
+          "Prop 5 removes a word from the count and the multiplier sum")
     for name, sig in _POLISH_SIGS:
         check("LTX-1", sig in tex, f"polishing present: {name}")
 

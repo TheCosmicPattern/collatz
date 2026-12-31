@@ -10,7 +10,7 @@
  *   2. Exact forward uncrossed + pure-dyadic coalescence U_L through L = 18;
  *   3. Exact exhaustive inverted affine-line mixed-prime coalescence across the full
  *      escalating ladder from U_7 x V_4 (mod 10,368) up to U_18 x V_14 (mod 1,253,826,625,536)
- *      with 100% triple-map certification (T_{3,1}, T_{3,-1}, and G = J T_{3,1} J) on witnesses.
+ *      Check the strict inequalities on every witness and replay three maps on a sample.
  */
 
 #include <stdint.h>
@@ -241,10 +241,11 @@ static void kb_push(KillBucket *kb, uint32_t rh) {
 typedef struct {
     int L, K, n_unc, n_fwd;
     uint64_t crt_surv, extra_killed, rem_after, total_mod;
+    uint64_t at_depth[K_MAX + 1], overlap_next;
     uint64_t triple_verified, gneg_le0_seen, beatty_jump1_kills;
 } RunRes;
 
-static RunRes run_inverted_level(int L, int K) {
+static RunRes run_inverted_level(int L, int K, int next_k) {
     build_vk_counts(K);
     uint64_t W = POW2[L];
     uint64_t MK = POW3[K];
@@ -262,11 +263,23 @@ static RunRes run_inverted_level(int L, int K) {
         buckets[h] = (KillBucket){NULL, 0, 0};
     }
 
+    RunRes res = {0};
     uint64_t total_killed = 0;
     uint64_t triple_verified = 0;
     uint64_t gneg_le0_seen = 0;
     uint64_t beatty_jump1_kills = 0;
 
+    /* Test the old marks directly against ternary children lost only
+     * at the finer depth. The parent can already be excluded by a merge. */
+    uint32_t *lost = NULL;
+    size_t losses = 0;
+    if (next_k > K) {
+        lost = malloc(POW3[next_k] * sizeof(*lost));
+        if (!lost) { perror("reverse comparison"); exit(1); }
+        for (uint64_t t=0; t<POW3[next_k]; ++t)
+            if (REV_EXCL[next_k][t] && !REV_EXCL[K][t%MK])
+                lost[losses++] = (uint32_t)(t%MK);
+    }
     Frame *stack = (Frame *)malloc(4096 * sizeof(Frame));
 
     for (int idx = 0; idx < n_fwd; idx++) {
@@ -354,8 +367,19 @@ static RunRes run_inverted_level(int L, int K) {
                 }
                 if (!covered) {
                     mark[h][rh] = 1;
+                    /* Attribute a surviving lift to its first mixed witness.
+                     * An older mixed exclusion can now be excluded in reverse. */
+                    res.at_depth[h] += VK_COUNTS[h][rh];
                     u_kill += VK_COUNTS[h][rh];
                     if (BEATTY_JUMP[h] == 1) beatty_jump1_kills++;
+                }
+            }
+        }
+        for (size_t i=0; i<losses; ++i) {
+            for (int h=K; h>0; --h) {
+                if (mark[h][lost[i]%POW3[h]]) {
+                    res.overlap_next++;
+                    break;
                 }
             }
         }
@@ -367,6 +391,7 @@ static RunRes run_inverted_level(int L, int K) {
         total_killed += u_kill;
     }
 
+    free(lost);
     free(stack);
     free(surv_fwd);
     for (int h = 0; h <= K; h++) {
@@ -374,7 +399,6 @@ static RunRes run_inverted_level(int L, int K) {
         free(buckets[h].items);
     }
 
-    RunRes res;
     res.L = L; res.K = K; res.n_unc = n_unc; res.n_fwd = n_fwd;
     res.crt_surv = crt_surv;
     res.extra_killed = total_killed;
@@ -415,8 +439,10 @@ int main(void) {
         {12, 10}, {14, 10}, {14, 12}, {16, 12}, {18, 12}, {18, 14}
     };
     int npairs = (int)(sizeof(pairs) / sizeof(pairs[0]));
+    RunRes prior = {0};
     for (int i = 0; i < npairs; i++) {
-        RunRes r = run_inverted_level(pairs[i][0], pairs[i][1]);
+        int next_k = (i+1 < npairs && pairs[i+1][0] == pairs[i][0]) ? pairs[i+1][1] : 0;
+        RunRes r = run_inverted_level(pairs[i][0], pairs[i][1], next_k);
         /* Cross-check exact Python reference values */
         if (r.L == 7 && r.K == 4 && (r.crt_surv != 484 || r.extra_killed != 9)) {
             fprintf(stderr, "FAIL U_7xV_4 mismatch\n"); return 1;
@@ -439,25 +465,42 @@ int main(void) {
         if (r.beatty_jump1_kills != 0) {
             fprintf(stderr, "FAIL Beatty Selection Law violated on U_%d x V_%d\n", r.L, r.K); return 1;
         }
-        /* Integer-only basis-point (0.001%) formatting: zero floating point! */
-        uint64_t crt_bp = (uint64_t)(((u128)r.extra_killed * 10000ULL + r.crt_surv / 2ULL) / r.crt_surv);
-        uint64_t excl_tot = r.total_mod - r.rem_after;
-        uint64_t tot_ppm = (uint64_t)(((u128)excl_tot * 100000ULL + r.total_mod / 2ULL) / r.total_mod);
-        printf("  U_%2d x V_%2d | mod=%13llu | unc=%5d -> U=%4d | CRT=%11llu -> +%9llu (%2llu.%02llu%% of CRT) | rem=%11llu (%2llu.%03llu%% excl)\n",
-               r.L, r.K,
-               (unsigned long long)r.total_mod,
-               r.n_unc, r.n_fwd,
-               (unsigned long long)r.crt_surv,
-               (unsigned long long)r.extra_killed,
-               (unsigned long long)(crt_bp / 100ULL), (unsigned long long)(crt_bp % 100ULL),
-               (unsigned long long)r.rem_after,
-               (unsigned long long)(tot_ppm / 1000ULL), (unsigned long long)(tot_ppm % 1000ULL));
+        uint64_t total = 0, inherited = 0;
+        for (int h = 1; h <= r.K; ++h) {
+            total += r.at_depth[h];
+            if (h <= prior.K) inherited += r.at_depth[h];
+        }
+        if (total != r.extra_killed || total > r.crt_surv) return 1;
+        printf("U_%d x V_%d | mod=%llu | unc=%d -> U=%d | CRT=%llu | mixed=%llu | rem=%llu | excluded=%llu | replayed=%llu\n",
+               r.L, r.K, (unsigned long long)r.total_mod, r.n_unc, r.n_fwd,
+               (unsigned long long)r.crt_surv, (unsigned long long)total,
+               (unsigned long long)r.rem_after, (unsigned long long)(r.total_mod-r.rem_after),
+               (unsigned long long)r.triple_verified);
+        if (prior.L == r.L && prior.K < r.K) {
+            uint64_t lifts = POW3[r.K-prior.K];
+            uint64_t old_mixed = lifts*prior.extra_killed;
+            uint64_t old_crt = lifts*prior.crt_surv;
+            if (inherited > old_mixed || r.crt_surv > old_crt ||
+                old_mixed-inherited > old_crt-r.crt_surv) return 1;
+            uint64_t overlap = old_mixed-inherited;
+            if (overlap != prior.overlap_next) {
+                fprintf(stderr, "FAIL mixed and reverse overlap at U_%d x V_%d\n", r.L, r.K);
+                return 1;
+            }
+            uint64_t reverse = old_crt-r.crt_surv-overlap;
+            uint64_t mixed = total-inherited;
+            if (lifts*prior.rem_after != reverse+mixed+r.rem_after) return 1;
+            printf("  K=%d to %d | already excluded=%llu | new reverse=%llu | new mixed=%llu | net=%llu\n",
+                   prior.K, r.K, (unsigned long long)overlap, (unsigned long long)reverse,
+                   (unsigned long long)mixed, (unsigned long long)(reverse+mixed));
+        }
+        prior = r;
     }
 
     for (int k = 0; k <= K_MAX; k++) {
         free(REV_EXCL[k]);
         if (VK_COUNTS[k]) free(VK_COUNTS[k]);
     }
-    printf("PASS [2] Exhaustive inverted covering through U_18 x V_14 (mod 1,253,826,625,536; 0 floats, 100%% triple-map G_->0, Beatty jump==1 kills=0)\n");
+    printf("PASS [2] Exact survivor and exclusion counts, strict gaps and sampled three-map trajectories\n");
     return 0;
 }
