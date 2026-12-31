@@ -288,6 +288,18 @@ def sop_latex():
                   "Font inventory of compiled paper succeeds and contains no Type 3 font")
             if shutil.which("pdftotext"):
                 pt = subprocess.run(["pdftotext", "-layout", pdf, "-"], capture_output=True, text=True, check=True)
+                # TeX can turn two hyphens into one en dash. A correct
+                # source command then fails when pasted from the paper.
+                flags = re.findall(r"\\texttt\{(--[a-z][a-z0-9-]*(?: [0-9]+)*)\}",
+                                   tex.replace("-{}-", "--"))
+                # The two striped examples both start with --sweep 39.
+                # Neither can stand in for the unstriped invocation.
+                printed = re.findall(r"(?<!\S)--[a-z][a-z0-9-]*(?: [0-9]+)*(?=[.,;:)\s]|$)",
+                                     " ".join(pt.stdout.split()))
+                missing_flags = [flag for flag in set(flags)
+                                 if printed.count(flag) < flags.count(flag)]
+                check("LTX-4", "--family 5 32" in flags and not missing_flags,
+                      f"Copyable companion flags in print (missing {sorted(missing_flags)})")
                 headings = rendered_headings(pt.stdout)
                 names = ([f"Proposition {i}" for i in range(1, 12)] + [f"Lemma {i}" for i in range(1, 10)] +
                          [f"Proposition C.{i}" for i in range(1, 4)] + [f"Figure {i}" for i in range(1, 9)])
