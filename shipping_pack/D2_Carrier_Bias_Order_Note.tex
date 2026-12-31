@@ -23,11 +23,9 @@
 \begin{document}
 
 \begin{abstract}
-When discrete arithmetic dynamical systems on $\mathbb{Z}_{>0}$ are analyzed through radix digit sums $s_b$, fixed-modulus residue classes $\mathbb{Z}/m\mathbb{Z}$, or finite block codes, the representation carrier collapses many distinct integers onto a single fiber, mingling carrier-induced aliasing with intrinsic dynamical behavior. We study the family of compressed affine parity maps $T_{a,q} : \mathbb{Z}_{>0} \to \mathbb{Z}_{>0}$ ($a \ge 3$ odd, $q \in \mathbb{Z}$ odd, $a + q \ge 2$) defined by $T_{a,q}(2k) = k$ and $T_{a,q}(2m+1) = (a(2m+1)+q)/2$ using strictly the canonical total order $(<, =, >)$ on $\mathbb{Z}_{>0}$, without reference to any radix base, modulus, or logarithm. We prove three unconditional, bound-free results:
-(1) for every $x \in \mathbb{Z}_{>0}$, the downward order-inversion count $\operatorname{Inv}_{T_{a,q}}^{\downarrow}(x) := |\{y > x : T_{a,q}(y) < T_{a,q}(x)\}|$ vanishes on all even $x = 2k$ and satisfies the exact linear identity $\operatorname{Inv}_{T_{a,q}}^{\downarrow}(x) = ((a-1)x + (q-1))/2$ (with $\operatorname{Inv}_{T_{a,q}}^{\uparrow}(x) = 0$) on all odd $x = 2m+1$, yielding the cumulative polynomial $\sum_{x=1}^{2N} \operatorname{Inv}_{T_{a,q}}^{\downarrow}(x) = \frac{a-1}{2}N^2 + \frac{q-1}{2}N$ for all $N \ge 1$;
-(2) not only among affine parity maps $T_{a,q}$, but among \emph{all} maps $F : \mathbb{Z}_{>0} \to \mathbb{Z}_{>0}$ satisfying even halving $F(2k) = k$ (with zero affine or odd-monotonicity assumption), the fixed-point identity $\operatorname{Inv}_{F}^{\downarrow}(x) = x$ on all odd $x \ge 1$ holds if and only if $F = T_{3,1}$ identically (and within $T_{a,q}$, $\sum_{x=1}^{2N} \operatorname{Inv}_{T_{a,q}}^{\downarrow}(x) = N^2$ for all $N \ge 1 \iff (a, q) = (3, 1)$); and
-(3) whereas radix digit-sum carriers $s_2$, $s_3$, and $(s_2, s_3)$ collapse the $2^{L-1}$ odd integers in $[1, 2^L]$ many-to-one ($128 \to 8, 5, 27$ at $L = 8$), the pure-order functionals $x \mapsto \operatorname{Inv}_{T_{3,1}}^{\downarrow}(x)$ and $x \mapsto \operatorname{rank}_{T_{3,1}}(x) = 2x - 1$ are strictly $1$-to-$1$ injective on all odd positive integers.
-We conclude by proving the well-ordering equivalence between global convergence to $1$ and emptiness of the non-unit non-descending locus $\mathcal{M}^\circ(T)$, cone-free partial-order collapse on any well-founded domain, the zero-seam odd/even $(u, 3u+1)$ pair collapse $(\forall y \ge 1,\ \exists s,t,\ T^s(6y+1) = T^t(y)) \iff (\forall x \ge 1,\ \exists t,\ T^t(x) = 1)$, and the oriented $b_{6k+4} \le 0$ reconstruction theorem (with its sign-flipped $3x-1$ twin), together with explicit finite counter-witnesses in $\mathcal{M}^\circ(T_{a,q})$ for $(a,q) \in \{(3,-1), (3,5), (5,1), (7,1)\}$.
+Can the order of the images determine the rule? Suppose a map on the positive integers halves every even input. Count the later inputs with strictly smaller images. If the count at every odd $x$ is $x$, the odd rule must be $(3x+1)/2$. We prove this without assuming monotonicity, extend it to arbitrary integer bases and bound the effect of errors in the counts.
+
+Identifying the map leaves the fate of its orbits open. We compare a growing family of prefixes with a fixed integer, characterize convergence by oriented differences of invariant functions and count which differences remain free at a finite cutoff. At cutoff 3077 the component of 27 joins that of 1. The number of free differences still grows over longer ranges. For odd positive offsets we also determine which arithmetic progressions meet each component.
 \end{abstract}
 
 \maketitle
@@ -43,9 +41,9 @@ x / 2 & \text{if } x \text{ is even,} \\
 \end{equation}
 The case $(a, q) = (3, 1)$ is the classical compressed Collatz (Syracuse-step) map \cite{Lagarias1985,Terras1976,Everett1977}.
 
-Most structural investigations of \eqref{eq:T_aq} begin by choosing a representation carrier---such as $2$-adic cylinder sets $\mathbb{Z}/2^L\mathbb{Z}$, $3$-adic valuations, or base-$2$ and base-$3$ digit sums $s_2(x), s_3(x)$. Every such finite or radix-sum carrier is a non-injective projection $q : \mathbb{Z}_{>0} \twoheadrightarrow I$ with a large alias fiber $q^{-1}(i)$. When an invariant fails to close over $I$, it is often unclear whether the obstruction belongs to the dynamical map $T_{a,q}$ or is merely an aliasing defect of the chosen carrier $q$.
+At $x=5$ the image under $T_{3,1}$ is 8. The later inputs with smaller images are $6,8,10,12,14$. The next even input, 16, ties and contributes nothing. Why must this count give back the input? Could it do so for a different rule?
 
-To isolate what the total order $(<, =, >)$ on $\mathbb{Z}_{>0}$ determines on its own, we define for any map $F : \mathbb{Z}_{>0} \to \mathbb{Z}_{>0}$ and any $x \in \mathbb{Z}_{>0}$ three base-free order functionals:
+For any map $F$ on the positive integers compare inputs and outputs in their usual order. The counts can be infinite.
 \begin{align}
 \operatorname{Inv}_F^{\downarrow}(x) &\;:=\; \bigl|\bigl\{y \in \mathbb{Z}_{>0} : y > x \text{ and } F(y) < F(x)\bigr\}\bigr|, \label{eq:inv_down} \\
 \operatorname{Inv}_F^{\uparrow}(x) &\;:=\; \bigl|\bigl\{y \in \mathbb{Z}_{>0} : 1 \le y < x \text{ and } F(y) > F(x)\bigr\}\bigr|, \label{eq:inv_up} \\
@@ -80,51 +78,83 @@ Let $a \ge 3$ be odd and $q \in \mathbb{Z}$ be odd with $a + q \ge 2$. Then for 
 \end{theorem}
 
 \begin{proof}
-(1) Let $x = 2k$ ($k \ge 1$), so $T_{a,q}(2k) = k$. For any $y > 2k$: if $y = 2r$ is even, then $r > k$ so $T_{a,q}(y) = r > k$; if $y = 2r + 1$ is odd, then $r \ge k$ so $y \ge 2k + 1$, and because $a \ge 3$ and $a + q \ge 2$,
+(1) After $2k$ the even images exceed $k$ and the odd images start at $ak+(a+q)/2>k$. For the rank, $k-1$ even inputs have image below $k$. An odd input $2r+1$ contributes exactly when $2ar\le 2k-a-q-2$. Counting $r\ge0$ gives the second term of \eqref{eq:even_inv}, since $2k-a-q$ is even.
+
+(2) At $x=2m+1$ write $v=am+(a+q)/2\ge3m+1$. The odd images increase strictly. Among even inputs exactly $2,4,\ldots,2(v-1)$ have image below $v$, including the $m$ earlier even inputs. Thus the downward count is $v-1-m$, the upward count zero and the rank $v-1+m$.
+
+(3)--(4) The first $N$ odd inputs sum to $N^2$, giving \eqref{eq:cum_poly}. Already the totals 1 and 4 at $N=1,2$ force the quadratic and linear coefficients to be 1 and 0. Hence $a=3$, $q=1$, and (2) gives the converse.
+
+(5) Apply Proposition~\ref{prop:order_tail} below at $b=2$ with zero error. The least image on a tail replaces the assumption that odd images increase.
+\end{proof}
+
+\begin{proposition}[How an order error travels]\label{prop:order_tail}
+Fix $b\ge2$. Write $T_b(bk)=k$ and $T_b(x)=x+\lfloor x/b\rfloor+1$ off the multiples of $b$.
+For any positive integer map $F$ with $F(bk)=k$, set $I(x)=\operatorname{Inv}_F^\downarrow(x)$.
+If $b\nmid x$ and $I(x)$ is finite, then
 \[
-T_{a,q}(2r + 1) \;=\; \frac{a(2r + 1) + q}{2} \;\ge\; a k + \frac{a + q}{2} \;\ge\; 3k + 1 \;>\; k.
+ F(x)-T_b(x)\le I(x)-x,\qquad
+ \min\{x,T_b(x)-F(x)\}\le\sup_{y\ge x,\ b\nmid y}(y-I(y)).
 \]
-Thus no $y > 2k$ satisfies $T_{a,q}(y) < T_{a,q}(2k)$, proving $\operatorname{Inv}_{T_{a,q}}^{\downarrow}(2k) = 0$.
-
-(2) Let $x = 2m + 1$ ($m \ge 0$), so $T_{a,q}(x) = (a x + q)/2 \in \mathbb{Z}_{>0}$. Since $a > 0$, $T_{a,q}$ is strictly increasing on the odd integers, so no odd $y > x$ has $T_{a,q}(y) < T_{a,q}(x)$ and no odd $y < x$ has $T_{a,q}(y) > T_{a,q}(x)$. For even $y = 2k$ ($k \ge 1$):
-\begin{itemize}
-\item $y > x \iff 2k \ge 2m + 2 \iff k \ge m + 1$;
-\item $T_{a,q}(2k) < T_{a,q}(x) \iff k \le \frac{a x + q}{2} - 1$.
-\end{itemize}
-Since $a \ge 3$ and $a + q \ge 2$, we have $\frac{a(2m+1)+q}{2} - 1 \ge 3m + 1 - 1 = 3m \ge m$. Therefore the set of even $y > x$ with $T_{a,q}(y) < T_{a,q}(x)$ is in bijection with the contiguous integer interval $\bigl[m + 1,\; \frac{a x + q}{2} - 1\bigr]$, whose cardinality is
-\[
-\operatorname{Inv}_{T_{a,q}}^{\downarrow}(x) \;=\; \left(\frac{a x + q}{2} - 1\right) - m \;=\; \frac{a x + q - 2 - (x - 1)}{2} \;=\; \frac{(a - 1)x + (q - 1)}{2}.
-\]
-Similarly, any even $y = 2k < x$ satisfies $k \le m < 3m + 1 \le \frac{a x + q}{2} = T_{a,q}(x)$, so $\operatorname{Inv}_{T_{a,q}}^{\uparrow}(x) = 0$. Finally, $\{y \in \mathbb{Z}_{>0} : T_{a,q}(y) < T_{a,q}(x)\}$ consists of the $m$ odd integers $1, 3, \dots, 2m - 1$ together with the $\frac{a x + q}{2} - 1$ even integers $2, 4, \dots, a x + q - 2$, giving $\operatorname{rank}_{T_{a,q}}(x) = m + \frac{a x + q}{2} - 1 = \frac{(a + 1)x + (q - 3)}{2}$.
-
-(3) Since $\operatorname{Inv}_{T_{a,q}}^{\downarrow}(2k) = 0$, only the $N$ odd integers $x = 2m + 1$ ($0 \le m \le N - 1$) contribute to the sum over $\{1, \dots, 2N\}$:
-\[
-\sum_{x=1}^{2N} \operatorname{Inv}_{T_{a,q}}^{\downarrow}(x) \;=\; \sum_{m=0}^{N-1} \left[\frac{a - 1}{2}(2m + 1) + \frac{q - 1}{2}\right] \;=\; \frac{a - 1}{2}\,N^2 + \frac{q - 1}{2}\,N.
-\]
-
-(4) Equating $\frac{a - 1}{2}N^2 + \frac{q - 1}{2}N = N^2$ at $N = 1$ and $N = 2$ yields the unique solution $\frac{a - 1}{2} = 1$ and $\frac{q - 1}{2} = 0$, i.e.\ $(a, q) = (3, 1)$.
-
-(5) The ``if'' direction is~(2) at $(a, q) = (3, 1)$, where $T_{3,1}(2m + 1) = 3m + 2$. Conversely, let $F : \mathbb{Z}_{>0} \to \mathbb{Z}_{>0}$ satisfy $F(2k) = k$ ($\forall k \ge 1$) and $\operatorname{Inv}_F^{\downarrow}(2m + 1) = 2m + 1$ ($\forall m \ge 0$). Suppose first that the undershooting set $U := \{m \ge 0 : F(2m + 1) < 3m + 2\}$ were nonempty. By well-ordering of $\mathbb{Z}_{>0}$, choose $m_0 \in U$ minimizing the positive integer $v_0 := F(2m_0 + 1) \le 3m_0 + 1$. For any odd $2r + 1 > 2m_0 + 1$, if $F(2r + 1) < v_0$ then $F(2r + 1) < v_0 < 3m_0 + 2 < 3r + 2$, placing $r \in U$ with $F(2r + 1) < v_0$, contradicting minimality of $v_0$. Hence no odd $y > 2m_0 + 1$ satisfies $F(y) < v_0$, so every downward inversion at $2m_0 + 1$ is an even integer $y = 2k > 2m_0 + 1$ ($k \ge m_0 + 1$) with $k = F(2k) < v_0 \le 3m_0 + 1$, yielding at most $(3m_0) - (m_0 + 1) + 1 = 2m_0 < 2m_0 + 1$ downward inversions, a contradiction. Therefore $U = \varnothing$, i.e.\ $F(2m + 1) \ge 3m + 2$ for all $m \ge 0$. For each $m \ge 0$, the $2m + 1$ even integers $2(m + 1), 2(m + 2), \dots, 2(3m + 1)$ already satisfy $2k > 2m + 1$ and $F(2k) = k < 3m + 2 \le F(2m + 1)$; if $F(2m + 1) \ge 3m + 3$, then $y = 2(3m + 2) > 2m + 1$ also satisfies $F(y) = 3m + 2 < F(2m + 1)$, forcing $\operatorname{Inv}_F^{\downarrow}(2m + 1) \ge 2m + 2$, a contradiction. Thus $F(2m + 1) = 3m + 2 = T_{3,1}(2m + 1)$ for every $m \ge 0$.
+Use $y-\infty=-\infty$. Thus errors at most $E<x$ in all these counts give $|F(x)-T_b(x)|\le E$.
+\end{proposition}
+\begin{proof}
+The later multiples supply exactly $(F(x)-1-\lfloor x/b\rfloor)_+$ inversions, proving the first bound.
+Choose a nonmultiple $y\ge x$ minimizing $F(y)$ on this tail. Only multiples invert there, so
+$y-I(y)=\min\{y,T_b(y)-F(y)\}$. Both entries dominate their counterparts at $x$.
+For $F=T_b$ the nonmultiples increase strictly, so $I(x)=x$ there.
+The truncation matters. Replacing $T_2(5)=8$ by $1$ gives $I(5)=0$ and leaves all later counts unchanged.
 \end{proof}
 
 \begin{table}[ht]
 \centering
-\caption{Depth-$1$ pure-order separation of $T_{3,1}$ from four rival affine parity maps $T_{a,q}$, paired with explicit finite non-descending witnesses $m_0 \in \mathcal{M}^\circ(T_{a,q})$.}
+\caption{Depth-$1$ pure-order separation of $T_{3,1}$ from four rival affine parity maps $T_{a,q}$, with three cycle minima and a finite growth test.}
 \label{tab:rival_separation}
 \small
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llllll@{}}
 \toprule
-Map $T_{a,q}$ & $\operatorname{Inv}^{\downarrow}(\text{odd } x)$ & $\sum_{x=1}^{2N} \operatorname{Inv}^{\downarrow}(x)$ & $N{=}1..4$ & Witness $m_0 \in \mathcal{M}^\circ$ & Orbit Behavior of $m_0$ \\
+Map & Inversions at odd $x$ & Total to $2N$ & $N=1,\ldots,4$ & Start & Orbit \\
 \midrule
-\textbf{$T_{3,1}$ ($3x + 1$)} & \textbf{$x$ (fixed)} & \textbf{$N^2$} & \textbf{$1, 4, 9, 16$} & \textbf{$\varnothing$ (target)} & Verified $\varnothing$ for $x \le 2^{40}$ \\
+$T_{3,1}$ & $x$ & $N^2$ & $1,4,9,16$ & $x>1$ & Descent through $2^{40}$ \\
 $T_{3,-1}$ ($3x - 1$) & $x - 1$ & $N^2 - N$ & $0, 2, 6, 12$ & $m_0 = 5$ & $5 \to 7 \to 10 \to 5$ ($3$-cycle) \\
 $T_{3,5}$ ($3x + 5$) & $x + 2$ & $N^2 + 2N$ & $3, 8, 15, 24$ & $m_0 = 5$ & $5 \to 10 \to 5$ ($2$-cycle) \\
 $T_{5,1}$ ($5x + 1$) & $2x$ & $2N^2$ & $2, 8, 18, 32$ & $m_0 = 13$ & $13 \to 33 \to 83 \to \cdots \to 13$ \\
-$T_{7,1}$ ($7x + 1$) & $3x$ & $3N^2$ & $3, 12, 27, 48$ & $m_0 = 3$ & Divergent trajectory \\
+$T_{7,1}$ ($7x + 1$) & $3x$ & $3N^2$ & $3, 12, 27, 48$ & $3$ & Above $3$ through step $4096$ \\
 \bottomrule
 \end{tabular}
 \end{table}
+For $T_{5,1}$ the omitted steps after 83 are $208,104,52,26,13$. The descent bound in the first row uses the recorded sweep of the accompanying $3x+1$ paper for $2<x<2^{40}$. The two powers of two at the endpoints halve immediately.
+
+\begin{proposition}[From a prefix to every longer horizon]\label{prop:barrier}
+For $T_{7,1}$ let $k_j$ count odd inputs in the first $j$ steps and $S_j=8k_j-3j$.
+At every length $L\ge1$, at least $(1-(9/10)^5)/2$ of the residue classes modulo $2^L$ satisfy $S_j>0$ throughout $1\le j\le L$.
+Every positive start in them has $T_{7,1}^j(x)>(7^{3/8}/2)^j x>x$ throughout.
+\end{proposition}
+\begin{proof}
+At depth $j$, adding $2^j$ to a start preserves its word and adds the odd number $7^{k_j}$ to its arrival. Thus the two children split the next parity equally.
+Starting on the odd half gives $S_1=5$. Give each prefix weight $\rho^{S_j}$ with $\rho=9/10$, and freeze its weight at the first $S_j\le0$.
+The mean cannot increase since $(\rho^5+\rho^{-3})/2<1$. Each stopped branch weighs at least one.
+The growth bound follows by retaining the positive affine increments and using $7^3>2^8$.
+\end{proof}
+Starting at $3$, exact iteration through step $4096$ gives $\min S_j=5$ and $S_{4096}=4216$.
+Restart the same weight argument there. In every deeper subdivision of this class, at most $(9/10)^{4216}$ of the children have crossed the barrier. The nested surviving sets therefore have positive measure among infinite binary addresses with fair digits.
+
+\textbf{When can the first descendant actually fall?}
+The prefix contains $(4216+3\cdot4096)/8=2063$ odd inputs. Write $Y=T_{7,1}^{4096}(3)$ and $M=7^{2063}$. Every positive start $3+2^{4096}t$ with integer $t\ge0$ reaches $Y+Mt$ there. Each even step lowers the score by three, so the first possible loss of a positive score comes at step $4096+\lceil4216/3\rceil=5502$. A fall below the individual start still cannot occur. Indeed
+\[
+ 2^{5791}<M<2^{5792},\qquad 3M<2^{4096}Y,\qquad Y<3\cdot2^{1696}.
+\]
+Even uninterrupted halving keeps every member above its start through step 5791. At step 5792 a single odd input in the suffix still gives a multiplier at least $7M/2^{5792}>1$. With only even inputs the last inequality and $M<2^{5792}$ give strict descent. Thus the first possible fall occurs precisely in the one class
+\[
+ Y+Mt\equiv0\pmod{2^{1696}}.
+\]
+This determines one residue of $t$ since $M$ is odd. What if we know the score first lost positivity at 5502? It was then $-2$ plus eight times the number of odd inputs after the prefix. So all 1406 inputs were even. That fixes the same congruence modulo $2^{1406}$, leaving $2^{290}$ continuations to step 5792, exactly one of which descends. For $3$ itself, $Y\equiv22\pmod{32}$ permits just one halving before the next odd input. The oriented verifier checks these alternatives. Divergence of $3$ remains open here.
+
+For comparison, if $T_{3,1}^j(x)\ge x$ through $L$ with $x\ge3$, each odd multiplier before division by two is at most $10/3$. Thus $(10/3)^{k_L}\ge2^L$, so $7k_L>4L$ since $(10/3)^4<2^7$.
+Averaging $(4/3)^{k_L}$ over the same binary splitting gives $(7/6)^L$.
+The fraction of classes admitting such a start is at most
+$\big((7/6)^7(3/4)^4\big)^{L/7}$, tending to zero.
+Both comparisons leave the identity of the start in every prefix essential.
 
 \section{Radix Carrier Collapse Versus Pure-Order Injectivity}
 
@@ -138,6 +168,10 @@ For every integer $L \ge 2$:
 \end{enumerate}
 \end{proposition}
 
+\begin{proof}
+The integers $2^j-1$ for $1\le j\le L$ realize every binary sum. For the finite joint count, write each odd integer below 256 in both bases and group by binary sum. The numbers of distinct ternary sums in the eight rows are $1,3,5,4,4,5,4,1$, summing to 27. The ternary sums are exactly $1,3,5,7,9$. The second assertion follows by substitution in \eqref{eq:odd_inv}.
+\end{proof}
+
 \section{Strict-Order Well-Foundedness Equivalence}
 
 For any map $T : \mathbb{Z}_{>0} \to \mathbb{Z}_{>0}$, define its \emph{non-unit non-descending locus}
@@ -146,23 +180,23 @@ For any map $T : \mathbb{Z}_{>0} \to \mathbb{Z}_{>0}$, define its \emph{non-unit
 \end{equation}
 
 \begin{proposition}[Well-Ordering Equivalence]\label{prop:well_ordering}
-A map $T : \mathbb{Z}_{>0} \to \mathbb{Z}_{>0}$ with $T(1) \in \{1, 2\}$ and $T(2) = 1$ drives every positive integer $n \in \mathbb{Z}_{>0}$ to $1$ if and only if $\mathcal{M}^\circ(T) = \varnothing$.
+For any map on the positive integers, every start reaches $1$ (allowing time zero) if and only if $\mathcal M^\circ(T)$ is empty.
 \end{proposition}
 
 \begin{proof}
-If every $m > 1$ reaches $1$, then $T^t(m) = 1 < m$ for some $t \ge 1$, so $m \notin \mathcal{M}^\circ(T)$. Conversely, suppose $\mathcal{M}^\circ(T) = \varnothing$, and assume for contradiction that the non-convergent set $B := \{n \in \mathbb{Z}_{>0} : 1 \notin \{T^t(n) : t \ge 0\}\}$ is non-empty. By the well-ordering of $(\mathbb{Z}_{>0}, <)$, $B$ possesses a minimum element $m_0 = \min B > 1$. Since $m_0 \notin \mathcal{M}^\circ(T)$, there exists an iterate $t \ge 1$ such that $T^t(m_0) < m_0$. By the minimality of $m_0$ in $B$, $T^t(m_0) \notin B$, so the forward orbit of $T^t(m_0)$---and hence that of $m_0$---reaches $1$, contradicting $m_0 \in B$.
+Reaching 1 supplies a strict descent from every larger start. Conversely, the least start never reaching 1 cannot descend, since any smaller value would reach 1. This argument needs no rule at 1. Periodicity there matters for the next comparison.
 \end{proof}
 
-\begin{proposition}[Pure-Order Antisymmetry Seam Collapse and Virtual-Lens Invariance]\label{prop:poset_collapse}
-Let $(X, \prec)$ be any well-founded strictly ordered set with least element $u = \min_\prec X$, and let $(V, \sqsubseteq, \bot)$ be any partially ordered set with bottom element $\bot$ ($\bot \sqsubseteq v$ for all $v \in V$, and $a \sqsubseteq b \land b \sqsubseteq a \implies a = b$). Let $L : X \to V$ satisfy $L(u) = \bot$, and let $R : X \setminus \{u\} \to X$ be any strictly descending map ($R(x) \prec x$ for all $x \ne u$) with distinguished subset $\mathrm{Seam}(R) \subseteq X \setminus \{u\}$ such that $L(x) = L(R(x))$ whenever $x \notin \mathrm{Seam}(R)$. Then
+\begin{proposition}[Comparing only the exceptional steps]\label{prop:poset_collapse}
+Let $X$ be well founded with least element $u$. Suppose $R(x)\prec x$ for $x\ne u$. A reading $L$ takes values in a partially ordered set with bottom $\bot$, with $L(u)=\bot$. Mark a subset $\mathrm{Seam}(R)$ of the domain of $R$, requiring $L(x)=L(R(x))$ off that subset. Then
 \begin{equation}\label{eq:seam_collapse}
-\bigl(\forall\, y \in \mathrm{Seam}(R),\;\; L(y) \sqsubseteq L(R(y))\bigr) \;\Longleftrightarrow\; \bigl(\forall\, x \in X,\;\; L(x) = \bot\bigr),
+\bigl(\forall\, y \in \mathrm{Seam}(R),\;\; L(y) \sqsubseteq L(R(y))\bigr) \;\Longleftrightarrow\; \bigl(\forall\, x \in X,\;\; L(x) = \bot\bigr).
 \end{equation}
-and for any bottom-preserving, bottom-reflecting order-faithful virtual lens $\phi : (V, \sqsubseteq_V, \bot_V) \to (W, \sqsubseteq_W, \bot_W)$ ($\phi(\bot_V) = \bot_W$, $\phi(v) = \bot_W \implies v = \bot_V$, and $a \sqsubseteq_V b \iff \phi(a) \sqsubseteq_W \phi(b)$), $\phi(L(y)) \sqsubseteq_W \phi(L(R(y)))$ on $\mathrm{Seam}(R)$ holds if and only if $L \equiv \bot_V$. In particular, taking $V = \mathcal{Q}_0(T)$ (the $T$-orbit coalescence quotient ordered by $[x] \sqsubseteq [y] :\iff [x] = [u] \lor [x] = [y]$ with $\bot = [u]$) for a map $T : X \to X$ with periodic $u$ ($T^p(u) = u$) yields $[y] \sqsubseteq [R(y)]$ on $\mathrm{Seam}(R) \iff \mathcal{Q}_0(T) = \{[u]\} \iff \mathcal{M}^\circ(T) = \varnothing$.
+This equivalence survives any change of values preserving and reflecting the order and bottom. For a map $T$ on $X$, call two points equivalent when their forward orbits meet, possibly at different times. Write $[x]$ for the class of $x$ and put $[x]\sqsubseteq[y]$ when $[x]=[u]$ or $[x]=[y]$. If $u$ is periodic and $[x]=[R(x)]$ off the marked set, the marked inequalities for these classes are equivalent to every orbit reaching $u$, hence to every $x\ne u$ having a strictly smaller iterate.
 \end{proposition}
 
 \begin{proof}
-If $L(x) = \bot$ for all $x \in X$, then $L(y) = \bot \sqsubseteq \bot = L(R(y))$ by reflexivity. Conversely, assume $L(y) \sqsubseteq L(R(y))$ for every $y \in \mathrm{Seam}(R)$, and proceed by well-founded induction along $\prec$: for $x = u$, $L(u) = \bot$ holds by hypothesis; for $x \ne u$, since $R(x) \prec x$, the induction hypothesis gives $L(R(x)) = \bot$. If $x \notin \mathrm{Seam}(R)$, then $L(x) = L(R(x)) = \bot$; if $x \in \mathrm{Seam}(R)$, then $L(x) \sqsubseteq L(R(x)) = \bot$, which paired with $\bot \sqsubseteq L(x)$ yields $L(x) = \bot$ by antisymmetry of $\sqsubseteq$ alone. Order-faithfulness and bottom-reflection of $\phi$ transport \eqref{eq:seam_collapse} identically, and in $\mathcal{Q}_0(T)$ periodicity $T^p(u) = u$ implies that $[x] = [u]$ holds if and only if $T^t(x) = u$ for some $t \ge 0$.
+Induct on $x$. Once $L(R(x))=\bot$, either equality or the marked inequality forces $L(x)=\bot$. The converse is immediate. An order embedding preserving bottom transports both tests. Meeting is transitive because the two meetings on the middle orbit can be continued to its later meeting time. A point meeting the periodic orbit of $u$ reaches $u$ itself. As above, a minimal counterexample to arrival would have no smaller iterate.
 \end{proof}
 
 \begin{proposition}[Zero-Seam Odd/Even $(u, 3u + 1)$ Pair Collapse]\label{prop:odd_even_collapse}
@@ -179,9 +213,9 @@ and directly for orbits on $\mathbb{Z}_{>0}$, $(\forall y \ge 1,\ \exists s, t \
 \end{proposition}
 
 \begin{proof}
-(1) For odd $u = 2k + 1$, $T(u) = 3k + 2 = T(6k + 4) = T(3u + 1)$; for even $u = 2y$, $T(2y) = y$ and $T(6y + 1) = 9y + 2$.
-(2) Induction on $r$ gives $T^r(2^r t - 1) = 3^r t - 1$. For $m \ge 1$, write $m + 1 = 2^r t$ ($t$ odd); then $3^r t \ge 3$ is odd, so $T^{r+1}(2m) = T^r(2^r t - 1) = 3^r t - 1$ halves to $u = (3^r t - 1)/2 \ge 1$, while $T^{r+1}(2m + 1) = T^{r+1}(2^{r+1} t - 1) = 3^{r+1} t - 1$ halves to $3u + 1$.
-(3) Assume $L(6y + 1) \sqsubseteq L(y)$ for all $y \ge 1$ and proceed by strong induction on $x \ge 1$: $L(1) = \bot$, and even $x = 2m$ satisfies $L(2m) = L(m) = \bot$. For odd $x = 2m + 1$ ($m \ge 1$), part~(2) gives $L(u) = L(2m) = \bot$ and $L(x) = L(3u + 1)$; if $u$ is odd then $L(x) = L(3u + 1) = L(u) = \bot$ by~(1), while if $u = 2y$ ($y \ge 1$) then $L(y) = L(2y) = \bot$ and $L(x) = L(6y + 1) \sqsubseteq L(y) = \bot$ yields $L(x) = \bot$ by antisymmetry. Since $L(9y + 2) = L(6y + 1)$, both inequalities are equivalent; specializing to $L(x) := (\exists t,\ T^t(x) = 1)$ with reversed implication gives the orbit-coalescence equivalence directly.
+Part (1) follows by substitution. For (2), the first $r$ steps from $2^rt-1$ are odd and reach $3^rt-1$. Apply this after one halving on the left and apply the same identity with $r+1$ on the right. Both values are now even. Halving gives the claimed pair.
+
+For (3), induct on the input. The even case follows by halving. For $2m+1>1$, the preceding even input has bottom value, hence so does $u$. If $u$ is odd, the pair merges. If $u=2y$, then $L(y)=\bot$ and the assumed inequality forces $L(6y+1)=\bot$. The equivalent inequality follows from $T(6y+1)=9y+2$. For the orbit statement, use the classes above with periodic point 1. The converse follows by meeting at 1.
 \end{proof}
 
 \begin{corollary}[Oriented $b_{6k+4} \le 0$ Reconstruction and $3x-1$ Sign-Flip]\label{cor:oriented_b6k4}
@@ -197,23 +231,165 @@ Then $1 \le R(x) < x$ for all $x > 1$, $b_{6k+4} = f(4k+3) - f(2k+1)$ for all $k
 \begin{equation}\label{eq:b6k4_sum}
 f(x) \;=\; \sum_{\substack{y \in \mathrm{path}_R(x) \\ y = 4k+3}} b_{6k+4}.
 \end{equation}
-Consequently, $(\forall k \ge 0,\ b_{6k+4} \le 0) \iff (\forall x \ge 1,\ f(x) = 0)$, with zero symmetry or two-sided cancellation assumed. On the $3x-1$ twin ($T_{3,-1}(2n)=n$, $T_{3,-1}(2n+1)=3n+1$), the generator moves to $4k+1 \to 2k+1$ with reversed sign $f(4k+1)-f(2k+1) = -b_{6k+1}$, flipping the condition to $b_{6k+1} \ge 0$, which fails immediately on the live cycles $C_5$ ($b_7 = -1$) and $C_{17}$ ($b_{25} = -1$).
+Consequently, $(\forall k \ge 0,\ b_{6k+4} \le 0) \iff (\forall x \ge 1,\ f(x) = 0)$, with zero symmetry or two-sided cancellation assumed. On the $3x-1$ twin ($T_{3,-1}(2n)=n$, $T_{3,-1}(2n+1)=3n+1$), the generator moves to $4k+1 \to 2k+1$ with reversed sign $f(4k+1)-f(2k+1) = -b_{6k+1}$, flipping the condition to $b_{6k+1} \ge 0$, which fails immediately on the live cycles $C_5$ ($b_7 = -1$) and $C_{17}$ ($b_{25} = -1$), using the respective cycle-basin indicators.
 \end{corollary}
 
 \begin{proof}
-For $x = 2m$, $f(x) - f(x/2) = 0$; for $x = 4m+1$, $T_{3,1}(4m+1) = 6m+2$ halves to $3m+1 = (3x+1)/4$, so $f(x) - f(R(x)) = 0$; for $x = 4k+3$, $T_{3,1}(6k+4) = 3k+2 = T_{3,1}(2k+1)$ and $T_{3,1}(4k+3) = 6k+5$, giving $f(4k+3) - f(2k+1) = f(6k+5) - f(6k+4) = b_{6k+4}$. Telescoping along the finite strictly descending path $\mathrm{path}_R(x)$ to $1$ yields \eqref{eq:b6k4_sum}. If $b_{6k+4} \le 0$ for all $k \ge 0$, then $0 \le f(x) \le 0$, forcing $f \equiv 0$. On $3x-1$, $T_{3,-1}(4k+1) = 6k+1$ and $T_{3,-1}(6k+2) = 3k+1 = T_{3,-1}(2k+1)$, reversing the difference to $-b_{6k+1}$.
+For even inputs $R$ is halving. At $4m+1>1$ two steps reach $3m+1$. Both preserve $f$. At $4k+3$, one step gives $6k+5$, while $6k+4$ and $2k+1$ meet at $3k+2$. Thus the change is $b_{6k+4}$. Telescope down to 1. Nonpositive terms and $f\ge0$ force $f=0$. For $3x-1$, $4k+1$ goes to $6k+1$, while $6k+2$ and $2k+1$ meet at $3k+1$. This reverses the difference.
 \end{proof}
 
-\begin{remark}[All-Base Exclusivity and Multi-Branch Inward Coalescence]
-Theorem~\ref{thm:inv_closed}(5) extends across every radix $b \ge 2$ via $T_b(bm) = m$ and $T_b(bm + r) = (b + 1)m + r + 1$ ($1 \le r < b$). Among \emph{all} maps $F : \mathbb{Z}_{>0} \to \mathbb{Z}_{>0}$ satisfying $F(bk) = k$ alone, $(\forall x \ge 1,\ b \nmid x \implies \operatorname{Inv}_F^\downarrow(x) = x) \iff F = T_b$, with universal root diamond $T_b^3(b^2 w + b - 1) = T_b(w)$ and offset $T_b(b^2 m + br + b - 1) - b T_b(bm + r) = r$, showing that $(4, 6, 16, 24)$ is the $b = 2$ specialization of $(b^2, b(b+1), b^4, b^3(b+1))$. Four independent properties hold \emph{if and only if $b = 2$}: unit shift torque $b(b-1)/2 = 1$; the $b^3(b+1)$ collapse $T_b^4(b^4 i + b^2 - 1) = T_b^3(b^3 i + b - 1) \iff b \mid 2$ ($b = 3, 4$ trap positive cycles at $7$ and $23$); singleton $\mathrm{Fix}_{<0}(T_b) = \{-1\}$; and global linear balance $T_b + \overline{T}_b = \frac{b+2}{b}I$.
+\begin{proposition}[All occurrences of a reduced difference]\label{prop:occurrences}
+Write $B(k)=b_{6k+4}$ and $k+1=2^r t$ with $t$ odd. Put $j=3^r t-1$.
+Then $B(k)=B(j)$. Each even $j$ has precisely the following original indices under this reduction:
+\[
+ k=2^s(j+1)/3^s-1,\qquad 0\le s\le v_3(j+1).
+\]
+Terms with $j=4i$ vanish. For $j=4i+2$ the value is
+$B(j)=b_{24i+16}=f(18i+13)-f(3i+2)$.
+Consequently nonpositivity at every $24i+16$ for every normalized invariant is equivalent to $\mathcal M^\circ(T_{3,1})=\varnothing$.
+One may equally test the single indicator of never hitting $1$.
+\end{proposition}
+\begin{proof}
+On odd $k$ the two arguments $4k+3,2k+1$ advance in one step to
+$4T(k)+3,2T(k)+1$ respectively, with $T=T_{3,1}$.
+Each step replaces $k+1$ by $3(k+1)/2$. Removing its factors of two and reversing gives exactly the displayed list.
+For $j=4i$ the arguments $16i+3,8i+1$ meet at $9i+2$ after four and three steps.
+For $j=4i+2$ the arguments $16i+11,8i+5$ reach $18i+13,3i+2$ in three steps each.
+Now apply \eqref{eq:b6k4_sum} and Proposition~\ref{prop:well_ordering}. The indicator is invariant since $1$ returns to $1$.
+\end{proof}
 
-Moreover, across $m$ coalescing branches ($M_r x_r + q C_r = W_r z$, $0 \le r < m$), inward continuation needs no $2$-branch restriction: any weights $\sum_{r<m} \alpha_r W_r = 0$ satisfy $\sum_{r<m} \alpha_r M_r x_r + q \sum_{r<m} \alpha_r C_r = 0$. Whereas $m = 2$ branches admit spurious rational solutions $(q', z')$ whenever $W_0 C_1 \ne W_1 C_0$, $m \ge 3$ branches eliminate both $(q, z)$ via $\det [M_r x_r \mid C_r \mid W_r]_{r \in \{0,1,2\}} = 0$ (with cyclic holonomy $W_2 \Delta_{0,1} + W_0 \Delta_{1,2} + W_1 \Delta_{2,0} = 0$), and the $m = 4$ branches $(18i+4, 6i+1, 24i+5, 16i+3)$ along $(\mathtt{0}, \mathtt{1}, \mathtt{100}, \mathtt{1100})$ uniquely reconstruct $(a, q, z) = (3, 1, 9i + 2)$, matching the even-$u$ hub of Proposition~\ref{prop:odd_even_collapse}.
+\begin{corollary}[The first run from a least exception]
+If $n$ is the least positive integer never reaching $1$, then $n=2^s t-1$ with $s\ge2$, $t$ odd, $3\nmid t$, and $3^{s-2}t\equiv3\pmod4$.
+Its first $s$ odd steps are followed by exactly one even step.
+\end{corollary}
+\begin{proof}
+The first two descending cases of $R$ are impossible, so $n=4k+3$ and the indicator gives $B(k)=1$.
+The index $k$ must be the smallest in its list since every other occurrence also has first argument outside the basin of $1$.
+Thus $r=s-2=v_3(j+1)$ and $j\equiv2\pmod4$. For any class disjoint from the class of $1$, use its indicator and take $n$ to be its least element. After $s$ odd steps the value is $3^s t-1\equiv2\pmod4$.
+\end{proof}
+
+\begin{remark}[Which identities depend on the base?]
+Proposition~\ref{prop:order_tail} identifies $T_b$ for every $b\ge2$.
+Direct division gives $T_b(b^2m+br+b-1)-bT_b(bm+r)=r$ for $1\le r<b$.
+For $w>0$ we have $T_b^2(b^2w+b-1)=(b+1)w+1$. One more step gives $T_b(w)$ precisely for $w\equiv-1\bmod b$. Otherwise that step increases a value already larger than $T_b(w)$.
+
+In particular $T_b^4(b^4i+b^2-1)=T_b^3(b^3i+b-1)$ for $i\ge0$ exactly at $b=2$. Indeed, putting $u=b(b+1)i+1$, the two sides are $T_b((b+1)u+1)$ and $T_b(u)$. The first argument is divisible by $b$ exactly when $b$ divides 2. The radices three and four even have cycles with minima 7 and 23 respectively.
+Likewise $b(b-1)/2=1$ singles out two. Extending by Euclidean division to integers, the negative fixed points are $-1,\ldots,-(b-1)$. With $\overline T_b(x)=-1-T_b(-1-x)$, the identity $T_b+\overline T_b=(b+2)I/b$ follows at two by parity and fails at $x=1$ for every larger base by integrality.
 \end{remark}
 
-\begin{remark}[Order-Faithful Lenses, Well-Founded Floor, and Scope]
-Proposition~\ref{prop:poset_collapse} requires neither a vector space, a scalar cone, integer subtraction, nor any greatest-common-divisor split. It applies directly to complement-fiber inclusion, multi-reader product lattices $\prod_\alpha V_\alpha$, bounded Cayley apertures $\kappa(a) = (a - 1)/(a + 1)$, and bitwise defect masks. In $(\mathbb{Z}_{>0}, <)$ with least element $u = 1$, shifted maps $T_{3,q}$ ($q \ge 3$ odd) trap $1 \in \mathcal{M}^\circ(T_{3,q})$, $q \le -3$ exits $\mathbb{Z}_{>0}$ at $u = 1$, and $T_{3,-1}$ breaks the mirror of \eqref{eq:odd_even_collapse} at $y = 1$ ($9 \cdot 1 - 2 = 7$ cycles in $\{5, 7, 10\}$ disjoint from $1$).
+\textbf{Do the branches really meet?}
+For prescribed branches let $M_rx_r+qC_r=W_rz$. Every linear combination killing the width column $W$ also kills $Mx+qC$, where $(Mx)_r=M_rx_r$. If $C,W$ are independent, two independent rows determine a rational pair $(q,z)$. All remaining equations hold exactly when every three-row determinant of $[Mx,C,W]$ vanishes. This follows by eliminating against the two independent rows. For $\Delta_{ij}=(Mx)_i C_j-(Mx)_j C_i$ this is $W_2\Delta_{01}+W_0\Delta_{12}+W_1\Delta_{20}=0$ on each relabelled triple. Still check integrality and the prescribed parities. If $C,W$ are dependent, the determinants alone give no test.
 
-Specializing to $b = 2$ yields the all-scale $k \ge 1$ dyadic adjacent-coalescence tower $x_{k,i} = 2^k t_{k,i} - 2$ and $b_{24i+16} \le 0 \iff b_{6k+4} \le 0 \iff \mathcal{M}^\circ(T_{3,1}) = \varnothing$, coupled on $(x, 2x + 1)$ to the constant $-2$ complement-carry defect $C(x, y) \oplus C(V(x), V(y)) = -2^{v_2(x + y + 1) + 1}$ ($V(x) = -1 - x$). Note also that Proposition~\ref{prop:well_ordering} requires strict descent $T^t(m) < m$: the map $F(n) = 2n$ ($n \ge 3$) with $F(1) = 2, F(2) = 1$ has no fixed points above $2$, yet $\mathcal{M}^\circ(F) = \{3, 4, \dots\} \ne \varnothing$. Universal termination $\forall x \ge 1,\ \exists t,\ T^t(x) = 1$ (equivalently $\mathcal{M}^\circ(T_{3,1}) = \varnothing$ or $[6y+1] \sqsubseteq [y]$) is not claimed as proved in this extract.
+For example the words $0,1,100,1100$ at $18i+4,6i+1,24i+5,16i+3$ force $z=9i+2$ on the first branch. Subtracting the next two equations gives $a(18i+4)=6z$, hence $a=3$ and $q=1$. The fourth gives $9(16i+3)+5=16z$. Direct substitution verifies the four words. This is the meeting in the proof of Proposition~\ref{prop:occurrences}.
+
+\textbf{Which components can a periodic invariant see?}
+For the next three comparisons use $T_{3,q}$. An invariant is a function $f$ with $f(T_{3,q}(x))=f(x)$. A period here is a shift of its argument, not the length of a cycle.
+Write $q=3^a p>0$ odd with $3\nmid p$. Along an orbit $d=\gcd(x,p)$ is constant since $2,3$ are units modulo $p$.
+While $v_3(x)<a$, each odd step raises that valuation by at least one and each even step preserves it. A positive orbit cannot stay even forever.
+Thus every start in this part reaches a multiple of $c=3^a d$.
+On entry write $x=cy$. Then $\gcd(y,p/d)=1$ and $T_{3,q}(cy)=cT_{3,p/d}(y)$.
+Two starts in the same part coalesce exactly when their entry quotients coalesce under that last map. Any earlier meeting continues to such a meeting, and scaling returns the converse.
+Every such quotient occurs by starting at $cy$. For $p=1$ the full coalescence quotient is that of $3x+1$. For $p>1$ the starts $1$ and $q$ are separated by $d$.
+
+Any eventual period $m$ holds from the start by comparing $2^j x$ and $2^j(x+m)$ for large $j$.
+Take the least period. Halving removes a factor two if present. Every residue now has an odd representative, so $f(x)=f(3x+q)$ on the chart, removing any factor three by comparing $x$ and $x+m/3$.
+Then $f(6x+q)=f(x)=f(6x+2q)$ gives translation by $q$ since $6$ is invertible. Hence $m\mid p$.
+Conversely, all assignments constant on the orbits of multiplication by $2,3$ modulo $p$ are invariant, and the two identities force precisely these assignments.
+At $q=5$ the disjoint cycles $(1,4,2)$ and $(19,31,49,76,38)$ share every periodic reading since $2$ generates all four units modulo $5$.
+
+\textbf{Which progressions does a component meet?}
+Keep $q=3^a p$ as above. For positive $x,y,m$, put $g=\gcd(m,p)$.
+The class of $y$ meets $x\bmod m$ infinitely often if and only if $x,y$ lie in the same multiplication orbit of $2,3$ modulo $g$. Otherwise it never meets it.
+Necessity follows by following both paths to a meeting modulo $g$.
+
+First take $q=p$ and write $m=2^b3^h n$ with $\gcd(n,6)=1$.
+Advance $y$ until $3\nmid y$, possible after the next odd step.
+Let $e$ be the order of $2$ modulo $n$ (use $1$ for $n=1$).
+Set $K=1+v_3(e)$ and $H=\operatorname{lcm}(e,2\cdot3^{K-1})$.
+Choose $t_0\ge0$ with $2^{t_0}y\equiv-p\pmod{3^K}$. For $t=t_0+Hj$, form
+\[
+ z(t)=2^K(2^t y+p)/3^K-p .
+\]
+For large $t$ this is positive. After $K$ odd steps it reaches $2^t y$, then $t$ halvings return $y$.
+Its residue modulo $n$ stays fixed, while modulo every $3^r$ it runs through all residues as $j$ runs modulo $3^r$.
+Indeed $v_3(2^{H u}-1)=K+v_3(u)$ for $u>0$. Start with $4-1=3$, cube to gain exactly one factor of three each time, and use the geometric sum for exponents prime to three.
+This also proves the order $2\cdot3^{K-1}$ used to obtain $t_0$.
+Subtracting two values of $z$ therefore preserves the valuation of the difference of their indices.
+
+On residues modulo $n$, the two formal steps $E(X)=X/2$ and $O(X)=(3X+p)/2$ are permutations. Positive words realize their inverses by finite order.
+The maps $OE$ and $EO$ differ by $p/4$, so $OE(EO)^{-1}$ generates translations by multiples of $g$.
+Modulo $g$ the two steps generate multiplication by $2,3$. Thus their orbits modulo $n$ are exactly the preimages of the stated orbits modulo $g$.
+Force the first $b$ parities of $x$. Extend them by a word of these permutations sending the resulting residue to $z(t)\bmod n$, possible since $z(t)$ coalesces with $y$.
+For this whole word of length $L$ with $k$ odd inputs put $W=2^L$ and $M=3^k$. Its formal composition is $(MX+pC)/W$: start with $C=0$, and at each odd input in position $i$ counted from zero replace $C$ by $3C+2^i$. Even inputs leave $C$ unchanged. Choose arbitrarily large $t$ as above satisfying
+\[
+ W z(t)\equiv Mx+pC\pmod{3^{h+k}}.
+\]
+Then $X=(Wz(t)-pC)/M$ is integral, eventually positive and congruent to $x$ modulo $3^h$ and $n$.
+It follows the prescribed word: the numerator fixes $MX\equiv-pC\pmod W$, the unique start residue by successive parity splitting.
+In particular $X\equiv x\pmod{2^b}$. These starts grow without bound.
+
+Finally for $c=3^a$, advance $x$ for $L$ steps with $k$ odd inputs until entry at $cx'$, and likewise advance $y$ to $cy'$.
+The original progression contains $x+2^L\operatorname{lcm}(m,c)j$, sent after division by $c$ to
+$x'+3^k\operatorname{lcm}(m,c)j/c$.
+The new modulus has the same gcd with $p$. Both entry and division preserve the multiplication orbit modulo $g$. Apply the first case to $x',y'$ and scale back.
+
+\textbf{A test on infinite addresses.}
+Suppose a binary invariant on the positive integers is obtained as the pointwise limit of periodic binary tables. The tables need not be invariant.
+Require the same sequence to stabilize on every compatible choice of residues modulo all positive integers, including addresses representing no positive integer.
+Then the invariant is already periodic of period dividing $p$.
+Indeed start inside any one residue modulo $p$. Some subprogression must have a common stage after which the tables agree everywhere on it.
+Otherwise, at stage $j$ find two later tables differing somewhere in the current progression. Refine through that point by both periods and $j!$, preserving the disagreement on the entire refinement. Nesting produces a compatible address with arbitrarily late disagreements.
+On a stable subprogression refine once more by the period of its first stable table to obtain a constant value. Every component in the original multiplication orbit meets this refinement, forcing that same value throughout the orbit.
+The converse uses one repeated table.
+
+For $q=1$ every component therefore meets every positive arithmetic progression. This recovers the sufficiency theorem of Monks~\cite{Monks2006}. Convergence on any one entire progression would imply convergence everywhere.
+For the indicator of reaching $1$, stabilization on ordinary integers costs nothing: copy the first $j$ answers into a table of period $j+1$. Stabilization on all compatible addresses for some sequence of tables is equivalent to universal convergence. This quantifier is the remaining step.
+
+Even stabilization outside a set of measure zero would hold for every binary function. Use period $2^j$, copy the values at $1,\ldots,j$ and fill the rest with zeros. The fraction of addresses that can receive a one at any stage from $J$ onward is at most $\sum_{j\ge J} j/2^j$, tending to zero under uniform residue measure. Yet if two components with different values meet every progression, every progression contains an address with arbitrarily late disagreements. Apply the nested construction inside it, since common stabilization there would give a constant refinement. Such an address cannot be an ordinary positive integer.
+
+\begin{proposition}[Which oriented differences are free?]\label{prop:free}
+Return to $T=T_{3,1}$.
+Keep all doubling relations and the odd relations with input at most $N\ge1$. Let $d_N$ be the rank of the group of restrictions to $1,\ldots,N$ of integer-valued solutions with $f(1)=0$. Write $c_N$ for the number of cycles other than the unit cycle whose odd inputs are all at most $N$. Then
+\[
+ d_N=\#\{n\le N:n\equiv3,7\pmod{12}\}
+     -\#\{n\le N:n\equiv5\pmod{12}\}+c_N .
+\]
+In particular $d_{12r}=r+c_{12r}$ for $r\ge1$. At finite cutoff and in the full system there is one independent oriented difference $b_{6k+4}$ per component with minimum $4k+3>1$ meeting the domain. Every other difference between values in those components and the unit component is a finite signed sum of these differences.
+\end{proposition}
+
+\begin{proof}
+Use vertices equal to the odd parts after all halvings. Insert the odd vertices in increasing order. Draw $n\to U(n)$ with $U(n)$ the odd part of $3n+1$ whenever both vertices are present. A relation to an outside vertex imposes no extra identification. Indeed $U(x)>N$ for $x\le N$ requires $x\equiv3\pmod4$ and $U(x)=(3x+1)/2$, injective there. Such a vertex can always be given its unique predecessor's value.
+
+For $n>1$ there is an incoming edge from below precisely at $n\equiv2\pmod3$, from $(2n-1)/3$. Higher powers of two in $3x+1=2^a n$ would give $x>n$. An outgoing edge to a smaller vertex occurs precisely at $n\equiv1\pmod4$. Thus $3,7\bmod12$ create a component, $1,9,11\bmod12$ attach to one component and $5\bmod12$ connect two earlier vertices. In the last case $n=12a+5$ connects $8a+3$ to the odd part of $9a+4$. If the earlier vertices already agree in component, following arrows from the incoming vertex previously ended at that missing edge. Every vertex in its component therefore reached it, by following the path backwards one adjacency at a time. The new edge completes exactly one cycle. Conversely every non-unit cycle is completed when its largest odd input enters. This proves the count after fixing the value at $1$.
+
+Each non-unit minimum $m$ must therefore be a birth $m=4k+3$. Join its component to the component containing $R(m)=2k+1$. The minimum strictly decreases, so these edges give a tree rooted at the class of $1$, also for infinitely many components. The upward change from parent to child is
+\[
+ f(m)-f(R(m))=f(6k+5)-f(6k+4)=b_{6k+4}.
+\]
+Both odd inputs used here are at most $m$. The even relation is retained without cutoff. Assign arbitrary integer changes to the tree edges and sum from the root to recover every component value. Subtracting the two finite paths recovers any difference. For binary invariants require each path sum to be zero or one. Equivalently the ordered interval equations $\sum_{i=n}^{2n-1}b_i=0$ and $\sum_{i=2n+1}^{3n+1}b_i=0$ impose exactly the doubling and odd relations by summation from $f(1)=0$, with $n\ge1$ for doubling and $2n+1$ in the chosen domain and $n\ge0$ for the odd equation.
+\end{proof}
+
+\textbf{Return to a fixed input.}
+At a merger the larger minimum disappears. The signed sum along the old tree path between the two components must vanish. A cycle closure adds no equation. A minimum survives every cutoff precisely when it is least in its full component, since any meeting involves finitely many vertices. Such a component contains a cycle or its orbits leave every finite set. Indeed a repeated vertex forces a cycle.
+
+A second count records where each component goes. A finite connected component of a partial function ends at a single cycle or a single vertex with no outgoing edge, since adjacent vertices have the same eventual destination. The latter vertices here are exactly
+\[
+ x\equiv3\pmod4,\qquad (2N-1)/3<x\le N .
+\]
+Thus $d_N-c_N$ also counts these exits. Each exit returns its own least input by taking the minimum of its incoming tree. A fixed non-unit minimum recurring at unbounded cutoffs among these trees survives forever and escapes. A bounded class eventually contains its cycle at every larger cutoff. Conversely each escaping class minimum occurs among the exits' minima at every cutoff from its birth.
+
+The comparison also works with a search by time. Look for $y<m$ with $T^j(m)=T^i(y)$, $1\le j\le J$ and $0\le i\le2j$. Such a witness removes $m$ by cutoff $\lceil(3/2)^{2J}(m+1)\rceil$, since $T(x)+1\le(3/2)(x+1)$. Conversely a smaller odd vertex connected to $m$ at cutoff $N$ gives two paths to a first meeting. Expand the odd steps and their halvings. The simple legs before meeting use only integers at most $(3N+1)/2$. Continue both legs equally until the first length is positive and at least half the second. If the original lengths were $j,i$, adding $\max(0,1-j,i-2j)$ suffices, so the first length is at most $2N+1$.
+
+For example, $27$ loses its independent change when $3077=12\cdot256+5$ joins $2051$ in the class of $27$ to $577$ in the class of $1$, although the number of free changes grows from $100$ at cutoff $1200$ to $1000$ at $12000$. Universal arrival at $1$ requires every fixed birth to disappear. Conversely, a component missing $1$ would retain its minimum forever. The oriented verifier in the Collatz repository compares the two counts and follows the merger separately.
+
+\begin{remark}[Order-Faithful Lenses, Well-Founded Floor, and Scope]
+Proposition~\ref{prop:poset_collapse} requires neither a vector space, a scalar cone, integer subtraction, nor any greatest-common-divisor split. It applies directly to complement-fiber inclusion, multi-reader product lattices $\prod_\alpha V_\alpha$, bounded Cayley apertures $\kappa(a) = (a - 1)/(a + 1)$, and bitwise defect masks. For odd $q\ge3$, $T_{3,q}(qx)=qT_{3,1}(x)$ by parity, so $q\to2q\to q$ gives $q\in\mathcal M^\circ(T_{3,q})$. The order floor $1$ is excluded by definition. If the excluded set is instead the scaled cycle $\{q,2q\}$, the floor is a non-descending witness outside it. For $\gcd(3,q)=1$ divisibility by $q$ is preserved in both directions, whereas $T_{3,3}(1)=3$ reaches the cycle. For $q\le-3$ the map exits $\mathbb{Z}_{>0}$ at $u = 1$, and $T_{3,-1}$ breaks the mirror of \eqref{eq:odd_even_collapse} at $y = 1$ ($9 \cdot 1 - 2 = 7$ cycles in $\{5, 7, 10\}$ disjoint from $1$).
+
+For $k\ge1$ and $t=4i+2-(-1)^k$, put $x=2^kt-2$. The adjacent pair reaches $((3^{k-1}t-1)/2,(3^kt-1)/2)$ after $k+1$ steps by Proposition~\ref{prop:odd_even_collapse}. Its gap is $3^{k-1}t$. The first member is odd, so both reach $(3^kt-1)/4$ next.
+
+For $C(x,y)=(x+y)\oplus x\oplus y$, with bitwise XOR and $V(x)=-1-x$, write $s=x+y$. Then $C(x,y)\oplus C(V(x),V(y))=s\oplus V(s+1)=-2^{v_2(s+1)+1}$ for $s\ne-1$ by the trailing ones of $s$. On $(x,2x+1)$ with $x$ odd this is always $-2$. The same defect therefore occurs on a free edge and a merged edge. Its sign cannot decide whether the change survives.
+
+Strict descent matters. The map $F(n)=2n$ for $n\ge3$, $F(1)=2$, $F(2)=1$ has no fixed point above two, yet every $n\ge3$ belongs to $\mathcal M^\circ(F)$. For $T_{3,1}$ the emptiness of this set remains open.
 \end{remark}
 
 \begin{thebibliography}{9}
@@ -221,6 +397,7 @@ Specializing to $b = 2$ yields the all-scale $k \ge 1$ dyadic adjacent-coalescen
 \bibitem{Terras1976} R.~Terras, \emph{A stopping time problem on the positive integers}, Acta Arith.\ \textbf{30}(3), 241--252 (1976).
 \bibitem{Everett1977} C.~J.~Everett, \emph{Iteration of the number-theoretic function $f(2n)=n, f(2n+1)=3n+2$}, Adv.\ Math.\ \textbf{25}(1), 42--45 (1977).
 \bibitem{Wirsching1998} G.~J.~Wirsching, \emph{The Dynamical System Generated by the $3n+1$ Function}, Lecture Notes in Math.\ \textbf{1681}, Springer (1998).
+\bibitem{Monks2006} K.~M.~Monks, The sufficiency of arithmetic progressions for the $3x+1$ conjecture, \emph{Proc. Amer. Math. Soc.} \textbf{134} (2006), 2861--2872.
 \end{thebibliography}
 
 \end{document}
