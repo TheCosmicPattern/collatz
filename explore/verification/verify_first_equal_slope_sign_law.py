@@ -20,6 +20,12 @@ Finite checks here (not substitutes for the Lean proofs):
   [4] Mod-9 / mod-6 d=1 filter spot-check (q = +1, N = 10,000).
   [5] Six explicit all-t 2-adic -> 3-adic FLIP families + q = -1 mirror (64t+45 -> 9t+6)
       + failing-twin separation on 3x - 1 (f_5 and f_17 violate sign definiteness).
+  [6] Whole-prefix transport of two nonunit crossings (k = 73, 10246) across t,
+      with boundary twins: a fixed endpoint without equal slope, and equal
+      horizon and odd count with different carry.
+
+A crossing is required, never assumed: check [2] prints, last in each tuple,
+how many starts below M show no equal-slope crossing inside its 20-step window.
 """
 
 from __future__ import annotations
@@ -120,6 +126,8 @@ def check_1_zero_branch_and_telescoping() -> None:
         assert step3q(2 * k + 1, 1) == 3 * k + 2 == step3q(6 * k + 4, 1)
         assert step3q(4 * k + 1, -1) == 6 * k + 1
         assert step3q(2 * k + 1, -1) == 3 * k + 1 == step3q(6 * k + 2, -1)
+    # v_{m+1} = 3^m c + (3^m - q)/2 changes parity with c, so each (q, m) splits evenly.
+    assert zero_ok == even_ok == 2 * 7 * 12
     print(f"PASS [1] ZERO branch ({zero_ok} odd, {even_ok} even), telescoping, & b_{{6k+4}}/b_{{6k+1}} links")
 
 
