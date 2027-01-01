@@ -46,6 +46,26 @@ for f in explore/verification/*.py explore/verification/*.c; do
       else run_v "$f" python3 -B -I "$f"; fi ;;
   esac
 done
+if [ -x "$BUILD/sieve_B32" ]; then
+  # The sieve must refuse a range it cannot read, an empty range, a negative one and one past 64 bits:
+  # each of these once printed PASS over no starts, or ran without end.
+  for bad in invalid 0 -1 12x 99999999999999999999999; do
+    if "$BUILD/sieve_B32" "$bad" >/dev/null 2>&1; then
+      echo "   FAIL  sieve_B32 accepted the range '$bad'"; exit 1
+    fi
+  done
+  # The same program built for 3x+5 must report the cycle 19 -> 31 -> 49 -> 76 -> 38 -> 19, which is
+  # back at 19 at its first crossing (2^5 > 3^3).  3x-1 cannot be the control: it always descends there.
+  cc -O3 -DSIEVE_ADD=5 -o "$BUILD/sieve_B32_plus5" explore/verification/sieve_B32.c
+  if twin="$("$BUILD/sieve_B32_plus5" 1000 2>&1)"; then
+    echo "   FAIL  the 3x+5 build of sieve_B32 reported no failure"; exit 1
+  fi
+  case "$twin" in
+    *"FAIL crossed j=5 u=19 v=19"*) ;;
+    *) echo "   FAIL  the 3x+5 build of sieve_B32 stopped for another reason: $twin"; exit 1 ;;
+  esac
+  echo "   PASS  sieve_B32 refuses five unusable ranges; its 3x+5 build fails at start 19"
+fi
 echo "   $ran verifier(s) passed, $skipped skipped"
 
 echo "== 3/$N  paper companion, exact integers (manuscript/collatz_companion.py) =="

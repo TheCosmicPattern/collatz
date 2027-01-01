@@ -9,6 +9,7 @@ and                                   u < B * 3^k / mu,     mu/3^k = 2^m/3^k - 1
 WHAT THIS FILE CHECKS, with 120-digit decimals and assertions (no floats decide anything):
   (i)   a cutoff k_R(B): for every k >= k_R, Rhin's measure Lambda >= m^-13.3 (m >= 220) gives
         2^(c_B k) > B m^13.3 + 1, so no failure.  Asserted at k_R together with monotonicity beyond it.
+        The "+ 1" is carried by the threshold itself (rhin_need below), not by a fixed constant.
   (ii)  below k_R, Lambda(k) is at least the gap of the last upper (semi)convergent record q <= k of
         log_2 3 -- EVERY intermediate semiconvergent is enumerated -- so u <= floor(B/gap); a record is
         feasible only if 2^(c_B q) <= u + 1.  u_max(B) = the largest feasible ceiling.
@@ -45,7 +46,7 @@ LN2, LN3 = D(2).ln(), D(3).ln()
 ALPHA = LN3 / LN2
 SIEVE_BOUND = 6_081_563_214          # every start <= this is checked exactly by sieve_B32.c (default run)
 EXTENDED_SIEVE_BOUND = 368_468_581_089   # every start <= this was checked by the recorded run above
-SLACK = D(10) ** -40                 # covers the "+1" in B m^13.3 + 1 and decimal rounding, with room
+SLACK = D(10) ** -40                 # decimal rounding only (120 digits carried); the "+1" is in rhin_need
 K_RHIN_MIN = 139                     # least k with first-crossing length m = ceil(k alpha) >= 220
 
 
@@ -78,23 +79,36 @@ def c_of(B):
 
 
 def rhin_margin(B, k):
-    """f(k) = k c_B ln 2 - ln B - 13.3 ln(k alpha + 1); f > SLACK implies 2^(c_B k) > B m^13.3 + 1 (m <= k alpha + 1)."""
+    """f(k) = k c_B ln 2 - ln B - 13.3 ln(k alpha + 1), so that 2^(c_B k) = e^f P with P = B (k alpha + 1)^13.3."""
     return k * c_of(B) * LN2 - D(B).ln() - D("13.3") * (k * ALPHA + 1).ln()
+
+
+def rhin_need(B, k):
+    """What f(k) must exceed for 2^(c_B k) > B m^13.3 + 1.
+
+    P = B (k alpha + 1)^13.3 >= B m^13.3 because m <= k alpha + 1.  e^f P > P + 1 exactly when
+    f > ln(1 + 1/P), and ln(1 + 1/P) < 1/P.  So f > 1/P gives 2^(c_B k) > P + 1 >= B m^13.3 + 1.
+    SLACK is added for decimal rounding.  1/P decreases in k, so where f increases the bound persists.
+
+    A fixed 10^-40 in place of 1/P proves the "+ 1" only where P > 10^40.  At the cutoff for B = 2,
+    k = 311, P is about 1.3 * 10^36 and 1/P about 7.5 * 10^-37.  From B = 3 (k = 693, P about 8.4 * 10^40)
+    on, P exceeds 10^40.  The margin f there is 0.2, so no cutoff moves; the proof of that one now closes."""
+    return 1 / (D(B) * (k * ALPHA + 1) ** D("13.3")) + SLACK
 
 
 def rhin_cutoff(B):
     lo, hi = 2, 4
-    while rhin_margin(B, hi) <= SLACK or c_of(B) * LN2 <= D("13.3") * ALPHA / (hi * ALPHA + 1):
+    while rhin_margin(B, hi) <= rhin_need(B, hi) or c_of(B) * LN2 <= D("13.3") * ALPHA / (hi * ALPHA + 1):
         hi *= 2
     while hi - lo > 1:                              # exact integer bisection on a function increasing past its minimum
         mid = (lo + hi) // 2
-        ok = rhin_margin(B, mid) > SLACK and c_of(B) * LN2 > D("13.3") * ALPHA / (mid * ALPHA + 1)
+        ok = rhin_margin(B, mid) > rhin_need(B, mid) and c_of(B) * LN2 > D("13.3") * ALPHA / (mid * ALPHA + 1)
         lo, hi = (lo, mid) if ok else (mid, hi)
     k = max(hi, K_RHIN_MIN)                                             # Rhin's measure is used for m >= 220 only
-    assert rhin_margin(B, k) > SLACK                                    # holds at the cutoff
+    assert rhin_margin(B, k) > rhin_need(B, k)                          # holds at the cutoff, "+ 1" included
     assert c_of(B) * LN2 > D("13.3") * ALPHA / (k * ALPHA + 1)          # f' > 0 from the cutoff on
     if k > K_RHIN_MIN:
-        assert not (rhin_margin(B, k - 1) > SLACK)                      # negative control: sharp
+        assert not (rhin_margin(B, k - 1) > rhin_need(B, k - 1))        # negative control: sharp
     assert int(k * ALPHA) + 1 >= 220
     return k
 
@@ -125,7 +139,7 @@ def main():
 
     # positive control against the companion's independently coded B = 13 block
     # (the paper/companion use the valid, non-sharp cutoff 165,412; the sharp one is 165,103)
-    assert rows[13][0] == 165_103 <= 165_412 and rhin_margin(13, 165_412) > SLACK and rows[13][2][0] == 31_623, rows[13]
+    assert rows[13][0] == 165_103 <= 165_412 and rhin_margin(13, 165_412) > rhin_need(13, 165_412) and rows[13][2][0] == 31_623, rows[13]
     # the claim: every B <= 32 has its ceiling inside the exactly sieved range (ceilings grow with B)
     assert all(rows[B][2][0] <= rows[32][2][0] for B in (1, 13, 20, 26)), "ceiling is not monotone in B on the sample"
     for B in range(1, 33):

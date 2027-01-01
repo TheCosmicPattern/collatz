@@ -1,3 +1,4 @@
+#include <errno.h>
 #include <stdio.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -11,22 +12,56 @@ typedef struct {
     uint64_t v;
 } State;
 
-int main(int argc, char **argv) {
-    uint64_t U_MAX = 6081563214ULL;
-    if (argc > 1) U_MAX = strtoull(argv[1], NULL, 10);
+/* The odd step is x -> (3x + SIEVE_ADD)/2 for an odd SIEVE_ADD.  The sieve is the 3x+1 sieve, so it is 1.
+   Building with -DSIEVE_ADD=5 gives the 3x+5 map, which has the cycle 19 -> 31 -> 49 -> 76 -> 38 -> 19:
+   three odd steps in five, and 2^5 = 32 > 27 = 3^3, so start 19 reaches its first crossing at j = 5
+   and is back at 19.  That build must stop with "FAIL crossed j=5 u=19 v=19".  verify_all.sh runs it,
+   so the comparison that reports a failure is seen to report one.
+   The 3x-1 map cannot serve as this control.  Its value after j steps with k odd ones is below
+   3^k x / 2^j, so at a first crossing it has always descended; its cycles (5 -> 7 -> 10 -> 5 has two
+   odd steps in three, 9 > 8) never reach a crossing, and that build ends at the step limit instead. */
+#ifndef SIEVE_ADD
+#define SIEVE_ADD 1
+#endif
 
-    clock_t t0 = clock();
+int main(int argc, char **argv) {
     const int H = 20;
     const uint32_t W = 1U << H;
+    const uint64_t ADD = (uint64_t)(int64_t)(SIEVE_ADD);   /* -1 wraps, so 3x + ADD is 3x - 1 */
+    uint64_t U_MAX = 6081563214ULL;
+    if (argc > 2) {
+        fprintf(stderr, "REFUSED: one optional argument, the largest start to check\n");
+        return 64;
+    }
+    if (argc == 2) {
+        /* A range that cannot be read, an empty range and a range whose starts would wrap in 64 bits
+           are refused.  strtoull alone returns 0 for "invalid", which the loop below would report as
+           a pass over no starts, and 2^64 - 1 for "-1", on which x0 wraps and the loop never ends. */
+        const char *s = argv[1];
+        char *end = NULL;
+        errno = 0;
+        unsigned long long parsed = strtoull(s, &end, 10);
+        if (s[0] < '0' || s[0] > '9' || *end != '\0' || errno == ERANGE
+            || parsed == 0 || parsed > UINT64_MAX - (uint64_t)W) {
+            fprintf(stderr, "REFUSED: '%s' is not a largest start between 1 and 2^64 - 2^%d - 1\n", s, H);
+            return 64;
+        }
+        U_MAX = parsed;
+    }
+
+    clock_t t0 = clock();
     uint64_t pow3[40];
     pow3[0] = 1;
     for (int i = 1; i < 40; i++) pow3[i] = pow3[i - 1] * 3ULL;
 
-    size_t cap = 65536;
-    State *cur = (State *)malloc(cap * sizeof(State));
-    State *nxt = (State *)malloc(cap * sizeof(State));
+    /* Each buffer keeps its own capacity.  With one shared capacity, growing one buffer and then
+       exchanging the two would leave the other smaller than the capacity recorded for it. */
+    size_t cap_cur = 65536, cap_nxt = 65536;
+    State *cur = (State *)malloc(cap_cur * sizeof(State));
+    State *nxt = (State *)malloc(cap_nxt * sizeof(State));
+    if (!cur || !nxt) { fprintf(stderr, "OUT OF MEMORY\n"); return 4; }
     size_t n_cur = 1;
-    cur[0] = (State){1, 1, 2};
+    cur[0] = (State){1, 1, (3ULL + ADD) >> 1};
 
     uint64_t crossed_ok = 0;
     for (int j = 2; j <= H; j++) {
@@ -43,7 +78,7 @@ int main(int argc, char **argv) {
                 uint64_t v_in = v + (bit ? M : 0);
                 int r_bit = (int)(v_in & 1ULL);
                 uint32_t k_c = k + (uint32_t)r_bit;
-                uint64_t v_c = r_bit ? ((3ULL * v_in + 1ULL) >> 1) : (v_in >> 1);
+                uint64_t v_c = r_bit ? ((3ULL * v_in + ADD) >> 1) : (v_in >> 1);
                 uint64_t M_c = M * (r_bit ? 3ULL : 1ULL);
                 if ((uint64_t)Wj > M_c) {
                     if (u_c > 1 && v_c >= u_c) {
@@ -52,15 +87,18 @@ int main(int argc, char **argv) {
                     }
                     crossed_ok++;
                 } else {
-                    if (n_nxt >= cap) {
-                        cap *= 2;
-                        nxt = (State *)realloc(nxt, cap * sizeof(State));
+                    if (n_nxt >= cap_nxt) {
+                        cap_nxt *= 2;
+                        State *grown = (State *)realloc(nxt, cap_nxt * sizeof(State));
+                        if (!grown) { fprintf(stderr, "OUT OF MEMORY\n"); return 4; }
+                        nxt = grown;
                     }
                     nxt[n_nxt++] = (State){u_c, k_c, v_c};
                 }
             }
         }
         State *tmp = cur; cur = nxt; nxt = tmp;
+        size_t tmp_cap = cap_cur; cap_cur = cap_nxt; cap_nxt = tmp_cap;
         n_cur = n_nxt;
     }
 
@@ -102,7 +140,7 @@ int main(int argc, char **argv) {
                 j++;
                 if (x & 1) {
                     if (x > OVERFLOW_LIM) { fprintf(stderr, "OVERFLOW at x0=%llu\n", (unsigned long long)x0); return 2; }
-                    x = (3 * x + 1) >> 1;
+                    x = (3 * x + (u128)(__int128)(SIEVE_ADD)) >> 1;
                     k++;
                     if (k >= 1023) { fprintf(stderr, "K_LIM at x0=%llu\n", (unsigned long long)x0); return 3; }
                 } else {
